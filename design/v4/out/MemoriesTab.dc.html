@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Memories</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap">
+<style>
+body{margin:0}
+@font-face{font-family:'Gambetta';src:url(/_blob/a6883a5034719ae82f2f285179f50f39) format('woff2');font-weight:400;font-style:normal}
+@font-face{font-family:'Gambetta';src:url(/_blob/08c05b01a915c7d1f7397e18488c5148) format('woff2');font-weight:500;font-style:normal}
+@font-face{font-family:'Gambetta';src:url(/_blob/86ae41a1342008b224a535f770ad8485) format('woff2');font-weight:400;font-style:italic}
+@font-face{font-family:'General Sans';src:url(/_blob/1a46aafb7ede16108365e0befa20a97f) format('woff2');font-weight:400}
+@font-face{font-family:'General Sans';src:url(/_blob/0f4e7a920b84824314877b5784a4f13f) format('woff2');font-weight:500}
+@font-face{font-family:'General Sans';src:url(/_blob/6481d3bb899243fd19d02979d8c45ae0) format('woff2');font-weight:600}
+.mono{font-family:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:500}
+.label{font-size:12px;line-height:16px;font-weight:500;letter-spacing:.08em;text-transform:uppercase}
+.press{transition:transform .18s ease,background .2s,border-color .2s,color .2s}
+.press:active{transform:scale(.98)}
+.noscroll{scrollbar-width:none}
+.noscroll::-webkit-scrollbar{display:none}
+button,a,input,textarea{font-family:inherit}
+</style>
+</helmet>
+<div style="position:relative;width:390px;height:2310px;overflow:hidden;background:{{t.bg}};color:{{t.ink}};font-family:'General Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased;">
+<div style="position:absolute;inset:0;box-sizing:border-box;padding:52px 20px 0;">
+
+<header style="display:flex;align-items:center;justify-content:space-between;height:56px;">
+<div style="display:flex;align-items:center;gap:10px;color:{{t.ink}};"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M21.5 3 2.5 10.2l7 2.6L21.5 3z"></path><path d="M21.5 3 9.5 12.8V20l3.6-4.4"></path><path d="M21.5 3l-4.2 16.2-7.8-6.4"></path></svg><span style="font-family:'Gambetta',Georgia,serif;font-size:22px;line-height:28px;color:{{t.ink2}};">Memories</span></div>
+<button type="button" aria-label="Add a memory" class="press" style="width:44px;height:44px;margin-right:-10px;border:0;padding:0;background:transparent;color:{{t.ink}};cursor:pointer;display:flex;align-items:center;justify-content:center;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button>
+</header>
+<div style="margin-top:16px;"><h1 style="margin:0;font-family:'Gambetta',Georgia,serif;font-size:28px;line-height:34px;letter-spacing:-0.022em;"><span style="font-weight:500;">The year</span> <span style="font-weight:400;color:{{t.ink2}};">so far</span></h1></div>
+
+<div style="margin-top:12px;height:44px;display:flex;align-items:center;justify-content:space-between;">
+<div style="display:flex;align-items:center;margin-left:-12px;color:{{t.muted}};"><button type="button" aria-label="Previous year, 2025" class="press" style="width:44px;height:44px;border:0;padding:0;background:transparent;color:inherit;cursor:pointer;display:flex;align-items:center;justify-content:center;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button><span style="font-family:'Gambetta',Georgia,serif;font-size:22px;line-height:28px;color:{{t.ink}};">2026</span><button type="button" aria-label="Next year, not yet" aria-disabled="true" style="width:44px;height:44px;border:0;padding:0;background:transparent;color:inherit;opacity:.4;cursor:default;display:flex;align-items:center;justify-content:center;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button></div>
+<a href="#" style="display:flex;align-items:center;gap:2px;height:44px;font-size:15px;font-weight:500;color:{{t.accent}};text-decoration:none;">Year in review<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a>
+</div>
+
+<div role="group" aria-label="Filter memories" style="margin-top:8px;display:flex;gap:8px;"><sc-for list="{{filters}}" as="f" hint-placeholder-count="4"><button type="button" aria-pressed="{{f.pressed}}" onClick="{{f.pick}}" class="press" style="height:36px;box-sizing:border-box;padding:0 14px;border-radius:8px;cursor:pointer;font-size:14px;font-weight:500;background:{{f.bg}};border:1px solid {{f.bd}};color:{{f.fg}};">{{f.label}}</button></sc-for></div>
+<div class="label" style="margin-top:16px;height:16px;color:{{t.muted}};">{{summary}}</div>
+
+<sc-if value="{{m.dec}}" hint-placeholder-val="{{ true }}"><div style="display:flex;align-items:baseline;justify-content:space-between;height:16px;margin:24px 0 12px;"><span class="label" style="color:{{t.ink}};">Dec</span><span class="label" style="color:{{t.muted}};">3 moments</span></div></sc-if>
+<sc-if value="{{show.moments}}" hint-placeholder-val="{{ true }}"><section aria-label="December moments" style="padding:0 16px;border-radius:12px;background:{{t.panel}};border:1px solid {{t.line}};">
+<div style="display:flex;align-items:center;gap:12px;min-height:56px;box-sizing:border-box;padding:8px 0;"><div data-picture-slot style="flex-shrink:0;box-sizing:border-box;background:{{t.panel2}};border:1px dashed {{t.lineHi}};display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;font-family:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:500;font-size:10px;line-height:13px;letter-spacing:.04em;color:{{t.ink2}};width:40px;height:40px;border-radius:8px;">chai</div><span style="flex:1;min-width:0;font-size:15px;line-height:20px;">chai on the balcony after the graphs session</span><span class="mono" style="flex-shrink:0;font-size:12px;color:{{t.muted}};">8 DEC</span></div>
+<div style="display:flex;align-items:center;gap:12px;min-height:56px;box-sizing:border-box;padding:8px 0;border-top:1px solid {{t.line}};"><div data-picture-slot style="flex-shrink:0;box-sizing:border-box;background:{{t.panel2}};border:1px dashed {{t.lineHi}};display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;font-family:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:500;font-size:10px;line-height:13px;letter-spacing:.04em;color:{{t.ink2}};width:40px;height:40px;border-radius:8px;">rain</div><span style="flex:1;min-width:0;font-size:15px;line-height:20px;">first rain of December</span><span class="mono" style="flex-shrink:0;font-size:12px;color:{{t.muted}};">5 DEC</span></div>
+<div style="display:flex;align-items:center;gap:12px;min-height:56px;box-sizing:border-box;padding:8px 0;border-top:1px solid {{t.line}};"><span aria-hidden="true" style="flex-shrink:0;width:40px;height:40px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:{{t.muted}};background:{{t.panel2}};border:1px solid {{t.line}};box-sizing:border-box;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19z"></path></svg></span><span style="flex:1;min-width:0;font-size:15px;line-height:20px;">finally understood union-find</span><span class="mono" style="flex-shrink:0;font-size:12px;color:{{t.muted}};">2 DEC</span></div>
+</section></sc-if>
+<sc-if value="{{m.nov}}" hint-placeholder-val="{{ true }}"><div style="display:flex;align-items:baseline;justify-content:space-between;height:16px;margin:32px 0 12px;"><span class="label" style="color:{{t.ink}};">Nov</span></div></sc-if>
+<sc-if value="{{show.coorg}}" hint-placeholder-val="{{ true }}">
+<a href="#" aria-label="Coorg weekend with college friends, 14–16 NOV · 3 DAYS · 46 PHOTOS" style="display:block;color:inherit;text-decoration:none;">
+<div style="position:relative;height:208px;border-radius:12px;overflow:hidden;"><div data-picture-slot style="flex-shrink:0;box-sizing:border-box;background:{{t.panel2}};border:1px dashed {{t.lineHi}};display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;font-family:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:500;font-size:10px;line-height:13px;letter-spacing:.04em;color:{{t.ink2}};position:absolute;left:0;top:0;width:100%;height:100%;border-radius:12px;padding-bottom:70px;">Coorg · cover</div><div aria-hidden="true" style="position:absolute;left:0;right:0;top:0;bottom:0;background:linear-gradient(180deg,rgba(0,0,0,0) 32%,rgba(0,0,0,.82) 100%);"></div><span style="position:absolute;left:12px;top:12px;padding:6px 10px;border-radius:6px;background:rgba(0,0,0,.55);color:#F4E6C8;font-size:13px;line-height:16px;font-weight:500;">14–16 NOV · 3 DAYS · 46 PHOTOS</span><div style="position:absolute;left:16px;right:16px;bottom:14px;"><div style="font-family:'Gambetta',Georgia,serif;font-weight:500;font-size:22px;line-height:28px;letter-spacing:-0.022em;color:#FFFFFF;">Coorg weekend with college friends</div><div style="margin-top:2px;font-family:'Gambetta',Georgia,serif;font-style:italic;font-size:14px;line-height:18px;color:rgba(255,255,255,.78);">Rain on day two, chai under a tarp.</div></div></div>
+<div style="display:flex;gap:4px;margin-top:4px;"><div data-picture-slot style="flex-shrink:0;box-sizing:border-box;background:{{t.panel2}};border:1px dashed {{t.lineHi}};display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;font-family:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:500;font-size:10px;line-height:13px;letter-spacing:.04em;color:{{t.ink2}};flex:1;min-width:0;height:84px;border-radius:8px;">day 1</div><div data-picture-slot style="flex-shrink:0;box-sizing:border-box;background:{{t.panel2}};border:1px dashed {{t.lineHi}};display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;font-family:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:500;font-size:10px;line-height:13px;letter-spacing:.04em;color:{{t.ink2}};flex:1;min-width:0;height:84px;border-radius:8px;">day 2</div></div>
+<div style="margin-top:12px;display:flex;align-items:center;justify-content:space-between;height:20px;font-size:13px;color:{{t.muted}};"><span style="display:flex;align-items:center;gap:5px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"></path><circle cx="12" cy="10" r="2.3"></circle></svg>Madikeri, Coorg</span><span>friends · trip</span></div>
+</a>
+</sc-if>
+<sc-if value="{{show.sprint}}" hint-placeholder-val="{{ true }}"><div style="margin-top:24px;box-sizing:border-box;height:48px;padding:0 16px;border-radius:12px;background:{{t.panel}};border:1px solid {{t.line}};display:flex;align-items:center;gap:10px;"><span aria-hidden="true" style="flex-shrink:0;width:6px;height:6px;border-radius:50%;background:{{t.dsa}};"></span><span class="mono" style="font-size:12px;color:{{t.muted}};white-space:nowrap;">3 NOV · PHASE</span><span style="flex:1;min-width:0;font-size:15px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">DSA Sprint begins</span><span class="mono" style="font-size:13px;color:{{t.dsa}};">12 wks</span></div></sc-if>
+<sc-if value="{{m.oct}}" hint-placeholder-val="{{ true }}"><div style="display:flex;align-items:baseline;justify-content:space-between;height:16px;margin:32px 0 12px;"><span class="label" style="color:{{t.ink}};">Oct</span></div></sc-if>
+<sc-if value="{{show.hampi}}" hint-placeholder-val="{{ true }}">
+<a href="#" aria-label="Hampi, solo, 2–5 OCT · 4 DAYS · 61 PHOTOS" style="display:block;margin-top:0;box-sizing:border-box;padding:12px;border-radius:12px;color:inherit;text-decoration:none;background:{{t.panel}};border:1px solid {{t.line}};">
+<div style="display:flex;gap:4px;"><div data-picture-slot style="flex-shrink:0;box-sizing:border-box;background:{{t.panel2}};border:1px dashed {{t.lineHi}};display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;font-family:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:500;font-size:10px;line-height:13px;letter-spacing:.04em;color:{{t.ink2}};flex:1;min-width:0;height:80px;border-radius:8px;">Hampi · cover</div><div data-picture-slot style="flex-shrink:0;box-sizing:border-box;background:{{t.panel2}};border:1px dashed {{t.lineHi}};display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;font-family:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:500;font-size:10px;line-height:13px;letter-spacing:.04em;color:{{t.ink2}};flex:1;min-width:0;height:80px;border-radius:8px;">sunrise</div><div data-picture-slot style="flex-shrink:0;box-sizing:border-box;background:{{t.panel2}};border:1px dashed {{t.lineHi}};display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;font-family:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:500;font-size:10px;line-height:13px;letter-spacing:.04em;color:{{t.ink2}};flex:1;min-width:0;height:80px;border-radius:8px;">coracle</div></div>
+<div style="margin-top:12px;font-family:'Gambetta',Georgia,serif;font-weight:500;font-size:18px;line-height:24px;letter-spacing:-0.01em;">Hampi, solo</div>
+<div style="margin-top:2px;font-family:'Gambetta',Georgia,serif;font-style:italic;font-size:14px;line-height:18px;color:{{t.muted}};">Sunrise at Matanga Hill, coracle ride.</div>
+<div style="margin-top:10px;display:flex;align-items:center;justify-content:space-between;height:20px;font-size:13px;color:{{t.muted}};"><span style="display:flex;align-items:center;gap:5px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"></path><circle cx="12" cy="10" r="2.3"></circle></svg>Hampi, Karnataka</span><span>solo · trip</span></div>
+<div style="margin-top:4px;display:flex;align-items:center;justify-content:space-between;height:16px;color:{{t.muted}};"><span class="mono" style="font-size:12px;letter-spacing:.04em;">2–5 OCT · 4 DAYS · 61 PHOTOS</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></div>
+</a>
+</sc-if>
+<sc-if value="{{m.aug}}" hint-placeholder-val="{{ true }}"><div style="display:flex;align-items:baseline;justify-content:space-between;height:16px;margin:32px 0 12px;"><span class="label" style="color:{{t.ink}};">Aug</span></div></sc-if>
+<sc-if value="{{show.rajmachi}}" hint-placeholder-val="{{ true }}">
+<a href="#" aria-label="Monsoon trek, Rajmachi, 23 AUG · 1 DAY · 18 PHOTOS" style="display:block;margin-top:0;box-sizing:border-box;padding:12px;border-radius:12px;color:inherit;text-decoration:none;background:{{t.panel}};border:1px solid {{t.line}};">
+<div style="display:flex;gap:4px;"><div data-picture-slot style="flex-shrink:0;box-sizing:border-box;background:{{t.panel2}};border:1px dashed {{t.lineHi}};display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;font-family:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:500;font-size:10px;line-height:13px;letter-spacing:.04em;color:{{t.ink2}};flex:1;min-width:0;height:80px;border-radius:8px;">Rajmachi · cover</div><div data-picture-slot style="flex-shrink:0;box-sizing:border-box;background:{{t.panel2}};border:1px dashed {{t.lineHi}};display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;font-family:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:500;font-size:10px;line-height:13px;letter-spacing:.04em;color:{{t.ink2}};flex:1;min-width:0;height:80px;border-radius:8px;">mist</div><div data-picture-slot style="flex-shrink:0;box-sizing:border-box;background:{{t.panel2}};border:1px dashed {{t.lineHi}};display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;font-family:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:500;font-size:10px;line-height:13px;letter-spacing:.04em;color:{{t.ink2}};flex:1;min-width:0;height:80px;border-radius:8px;">summit</div></div>
+<div style="margin-top:12px;font-family:'Gambetta',Georgia,serif;font-weight:500;font-size:18px;line-height:24px;letter-spacing:-0.01em;">Monsoon trek, Rajmachi</div>
+<div style="margin-top:2px;font-family:'Gambetta',Georgia,serif;font-style:italic;font-size:14px;line-height:18px;color:{{t.muted}};">Mist, mud, and a very good vada pav.</div>
+<div style="margin-top:10px;display:flex;align-items:center;justify-content:space-between;height:20px;font-size:13px;color:{{t.muted}};"><span style="display:flex;align-items:center;gap:5px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"></path><circle cx="12" cy="10" r="2.3"></circle></svg>Rajmachi fort</span><span>friends · trip</span></div>
+<div style="margin-top:4px;display:flex;align-items:center;justify-content:space-between;height:16px;color:{{t.muted}};"><span class="mono" style="font-size:12px;letter-spacing:.04em;">23 AUG · 1 DAY · 18 PHOTOS</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></div>
+</a>
+</sc-if>
+<sc-if value="{{m.jul}}" hint-placeholder-val="{{ true }}"><div style="display:flex;align-items:baseline;justify-content:space-between;height:16px;margin:32px 0 12px;"><span class="label" style="color:{{t.ink}};">Jul</span></div></sc-if>
+<sc-if value="{{show.mom}}" hint-placeholder-val="{{ true }}">
+<a href="#" aria-label="Mom's birthday dinner, 19 JUL · 12 PHOTOS" style="display:block;margin-top:0;box-sizing:border-box;padding:12px;border-radius:12px;color:inherit;text-decoration:none;background:{{t.panel}};border:1px solid {{t.line}};">
+<div style="display:flex;gap:4px;"><div data-picture-slot style="flex-shrink:0;box-sizing:border-box;background:{{t.panel2}};border:1px dashed {{t.lineHi}};display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;font-family:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:500;font-size:10px;line-height:13px;letter-spacing:.04em;color:{{t.ink2}};flex:1;min-width:0;height:80px;border-radius:8px;">Dinner · cover</div><div data-picture-slot style="flex-shrink:0;box-sizing:border-box;background:{{t.panel2}};border:1px dashed {{t.lineHi}};display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;font-family:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:500;font-size:10px;line-height:13px;letter-spacing:.04em;color:{{t.ink2}};flex:1;min-width:0;height:80px;border-radius:8px;">cake</div><div data-picture-slot style="flex-shrink:0;box-sizing:border-box;background:{{t.panel2}};border:1px dashed {{t.lineHi}};display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;font-family:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:500;font-size:10px;line-height:13px;letter-spacing:.04em;color:{{t.ink2}};flex:1;min-width:0;height:80px;border-radius:8px;">table</div></div>
+<div style="margin-top:12px;font-family:'Gambetta',Georgia,serif;font-weight:500;font-size:18px;line-height:24px;letter-spacing:-0.01em;">Mom's birthday dinner</div>
+<div style="margin-top:2px;font-family:'Gambetta',Georgia,serif;font-style:italic;font-size:14px;line-height:18px;color:{{t.muted}};">Everyone in one room, for once.</div>
+<div style="margin-top:10px;display:flex;align-items:center;justify-content:space-between;height:20px;font-size:13px;color:{{t.muted}};"><span style="display:flex;align-items:center;gap:5px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"></path><circle cx="12" cy="10" r="2.3"></circle></svg>Home, Bengaluru</span><span>family</span></div>
+<div style="margin-top:4px;display:flex;align-items:center;justify-content:space-between;height:16px;color:{{t.muted}};"><span class="mono" style="font-size:12px;letter-spacing:.04em;">19 JUL · 12 PHOTOS</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></div>
+</a>
+</sc-if>
+<sc-if value="{{m.jun}}" hint-placeholder-val="{{ true }}"><div style="display:flex;align-items:baseline;justify-content:space-between;height:16px;margin:32px 0 12px;"><span class="label" style="color:{{t.ink}};">Jun</span></div></sc-if>
+<sc-if value="{{show.run}}" hint-placeholder-val="{{ true }}"><a href="#" aria-label="First 5k run, 8 June, 1 photo" style="display:flex;align-items:center;gap:12px;box-sizing:border-box;padding:12px;border-radius:12px;color:inherit;text-decoration:none;background:{{t.panel}};border:1px solid {{t.line}};"><div data-picture-slot style="flex-shrink:0;box-sizing:border-box;background:{{t.panel2}};border:1px dashed {{t.lineHi}};display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;font-family:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:500;font-size:10px;line-height:13px;letter-spacing:.04em;color:{{t.ink2}};width:72px;height:72px;border-radius:8px;">finish line</div><div style="flex:1;min-width:0;"><div style="font-family:'Gambetta',Georgia,serif;font-weight:500;font-size:18px;line-height:24px;letter-spacing:-0.01em;">First 5k run</div><div class="mono" style="margin-top:2px;font-size:12px;line-height:16px;letter-spacing:.04em;color:{{t.muted}};">8 JUN · 1 PHOTO</div><div style="margin-top:6px;font-size:13px;line-height:18px;color:{{t.muted}};">fitness milestone</div></div><span style="display:flex;color:{{t.muted}};"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span></a></sc-if>
+<sc-if value="{{m.may}}" hint-placeholder-val="{{ true }}"><div style="display:flex;align-items:baseline;justify-content:space-between;height:16px;margin:32px 0 12px;"><span class="label" style="color:{{t.ink}};">May</span></div></sc-if>
+<sc-if value="{{show.spring}}" hint-placeholder-val="{{ true }}"><div style="margin-top:0;box-sizing:border-box;height:48px;padding:0 16px;border-radius:12px;background:{{t.panel}};border:1px solid {{t.line}};display:flex;align-items:center;gap:10px;"><span aria-hidden="true" style="flex-shrink:0;width:6px;height:6px;border-radius:50%;background:{{t.life}};"></span><span class="mono" style="font-size:12px;color:{{t.muted}};white-space:nowrap;">31 MAY · PHASE</span><span style="flex:1;min-width:0;font-size:15px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Spring Reset ends</span><span class="mono" style="font-size:13px;color:{{t.life}};">74%</span></div></sc-if>
+<section aria-label="Companion note" style="margin-top:32px;box-sizing:border-box;padding:16px;border-radius:12px;background:{{t.panel}};border:1px solid {{t.line}};"><span class="label" style="display:block;color:{{t.muted}};">Companion</span><p style="margin:8px 0 0;font-family:'Gambetta',Georgia,serif;font-style:italic;font-size:17px;line-height:24px;color:{{t.ink2}};">Mostly Good this year, and brightest in October.</p><div class="mono" style="margin-top:12px;font-size:12px;line-height:16px;letter-spacing:.04em;color:{{t.muted}};">9 BOOKS · 118 GYM · 286 PROBLEMS</div></section>
+</div>
+<nav aria-label="Main" style="position:absolute;left:0;right:0;bottom:0;height:84px;box-sizing:border-box;padding:10px 8px 22px;display:flex;background:{{t.nav}};-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-top:1px solid {{t.line}};">
+<a href="#" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;color:{{t.muted}};text-decoration:none;font-size:12px;line-height:16px;font-weight:500;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"></path></svg>Today</a>
+<a href="#" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;color:{{t.muted}};text-decoration:none;font-size:12px;line-height:16px;font-weight:500;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5z"></path><path d="M3 12.5l9 5 9-5M3 16.5l9 5 9-5"></path></svg>Plans</a>
+<a href="#" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;color:{{t.muted}};text-decoration:none;font-size:12px;line-height:16px;font-weight:500;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.5 3 2.5 10.2l7 2.6L21.5 3z"></path><path d="M21.5 3 9.5 12.8V20l3.6-4.4"></path><path d="M21.5 3l-4.2 16.2-7.8-6.4"></path></svg>Companion</a>
+<a href="#" aria-current="page" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;color:{{t.ink}};text-decoration:none;font-size:12px;line-height:16px;font-weight:500;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 5 7 4.6 4 5v13c3-.4 6 0 8 1.5 2-1.5 5-1.9 8-1.5V5c-3-.4-6 0-8 1.5zM12 6.5v13"></path></svg>Memories</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"$preview":{"width":390,"height":2310}}'>
+var THEMES = {
+  dark:  { bg:'#0D0D0E', panel:'#151516', panel2:'#1C1C1E', line:'#262628', lineHi:'#38383B',
+           ink:'#F4F4F2', ink2:'#C9C9C6', muted:'#8C8C90', faint:'#5C5C60',
+           btnBg:'#F4F4F2', btnInk:'#0D0D0E', accent:'#3DD27A', accentInk:'#0D0D0E',
+           accentSoft:'rgba(61,210,122,.12)', gold:'#D8AE62', goldSoft:'rgba(216,174,98,.12)',
+           dsa:'#A096FF', fit:'#FF8F66', life:'#6FA8FF', track:'#232325',
+           nav:'rgba(13,13,14,.86)', scrim:'rgba(0,0,0,.62)' },
+  light: { bg:'#F6F5F2', panel:'#FFFFFF', panel2:'#F0EFEB', line:'#E5E3DE', lineHi:'#D2D0CA',
+           ink:'#111112', ink2:'#3A3A3C', muted:'#6B6B6F', faint:'#A3A3A7',
+           btnBg:'#111112', btnInk:'#FFFFFF', accent:'#1F9D55', accentInk:'#FFFFFF',
+           accentSoft:'rgba(31,157,85,.10)', gold:'#A87B2E', goldSoft:'rgba(168,123,46,.10)',
+           dsa:'#6C5CE7', fit:'#E0603A', life:'#2F6FD6', track:'#E9E7E2',
+           nav:'rgba(246,245,242,.88)', scrim:'rgba(17,17,18,.38)' }
+};
+
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { filter: 'all' }; }
+  renderVals() {
+    var t = THEMES[this.props.theme === 'light' ? 'light' : 'dark'];
+    var self = this;
+    var f = this.state.filter;
+    var defs = [['all', 'All'], ['trips', 'Trips'], ['friends', 'Friends'], ['milestones', 'Milestones']];
+    var filters = defs.map(function (d) {
+      var on = f === d[0];
+      return {
+        label: d[1], pressed: on ? 'true' : 'false',
+        bg: on ? t.ink : 'transparent', bd: on ? t.ink : t.lineHi, fg: on ? t.bg : t.ink,
+        pick: function () { self.setState({ filter: d[0] }); }
+      };
+    });
+    var all = f === 'all';
+    var show = {
+      moments: all,
+      coorg: all || f === 'trips' || f === 'friends',
+      sprint: all || f === 'milestones',
+      hampi: all || f === 'trips',
+      rajmachi: all || f === 'trips' || f === 'friends',
+      mom: all || f === 'friends',
+      run: all || f === 'milestones',
+      spring: all || f === 'milestones'
+    };
+    var m = {
+      dec: all, nov: true, oct: show.hampi, aug: show.rajmachi, jul: show.mom, jun: show.run, may: show.spring
+    };
+    var n = 0;
+    ['coorg', 'hampi', 'rajmachi', 'mom', 'run'].forEach(function (k) { if (show[k]) { n++; } });
+    var summary = all ? '5 memories · 38 moments · 212 photos' : (n + (n === 1 ? ' memory' : ' memories') + ' shown');
+    return { t: t, filters: filters, show: show, m: m, summary: summary };
+  }
+}
+</script>
+</body>
+</html>

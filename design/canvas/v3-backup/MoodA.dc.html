@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mood A · Pick the sky</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+@font-face{font-family:'Gambetta';src:url(/_blob/a6883a5034719ae82f2f285179f50f39) format('woff2');font-weight:400;font-style:normal}
+@font-face{font-family:'Gambetta';src:url(/_blob/08c05b01a915c7d1f7397e18488c5148) format('woff2');font-weight:500;font-style:normal}
+@font-face{font-family:'Gambetta';src:url(/_blob/86ae41a1342008b224a535f770ad8485) format('woff2');font-weight:400;font-style:italic}
+@font-face{font-family:'General Sans';src:url(/_blob/1a46aafb7ede16108365e0befa20a97f) format('woff2');font-weight:400}
+@font-face{font-family:'General Sans';src:url(/_blob/0f4e7a920b84824314877b5784a4f13f) format('woff2');font-weight:500}
+@font-face{font-family:'General Sans';src:url(/_blob/6481d3bb899243fd19d02979d8c45ae0) format('woff2');font-weight:600}
+.stars{position:absolute;left:0;top:0;width:1px;height:1px;border-radius:50%;background:transparent;box-shadow:180px 240px 0 0px rgba(255,248,235,0.34),248px 99px 0 0px rgba(255,248,235,0.69),219px 75px 0 0px rgba(255,248,235,0.69),299px 67px 0 0px rgba(255,248,235,0.58),201px 254px 0 0px rgba(255,248,235,0.56),317px 96px 0 0px rgba(255,248,235,0.34),333px 119px 0 0px rgba(255,248,235,0.75),219px 229px 0 0px rgba(255,248,235,0.47),382px 294px 0 0px rgba(255,248,235,0.5),283px 102px 0 0px rgba(255,248,235,0.53),269px 75px 0 0px rgba(255,248,235,0.44),50px 306px 0 0px rgba(255,248,235,0.31),363px 117px 0 0px rgba(255,248,235,0.52),320px 308px 0 0px rgba(255,248,235,0.42),11px 248px 0 0px rgba(255,248,235,0.44),353px 163px 0 0px rgba(255,248,235,0.53),181px 286px 0 0px rgba(255,248,235,0.52),129px 227px 0 0px rgba(255,248,235,0.48),134px 161px 0 0px rgba(255,248,235,0.59),108px 169px 0 0px rgba(255,248,235,0.47),304px 222px 0 0px rgba(255,248,235,0.39),74px 314px 0 0px rgba(255,248,235,0.46),26px 92px 0 0px rgba(255,248,235,0.73),147px 146px 0 0px rgba(255,248,235,0.35),247px 200px 0 0px rgba(255,248,235,0.72),217px 255px 0 0px rgba(255,248,235,0.58),258px 221px 0 0px rgba(255,248,235,0.62),325px 291px 0 0px rgba(255,248,235,0.44);animation:tw 4s ease-in-out infinite alternate}
+@keyframes tw{from{opacity:.9}to{opacity:.35}}
+.root{transition:background-color .9s ease}
+.glow{position:absolute;left:15px;top:150px;width:360px;height:360px;border-radius:50%;filter:blur(70px);opacity:.38;transition:background-color .9s ease}
+.chip{flex:none;border:0;padding:0;background:transparent;cursor:pointer;display:flex;flex-direction:column;align-items:stretch;font-family:inherit;transition:width .55s cubic-bezier(.3,.9,.3,1.1)}
+.skyc{display:block;box-sizing:border-box;border-radius:999px 999px 22px 22px;overflow:hidden;transition:height .55s cubic-bezier(.3,.9,.3,1.1),box-shadow .5s}
+.skyc svg{display:block;width:100%;height:100%}
+.press{transition:transform .2s cubic-bezier(.2,.8,.2,1.3)}
+.press:active{transform:scale(.97)}
+</style>
+</helmet>
+<div class="root" style="position: relative; width: 390px; height: 844px; overflow: hidden; background-color: {{tint}}; font-family: 'General Sans', system-ui, sans-serif; color: #ECEEF6;">
+<div class="stars" aria-hidden="true"></div>
+<div class="glow" aria-hidden="true" style="background-color: {{glow}};"></div>
+
+<div style="position: absolute; inset: 0; box-sizing: border-box; padding: 52px 16px 0;">
+<header style="display: flex; align-items: center; justify-content: space-between; height: 44px;">
+<button type="button" aria-label="Back" style="width: 44px; height: 44px; margin-left: -10px; border: 0; background: transparent; color: #ECEEF6; display: flex; align-items: center; justify-content: center; cursor: pointer;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
+<span style="font-size: 12.5px; font-weight: 500; color: #C3C9DD;">2 of 3</span>
+</header>
+<div aria-hidden="true" style="display: flex; gap: 6px; height: 4px; margin-top: 8px;"><span style="flex: 1; border-radius: 2px; background: rgba(236,238,246,.7);"></span><span style="flex: 1; border-radius: 2px; background: #ECEEF6;"></span><span style="flex: 1; border-radius: 2px; background: rgba(255,255,255,.16);"></span></div>
+
+<span style="display: block; margin-top: 24px; font-size: 11px; line-height: 14px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #C3C9DD;">How did it feel</span>
+<h1 style="margin: 10px 0 0; font-family: 'Gambetta', Georgia, serif; font-weight: 400; font-size: 34px; line-height: 36px; letter-spacing: -0.015em;">Which sky was today?</h1>
+<p style="margin: 6px 0 0; font-size: 15px; line-height: 22px; color: #C3C9DD;">Tap one. No need to explain.</p>
+
+<div role="group" aria-label="Pick the sky that matches today" style="display: flex; align-items: flex-end; justify-content: space-between; margin-top: 24px; height: 280px;">
+<sc-for list="{{skies}}" as="s" hint-placeholder-count="5">
+<button class="chip" type="button" aria-pressed="{{s.on}}" aria-label="{{s.aria}}" onClick="{{s.pick}}" style="width: {{s.w}}px;">
+<span class="skyc" style="height: {{s.h}}px; box-shadow: {{s.shadow}};">
+<sc-if value="{{s.k0}}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 100 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="gs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#191A3F"/><stop offset="1" stop-color="#3B3568"/></linearGradient><filter id="fs"><feGaussianBlur stdDeviation="2.2"/></filter></defs><rect width="100" height="200" fill="url(#gs)"/><g filter="url(#fs)"><ellipse cx="30" cy="48" rx="42" ry="22" fill="#2B2B58"/><ellipse cx="72" cy="40" rx="40" ry="24" fill="#3A3770"/><ellipse cx="50" cy="70" rx="48" ry="20" fill="#24244E"/><ellipse cx="82" cy="78" rx="26" ry="14" fill="#4A4682" opacity=".8"/></g><path d="M56 78L40 124h13l-9 42 26-56H57l9-32z" fill="#FFE48A"/><g stroke="#9AA7E6" stroke-width="1.4" stroke-linecap="round" opacity=".55"><path d="M16 120l-5 14M30 150l-5 14M72 142l-5 14M86 120l-5 14M20 176l-4 11M62 178l-4 11"/></g></svg></sc-if>
+<sc-if value="{{s.k1}}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 100 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2F3F78"/><stop offset="1" stop-color="#5D70A6"/></linearGradient><filter id="fr"><feGaussianBlur stdDeviation="2"/></filter></defs><rect width="100" height="200" fill="url(#gr)"/><g filter="url(#fr)"><ellipse cx="28" cy="54" rx="40" ry="20" fill="#7B8AB5"/><ellipse cx="70" cy="48" rx="38" ry="22" fill="#97A4C8"/><ellipse cx="50" cy="72" rx="46" ry="16" fill="#6C7BA8"/></g><g stroke="#C9D6FF" stroke-width="1.3" stroke-linecap="round" opacity=".6"><path d="M18 104l-4 12M34 126l-4 12M50 104l-4 12M66 128l-4 12M82 106l-4 12M24 156l-4 12M58 160l-4 12M78 148l-4 12M40 184l-3 9"/></g></svg></sc-if>
+<sc-if value="{{s.k2}}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 100 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="gc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6A7BAA"/><stop offset="1" stop-color="#B4BFD8"/></linearGradient><filter id="fc"><feGaussianBlur stdDeviation="2"/></filter></defs><rect width="100" height="200" fill="url(#gc)"/><g filter="url(#fc)"><ellipse cx="30" cy="60" rx="34" ry="16" fill="#E6EAF4" opacity=".9"/><ellipse cx="72" cy="94" rx="36" ry="16" fill="#F2F4FA" opacity=".92"/><ellipse cx="36" cy="128" rx="38" ry="17" fill="#DDE2EF" opacity=".9"/><ellipse cx="70" cy="164" rx="34" ry="14" fill="#EEF1F8" opacity=".88"/></g></svg></sc-if>
+<sc-if value="{{s.k3}}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 100 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="gy" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F08F6E"/><stop offset=".6" stop-color="#F6BE7C"/><stop offset="1" stop-color="#F9DCA0"/></linearGradient><radialGradient id="sg"><stop offset="0" stop-color="#FFFBE6"/><stop offset=".45" stop-color="#FFF0BC"/><stop offset="1" stop-color="#FFE9A8" stop-opacity="0"/></radialGradient><filter id="fy"><feGaussianBlur stdDeviation="1.8"/></filter></defs><rect width="100" height="200" fill="url(#gy)"/><circle cx="50" cy="84" r="46" fill="url(#sg)"/><circle cx="50" cy="84" r="17" fill="#FFFBEA"/><g filter="url(#fy)"><ellipse cx="30" cy="140" rx="30" ry="11" fill="#FFF6E8" opacity=".92"/><ellipse cx="74" cy="152" rx="26" ry="9" fill="#FFF0DC" opacity=".85"/></g></svg></sc-if>
+<sc-if value="{{s.k4}}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 100 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="gk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2F5FC8"/><stop offset=".65" stop-color="#6FA2EA"/><stop offset="1" stop-color="#B4D6F7"/></linearGradient><filter id="fk"><feGaussianBlur stdDeviation="1.6"/></filter></defs><rect width="100" height="200" fill="url(#gk)"/><g filter="url(#fk)"><ellipse cx="68" cy="156" rx="30" ry="6" fill="#FFFFFF" opacity=".75"/><ellipse cx="26" cy="172" rx="24" ry="5" fill="#FFFFFF" opacity=".6"/></g><g transform="translate(34 76) rotate(-14)"><path d="M30 6.5 2 0l6 6.5z" fill="#FFFFFF"/><path d="M30 6.5 2 13l6-6.5z" fill="#DCE3F2"/><path d="M30 6.5H8l-2.4 4z" fill="#AEBBDA"/></g></svg></sc-if>
+</span>
+<span style="display: block; margin-top: 8px; height: 14px; font-size: 11.5px; line-height: 14px; font-weight: {{s.fw}}; color: {{s.ink}}; text-align: center; transition: color .4s;">{{s.label}}</span>
+</button>
+</sc-for>
+</div>
+
+<section aria-live="polite" style="margin-top: 24px; height: 92px;">
+<div style="font-family: 'Gambetta', Georgia, serif; font-style: italic; font-size: 38px; line-height: 40px; letter-spacing: -0.01em;">{{word}}</div>
+<p style="margin: 6px 0 0; font-size: 15px; line-height: 22px; color: #D3D8E8;">{{line}}</p>
+</section>
+
+<div style="display: flex; align-items: center; gap: 12px; margin-top: 24px; height: 40px;">
+<span aria-hidden="true" style="flex-shrink: 0; width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,.1); display: flex; align-items: center; justify-content: center;"><svg width="22" height="15" viewBox="0 0 26 18" aria-hidden="true"><path d="M25 8.5 1 1l5 7.5z" fill="#FFFFFF"/><path d="M25 8.5 1 16l5-7.5z" fill="#DCE3F2"/><path d="M25 8.5H6l-2 3.5z" fill="#AEBBDA"/></svg></span>
+<span style="font-size: 13.5px; line-height: 1.4; color: #D3D8E8;">I'll keep this in mind when I draft tomorrow.</span>
+</div>
+</div>
+
+<div style="position: absolute; left: 16px; right: 16px; bottom: 28px;">
+<button class="press" type="button" style="width: 100%; height: 52px; border: 0; border-radius: 999px; background: #ECEEF6; color: #0B1026; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer;">Continue</button>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { sel: 3 }; }
+  renderVals() {
+    var self = this, sel = this.state.sel;
+    var D = [
+      { label: 'stormy', tint: '#1A1830', glow: '#6B5FA8', word: 'Stormy', line: 'A heavy one. You still showed up, and that counts.' },
+      { label: 'rainy', tint: '#0C1A33', glow: '#4C78B8', word: 'Rainy', line: 'Grey and slow. Tomorrow can be lighter.' },
+      { label: 'cloudy', tint: '#151A2C', glow: '#8A97B8', word: 'Cloudy', line: 'Neither here nor there. A fair, quiet day.' },
+      { label: 'sunny', tint: '#26192B', glow: '#F2B96B', word: 'Sunny', line: "Good light, mostly. A few clouds you didn't mind." },
+      { label: 'clear', tint: '#0A1D40', glow: '#6FA8F0', word: 'Clear', line: 'Wide open sky. Today felt easy.' } ];
+    var skies = D.map(function (d, i) {
+      var on = i === sel;
+      return { label: d.label, aria: d.label + ' sky', on: on, w: on ? 118 : 52, h: on ? 258 : 176,
+        shadow: on ? '0 0 0 2px rgba(236,238,246,.9), 0 16px 40px rgba(0,0,0,.4)' : '0 6px 16px rgba(0,0,0,.25)',
+        ink: on ? '#ECEEF6' : '#B4BBD2', fw: on ? 600 : 500,
+        k0: i === 0, k1: i === 1, k2: i === 2, k3: i === 3, k4: i === 4,
+        pick: function () { self.setState({ sel: i }); } };
+    });
+    var d = D[sel];
+    return { skies: skies, tint: d.tint, glow: d.glow, word: d.word, line: d.line };
+  }
+}
+</script>
+</body>
+</html>

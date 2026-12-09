@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Year in review · 04 Mood</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap">
+<style>
+@font-face{font-family:'Gambetta';src:url(/_blob/a6883a5034719ae82f2f285179f50f39) format('woff2');font-weight:400;font-style:normal}
+@font-face{font-family:'Gambetta';src:url(/_blob/08c05b01a915c7d1f7397e18488c5148) format('woff2');font-weight:500;font-style:normal}
+@font-face{font-family:'Gambetta';src:url(/_blob/86ae41a1342008b224a535f770ad8485) format('woff2');font-weight:400;font-style:italic}
+@font-face{font-family:'General Sans';src:url(/_blob/1a46aafb7ede16108365e0befa20a97f) format('woff2');font-weight:400}
+@font-face{font-family:'General Sans';src:url(/_blob/0f4e7a920b84824314877b5784a4f13f) format('woff2');font-weight:500}
+@font-face{font-family:'General Sans';src:url(/_blob/6481d3bb899243fd19d02979d8c45ae0) format('woff2');font-weight:600}
+body{margin:0}
+.mono{font-family:'Geist Mono',ui-monospace,Menlo,monospace;font-weight:500}
+.eb{font-family:'Geist Mono',ui-monospace,Menlo,monospace;font-weight:500;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.gl{-webkit-backdrop-filter:blur(20px) saturate(1.2);backdrop-filter:blur(20px) saturate(1.2);position:relative}
+.btn:active{transform:scale(.98)}
+.btn:focus-visible,.pin:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.rise{animation:rise 1.2s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.mascot{animation:mbob 3.2s ease-in-out infinite}
+@keyframes mbob{50%{transform:translateY(-3px) rotate(-6deg)}}
+.bar{transform-origin:left center;animation:grow 1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+</style>
+</helmet>
+
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: {{t.bg}}; font-family: 'General Sans', system-ui, sans-serif; color: {{t.ink}};">
+<div aria-hidden="true" style="position: absolute; left: -65px; top: -210px; width: 520px; height: 420px; background: radial-gradient(closest-side, {{t.glow}}, transparent);"></div>
+<div aria-hidden="true" style="position: absolute; inset: 0; display: {{t.starDisp}};">
+<span style="position:absolute;left:34px;top:30px;width:1.5px;height:1.5px;border-radius:50%;background:#fff;opacity:.5"></span>
+<span style="position:absolute;left:92px;top:124px;width:1px;height:1px;border-radius:50%;background:#fff;opacity:.4"></span>
+<span style="position:absolute;left:148px;top:44px;width:1px;height:1px;border-radius:50%;background:#fff;opacity:.6"></span>
+<span style="position:absolute;left:214px;top:150px;width:1.5px;height:1.5px;border-radius:50%;background:#fff;opacity:.35"></span>
+<span style="position:absolute;left:262px;top:36px;width:1.5px;height:1.5px;border-radius:50%;background:#fff;opacity:.7"></span>
+<span style="position:absolute;left:318px;top:92px;width:1px;height:1px;border-radius:50%;background:#fff;opacity:.45"></span>
+<span style="position:absolute;left:360px;top:24px;width:1px;height:1px;border-radius:50%;background:#fff;opacity:.55"></span>
+<span style="position:absolute;left:24px;top:186px;width:1px;height:1px;border-radius:50%;background:#fff;opacity:.3"></span>
+<span style="position:absolute;left:338px;top:178px;width:1.5px;height:1.5px;border-radius:50%;background:#fff;opacity:.4"></span>
+</div>
+<div style="position: absolute; left: 16px; right: 16px; top: 56px; display: flex; justify-content: space-between; align-items: center; height: 28px;">
+<span class="eb" style="color: {{t.muted}};">Year in review</span>
+<span class="mono" style="font-size: 12px; color: {{t.ink}};">04 / 05</span>
+</div>
+<div style="position: absolute; left: 16px; right: 16px; top: 94px; display: flex; gap: 4px;">
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="5"><span style="flex: 1; height: 3px; border-radius: 2px; background: {{s.bg}};"></span></sc-for>
+</div>
+
+<h1 class="rise" style="position: absolute; left: 16px; right: 16px; top: 112px; margin: 0; font-family: 'Gambetta', Georgia, serif; font-weight: 400; font-size: 34px; line-height: 38px; letter-spacing: -0.015em;">How it felt</h1>
+<p style="position: absolute; left: 16px; right: 16px; top: 154px; margin: 0; font-size: 14px; line-height: 20px; color: {{t.muted}};">Your evening dial, averaged by month. December is still unfolding.</p>
+
+<div style="position: absolute; left: 16px; right: 16px; top: 194px; height: 292px;">
+<div aria-hidden="true" style="position: absolute; left: 50%; top: 150px; margin-left: -20px; width: 240px; height: 180px; border-radius: 50%; background: radial-gradient(closest-side, {{b.sun}}, transparent); filter: blur(30px);"></div>
+<div role="list" aria-label="Mood by month" style="position: relative; display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 92px; gap: 8px;">
+<sc-for list="{{tiles}}" as="it" hint-placeholder-count="12">
+<div role="listitem" class="gl" style="box-sizing: border-box; height: 92px; padding: 8px 0; border-radius: 16px; background: {{it.bg}}; border: 1px {{it.bs}} {{it.bd}}; display: flex; flex-direction: column; align-items: center; justify-content: space-between;">
+<span class="mono" style="font-size: 10px; line-height: 14px; letter-spacing: .06em; color: {{it.mc}};">{{it.m}}</span>
+<sc-if value="{{it.isSun}}" hint-placeholder-val="{{ false }}"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="{{it.col}}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/></svg></sc-if>
+<sc-if value="{{it.isPart}}" hint-placeholder-val="{{ false }}"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="{{it.col}}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8.5" cy="8" r="2.8"/><path d="M8.5 2.5v1M2.8 8h1M4.4 3.9l.7.7M12.6 3.9l-.7.7"/><path d="M9 20h9a3.5 3.5 0 0 0 .5-6.96A5 5 0 0 0 9.2 13.3 3.5 3.5 0 0 0 9 20z"/></svg></sc-if>
+<sc-if value="{{it.isCloud}}" hint-placeholder-val="{{ false }}"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="{{it.col}}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .6-7.96A5.5 5.5 0 0 0 7.1 9.2 4.5 4.5 0 0 0 7 18z"/></svg></sc-if>
+<span class="mono" style="font-size: 10px; line-height: 14px; letter-spacing: .04em; color: {{it.vc}};">{{it.word}} {{it.v}}</span>
+</div>
+</sc-for>
+</div>
+</div>
+
+<section aria-label="Brightest month" class="gl" style="position: absolute; left: 16px; right: 16px; top: 502px; box-sizing: border-box; padding: 16px; border-radius: 24px; background: {{t.glass2}}; border: 1px solid {{t.edgeHi}};">
+<div style="display: flex; justify-content: space-between; align-items: center;">
+<span class="eb" style="color: {{t.muted}}; line-height: 14px;">Brightest month</span>
+<span class="mono" style="font-size: 12px; line-height: 14px; color: {{t.ink}};">OCT · 4.7 / 5</span>
+</div>
+<div style="margin-top: 8px; font-family: 'Gambetta', Georgia, serif; font-size: 24px; line-height: 28px; letter-spacing: -0.01em;">October, with Hampi in it</div>
+<div style="margin-top: 12px; display: flex; gap: 10px;">
+<span class="mascot" aria-hidden="true" style="display: inline-flex; width: 28px; height: 28px; border-radius: 50%; background: {{t.mascBg}}; align-items: center; justify-content: center; flex-shrink: 0;"><svg width="18" height="13" viewBox="0 0 26 18" aria-hidden="true"><path d="M25 8.5 1 1l5 7.5z" fill="#FFFFFF"/><path d="M25 8.5 1 16l5-7.5z" fill="#DCE3F2"/><path d="M25 8.5H6l-2 3.5z" fill="#AEBBDA"/></svg></span>
+<p style="margin: 0; font-family: 'Gambetta', Georgia, serif; font-style: italic; font-size: 16px; line-height: 22px;">Most months sat quietly at Good, which is a lovely thing to be able to say. October was the bright one: a sunrise, a coracle ride, nothing owed to anyone. Single days swing more than averages do, and that is fine.</p>
+</div>
+</section>
+<div style="position: absolute; left: 16px; right: 16px; top: 764px; display: flex; gap: 8px;">
+<button class="btn gl" type="button" aria-label="Back" style="width: 52px; height: 52px; border-radius: 50%; background: {{t.glass}}; border: 1px solid {{t.edge}}; color: {{t.ink}}; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6"/></svg></button>
+<button class="btn" type="button" style="flex: 1; height: 52px; border: 0; border-radius: 999px; background: {{t.btnBg}}; color: {{t.btnInk}}; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer;">Continue</button>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"$preview":{"width":390,"height":844}}'>
+var THEMES = {
+  dark:  { bg:'#090C1A', bg2:'#0E1226', ink:'#EEF0F7', muted:'#A3AAC2', faint:'rgba(238,240,247,.08)',
+           glass:'rgba(255,255,255,.045)', glass2:'rgba(255,255,255,.075)', edge:'rgba(255,255,255,.10)',
+           edgeHi:'rgba(255,255,255,.16)', btnBg:'#EEF0F7', btnInk:'#090C1A', accent:'#FF9A8B',
+           dsa:'#8B7CFF', fit:'#FF7A55', life:'#3CC79A', glowA:.34, track:'rgba(255,255,255,.08)',
+           glow:'rgba(70,86,200,.28)', mascBg:'rgba(255,255,255,.10)', sun:'#FFCF7D', starDisp:'block' },
+  light: { bg:'#F4F2EE', bg2:'#ECE9E3', ink:'#1E2A3B', muted:'#5C6677', faint:'rgba(30,42,59,.07)',
+           glass:'rgba(255,255,255,.55)', glass2:'rgba(255,255,255,.75)', edge:'rgba(30,42,59,.08)',
+           edgeHi:'rgba(255,255,255,.95)', btnBg:'#1E2A3B', btnInk:'#F6F1E9', accent:'#C4574C',
+           dsa:'#6C5CE7', fit:'#E8552F', life:'#168A61', glowA:.22, track:'rgba(30,42,59,.08)',
+           glow:'rgba(140,160,250,.22)', mascBg:'#1E2A3B', sun:'#C77D0A', starDisp:'none' }
+};
+function rgba(hex, a) { var n = parseInt(hex.slice(1), 16); return 'rgba(' + (n >> 16) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')'; }
+function stepBars(t, n) { return [0, 1, 2, 3, 4].map(function (i) { return { bg: i < n ? t.ink : t.track }; }); }
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = {}; }
+  renderVals() {
+    var t = THEMES[this.props.theme === 'light' ? 'light' : 'dark'];
+    var names = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+    var vals = [3.6, 3.4, 3.9, 4.1, 4.0, 4.2, 3.8, 4.0, 3.3, 4.7, 4.1, 3.9];
+    var tiles = vals.map(function (v, i) {
+      var word = v >= 4.5 ? 'Bright' : v >= 3.5 ? 'Good' : 'Okay';
+      var best = i === 9, now = i === 11;
+      return {
+        m: names[i], v: v.toFixed(1), word: word.toUpperCase(),
+        isSun: word === 'Bright', isPart: word === 'Good', isCloud: word === 'Okay',
+        col: word === 'Bright' ? t.sun : word === 'Good' ? t.ink : t.muted,
+        bg: best ? t.glass2 : t.glass, bd: best ? t.edgeHi : t.edge, bs: now ? 'dashed' : 'solid',
+        mc: best ? t.ink : t.muted, vc: best ? t.ink : t.muted
+      };
+    });
+    return { t: t, tiles: tiles, steps: stepBars(t, 4), b: { sun: rgba(t.sun, t.glowA) } };
+  }
+}
+</script>
+</body>
+</html>

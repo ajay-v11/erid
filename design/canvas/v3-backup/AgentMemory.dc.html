@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>What I know about you · Companion</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap">
+<style>
+body{margin:0}
+@font-face{font-family:'Gambetta';src:url(/_blob/a6883a5034719ae82f2f285179f50f39) format('woff2');font-weight:400;font-style:normal}
+@font-face{font-family:'Gambetta';src:url(/_blob/08c05b01a915c7d1f7397e18488c5148) format('woff2');font-weight:500;font-style:normal}
+@font-face{font-family:'Gambetta';src:url(/_blob/86ae41a1342008b224a535f770ad8485) format('woff2');font-weight:400;font-style:italic}
+@font-face{font-family:'General Sans';src:url(/_blob/1a46aafb7ede16108365e0befa20a97f) format('woff2');font-weight:400}
+@font-face{font-family:'General Sans';src:url(/_blob/0f4e7a920b84824314877b5784a4f13f) format('woff2');font-weight:500}
+@font-face{font-family:'General Sans';src:url(/_blob/6481d3bb899243fd19d02979d8c45ae0) format('woff2');font-weight:600}
+button,input,textarea{font-family:inherit}
+button{cursor:pointer}
+button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.mascot{animation:mbob 3.2s ease-in-out infinite}
+@keyframes mbob{50%{transform:translateY(-2px) rotate(-6deg)}}
+.press{transition:transform .2s cubic-bezier(.2,.8,.2,1.4)}
+.press:active{transform:scale(.92)}
+.sw-track{transition:background .2s}
+.sw-knob{transition:left .22s cubic-bezier(.2,.8,.2,1)}
+.fact{animation:rise .3s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0}to{opacity:1}}
+.scroll::-webkit-scrollbar{display:none}
+.mono{font-family:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:500}
+.eyebrow{font-family:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.card{background:var(--glass);border:1px solid var(--edge);border-radius:24px;-webkit-backdrop-filter:blur(20px) saturate(1.2);backdrop-filter:blur(20px) saturate(1.2);box-shadow:inset 0 1px 0 var(--edgeHi)}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: {{t.bg}}; font-family: 'General Sans', system-ui, sans-serif; color: {{t.ink}}; --ink: {{t.ink}}; --muted: {{t.muted}}; --faint: {{t.faint}}; --glass: {{t.glass}}; --glass2: {{t.glass2}}; --edge: {{t.edge}}; --edgeHi: {{t.edgeHi}};">
+<div aria-hidden="true" style="position: absolute; left: -65px; top: -260px; width: 520px; height: 420px; background: radial-gradient(closest-side, {{t.glowTop}}, transparent); pointer-events: none;"></div>
+<sc-for list="{{stars}}" as="s" hint-placeholder-count="12"><div aria-hidden="true" style="position: absolute; left: {{s.x}}px; top: {{s.y}}px; width: {{s.z}}px; height: {{s.z}}px; border-radius: 50%; background: #FFFFFF; opacity: {{s.o}}; pointer-events: none;"></div></sc-for>
+
+<div class="scroll" style="position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden;">
+<div style="box-sizing: border-box; padding: 52px 16px 56px;">
+
+<div style="display: flex; align-items: center; justify-content: space-between; height: 44px; margin: 0 -8px;">
+<button class="press" type="button" aria-label="Back to settings" style="width: 44px; height: 44px; border: 0; background: transparent; color: {{t.ink}}; display: flex; align-items: center; justify-content: center; padding: 0;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
+<span class="mono" style="font-size: 12px; color: {{t.muted}}; padding-right: 8px;">{{total}} remembered</span>
+</div>
+
+<section style="margin-top: 8px; padding: 0 2px;">
+<div class="eyebrow" style="line-height: 14px;">Companion · Memory</div>
+<h1 style="margin: 8px 0 0; font-family: 'Gambetta', Georgia, serif; font-weight: 400; font-size: 32px; line-height: 1.05; letter-spacing: -0.015em;">What I know about you</h1>
+<p style="margin: 10px 0 0; font-family: 'Gambetta', Georgia, serif; font-style: italic; font-size: 17px; line-height: 1.35;">Everything here is yours to read, change or take away. Remove a line and I forget it.</p>
+</section>
+
+<section aria-label="What I may remember" style="position: relative; margin-top: 20px;">
+<div aria-hidden="true" style="position: absolute; right: -90px; top: -50px; width: 260px; height: 200px; border-radius: 50%; background: radial-gradient(closest-side, {{t.bDsa}}, transparent); filter: blur(30px); pointer-events: none;"></div>
+<div class="card" style="position: relative; padding: 14px 16px 6px;">
+<div class="eyebrow" style="line-height: 16px;">What I may remember</div>
+<ul style="list-style: none; margin: 4px 0 0; padding: 0;">
+<sc-for list="{{toggles}}" as="g" hint-placeholder-count="4">
+<li style="display: flex; align-items: center; gap: 12px; min-height: 56px; border-top: {{g.line}};">
+<div style="flex: 1; min-width: 0;"><div style="font-size: 14.5px; font-weight: 500; line-height: 1.25;">{{g.title}}</div><div style="font-size: 12px; color: {{t.muted}}; margin-top: 1px;">{{g.meta}}</div></div>
+<button class="press" type="button" onClick="{{g.toggle}}" aria-pressed="{{g.pressed}}" aria-label="{{g.aria}}" style="flex-shrink: 0; width: 51px; height: 44px; border: 0; padding: 0; background: transparent; display: flex; align-items: center;">
+<span class="sw-track" style="position: relative; display: block; width: 51px; height: 31px; border-radius: 999px; background: {{g.track}};"><span class="sw-knob" style="position: absolute; top: 2px; left: {{g.knob}}px; width: 27px; height: 27px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 1px 3px rgba(0,0,0,.3);"></span></span>
+</button>
+</li>
+</sc-for>
+</ul>
+</div>
+</section>
+
+<sc-for list="{{groups}}" as="g" hint-placeholder-count="4">
+<section aria-label="{{g.title}}" style="margin-top: 24px;">
+<div style="display: flex; align-items: baseline; justify-content: space-between; padding: 0 6px; height: 18px;">
+<span class="eyebrow">{{g.num}} · {{g.title}}</span>
+<span class="mono" style="font-size: 11.5px; color: {{t.muted}};">{{g.status}}</span>
+</div>
+<div class="card" style="margin-top: 8px; padding: 0 4px 0 16px; opacity: {{g.opacity}};">
+<sc-if value="{{g.empty}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; padding: 16px 12px 16px 0; font-family: 'Gambetta', Georgia, serif; font-style: italic; font-size: 16px; line-height: 1.35; color: {{t.muted}};">Nothing here. Tell me in chat and I will remember it.</p>
+</sc-if>
+<ul style="list-style: none; margin: 0; padding: 0;">
+<sc-for list="{{g.facts}}" as="f" hint-placeholder-count="3">
+<li class="fact" style="display: flex; align-items: center; gap: 8px; min-height: 60px; border-top: {{f.line}};">
+<div style="flex: 1; min-width: 0; padding: 8px 0;"><div style="font-size: 14.5px; font-weight: 500; line-height: 1.3;">{{f.text}}</div><div style="font-size: 12px; color: {{t.muted}}; margin-top: 2px; line-height: 1.3;">{{f.meta}}</div></div>
+<button class="press" type="button" onClick="{{f.remove}}" aria-label="{{f.aria}}" style="flex-shrink: 0; width: 44px; height: 44px; border: 0; padding: 0; background: transparent; color: {{t.muted}}; display: flex; align-items: center; justify-content: center;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</li>
+</sc-for>
+</ul>
+</div>
+</section>
+</sc-for>
+
+<section class="card" style="margin-top: 24px; border-radius: 22px; padding: 14px 16px; display: flex; gap: 12px; align-items: flex-start;">
+<div aria-hidden="true" style="flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%; background: {{t.mascot}}; border: 1px solid {{t.edge}}; box-sizing: border-box; display: flex; align-items: center; justify-content: center; margin-top: 2px;"><span class="mascot" style="display: flex;"><svg width="18" height="12" viewBox="0 0 26 18" aria-hidden="true"><path d="M25 8.5 1 1l5 7.5z" fill="#FFFFFF"/><path d="M25 8.5 1 16l5-7.5z" fill="#DCE3F2"/><path d="M25 8.5H6l-2 3.5z" fill="#AEBBDA"/></svg></span></div>
+<p style="margin: 0; font-size: 13.5px; line-height: 1.45;">I only keep what you tell me and what I see in your logs. It stays on your own server, and only you can read it. Patterns are guesses, so correct me whenever one feels off.</p>
+</section>
+
+<div style="margin-top: 12px; display: flex; justify-content: center;">
+<button type="button" onClick="{{forget}}" style="min-height: 44px; padding: 0 16px; border: 0; background: transparent; font-size: 14px; font-weight: 500; color: {{t.warn}}; text-decoration: underline;">{{forgetLabel}}</button>
+</div>
+
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"$preview":{"width":390,"height":844}}'>
+var THEMES = {
+  dark:  { bg:'#090C1A', bg2:'#0E1226', ink:'#EEF0F7', muted:'#A3AAC2', faint:'rgba(238,240,247,.08)',
+           glass:'rgba(255,255,255,.045)', glass2:'rgba(255,255,255,.075)', edge:'rgba(255,255,255,.10)',
+           edgeHi:'rgba(255,255,255,.16)', btnBg:'#EEF0F7', btnInk:'#090C1A', accent:'#FF9A8B',
+           dsa:'#8B7CFF', fit:'#FF7A55', life:'#3CC79A', glowA:.34, track:'rgba(255,255,255,.08)' },
+  light: { bg:'#F4F2EE', bg2:'#ECE9E3', ink:'#1E2A3B', muted:'#5C6677', faint:'rgba(30,42,59,.07)',
+           glass:'rgba(255,255,255,.55)', glass2:'rgba(255,255,255,.75)', edge:'rgba(30,42,59,.08)',
+           edgeHi:'rgba(255,255,255,.95)', btnBg:'#1E2A3B', btnInk:'#F6F1E9', accent:'#C4574C',
+           dsa:'#6C5CE7', fit:'#E8552F', life:'#168A61', glowA:.22, track:'rgba(30,42,59,.08)' }
+};
+function rgba(h, a) { return 'rgba(' + parseInt(h.slice(1, 3), 16) + ',' + parseInt(h.slice(3, 5), 16) + ',' + parseInt(h.slice(5, 7), 16) + ',' + a + ')'; }
+function mkTheme(name) {
+  var dark = name !== 'light', b = THEMES[dark ? 'dark' : 'light'], t = Object.assign({}, b);
+  t.dark = dark;
+  t.glowTop = dark ? 'rgba(70,86,200,.28)' : 'rgba(140,160,250,.22)';
+  t.line = dark ? 'rgba(255,255,255,.22)' : 'rgba(30,42,59,.2)';
+  t.off = dark ? 'rgba(255,255,255,.18)' : 'rgba(30,42,59,.22)';
+  t.warn = dark ? '#FF9A8B' : '#A83E34';
+  t.mascot = dark ? '#1C2244' : '#1E2A3B';
+  t.bDsa = rgba(b.dsa, b.glowA); t.bFit = rgba(b.fit, b.glowA); t.bLife = rgba(b.life, b.glowA); t.bAccent = rgba(b.accent, b.glowA);
+  return t;
+}
+var STARS = [[40,70,1.5,.6],[96,38,1,.5],[148,92,1.5,.4],[210,56,1,.7],[262,104,1,.4],[318,48,1.5,.6],[352,86,1,.5],[24,150,1,.35],[120,168,1.5,.45],[236,160,1,.3],[300,140,1,.55],[368,176,1.5,.35]];
+function mkStars(t) { return STARS.map(function (a) { return { x: a[0], y: a[1], z: a[2], o: t.dark ? a[3] : 0 }; }); }
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      confirm: false,
+      groups: [
+        { key: 'routines', title: 'Routines', meta: 'When you wake, train and read', on: true, facts: [
+          { t: 'Up at 6:30a, asleep by 11:30p', m: 'You set this in Settings' },
+          { t: 'DSA first thing, around 7:30a', m: 'Seen most mornings this phase' },
+          { t: 'Reads before bed, about 9:30p', m: 'Seen 5 nights out of 7' }
+        ] },
+        { key: 'prefs', title: 'Preferences', meta: 'How you like me to talk and plan', on: true, facts: [
+          { t: 'Short replies, one question at a time', m: 'From your persona prompt' },
+          { t: 'Lifting in the evening, not before work', m: 'You said so on 14 Nov' },
+          { t: 'One nudge at 9:15p, quiet all day', m: 'From your reminder setting' }
+        ] },
+        { key: 'goals', title: 'Goals', meta: 'What you are working toward', on: true, facts: [
+          { t: 'DSA Sprint: Graphs and DP by 25 Jan', m: 'Phase goal, locked 3 Nov' },
+          { t: 'Gym 3 times a week', m: 'Averaging 2.6 so far' },
+          { t: 'Read 6 books this phase', m: '2 finished' }
+        ] },
+        { key: 'patterns', title: 'Patterns I noticed', meta: 'Things I picked up from your logs', on: true, facts: [
+          { t: 'Gym slips on Mondays', m: 'Missed 3 of the last 4 · I plan Mondays lighter' },
+          { t: 'Heavy weeks pile up on Friday', m: 'Noticed in 3 weeks · I offer to spread them early' },
+          { t: 'Evenings after 8 are quiet for DSA', m: 'Most problems get done before noon' }
+        ] }
+      ]
+    };
+  }
+  renderVals() {
+    var self = this, st = this.state;
+    var t = mkTheme(this.props.theme);
+    var total = 0;
+    st.groups.forEach(function (g) { total += g.facts.length; });
+    var toggles = st.groups.map(function (g, i) {
+      return {
+        title: g.title === 'Patterns I noticed' ? 'Patterns I notice' : g.title, meta: g.meta,
+        line: i ? '1px solid ' + t.faint : '0',
+        pressed: g.on ? 'true' : 'false', aria: 'Allow remembering ' + g.title.toLowerCase(),
+        track: g.on ? t.life : t.off, knob: g.on ? 22 : 2,
+        toggle: function () {
+          var groups = st.groups.map(function (x, j) { return j === i ? Object.assign({}, x, { on: !x.on }) : x; });
+          self.setState({ groups: groups });
+        }
+      };
+    });
+    var groups = st.groups.map(function (g, i) {
+      return {
+        num: '0' + (i + 1), title: g.title, empty: g.facts.length === 0,
+        status: g.on ? g.facts.length + (g.facts.length === 1 ? ' thing' : ' things') : 'Paused',
+        opacity: g.on ? 1 : 0.7,
+        facts: g.facts.map(function (f, k) {
+          return {
+            text: f.t, meta: f.m, line: k ? '1px solid ' + t.faint : '0',
+            aria: 'Forget: ' + f.t,
+            remove: function () {
+              var groups = st.groups.map(function (x, j) {
+                return j === i ? Object.assign({}, x, { facts: x.facts.filter(function (_, n) { return n !== k; }) }) : x;
+              });
+              self.setState({ groups: groups });
+            }
+          };
+        })
+      };
+    });
+    return {
+      t: t, stars: mkStars(t),
+      total: total, toggles: toggles, groups: groups,
+      forgetLabel: st.confirm ? 'Tap again to forget everything' : 'Forget everything',
+      forget: function () {
+        if (!st.confirm) { self.setState({ confirm: true }); return; }
+        self.setState({ confirm: false, groups: st.groups.map(function (g) { return Object.assign({}, g, { facts: [] }); }) });
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

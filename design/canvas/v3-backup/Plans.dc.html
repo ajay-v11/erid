@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Plans</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap">
+<style>
+body{margin:0}
+@font-face{font-family:'Gambetta';src:url(/_blob/a6883a5034719ae82f2f285179f50f39) format('woff2');font-weight:400;font-style:normal}
+@font-face{font-family:'Gambetta';src:url(/_blob/08c05b01a915c7d1f7397e18488c5148) format('woff2');font-weight:500;font-style:normal}
+@font-face{font-family:'Gambetta';src:url(/_blob/86ae41a1342008b224a535f770ad8485) format('woff2');font-weight:400;font-style:italic}
+@font-face{font-family:'General Sans';src:url(/_blob/1a46aafb7ede16108365e0befa20a97f) format('woff2');font-weight:400}
+@font-face{font-family:'General Sans';src:url(/_blob/0f4e7a920b84824314877b5784a4f13f) format('woff2');font-weight:500}
+@font-face{font-family:'General Sans';src:url(/_blob/6481d3bb899243fd19d02979d8c45ae0) format('woff2');font-weight:600}
+.mascot{animation:mbob 3.2s ease-in-out infinite}
+@keyframes mbob{50%{transform:translateY(-3px) rotate(-6deg)}}
+.bar{transform-origin:left center;animation:grow 1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes grow{from{transform:scaleX(0)}}
+.rg{animation:ring 1.3s cubic-bezier(.2,.8,.2,1) both}
+@keyframes ring{from{stroke-dasharray:0 400}}
+button,a{font-family:inherit}
+a:active,button:active{opacity:.8}
+@media (prefers-reduced-motion:reduce){.mascot,.bar,.rg{animation:none}}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 1480px; overflow: hidden; background: {{t.bg}}; font-family: 'General Sans', system-ui, sans-serif; color: {{t.ink}};">
+<div aria-hidden="true" style="position: absolute; left: -65px; top: -210px; width: 520px; height: 420px; background: radial-gradient(closest-side, {{t.topGlow}}, transparent);"></div>
+<div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 390px; height: 220px; opacity: {{t.starO}};"><span style="position: absolute; left: 130px; top: 135px; width: 1px; height: 1px; border-radius: 50%; background: #fff; opacity: 0.7;"></span><span style="position: absolute; left: 255px; top: 97px; width: 1px; height: 1px; border-radius: 50%; background: #fff; opacity: 0.3;"></span><span style="position: absolute; left: 20px; top: 160px; width: 1.5px; height: 1.5px; border-radius: 50%; background: #fff; opacity: 0.5;"></span><span style="position: absolute; left: 40px; top: 114px; width: 1.5px; height: 1.5px; border-radius: 50%; background: #fff; opacity: 0.5;"></span><span style="position: absolute; left: 151px; top: 102px; width: 1px; height: 1px; border-radius: 50%; background: #fff; opacity: 0.5;"></span><span style="position: absolute; left: 119px; top: 64px; width: 1.5px; height: 1.5px; border-radius: 50%; background: #fff; opacity: 0.5;"></span><span style="position: absolute; left: 149px; top: 107px; width: 1px; height: 1px; border-radius: 50%; background: #fff; opacity: 0.5;"></span><span style="position: absolute; left: 158px; top: 153px; width: 1px; height: 1px; border-radius: 50%; background: #fff; opacity: 0.5;"></span><span style="position: absolute; left: 353px; top: 157px; width: 1.5px; height: 1.5px; border-radius: 50%; background: #fff; opacity: 0.4;"></span><span style="position: absolute; left: 101px; top: 121px; width: 1px; height: 1px; border-radius: 50%; background: #fff; opacity: 0.5;"></span><span style="position: absolute; left: 55px; top: 198px; width: 1px; height: 1px; border-radius: 50%; background: #fff; opacity: 0.3;"></span><span style="position: absolute; left: 159px; top: 204px; width: 1.5px; height: 1.5px; border-radius: 50%; background: #fff; opacity: 0.5;"></span><span style="position: absolute; left: 270px; top: 107px; width: 1px; height: 1px; border-radius: 50%; background: #fff; opacity: 0.7;"></span><span style="position: absolute; left: 316px; top: 131px; width: 1px; height: 1px; border-radius: 50%; background: #fff; opacity: 0.7;"></span></div>
+<div aria-hidden="true" style="position: absolute; left: 200px; top: 150px; width: 260px; height: 200px; border-radius: 50%; background: radial-gradient(closest-side, {{t.dsaG}}, transparent); filter: blur(30px);"></div>
+<div aria-hidden="true" style="position: absolute; left: -80px; top: 1160px; width: 260px; height: 200px; border-radius: 50%; background: radial-gradient(closest-side, {{t.fitG}}, transparent); filter: blur(30px);"></div>
+<div aria-hidden="true" style="position: absolute; left: 210px; top: 1250px; width: 260px; height: 200px; border-radius: 50%; background: radial-gradient(closest-side, {{t.lifeG}}, transparent); filter: blur(30px);"></div>
+
+<div style="position: absolute; inset: 0; box-sizing: border-box; padding: 52px 16px 0;">
+
+<header style="display: flex; align-items: flex-end; justify-content: space-between; height: 54px;">
+<div>
+<div style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11px; line-height: 14px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: {{t.muted}};">Tuesday, 8 Dec</div>
+<h1 style="margin: 4px 0 0; font-family: 'Gambetta', Georgia, serif; font-weight: 400; font-size: 34px; line-height: 36px; letter-spacing: -0.015em;">Plans</h1>
+</div>
+<button type="button" aria-label="Quick add" style="width: 44px; height: 44px; border-radius: 50%; border: 0; padding: 0; background: {{t.btnBg}}; color: {{t.btnInk}}; cursor: pointer; display: flex; align-items: center; justify-content: center; "><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button>
+</header>
+
+<!-- PHASE -->
+<section aria-label="Phase: DSA Sprint" style="background: {{t.glass}}; border: 1px solid {{t.edge}}; -webkit-backdrop-filter: blur(20px) saturate(1.2); backdrop-filter: blur(20px) saturate(1.2); margin-top: 16px; padding: 20px; border-radius: 24px;">
+<div style="display: flex; align-items: flex-start; justify-content: space-between;">
+<div>
+<div style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11px; line-height: 14px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: {{t.muted}};">Phase · 12 weeks</div>
+<div style="margin-top: 4px; font-family: 'Gambetta', Georgia, serif; font-size: 26px; line-height: 30px; letter-spacing: -0.01em;">DSA Sprint</div>
+<div style="margin-top: 2px; font-family: 'Geist Mono', ui-monospace, monospace; font-weight: 500; font-size: 12px; line-height: 18px; color: {{t.muted}};">3 Nov → 25 Jan · day 36 of 84</div>
+</div>
+<span style="display: inline-flex; align-items: center; gap: 5px; height: 26px; padding: 0 10px; border-radius: 999px; background: {{t.track}}; color: {{t.muted}}; font-size: 11.5px; font-weight: 600;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.5"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>Fixed</span>
+</div>
+
+<div style="margin-top: 14px; display: flex; align-items: center; gap: 16px; height: 112px;">
+<div style="position: relative; flex-shrink: 0; width: 112px; height: 112px;">
+<svg width="112" height="112" viewBox="0 0 112 112" aria-hidden="true">
+<g transform="rotate(-90 56 56)" fill="none" stroke-width="8" stroke-linecap="round">
+<circle cx="56" cy="56" r="50" stroke="{{t.track}}"></circle>
+<circle class="rg" cx="56" cy="56" r="50" stroke="{{t.muted}}" style="stroke-dasharray: 135.09 400;"></circle>
+<circle cx="56" cy="56" r="38" stroke="{{t.dsaT}}"></circle>
+<circle class="rg" cx="56" cy="56" r="38" stroke="{{t.dsa}}" style="stroke-dasharray: 97.89 400;"></circle>
+</g>
+</svg>
+<div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: 'Gambetta', Georgia, serif; font-size: 26px; line-height: 1; color: {{t.dsa}};">41%</div>
+</div>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px;">
+<div>
+<div style="display: flex; align-items: baseline; gap: 8px;"><span style="font-family: 'Gambetta', Georgia, serif; font-size: 34px; line-height: 34px; letter-spacing: -0.01em;">43%</span><span style="font-size: 12.5px; color: {{t.muted}};">time elapsed</span></div>
+</div>
+<div>
+<div style="display: flex; align-items: baseline; gap: 8px;"><span style="font-family: 'Gambetta', Georgia, serif; font-size: 34px; line-height: 34px; letter-spacing: -0.01em; color: {{t.dsa}};">41%</span><span style="font-size: 12.5px; color: {{t.muted}};">roadmap done</span></div>
+</div>
+</div>
+</div>
+<p style="margin: 10px 0 0; font-family: 'Gambetta', Georgia, serif; font-style: italic; font-size: 14px; line-height: 20px; color: {{t.muted}};">A little behind the clock, well within reach.</p>
+
+<div style="margin-top: 14px; display: flex; gap: 8px;">
+<sc-for list="{{phaseGoals}}" as="g" hint-placeholder-count="3">
+<div style="flex: 1; min-width: 0; box-sizing: border-box; height: 80px; padding: 12px; border-radius: 16px; background: {{g.t_glass2}}; border: 1px solid {{g.t_track}};">
+<div style="font-family: 'Gambetta', Georgia, serif; font-size: 22px; line-height: 26px; color: {{g.deep}};">{{g.value}}</div>
+<div style="font-size: 12px; line-height: 16px; color: {{g.t_muted}}; white-space: nowrap;">{{g.label}}</div>
+<div style="margin-top: 8px; height: 4px; border-radius: 2px; background: {{g.t_track}}; overflow: hidden;"><div class="bar" style="height: 4px; border-radius: 2px; width: {{g.w}}%; background: {{g.c}};"></div></div>
+</div>
+</sc-for>
+</div>
+</section>
+
+<!-- MONTH -->
+<section aria-label="Month: December" style="background: {{t.glass}}; border: 1px solid {{t.edge}}; -webkit-backdrop-filter: blur(20px) saturate(1.2); backdrop-filter: blur(20px) saturate(1.2); margin-top: 12px; padding: 20px; border-radius: 24px;">
+<div style="display: flex; align-items: flex-start; justify-content: space-between;">
+<div>
+<div style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11px; line-height: 14px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: {{t.muted}};">Month</div>
+<div style="margin-top: 4px; font-family: 'Gambetta', Georgia, serif; font-size: 26px; line-height: 30px; letter-spacing: -0.01em;">December</div>
+<div style="margin-top: 2px; font-family: 'Geist Mono', ui-monospace, monospace; font-weight: 500; font-size: 12px; line-height: 18px; color: {{t.muted}};">Set 30 Nov · 26% of the month gone</div>
+</div>
+<span style="display: inline-flex; align-items: center; gap: 5px; height: 26px; padding: 0 10px; border-radius: 999px; background: {{t.track}}; color: {{t.muted}}; font-size: 11.5px; font-weight: 600;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.5"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>Locked</span>
+</div>
+<div style="margin-top: 14px; display: flex; flex-direction: column; gap: 14px;">
+<sc-for list="{{monthGoals}}" as="m" hint-placeholder-count="3">
+<div style="height: 32px;">
+<div style="display: flex; align-items: center; justify-content: space-between; height: 18px;">
+<span style="display: flex; align-items: center; gap: 8px; font-size: 14.5px; font-weight: 500;"><span style="width: 8px; height: 8px; border-radius: 50%; background: {{m.c}};"></span>{{m.label}}</span>
+<span style="font-size: 12.5px; color: {{m.t_muted}}; font-family: 'Geist Mono', ui-monospace, monospace; font-weight: 500; font-variant-numeric: tabular-nums;"><span style="color: {{m.deep}}; font-weight: 600;">{{m.count}}</span> · {{m.pct}}%</span>
+</div>
+<div style="position: relative; margin-top: 6px; height: 8px; border-radius: 4px; background: {{m.t_track}};">
+<div class="bar" style="height: 8px; border-radius: 4px; width: {{m.pct}}%; background: {{m.c}};"></div>
+<div aria-hidden="true" style="position: absolute; left: 26%; top: -3px; width: 2px; height: 14px; border-radius: 1px; background: {{m.t_ink}}; opacity: .55;"></div>
+</div>
+</div>
+</sc-for>
+</div>
+</section>
+
+<!-- WEEK -->
+<section aria-label="Week 50 targets" style="background: {{t.glass}}; border: 1px solid {{t.edge}}; -webkit-backdrop-filter: blur(20px) saturate(1.2); backdrop-filter: blur(20px) saturate(1.2); margin-top: 12px; padding: 20px; border-radius: 24px;">
+<div style="display: flex; align-items: flex-start; justify-content: space-between;">
+<div>
+<div style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11px; line-height: 14px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: {{t.muted}};">This week</div>
+<div style="margin-top: 4px; font-family: 'Gambetta', Georgia, serif; font-size: 26px; line-height: 30px; letter-spacing: -0.01em;">Week 50</div>
+<div style="margin-top: 2px; font-family: 'Geist Mono', ui-monospace, monospace; font-weight: 500; font-size: 12px; line-height: 18px; color: {{t.muted}};">7–13 Dec · day 2 of 7</div>
+</div>
+<span style="display: inline-flex; align-items: center; gap: 5px; height: 26px; padding: 0 10px; border-radius: 999px; background: {{t.lifeT}}; color: {{t.life}}; font-size: 11.5px; font-weight: 600;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h11a3 3 0 1 0-3-3M3 15h15a3 3 0 1 1-3 3M3 12h7"></path></svg>Flexible</span>
+</div>
+
+<div style="margin-top: 14px; display: flex; flex-direction: column; gap: 14px;">
+<div style="height: 34px;">
+<div style="display: flex; justify-content: space-between; align-items: center; height: 18px;"><span style="font-size: 14.5px; font-weight: 500;">Graph problems</span><span style="font-family: 'Geist Mono', ui-monospace, monospace; font-weight: 500; font-size: 12.5px; color: {{t.muted}};"><span style="color: {{t.dsa}}; font-weight: 600;">3</span> of 10</span></div>
+<div style="margin-top: 8px; display: flex; gap: 3px;"><sc-for list="{{segP}}" as="s" hint-placeholder-count="10"><span style="flex: 1; height: 8px; border-radius: 4px; background: {{s.bg}};"></span></sc-for></div>
+</div>
+<div style="height: 34px;">
+<div style="display: flex; justify-content: space-between; align-items: center; height: 18px;"><span style="font-size: 14.5px; font-weight: 500;">Gym sessions</span><span style="font-family: 'Geist Mono', ui-monospace, monospace; font-weight: 500; font-size: 12.5px; color: {{t.muted}};"><span style="color: {{t.fit}}; font-weight: 600;">1</span> of 3</span></div>
+<div style="margin-top: 8px; display: flex; gap: 3px;"><sc-for list="{{segG}}" as="s" hint-placeholder-count="3"><span style="flex: 1; height: 8px; border-radius: 4px; background: {{s.bg}};"></span></sc-for></div>
+</div>
+<div style="height: 34px;">
+<div style="display: flex; justify-content: space-between; align-items: center; height: 18px;"><span style="font-size: 14.5px; font-weight: 500;">Reading nights</span><span style="font-family: 'Geist Mono', ui-monospace, monospace; font-weight: 500; font-size: 12.5px; color: {{t.muted}};"><span style="color: {{t.life}}; font-weight: 600;">2</span> of 5</span></div>
+<div style="margin-top: 8px; display: flex; gap: 3px;"><sc-for list="{{segR}}" as="s" hint-placeholder-count="5"><span style="flex: 1; height: 8px; border-radius: 4px; background: {{s.bg}};"></span></sc-for></div>
+</div>
+<div style="height: 34px;">
+<div style="display: flex; justify-content: space-between; align-items: center; height: 18px;"><span style="font-size: 14.5px; font-weight: 500;">Outing with friends</span><span style="font-family: 'Geist Mono', ui-monospace, monospace; font-weight: 500; font-size: 12.5px; color: {{t.muted}};"><span style="color: {{t.ink}}; font-weight: 600;">0</span> of 1</span></div>
+<div style="margin-top: 8px; display: flex; gap: 3px;"><sc-for list="{{segO}}" as="s" hint-placeholder-count="1"><span style="flex: 1; height: 8px; border-radius: 4px; background: {{s.bg}};"></span></sc-for></div>
+</div>
+</div>
+
+<a href="#" style="margin-top: 14px; display: flex; align-items: center; gap: 12px; min-height: 48px; box-sizing: border-box; padding: 6px 12px; border-radius: 16px; background: {{t.glass2}}; border: 1px solid {{t.track}}; color: inherit; text-decoration: none;">
+<span class="mascot" aria-hidden="true" style="flex-shrink: 0; display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background: {{t.mcBg}};"><svg width="20" height="14" viewBox="0 0 26 18" aria-hidden="true"><path d="M25 8.5 1 1l5 7.5z" fill="#FFFFFF"/><path d="M25 8.5 1 16l5-7.5z" fill="#DCE3F2"/><path d="M25 8.5H6l-2 3.5z" fill="#AEBBDA"/></svg></span>
+<span style="flex: 1; font-family: 'Gambetta', Georgia, serif; font-style: italic; font-size: 14px; line-height: 19px;">Gym has room Thursday and Saturday. See the week on days?</span>
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="{{t.muted}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg>
+</a>
+</section>
+
+<!-- GOALS -->
+<section aria-label="Goals" style="margin-top: 16px;">
+<div style="height: 14px; margin: 0 4px 10px; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11px; line-height: 14px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: {{t.muted}};">Goals</div>
+<div style="background: {{t.glass}}; border: 1px solid {{t.edge}}; -webkit-backdrop-filter: blur(20px) saturate(1.2); backdrop-filter: blur(20px) saturate(1.2); padding: 4px 0; border-radius: 24px;">
+<sc-for list="{{goals}}" as="g" hint-placeholder-count="3">
+<a href="#" style="display: flex; align-items: center; gap: 12px; height: 68px; margin: 0 16px; border-top: {{g.line}}; color: inherit; text-decoration: none;">
+<span style="flex-shrink: 0; width: 40px; height: 40px; border-radius: 13px; display: flex; align-items: center; justify-content: center; color: {{g.c}}; background: {{g.tint}}; border: 1px solid {{g.edge}}; box-sizing: border-box; ">
+<sc-if value="{{g.isDsa}}" hint-placeholder-val="{{ true }}"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="6" r="2.2"></circle><circle cx="18" cy="7" r="2.2"></circle><circle cx="8" cy="18" r="2.2"></circle><circle cx="18" cy="17" r="2.2"></circle><path d="M8 7h8M7 8l1 8M10 17.6l6-.4M18 9.2v5.6"></path></svg></sc-if>
+<sc-if value="{{g.isGym}}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6.5 7v10M17.5 7v10M3.5 9.5v5M20.5 9.5v5M6.5 12h11"></path></svg></sc-if>
+<sc-if value="{{g.isRead}}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 5 7 4.6 4 5v13c3-.4 6 0 8 1.5 2-1.5 5-1.9 8-1.5V5c-3-.4-6 0-8 1.5zM12 6.5v13"></path></svg></sc-if>
+</span>
+<span style="flex: 1; min-width: 0;"><span style="display: block; font-size: 14.5px; font-weight: 500; line-height: 1.25;">{{g.name}}</span><span style="display: block; font-size: 12px; color: {{g.t_muted}}; margin-top: 1px;">{{g.meta}}</span></span>
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="{{g.t_muted}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg>
+</a>
+</sc-for>
+</div>
+</section>
+
+</div>
+
+<nav aria-label="Main" style="position: absolute; left: 16px; right: 16px; bottom: 22px; display: flex; gap: 10px; align-items: center;">
+<div style="background: {{t.glass2}}; border: 1px solid {{t.edge}}; -webkit-backdrop-filter: blur(24px) saturate(1.2); backdrop-filter: blur(24px) saturate(1.2); flex: 1; height: 58px; box-sizing: border-box; padding: 5px; border-radius: 999px; display: flex; color: {{t.ink}};">
+<a href="#" style="flex: 1; display: flex; align-items: center; justify-content: center; color: inherit; text-decoration: none; font-size: 13.5px; font-weight: 500;">Today</a>
+<a href="#" aria-current="page" style="flex: 1; display: flex; align-items: center; justify-content: center; border-radius: 999px; background: {{t.btnBg}}; color: {{t.btnInk}}; text-decoration: none; font-size: 13.5px; font-weight: 600; ">Plans</a>
+<a href="#" style="flex: 1; display: flex; align-items: center; justify-content: center; color: inherit; text-decoration: none; font-size: 13.5px; font-weight: 500;">Memories</a>
+</div>
+<button type="button" aria-label="Open chat" style="background: {{t.glass2}}; border: 1px solid {{t.edge}}; -webkit-backdrop-filter: blur(24px) saturate(1.2); backdrop-filter: blur(24px) saturate(1.2); flex-shrink: 0; width: 58px; height: 58px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0;"><span class="mascot" style="display: flex;"><svg width="26" height="18" viewBox="0 0 26 18" aria-hidden="true"><path d="M25 8.5 1 1l5 7.5z" fill="{{t.p1}}"/><path d="M25 8.5 1 16l5-7.5z" fill="{{t.p2}}"/><path d="M25 8.5H6l-2 3.5z" fill="{{t.p3}}"/></svg></span></button>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"$preview":{"width":390,"height":1480}}'>
+var THEMES = {
+  dark:  { bg:'#090C1A', bg2:'#0E1226', ink:'#EEF0F7', muted:'#A3AAC2', faint:'rgba(238,240,247,.08)',
+           glass:'rgba(255,255,255,.045)', glass2:'rgba(255,255,255,.075)', edge:'rgba(255,255,255,.10)',
+           edgeHi:'rgba(255,255,255,.16)', btnBg:'#EEF0F7', btnInk:'#090C1A', accent:'#FF9A8B',
+           dsa:'#8B7CFF', fit:'#FF7A55', life:'#3CC79A', glowA:.34, track:'rgba(255,255,255,.08)',
+           p1:'#EEF0F7', p2:'#A3AAC2', p3:'#6E7599', b1:'#090C1A', b2:'#3A4163', b3:'#6E7599',
+           mcBg:'rgba(255,255,255,.12)', line2:'rgba(255,255,255,.18)', scrim:'rgba(3,5,14,.6)',
+           sheet:'rgba(18,22,46,.86)', topGlow:'rgba(70,86,200,.28)', starO:1, tintA:.16, edgeA:.4 },
+  light: { bg:'#F4F2EE', bg2:'#ECE9E3', ink:'#1E2A3B', muted:'#5C6677', faint:'rgba(30,42,59,.07)',
+           glass:'rgba(255,255,255,.55)', glass2:'rgba(255,255,255,.75)', edge:'rgba(30,42,59,.08)',
+           edgeHi:'rgba(255,255,255,.95)', btnBg:'#1E2A3B', btnInk:'#F6F1E9', accent:'#C4574C',
+           dsa:'#6C5CE7', fit:'#E8552F', life:'#168A61', glowA:.22, track:'rgba(30,42,59,.08)',
+           p1:'#1E2A3B', p2:'#5C6677', p3:'#8A93A6', b1:'#F6F1E9', b2:'#C9CFDB', b3:'#9AA3B8',
+           mcBg:'#1E2A3B', line2:'rgba(30,42,59,.18)', scrim:'rgba(30,42,59,.42)',
+           sheet:'rgba(250,248,244,.9)', topGlow:'rgba(140,160,250,.22)', starO:0, tintA:.12, edgeA:.4 }
+};
+function rgba(h, a) {
+  var n = parseInt(h.slice(1), 16);
+  return 'rgba(' + (n >> 16 & 255) + ',' + (n >> 8 & 255) + ',' + (n & 255) + ',' + a + ')';
+}
+function withT(arr, t) {
+  return arr.map(function (o) {
+    var r = Object.assign({}, o);
+    Object.keys(t).forEach(function (k) { r['t_' + k] = t[k]; });
+    return r;
+  });
+}
+function makeTheme(name) {
+  var t = Object.assign({}, THEMES[name === 'light' ? 'light' : 'dark']);
+  ['dsa', 'fit', 'life', 'accent'].forEach(function (k) {
+    var key = k === 'accent' ? 'acc' : k;
+    t[key + 'T'] = rgba(t[k], t.tintA);
+    t[key + 'E'] = rgba(t[k], t.edgeA);
+    t[key + 'G'] = rgba(t[k], t.glowA);
+  });
+  return t;
+}
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {};
+  }
+  renderVals() {
+    var t = makeTheme(this.props.theme);
+    function segs(total, done, c) {
+      var a = [];
+      for (var i = 0; i < total; i++) { a.push({ bg: i < done ? c : t.track }); }
+      return a;
+    }
+    var phaseGoals = [
+      { value: '41%', label: 'Roadmap', w: 41, c: t.dsa, deep: t.dsa },
+      { value: '2.6', label: 'Gym a week', w: 87, c: t.fit, deep: t.fit },
+      { value: '2 of 6', label: 'Books', w: 33, c: t.life, deep: t.life }
+    ];
+    var monthGoals = [
+      { label: 'Graphs section', count: '14 of 22', pct: 64, c: t.dsa, deep: t.dsa },
+      { label: 'Gym sessions', count: '5 of 12', pct: 42, c: t.fit, deep: t.fit },
+      { label: 'Books', count: '1 of 2', pct: 50, c: t.life, deep: t.life }
+    ];
+    var goals = [
+      { name: 'DSA', meta: 'Graphs · next up Dijkstra', c: t.dsa, tint: t.dsaT, edge: t.dsaE, isDsa: true, isGym: false, isRead: false, line: '0' },
+      { name: 'Fitness', meta: 'Push · Pull · Legs, 3 a week', c: t.fit, tint: t.fitT, edge: t.fitE, isDsa: false, isGym: true, isRead: false, line: '1px solid ' + t.faint },
+      { name: 'Reading', meta: '2 of 6 books this phase', c: t.life, tint: t.lifeT, edge: t.lifeE, isDsa: false, isGym: false, isRead: true, line: '1px solid ' + t.faint }
+    ];
+    var out = {
+      t: t,
+      phaseGoals: phaseGoals, monthGoals: monthGoals, goals: goals,
+      segP: segs(10, 3, t.dsa), segG: segs(3, 1, t.fit), segR: segs(5, 2, t.life), segO: segs(1, 0, t.ink)
+    };
+    out.goals = withT(out.goals, t);
+    out.monthGoals = withT(out.monthGoals, t);
+    out.phaseGoals = withT(out.phaseGoals, t);
+    return out;
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Reminder · 9:15 pm lock screen</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap">
+<style>
+body{margin:0}
+@font-face{font-family:'Gambetta';src:url(/_blob/a6883a5034719ae82f2f285179f50f39) format('woff2');font-weight:400;font-style:normal}
+@font-face{font-family:'Gambetta';src:url(/_blob/86ae41a1342008b224a535f770ad8485) format('woff2');font-weight:400;font-style:italic}
+@font-face{font-family:'General Sans';src:url(/_blob/1a46aafb7ede16108365e0befa20a97f) format('woff2');font-weight:400}
+@font-face{font-family:'General Sans';src:url(/_blob/0f4e7a920b84824314877b5784a4f13f) format('woff2');font-weight:500}
+@font-face{font-family:'General Sans';src:url(/_blob/6481d3bb899243fd19d02979d8c45ae0) format('woff2');font-weight:600}
+.sky{position:absolute;inset:0;background:url(/_blob/3a81e6acdfde6309f15667b15ca715f1) center/cover no-repeat}
+.stars,.stars2{position:absolute;left:0;top:0;width:1px;height:1px;border-radius:50%;background:transparent}
+.stars{box-shadow:237px 346px 0 0px rgba(255,248,235,0.89),244px 291px 0 0px rgba(255,248,235,0.73),306px 157px 0 0px rgba(255,248,235,0.58),268px 303px 0 0px rgba(255,248,235,0.78),101px 108px 0 0px rgba(255,248,235,0.7),78px 106px 0 0px rgba(255,248,235,0.74),361px 384px 0 0px rgba(255,248,235,0.52),208px 291px 0 0px rgba(255,248,235,0.79),321px 392px 0 0px rgba(255,248,235,0.57),13px 330px 0 0px rgba(255,248,235,0.53),24px 157px 0 0px rgba(255,248,235,0.9),313px 75px 0 0px rgba(255,248,235,0.85),173px 285px 0 0px rgba(255,248,235,0.77),106px 325px 0 0px rgba(255,248,235,0.61),156px 315px 0 0px rgba(255,248,235,0.5),49px 294px 0 0px rgba(255,248,235,0.79),214px 342px 0 0px rgba(255,248,235,0.95),48px 422px 0 0px rgba(255,248,235,0.61),123px 322px 0 0px rgba(255,248,235,0.63),41px 348px 0 0px rgba(255,248,235,0.84),211px 115px 0 0px rgba(255,248,235,0.88),203px 94px 0 0px rgba(255,248,235,0.93),356px 60px 0 0px rgba(255,248,235,0.6),32px 300px 0 0px rgba(255,248,235,0.67),368px 263px 0 0px rgba(255,248,235,0.69),295px 382px 0 0px rgba(255,248,235,0.59),351px 198px 0 0px rgba(255,248,235,0.65),165px 230px 0 0px rgba(255,248,235,0.51),215px 120px 0 0px rgba(255,248,235,0.56),367px 111px 0 0px rgba(255,248,235,0.5),244px 309px 0 0px rgba(255,248,235,0.58),292px 156px 0 0px rgba(255,248,235,0.7),103px 127px 0 0px rgba(255,248,235,0.69),202px 119px 0 0px rgba(255,248,235,0.68),114px 60px 0 0px rgba(255,248,235,0.62),309px 215px 0 0px rgba(255,248,235,0.95),16px 167px 0 0px rgba(255,248,235,0.58),314px 388px 0 0px rgba(255,248,235,0.76),27px 134px 0 0px rgba(255,248,235,0.6),138px 64px 0 0px rgba(255,248,235,0.85),174px 211px 0 0px rgba(255,248,235,0.67),44px 106px 0 0px rgba(255,248,235,0.59),331px 184px 0 0px rgba(255,248,235,0.51),194px 250px 0 0px rgba(255,248,235,0.78),71px 360px 0 0px rgba(255,248,235,0.72),300px 129px 0 0px rgba(255,248,235,0.89),99px 381px 0 0px rgba(255,248,235,0.57),122px 372px 0 0px rgba(255,248,235,0.61),103px 141px 0 0px rgba(255,248,235,0.83),289px 160px 0 0px rgba(255,248,235,0.81),204px 307px 0 0px rgba(255,248,235,0.77),221px 84px 0 0px rgba(255,248,235,0.55),25px 322px 0 0px rgba(255,248,235,0.93),128px 420px 0 0px rgba(255,248,235,0.68),221px 365px 0 0px rgba(255,248,235,0.72);animation:tw 4s ease-in-out infinite alternate}
+.stars2{box-shadow:272px 149px 0 0.5px rgba(255,248,235,0.98),41px 124px 0 0.5px rgba(255,248,235,0.77),292px 375px 0 0.5px rgba(255,248,235,0.88),149px 168px 0 0.5px rgba(255,248,235,0.98),110px 68px 0 0.5px rgba(255,248,235,0.72),216px 288px 0 0.5px rgba(255,248,235,0.77),29px 150px 0 0.5px rgba(255,248,235,0.78),277px 352px 0 0.5px rgba(255,248,235,0.99),53px 245px 0 0.5px rgba(255,248,235,0.74),236px 229px 0 0.5px rgba(255,248,235,0.9),359px 327px 0 0.5px rgba(255,248,235,0.88),77px 362px 0 0.5px rgba(255,248,235,0.71),15px 303px 0 0.5px rgba(255,248,235,0.97),364px 219px 0 0.5px rgba(255,248,235,0.99),16px 366px 0 0.5px rgba(255,248,235,0.89),252px 94px 0 0.5px rgba(255,248,235,0.92),169px 129px 0 0.5px rgba(255,248,235,1.0),44px 291px 0 0.5px rgba(255,248,235,0.86),383px 82px 0 0.5px rgba(255,248,235,0.97),383px 126px 0 0.5px rgba(255,248,235,0.94);animation:tw 2.6s ease-in-out infinite alternate-reverse}
+@keyframes tw{from{opacity:1}to{opacity:.45}}
+.notif{background:rgba(14,18,40,.58);-webkit-backdrop-filter:blur(24px) saturate(1.2);backdrop-filter:blur(24px) saturate(1.2);border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.08);animation:drop .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes drop{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}
+.gone{animation:gone .55s ease forwards}
+@keyframes gone{to{opacity:0;transform:translateY(-16px) scale(.97)}}
+.mono{font-family:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:500;}
+.act{height:44px;border:0;box-sizing:border-box;border-radius:999px;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;padding:0 20px;transition:transform .2s cubic-bezier(.2,.8,.2,1.3)}
+.act:active{transform:scale(.96)}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #0B1026; font-family: 'General Sans', system-ui, sans-serif; color: #ECEEF6;">
+<div class="sky" aria-hidden="true"></div>
+<div class="stars" aria-hidden="true"></div><div class="stars2" aria-hidden="true"></div>
+<div aria-hidden="true" style="position: absolute; inset: 0; background: rgba(8,12,32,.28);"></div>
+
+<div style="position: absolute; left: 0; right: 0; top: 96px; text-align: center; text-shadow: 0 2px 24px rgba(0,0,0,.45);">
+<div style="font-size: 112px; line-height: 112px; font-weight: 400; letter-spacing: -0.03em; font-variant-numeric: tabular-nums;">9:15</div>
+<div style="margin-top: 8px; font-size: 16px; line-height: 22px; font-weight: 500;">Tue, 8 Dec</div>
+</div>
+
+<sc-if value="{{showCard}}" hint-placeholder-val="{{ true }}">
+<section class="notif" aria-label="Notification from Companion" style="position: absolute; left: 12px; right: 12px; top: 352px; box-sizing: border-box; padding: 16px; border-radius: 24px;">
+<div style="display: flex; align-items: center; gap: 8px; height: 20px;">
+<span aria-hidden="true" style="width: 20px; height: 20px; box-sizing: border-box; border-radius: 50%; background: rgba(255,255,255,.075); border: 1px solid rgba(255,255,255,.16); display: flex; align-items: center; justify-content: center;"><svg width="13" height="9" viewBox="0 0 26 18" aria-hidden="true"><path d="M25 8.5 1 1l5 7.5z" fill="#FFFFFF"/><path d="M25 8.5 1 16l5-7.5z" fill="#DCE3F2"/><path d="M25 8.5H6l-2 3.5z" fill="#AEBBDA"/></svg></span>
+<span class="mono" style="font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #C3C9DD;">Companion</span>
+<span aria-hidden="true" style="font-size: 12.5px; color: #C3C9DD;">·</span>
+<span class="mono" style="font-size: 11px; letter-spacing: .08em; color: #C3C9DD;">9:15p</span>
+<span style="flex: 1;"></span>
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C3C9DD" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+</div>
+<div style="margin-top: 10px; font-size: 17px; line-height: 22px; font-weight: 600;">Tomorrow's still open.</div>
+<div style="margin-top: 2px; font-size: 15px; line-height: 21px; color: #DCE0EE;">Want me to draft it?</div>
+<div style="display: flex; gap: 8px; margin-top: 14px;">
+<button class="act" type="button" onClick="{{draft}}" style="background: #EEF0F7; color: #090C1A;">{{draftLabel}}</button>
+<button class="act" type="button" onClick="{{later}}" style="background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.18); color: #EEF0F7;">Later</button>
+</div>
+</section>
+</sc-if>
+<sc-if value="{{snoozed}}" hint-placeholder-val="{{ false }}">
+<div role="status" style="position: absolute; left: 12px; right: 12px; top: 352px; display: flex; align-items: center; justify-content: space-between; gap: 12px; text-shadow: 0 1px 12px rgba(0,0,0,.5);">
+<span style="font-family: 'Gambetta', Georgia, serif; font-style: italic; font-size: 18px; line-height: 24px; padding-left: 8px;">Okay. I'll check back at 10.</span>
+<button type="button" onClick="{{reset}}" style="flex-shrink: 0; min-width: 64px; height: 44px; border: 0; border-radius: 999px; background: rgba(14,18,40,.58); border: 1px solid rgba(255,255,255,.18); color: #EEF0F7; font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer; -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px);">Undo</button>
+</div>
+</sc-if>
+
+<div style="position: absolute; left: 0; right: 0; bottom: 18px; text-align: center; font-size: 12.5px; line-height: 16px; color: #ECEEF6; text-shadow: 0 1px 10px rgba(0,0,0,.5);">Swipe up to unlock</div>
+<div aria-hidden="true" style="position: absolute; left: 50%; bottom: 8px; width: 120px; height: 4px; margin-left: -60px; border-radius: 2px; background: rgba(236,238,246,.7);"></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { mode: 'idle' }; }
+  componentWillUnmount() { clearTimeout(this.t); }
+  renderVals() {
+    var self = this, m = this.state.mode;
+    return {
+      showCard: m === 'idle' || m === 'draft', snoozed: m === 'later',
+      draftLabel: m === 'draft' ? 'Opening…' : 'Draft it',
+      draft: function () { self.setState({ mode: 'draft' }); },
+      later: function () { self.setState({ mode: 'later' }); },
+      reset: function () { self.setState({ mode: 'idle' }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

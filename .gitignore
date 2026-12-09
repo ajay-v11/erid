@@ -1,0 +1,58 @@
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Secrets (never commit)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.keystore
+*.jks
+google-services.json
+
+# Node / web
+node_modules/
+dist/
+.vite/
+*.tsbuildinfo
+coverage/
+npm-debug.log*
+pnpm-debug.log*
+
+# Go server
+/server/bin/
+*.test
+*.out
+
+# Local data (SQLite, Litestream, uploads)
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+/data/
+
+# Android (Capacitor)
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/captures/
+*.apk
+*.aab
+
+# Logs and scratch
+*.log
+tmp/
+
+# Prototype/exploration media (kept locally, not in git)
+/prototype/public/sky/
+/design/sky/
+/design/v4/tex/
+/design/explorations/
+/design/brand/

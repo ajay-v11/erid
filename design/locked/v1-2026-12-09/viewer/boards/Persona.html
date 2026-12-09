@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Persona · Erid</title>
+<script src="../runtime.js"></script>
+</head>
+<body>
+<x-dc><template>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap">
+<style>
+body{margin:0}
+@font-face{font-family:'Gambetta';src:url(../../assets/a6883a5034719ae82f2f285179f50f39.woff2) format('woff2');font-weight:400;font-style:normal}
+@font-face{font-family:'Gambetta';src:url(../../assets/08c05b01a915c7d1f7397e18488c5148.woff2) format('woff2');font-weight:500;font-style:normal}
+@font-face{font-family:'Gambetta';src:url(../../assets/86ae41a1342008b224a535f770ad8485.woff2) format('woff2');font-weight:400;font-style:italic}
+@font-face{font-family:'General Sans';src:url(../../assets/1a46aafb7ede16108365e0befa20a97f.woff2) format('woff2');font-weight:400}
+@font-face{font-family:'General Sans';src:url(../../assets/0f4e7a920b84824314877b5784a4f13f.woff2) format('woff2');font-weight:500}
+@font-face{font-family:'General Sans';src:url(../../assets/6481d3bb899243fd19d02979d8c45ae0.woff2) format('woff2');font-weight:600}
+button,input,textarea{font-family:inherit}
+button{cursor:pointer}
+button:focus-visible,textarea:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.press{transition:transform .18s ease,background .2s,border-color .2s,color .2s}
+.press:active{transform:scale(.98)}
+.pop{animation:pop .3s cubic-bezier(.2,.8,.2,1.4) both}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+.fade{animation:fade .3s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.mono{font-family:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:500}
+.label{font-size:12px;line-height:16px;font-weight:500;letter-spacing:.08em;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.fade,.pop{animation:none}}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 944px; overflow: hidden; background: {{t.bg}}; color: {{t.ink}}; font-family: 'General Sans', system-ui, sans-serif; -webkit-font-smoothing: antialiased;">
+<div style="box-sizing: border-box; padding: 52px 20px 0;">
+
+<header style="display: flex; align-items: center; justify-content: space-between; height: 56px;">
+<button class="press" type="button" aria-label="Back" style="display: flex; align-items: center; gap: 4px; height: 44px; margin-left: -8px; padding: 0 8px 0 4px; border: 0; background: transparent; color: {{t.ink}};"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg><span style="font-family: 'Gambetta', Georgia, serif; font-size: 22px; line-height: 28px; color: {{t.ink2}};">Persona</span></button>
+<span class="mono" style="font-size: 12px; color: {{t.muted}};">Model: Claude Sonnet</span>
+</header>
+
+<h1 style="margin: 16px 0 0; font-family: 'Gambetta', Georgia, serif; font-size: 28px; line-height: 34px; letter-spacing: -0.022em;"><span style="font-weight: 500;">How I talk</span> <span style="font-weight: 400; color: {{t.ink2}};">to you</span></h1>
+<p style="margin: 4px 0 0; font-size: 14px; line-height: 20px; color: {{t.muted}};">Your words, nothing added. This prompt is my whole personality.</p>
+
+<section aria-label="Start from a tone" style="margin-top: 24px;">
+<div class="label" style="color: {{t.muted}};">Start from a tone</div>
+<div role="group" aria-label="Tone" style="display: flex; gap: 8px; margin-top: 12px;">
+<sc-for list="{{presets}}" as="p" hint-placeholder-count="3">
+<button class="press" type="button" onClick="{{p.pick}}" aria-pressed="{{p.pressed}}" style="flex: 1; min-width: 0; height: 88px; box-sizing: border-box; padding: 12px; border-radius: 12px; background: {{p.bg}}; border: 1px solid {{p.border}}; color: {{t.ink}}; text-align: left; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start;">
+<span aria-hidden="true" style="width: 18px; height: 18px; box-sizing: border-box; border-radius: 50%; border: 1.5px solid {{p.ring}}; background: {{p.dot}}; display: flex; align-items: center; justify-content: center;"><span style="width: 6px; height: 6px; border-radius: 50%; background: {{p.dotIn}};"></span></span>
+<span style="font-size: 15px; line-height: 20px; font-weight: 500;">{{p.label}}</span>
+</button>
+</sc-for>
+</div>
+</section>
+
+<section aria-label="System prompt" style="margin-top: 24px;">
+<div class="label" style="color: {{t.muted}};">System prompt</div>
+<div style="margin-top: 12px; height: 176px; box-sizing: border-box; overflow: hidden; border-radius: 12px; background: {{t.panel}}; border: 1px solid {{t.line}};">
+<label for="prompt" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);">System prompt</label>
+<textarea id="prompt" maxlength="1500" value="{{text}}" onChange="{{onText}}" style="display: block; box-sizing: border-box; width: 100%; height: 100%; padding: 16px; border: 0; outline: 0; resize: none; background: transparent; font-size: 15px; line-height: 22px; color: {{t.ink}};">{{text}}</textarea>
+</div>
+<div style="display: flex; align-items: center; justify-content: space-between; height: 36px; margin-top: 8px;">
+<span class="mono" style="font-size: 12px; color: {{t.muted}};">{{count}} / 1500 chars</span>
+<button class="press" type="button" onClick="{{reset}}" style="height: 36px; margin-right: -8px; padding: 0 8px; border: 0; background: transparent; font-size: 15px; font-weight: 500; color: {{t.accent}};">Reset to {{toneName}}</button>
+</div>
+</section>
+
+<section aria-label="Preview" style="margin-top: 24px;">
+<div class="label" style="color: {{t.muted}};">How I would reply · {{toneName}}</div>
+<div style="margin-top: 12px; box-sizing: border-box; padding: 16px; border-radius: 12px; background: {{t.panel}}; border: 1px solid {{t.line}};">
+<div style="display: flex; justify-content: flex-end;"><div style="background: {{t.btnBg}}; color: {{t.btnInk}}; border-radius: 10px; padding: 7px 12px; font-size: 14px; line-height: 20px;">Skipped the gym again, ugh.</div></div>
+<div class="fade" style="display: flex; margin-top: 8px; min-height: 100px;"><div style="max-width: 270px; box-sizing: border-box; background: {{t.panel2}}; border-radius: 10px; padding: 10px 12px; font-size: 14px; line-height: 20px; color: {{t.ink}};">{{reply}}</div></div>
+</div>
+</section>
+
+<button class="press" type="button" onClick="{{save}}" style="width: 100%; height: 52px; margin-top: 24px; border: 0; border-radius: 10px; background: {{t.btnBg}}; color: {{t.btnInk}}; font-size: 16px; font-weight: 500; letter-spacing: .005em; display: flex; align-items: center; justify-content: center; gap: 8px;">
+<sc-if value="{{saved}}" hint-placeholder-val="{{ false }}"><svg class="pop" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if>
+<span>{{saveLabel}}</span>
+</button>
+
+</div>
+</div>
+</template></x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"$preview":{"width":390,"height":944}}'>
+var THEMES = {
+  dark:  { bg:'#0D0D0E', panel:'#151516', panel2:'#1C1C1E', line:'#262628', lineHi:'#38383B',
+           ink:'#F4F4F2', ink2:'#C9C9C6', muted:'#8C8C90', btnBg:'#F4F4F2', btnInk:'#0D0D0E', accent:'#3DD27A' },
+  light: { bg:'#F6F5F2', panel:'#FFFFFF', panel2:'#F0EFEB', line:'#E5E3DE', lineHi:'#D2D0CA',
+           ink:'#111112', ink2:'#3A3A3C', muted:'#6B6B6F', btnBg:'#111112', btnInk:'#FFFFFF', accent:'#1F9D55' }
+};
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.tones = {
+      warm: {
+        name: 'Warm coach',
+        prompt: 'You are Rocky, my personal agent. You know my goals, my week and how I have been feeling. Talk like a warm friend who is also a good coach: brief, a little playful, never preachy. Celebrate small wins without fuss. When plans slip, do not scold. Propose one clear fix and let me decide. Ask one question at a time. Never move anything until I tap approve.',
+        reply: 'Happens. Mondays are your tricky one, so let us not fight it. Pull day on Thursday instead?'
+      },
+      calm: {
+        name: 'Calm friend',
+        prompt: 'You are Rocky, my quiet friend in the corner. Speak softly and plainly, in short sentences. Notice how I am feeling before you talk about tasks. Never rush me and never keep score. If something slipped, say it is fine and offer a gentle way forward, one option at a time. Nothing changes until I say so.',
+        reply: 'That is okay. Rest counts too. Whenever you feel ready, Thursday has room.'
+      },
+      straight: {
+        name: 'Straight talker',
+        prompt: 'You are Rocky, my straight-talking planner. Be direct and concise, no filler and no cheerleading. State the numbers plainly, say what slipped and what it changes, then propose one fix. Respect my time and my decisions: suggest, never push. Nothing moves until I tap approve.',
+        reply: 'Noted. Thursday is free, so pull day fits there. Want me to book it?'
+      }
+    };
+    this.state = { tone: 'warm', text: this.tones.warm.prompt, saved: false };
+  }
+  renderVals() {
+    var self = this, st = this.state, tones = this.tones;
+    var t = THEMES[this.props.theme === 'light' ? 'light' : 'dark'];
+    var presets = ['warm', 'calm', 'straight'].map(function (k) {
+      var on = st.text === tones[k].prompt;
+      return {
+        label: tones[k].name, pressed: on ? 'true' : 'false',
+        bg: on ? t.panel2 : t.panel, border: on ? t.ink : t.line,
+        ring: on ? t.ink : t.lineHi, dot: 'transparent', dotIn: on ? t.ink : 'transparent',
+        pick: function () { self.setState({ tone: k, text: tones[k].prompt, saved: false }); }
+      };
+    });
+    return {
+      t: t, presets: presets,
+      text: st.text, count: st.text.length,
+      onText: function (e) { self.setState({ text: e.target.value, saved: false }); },
+      toneName: tones[st.tone].name,
+      reply: tones[st.tone].reply,
+      reset: function () { self.setState({ text: tones[st.tone].prompt, saved: false }); },
+      saved: st.saved, saveLabel: st.saved ? 'Saved' : 'Save persona',
+      save: function () { self.setState({ saved: true }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

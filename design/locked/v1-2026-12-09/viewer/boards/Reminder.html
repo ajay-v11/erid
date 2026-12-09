@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Reminder · 9:15 pm lock screen</title>
+<script src="../runtime.js"></script>
+</head>
+<body>
+<x-dc><template>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap">
+<style>
+body{margin:0}
+@font-face{font-family:'Gambetta';src:url(../../assets/a6883a5034719ae82f2f285179f50f39.woff2) format('woff2');font-weight:400;font-style:normal}
+@font-face{font-family:'Gambetta';src:url(../../assets/08c05b01a915c7d1f7397e18488c5148.woff2) format('woff2');font-weight:500;font-style:normal}
+@font-face{font-family:'Gambetta';src:url(../../assets/86ae41a1342008b224a535f770ad8485.woff2) format('woff2');font-weight:400;font-style:italic}
+@font-face{font-family:'General Sans';src:url(../../assets/1a46aafb7ede16108365e0befa20a97f.woff2) format('woff2');font-weight:400}
+@font-face{font-family:'General Sans';src:url(../../assets/0f4e7a920b84824314877b5784a4f13f.woff2) format('woff2');font-weight:500}
+@font-face{font-family:'General Sans';src:url(../../assets/6481d3bb899243fd19d02979d8c45ae0.woff2) format('woff2');font-weight:600}
+.mono{font-family:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:500}
+.label{font-size:12px;line-height:16px;font-weight:500;letter-spacing:.08em;text-transform:uppercase}
+.press{transition:transform .18s ease,background .2s,border-color .2s,color .2s}
+.press:active{transform:scale(.98)}
+.sky{position:absolute;left:0;right:0;top:0;height:470px;background:url(../../assets/3a81e6acdfde6309f15667b15ca715f1.webp) center 30%/cover no-repeat;-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 57%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000 57%,transparent 100%)}
+.hero{background:linear-gradient(180deg,#FFFFFF 0%,#E9E6E0 55%,#BDB8AE 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.notif{background:rgba(21,21,22,.92);border:1px solid #262628;animation:drop .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes drop{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}
+.act{height:44px;border:0;box-sizing:border-box;border-radius:10px;font-family:inherit;font-size:15px;font-weight:500;letter-spacing:.005em;cursor:pointer;padding:0 20px;transition:transform .18s ease}
+.act:active{transform:scale(.98)}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #0D0D0E; font-family: 'General Sans', system-ui, sans-serif; -webkit-font-smoothing: antialiased; color: #F4F4F2;">
+<div class="sky" aria-hidden="true"></div>
+
+<div style="position: absolute; left: 0; right: 0; top: 96px; text-align: center; text-shadow: 0 1px 12px rgba(0,0,0,.35);">
+<div class="hero" style="font-size: 96px; line-height: 96px; font-weight: 600; letter-spacing: -0.05em; font-variant-numeric: tabular-nums; text-shadow: none;">9:15</div>
+<div style="margin-top: 8px; font-size: 16px; line-height: 22px; font-weight: 500; color: rgba(255,255,255,.85);">Tue, 8 Dec</div>
+</div>
+
+<sc-if value="{{showCard}}" hint-placeholder-val="{{ true }}">
+<section class="notif" aria-label="Notification from Rocky" style="position: absolute; left: 20px; right: 20px; top: 352px; box-sizing: border-box; padding: 16px; border-radius: 12px;">
+<div style="display: flex; align-items: center; gap: 8px; height: 20px; color: #8C8C90;">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F4F4F2" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 5h12l3 4.5-2.5 6.5H11l-4 3.5v-3.5H5.5L3 9.5z"/><circle cx="9" cy="10.5" r=".6" fill="currentColor" stroke="none"/><circle cx="12" cy="10.5" r=".6" fill="currentColor" stroke="none"/><circle cx="15" cy="10.5" r=".6" fill="currentColor" stroke="none"/></svg>
+<span class="label" style="color: #8C8C90;">Rocky</span>
+<span style="flex: 1;"></span>
+<span class="mono" style="font-size: 12px; color: #8C8C90;">9:15p</span>
+</div>
+<div style="margin-top: 12px; font-size: 16px; line-height: 22px; font-weight: 500;">Tomorrow's still open.</div>
+<div style="margin-top: 2px; font-size: 15px; line-height: 22px; color: #C9C9C6;">Want me to draft it?</div>
+<div style="display: flex; gap: 12px; margin-top: 16px;">
+<button class="act" type="button" onClick="{{draft}}" style="background: #F4F4F2; color: #0D0D0E;">{{draftLabel}}</button>
+<button class="act" type="button" onClick="{{later}}" style="background: transparent; border: 1px solid #38383B; color: #F4F4F2;">Later</button>
+</div>
+</section>
+</sc-if>
+<sc-if value="{{snoozed}}" hint-placeholder-val="{{ false }}">
+<div role="status" style="position: absolute; left: 20px; right: 20px; top: 352px; display: flex; align-items: center; justify-content: space-between; gap: 12px;">
+<span style="font-family: 'Gambetta', Georgia, serif; font-style: italic; font-size: 18px; line-height: 24px;">Okay. I'll check back at 10.</span>
+<button type="button" onClick="{{reset}}" style="flex-shrink: 0; min-width: 64px; height: 44px; border-radius: 10px; background: transparent; border: 1px solid #38383B; color: #F4F4F2; font-family: inherit; font-size: 15px; font-weight: 500; cursor: pointer;">Undo</button>
+</div>
+</sc-if>
+
+<div style="position: absolute; left: 0; right: 0; bottom: 22px; text-align: center; font-size: 13px; line-height: 16px; color: #8C8C90;">Swipe up to unlock</div>
+<div aria-hidden="true" style="position: absolute; left: 50%; bottom: 8px; width: 120px; height: 4px; margin-left: -60px; border-radius: 2px; background: rgba(244,244,242,.7);"></div>
+</div>
+</template></x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { mode: 'idle' }; }
+  renderVals() {
+    var self = this, m = this.state.mode;
+    return {
+      showCard: m === 'idle' || m === 'draft', snoozed: m === 'later',
+      draftLabel: m === 'draft' ? 'Opening…' : 'Draft it',
+      draft: function () { self.setState({ mode: 'draft' }); },
+      later: function () { self.setState({ mode: 'later' }); },
+      reset: function () { self.setState({ mode: 'idle' }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

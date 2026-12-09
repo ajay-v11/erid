@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Quick add</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap">
+<style>
+body{margin:0}
+@font-face{font-family:'Gambetta';src:url(/_blob/a6883a5034719ae82f2f285179f50f39) format('woff2');font-weight:400;font-style:normal}
+@font-face{font-family:'Gambetta';src:url(/_blob/08c05b01a915c7d1f7397e18488c5148) format('woff2');font-weight:500;font-style:normal}
+@font-face{font-family:'Gambetta';src:url(/_blob/86ae41a1342008b224a535f770ad8485) format('woff2');font-weight:400;font-style:italic}
+@font-face{font-family:'General Sans';src:url(/_blob/1a46aafb7ede16108365e0befa20a97f) format('woff2');font-weight:400}
+@font-face{font-family:'General Sans';src:url(/_blob/0f4e7a920b84824314877b5784a4f13f) format('woff2');font-weight:500}
+@font-face{font-family:'General Sans';src:url(/_blob/6481d3bb899243fd19d02979d8c45ae0) format('woff2');font-weight:600}
+.chip{animation:chipin .5s cubic-bezier(.2,.8,.2,1.3) both}
+@keyframes chipin{from{opacity:0;transform:translateY(8px) scale(.88)}}
+.sheetin{animation:sheetin .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes sheetin{from{transform:translateY(40px);opacity:.6}}
+.mascot{animation:mbob 3.2s ease-in-out infinite}
+@keyframes mbob{50%{transform:translateY(-3px) rotate(-6deg)}}
+.launch{position:absolute;z-index:60;pointer-events:none;animation:launch 1.3s cubic-bezier(.45,.05,.35,1) forwards}
+@keyframes launch{0%{transform:translate(0,0) rotate(-10deg) scale(1.1);opacity:1}35%{transform:translate(120px,-90px) rotate(-38deg)}100%{transform:translate(330px,-420px) rotate(-30deg) scale(.5);opacity:.8}}
+button,a,textarea{font-family:inherit}
+button:active{opacity:.85}
+@media (prefers-reduced-motion:reduce){.chip,.sheetin,.mascot,.launch{animation:none}}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: {{t.bg}}; font-family: 'General Sans', system-ui, sans-serif; color: {{t.ink}};">
+<div aria-hidden="true" style="position: absolute; left: -65px; top: -210px; width: 520px; height: 420px; background: radial-gradient(closest-side, {{t.topGlow}}, transparent);"></div>
+<div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 390px; height: 220px; opacity: {{t.starO}};"><span style="position: absolute; left: 130px; top: 135px; width: 1px; height: 1px; border-radius: 50%; background: #fff; opacity: 0.7;"></span><span style="position: absolute; left: 255px; top: 97px; width: 1px; height: 1px; border-radius: 50%; background: #fff; opacity: 0.3;"></span><span style="position: absolute; left: 20px; top: 160px; width: 1.5px; height: 1.5px; border-radius: 50%; background: #fff; opacity: 0.5;"></span><span style="position: absolute; left: 40px; top: 114px; width: 1.5px; height: 1.5px; border-radius: 50%; background: #fff; opacity: 0.5;"></span><span style="position: absolute; left: 151px; top: 102px; width: 1px; height: 1px; border-radius: 50%; background: #fff; opacity: 0.5;"></span><span style="position: absolute; left: 119px; top: 64px; width: 1.5px; height: 1.5px; border-radius: 50%; background: #fff; opacity: 0.5;"></span><span style="position: absolute; left: 149px; top: 107px; width: 1px; height: 1px; border-radius: 50%; background: #fff; opacity: 0.5;"></span><span style="position: absolute; left: 158px; top: 153px; width: 1px; height: 1px; border-radius: 50%; background: #fff; opacity: 0.5;"></span><span style="position: absolute; left: 353px; top: 157px; width: 1.5px; height: 1.5px; border-radius: 50%; background: #fff; opacity: 0.4;"></span><span style="position: absolute; left: 101px; top: 121px; width: 1px; height: 1px; border-radius: 50%; background: #fff; opacity: 0.5;"></span><span style="position: absolute; left: 55px; top: 198px; width: 1px; height: 1px; border-radius: 50%; background: #fff; opacity: 0.3;"></span><span style="position: absolute; left: 159px; top: 204px; width: 1.5px; height: 1.5px; border-radius: 50%; background: #fff; opacity: 0.5;"></span><span style="position: absolute; left: 270px; top: 107px; width: 1px; height: 1px; border-radius: 50%; background: #fff; opacity: 0.7;"></span><span style="position: absolute; left: 316px; top: 131px; width: 1px; height: 1px; border-radius: 50%; background: #fff; opacity: 0.7;"></span></div>
+
+<!-- Plans, dimmed -->
+<div aria-hidden="true" style="position: absolute; inset: 0; box-sizing: border-box; padding: 52px 16px 0;">
+<div style="height: 54px;">
+<div style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11px; line-height: 14px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: {{t.muted}};">Tuesday, 8 Dec</div>
+<div style="margin-top: 4px; font-family: 'Gambetta', Georgia, serif; font-size: 34px; line-height: 36px; letter-spacing: -0.015em;">Plans</div>
+</div>
+<div style="background: {{t.glass}}; border: 1px solid {{t.edge}}; -webkit-backdrop-filter: blur(20px) saturate(1.2); backdrop-filter: blur(20px) saturate(1.2); margin-top: 16px; padding: 20px; border-radius: 24px; height: 200px; box-sizing: border-box;">
+<div style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11px; line-height: 14px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: {{t.muted}};">Phase · 12 weeks</div>
+<div style="margin-top: 4px; font-family: 'Gambetta', Georgia, serif; font-size: 26px; line-height: 30px;">DSA Sprint</div>
+<div style="margin-top: 14px; font-family: 'Gambetta', Georgia, serif; font-size: 34px; line-height: 34px;">43% <span style="font-size: 13px; font-family: 'General Sans', sans-serif; color: {{t.muted}};">time</span> &nbsp; <span style="color: {{t.dsa}};">41%</span> <span style="font-size: 13px; font-family: 'General Sans', sans-serif; color: {{t.muted}};">roadmap</span></div>
+</div>
+<div style="background: {{t.glass}}; border: 1px solid {{t.edge}}; -webkit-backdrop-filter: blur(20px) saturate(1.2); backdrop-filter: blur(20px) saturate(1.2); margin-top: 12px; padding: 20px; border-radius: 24px; height: 160px; box-sizing: border-box;">
+<div style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11px; line-height: 14px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: {{t.muted}};">Month</div>
+<div style="margin-top: 4px; font-family: 'Gambetta', Georgia, serif; font-size: 26px; line-height: 30px;">December</div>
+</div>
+</div>
+<div aria-hidden="true" style="position: absolute; inset: 0; background: {{t.scrim}};"></div>
+
+<div aria-hidden="true" style="position: absolute; left: 60px; top: 330px; width: 300px; height: 220px; border-radius: 50%; background: radial-gradient(closest-side, {{bloomC}}, transparent); filter: blur(30px);"></div>
+
+<!-- sheet -->
+<section class="sheetin" aria-label="Quick add" style="background: {{t.sheet}}; border: 1px solid {{t.edgeHi}}; border-bottom: 0; -webkit-backdrop-filter: blur(24px) saturate(1.2); backdrop-filter: blur(24px) saturate(1.2); position: absolute; left: 0; right: 0; bottom: 0; box-sizing: border-box; padding: 12px 16px 24px; border-radius: 28px 28px 0 0; z-index: 10;">
+<div aria-hidden="true" style="width: 36px; height: 5px; border-radius: 3px; background: {{t.line2}}; margin: 0 auto;"></div>
+
+<div style="margin-top: 14px; display: flex; align-items: center; justify-content: space-between; height: 43px;">
+<div>
+<div style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11px; line-height: 14px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: {{t.muted}};">Quick add</div>
+<div style="margin-top: 4px; font-family: 'Gambetta', Georgia, serif; font-style: italic; font-size: 22px; line-height: 25px;">Say it the way you'd say it.</div>
+</div>
+<button type="button" aria-label="Close" style="width: 44px; height: 44px; border: 0; padding: 0; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center; color: {{t.muted}};"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</div>
+
+<div style="margin-top: 12px; box-sizing: border-box; padding: 14px 16px; border-radius: 20px; background: {{t.glass2}}; border: 1px solid {{t.edge}}; ">
+<label for="qa-input" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);">Quick add a task</label>
+<textarea id="qa-input" rows="2" onChange="{{onInput}}" style="caret-color: {{t.accent}}; display: block; width: 100%; box-sizing: border-box; height: 46px; padding: 0; margin: 0; border: 0; outline: 0; resize: none; background: transparent; color: {{t.ink}}; font-size: 17px; line-height: 23px;">{{text}}</textarea>
+</div>
+
+<div style="margin-top: 14px;">
+<div style="display: flex; align-items: center; justify-content: space-between; height: 14px;"><span style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11px; line-height: 14px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: {{t.muted}};">Understood as</span><span style="font-size: 12px; color: {{t.muted}};">tap to adjust</span></div>
+<div style="margin-top: 6px; font-family: 'Gambetta', Georgia, serif; font-size: 22px; line-height: 26px;">{{title}}</div>
+<div style="margin-top: 4px; display: flex; flex-wrap: wrap; column-gap: 8px; min-height: 88px; align-content: flex-start;">
+<sc-for list="{{chips}}" as="c" hint-placeholder-count="4">
+<button class="chip" type="button" onClick="{{c.tap}}" aria-label="{{c.aria}}" style="animation-delay: {{c.delay}}ms; height: 44px; padding: 0; border: 0; background: transparent; cursor: pointer;">
+<span style="display: inline-flex; align-items: center; gap: 6px; height: 36px; box-sizing: border-box; padding: 0 14px; border-radius: 999px; background: {{c.bg}}; border: 1px solid {{c.border}}; color: {{c.fg}}; font-family: {{c.font}}; font-size: 13.5px; font-weight: 500; white-space: nowrap;">
+<sc-if value="{{c.isWhen}}" hint-placeholder-val="{{ true }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14" rx="3"></rect><path d="M4 10h16M9 3.5v4M15 3.5v4"></path></svg></sc-if>
+<sc-if value="{{c.isTime}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></svg></sc-if>
+<sc-if value="{{c.isGoal}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: {{c.dot}};"></span></sc-if>
+<sc-if value="{{c.isQty}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L7 20M17 4l-2 16M4 9h16M3.5 15h16"></path></svg></sc-if>
+{{c.label}}</span>
+</button>
+</sc-for>
+</div>
+</div>
+
+<div style="margin-top: 8px; display: flex; gap: 8px; overflow-x: auto; margin-left: -16px; margin-right: -16px; padding: 0 16px;" aria-label="Suggestions">
+<sc-for list="{{suggestions}}" as="s" hint-placeholder-count="3">
+<button type="button" onClick="{{s.tap}}" style="flex-shrink: 0; height: 44px; padding: 0; border: 0; background: transparent; cursor: pointer;"><span style="display: inline-flex; align-items: center; height: 36px; box-sizing: border-box; padding: 0 14px; border-radius: 999px; border: 1px dashed {{s.t_line2}}; color: {{s.t_muted}}; font-size: 13px; white-space: nowrap;">{{s.label}}</span></button>
+</sc-for>
+</div>
+
+<button type="button" onClick="{{add}}" style="margin-top: 10px; width: 100%; height: 52px; border: 0; border-radius: 999px; background: {{t.btnBg}}; color: {{t.btnInk}}; font-size: 15px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; ">
+<sc-if value="{{added}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="{{t.btnInk}}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if>
+{{addLabel}}</button>
+</section>
+
+<sc-if value="{{flying}}" hint-placeholder-val="{{ false }}">
+<div class="launch" aria-hidden="true" style="left: 170px; top: 770px; filter: drop-shadow(0 4px 6px rgba(20,30,60,.3));"><svg width="30" height="21" viewBox="0 0 26 18" aria-hidden="true"><path d="M25 8.5 1 1l5 7.5z" fill="#FFFFFF"/><path d="M25 8.5 1 16l5-7.5z" fill="#DCE3F2"/><path d="M25 8.5H6l-2 3.5z" fill="#AEBBDA"/></svg></div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"$preview":{"width":390,"height":844}}'>
+var THEMES = {
+  dark:  { bg:'#090C1A', bg2:'#0E1226', ink:'#EEF0F7', muted:'#A3AAC2', faint:'rgba(238,240,247,.08)',
+           glass:'rgba(255,255,255,.045)', glass2:'rgba(255,255,255,.075)', edge:'rgba(255,255,255,.10)',
+           edgeHi:'rgba(255,255,255,.16)', btnBg:'#EEF0F7', btnInk:'#090C1A', accent:'#FF9A8B',
+           dsa:'#8B7CFF', fit:'#FF7A55', life:'#3CC79A', glowA:.34, track:'rgba(255,255,255,.08)',
+           p1:'#EEF0F7', p2:'#A3AAC2', p3:'#6E7599', b1:'#090C1A', b2:'#3A4163', b3:'#6E7599',
+           mcBg:'rgba(255,255,255,.12)', line2:'rgba(255,255,255,.18)', scrim:'rgba(3,5,14,.6)',
+           sheet:'rgba(18,22,46,.86)', topGlow:'rgba(70,86,200,.28)', starO:1, tintA:.16, edgeA:.4 },
+  light: { bg:'#F4F2EE', bg2:'#ECE9E3', ink:'#1E2A3B', muted:'#5C6677', faint:'rgba(30,42,59,.07)',
+           glass:'rgba(255,255,255,.55)', glass2:'rgba(255,255,255,.75)', edge:'rgba(30,42,59,.08)',
+           edgeHi:'rgba(255,255,255,.95)', btnBg:'#1E2A3B', btnInk:'#F6F1E9', accent:'#C4574C',
+           dsa:'#6C5CE7', fit:'#E8552F', life:'#168A61', glowA:.22, track:'rgba(30,42,59,.08)',
+           p1:'#1E2A3B', p2:'#5C6677', p3:'#8A93A6', b1:'#F6F1E9', b2:'#C9CFDB', b3:'#9AA3B8',
+           mcBg:'#1E2A3B', line2:'rgba(30,42,59,.18)', scrim:'rgba(30,42,59,.42)',
+           sheet:'rgba(250,248,244,.9)', topGlow:'rgba(140,160,250,.22)', starO:0, tintA:.12, edgeA:.4 }
+};
+function rgba(h, a) {
+  var n = parseInt(h.slice(1), 16);
+  return 'rgba(' + (n >> 16 & 255) + ',' + (n >> 8 & 255) + ',' + (n & 255) + ',' + a + ')';
+}
+function withT(arr, t) {
+  return arr.map(function (o) {
+    var r = Object.assign({}, o);
+    Object.keys(t).forEach(function (k) { r['t_' + k] = t[k]; });
+    return r;
+  });
+}
+function makeTheme(name) {
+  var t = Object.assign({}, THEMES[name === 'light' ? 'light' : 'dark']);
+  ['dsa', 'fit', 'life', 'accent'].forEach(function (k) {
+    var key = k === 'accent' ? 'acc' : k;
+    t[key + 'T'] = rgba(t[k], t.tintA);
+    t[key + 'E'] = rgba(t[k], t.edgeA);
+    t[key + 'G'] = rgba(t[k], t.glowA);
+  });
+  return t;
+}
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { text: 'dijkstra tomorrow morning, 2 problems', ov: {}, added: false, flying: false };
+  }
+  componentWillUnmount() { clearTimeout(this.t); }
+  parse(text) {
+    var t = text.toLowerCase(), m;
+    var when = 'Today';
+    if (/tomorrow/.test(t)) when = 'Tomorrow';
+    else if (/\bthu(rsday)?\b/.test(t)) when = 'Thursday';
+    else if (/weekend|saturday|\bsat\b/.test(t)) when = 'Weekend';
+    var goal = 'Untagged';
+    if (/dijkstra|bfs|dfs|graph|topo|prim\b|kruskal|bellman|union/.test(t)) goal = 'DSA › Graphs';
+    else if (/push/.test(t)) goal = 'Fitness › Push';
+    else if (/pull/.test(t)) goal = 'Fitness › Pull';
+    else if (/legs/.test(t)) goal = 'Fitness › Legs';
+    else if (/gym|workout/.test(t)) goal = 'Fitness';
+    else if (/problem|leetcode/.test(t)) goal = 'DSA';
+    else if (/\bread|book|pages/.test(t)) goal = 'Life › Reading';
+    var time = null;
+    m = t.match(/\b(\d{1,2})(?::(\d{2}))?\s*(am|pm|a|p)\b/);
+    if (m) time = m[1] + ':' + (m[2] || '00') + (m[3].charAt(0));
+    else if (/morning/.test(t)) time = '7:30a';
+    else if (/afternoon/.test(t)) time = '4:00p';
+    else if (/evening|tonight/.test(t)) time = '6:00p';
+    else if (/night/.test(t)) time = '9:30p';
+    else if (goal.indexOf('DSA') === 0) time = '7:30a';
+    else if (goal.indexOf('Fitness') === 0) time = '7:15p';
+    else if (goal.indexOf('Life') === 0) time = '9:30p';
+    else time = '12:00p';
+    var qty = null, unit = goal.indexOf('Life') === 0 ? 'pages' : 'problems';
+    m = t.match(/(\d+)\s*(problems?|pages?|sets?|reps?)/);
+    if (m) { qty = parseInt(m[1], 10); unit = m[2].replace(/s$/, '') + 's'; }
+    var title = text.replace(/tomorrow|today|tonight|this weekend|weekend|thursday|\bthu\b|saturday|\bsat\b|morning|afternoon|evening|\bnight\b|\b\d{1,2}(:\d{2})?\s*(am|pm|a|p)\b|\d+\s*(problems?|pages?|sets?|reps?)/gi, ' ');
+    title = title.replace(/[,]/g, ' ').replace(/\s+/g, ' ').trim();
+    title = title ? title.charAt(0).toUpperCase() + title.slice(1) : 'New task';
+    return { when: when, goal: goal, time: time, qty: qty, unit: unit, title: title };
+  }
+  setOv(key, val) {
+    var ov = Object.assign({}, this.state.ov); ov[key] = val;
+    this.setState({ ov: ov });
+  }
+  next(list, cur) { var i = list.indexOf(cur); return list[(i + 1) % list.length]; }
+  add() {
+    var self = this;
+    clearTimeout(this.t);
+    this.setState({ added: true, flying: false });
+    setTimeout(function () { self.setState({ flying: true }); }, 20);
+    this.t = setTimeout(function () { self.setState({ added: false, flying: false }); }, 1800);
+  }
+  renderVals() {
+    var self = this, ov = this.state.ov, t = makeTheme(this.props.theme);
+    var SANS = "'General Sans', system-ui, sans-serif", MONO = "'Geist Mono', ui-monospace, monospace";
+    var p = this.parse(this.state.text);
+    var when = ov.when || p.when, time = ov.time || p.time, goal = ov.goal || p.goal;
+    var qty = ov.qty != null ? ov.qty : p.qty;
+    var whens = ['Today', 'Tomorrow', 'Thursday', 'Weekend'];
+    var times = ['7:30a', '9:00a', '12:30p', '4:00p', '6:00p', '7:15p', '9:30p'];
+    var goals = ['DSA › Graphs', 'Fitness › Push', 'Life › Reading', 'Untagged'];
+    var colors = { DSA: t.dsa, Fitness: t.fit, Life: t.life };
+    var key = goal.split(' ')[0];
+    var gc = colors[key] || t.muted, gd = colors[key] || t.ink;
+    var neutral = { bg: t.glass2, border: t.line2, fg: t.ink };
+    var chips = [
+      Object.assign({ key: 'when', label: when, isWhen: true, isTime: false, isGoal: false, isQty: false, dot: '', font: SANS, aria: 'Day: ' + when + '. Tap to change', delay: 0, tap: function () { self.setOv('when', self.next(whens, when)); } }, neutral),
+      Object.assign({ key: 'time', label: time, isWhen: false, isTime: true, isGoal: false, isQty: false, dot: '', font: MONO, aria: 'Time: ' + time + '. Tap to change', delay: 90, tap: function () { self.setOv('time', self.next(times, time)); } }, neutral),
+      { key: 'goal', label: goal, isWhen: false, isTime: false, isGoal: true, isQty: false, dot: gc, font: SANS, aria: 'Goal: ' + goal + '. Tap to change', delay: 180, bg: rgba(gc, t.tintA), border: rgba(gc, .4), fg: gd, tap: function () { self.setOv('goal', self.next(goals, goal)); } }
+    ];
+    if (qty != null) {
+      var unit = p.unit === 'pages' && key !== 'Life' ? 'problems' : p.unit;
+      chips.push(Object.assign({ key: 'qty', label: qty + ' ' + (qty === 1 ? unit.replace(/s$/, '') : unit), isWhen: false, isTime: false, isGoal: false, isQty: true, dot: '', font: MONO, aria: 'Amount: ' + qty + '. Tap to change', delay: 270, tap: function () { self.setOv('qty', qty % 5 + 1); } }, neutral));
+    }
+    function sugg(label, text) { return { label: label, tap: function () { self.setState({ text: text, ov: {} }); } }; }
+    var out = {
+      t: t, bloomC: rgba(gc, t.glowA),
+      text: this.state.text, title: p.title, chips: chips,
+      suggestions: [
+        sugg('Pull day thursday evening', 'Pull day thursday evening'),
+        sugg('Read 20 pages tonight', 'Read 20 pages tonight'),
+        sugg('Call Mom tomorrow 6pm', 'Call Mom tomorrow 6pm')
+      ],
+      onInput: function (e) { var v = e && e.target ? e.target.value : ''; self.setState({ text: v, ov: {} }); },
+      add: function () { self.add(); },
+      added: this.state.added, flying: this.state.flying,
+      addLabel: this.state.added ? 'Added to ' + when : 'Add to ' + when
+    };
+    out.suggestions = withT(out.suggestions, t);
+    return out;
+  }
+}
+</script>
+</body>
+</html>

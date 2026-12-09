@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Home · evening 8:50 pm</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap">
+<style>
+body{margin:0}
+@font-face{font-family:'Gambetta';src:url(/_blob/a6883a5034719ae82f2f285179f50f39) format('woff2');font-weight:400;font-style:normal}
+@font-face{font-family:'Gambetta';src:url(/_blob/08c05b01a915c7d1f7397e18488c5148) format('woff2');font-weight:500;font-style:normal}
+@font-face{font-family:'Gambetta';src:url(/_blob/86ae41a1342008b224a535f770ad8485) format('woff2');font-weight:400;font-style:italic}
+@font-face{font-family:'General Sans';src:url(/_blob/1a46aafb7ede16108365e0befa20a97f) format('woff2');font-weight:400}
+@font-face{font-family:'General Sans';src:url(/_blob/0f4e7a920b84824314877b5784a4f13f) format('woff2');font-weight:500}
+@font-face{font-family:'General Sans';src:url(/_blob/6481d3bb899243fd19d02979d8c45ae0) format('woff2');font-weight:600}
+.sky{position:absolute;inset:0;background:url(/_blob/3a81e6acdfde6309f15667b15ca715f1) center/cover no-repeat}
+.dg{background:rgba(12,16,38,.62);-webkit-backdrop-filter:blur(20px) saturate(1.2);backdrop-filter:blur(20px) saturate(1.2);border:1px solid rgba(255,255,255,.13);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.mono{font-family:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:500}
+.eyebrow{font-family:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:500;font-size:11px;line-height:14px;letter-spacing:.08em;text-transform:uppercase}
+.stars,.stars2{position:absolute;left:0;top:0;width:1px;height:1px;border-radius:50%;background:transparent}
+.stars{box-shadow:237px 346px 0 0px rgba(255,248,235,0.89),244px 291px 0 0px rgba(255,248,235,0.73),306px 157px 0 0px rgba(255,248,235,0.58),268px 303px 0 0px rgba(255,248,235,0.78),101px 108px 0 0px rgba(255,248,235,0.7),78px 106px 0 0px rgba(255,248,235,0.74),361px 384px 0 0px rgba(255,248,235,0.52),208px 291px 0 0px rgba(255,248,235,0.79),321px 392px 0 0px rgba(255,248,235,0.57),13px 330px 0 0px rgba(255,248,235,0.53),24px 157px 0 0px rgba(255,248,235,0.9),313px 75px 0 0px rgba(255,248,235,0.85),173px 285px 0 0px rgba(255,248,235,0.77),106px 325px 0 0px rgba(255,248,235,0.61),156px 315px 0 0px rgba(255,248,235,0.5),49px 294px 0 0px rgba(255,248,235,0.79),214px 342px 0 0px rgba(255,248,235,0.95),48px 422px 0 0px rgba(255,248,235,0.61),123px 322px 0 0px rgba(255,248,235,0.63),41px 348px 0 0px rgba(255,248,235,0.84),211px 115px 0 0px rgba(255,248,235,0.88),203px 94px 0 0px rgba(255,248,235,0.93),356px 60px 0 0px rgba(255,248,235,0.6),32px 300px 0 0px rgba(255,248,235,0.67),368px 263px 0 0px rgba(255,248,235,0.69),295px 382px 0 0px rgba(255,248,235,0.59),351px 198px 0 0px rgba(255,248,235,0.65),165px 230px 0 0px rgba(255,248,235,0.51),215px 120px 0 0px rgba(255,248,235,0.56),367px 111px 0 0px rgba(255,248,235,0.5),244px 309px 0 0px rgba(255,248,235,0.58),292px 156px 0 0px rgba(255,248,235,0.7),103px 127px 0 0px rgba(255,248,235,0.69),202px 119px 0 0px rgba(255,248,235,0.68),114px 60px 0 0px rgba(255,248,235,0.62),309px 215px 0 0px rgba(255,248,235,0.95),16px 167px 0 0px rgba(255,248,235,0.58),314px 388px 0 0px rgba(255,248,235,0.76),27px 134px 0 0px rgba(255,248,235,0.6),138px 64px 0 0px rgba(255,248,235,0.85),174px 211px 0 0px rgba(255,248,235,0.67),44px 106px 0 0px rgba(255,248,235,0.59),331px 184px 0 0px rgba(255,248,235,0.51),194px 250px 0 0px rgba(255,248,235,0.78),71px 360px 0 0px rgba(255,248,235,0.72),300px 129px 0 0px rgba(255,248,235,0.89),99px 381px 0 0px rgba(255,248,235,0.57),122px 372px 0 0px rgba(255,248,235,0.61),103px 141px 0 0px rgba(255,248,235,0.83),289px 160px 0 0px rgba(255,248,235,0.81),204px 307px 0 0px rgba(255,248,235,0.77),221px 84px 0 0px rgba(255,248,235,0.55),25px 322px 0 0px rgba(255,248,235,0.93),128px 420px 0 0px rgba(255,248,235,0.68),221px 365px 0 0px rgba(255,248,235,0.72);animation:tw 4s ease-in-out infinite alternate}
+.stars2{box-shadow:272px 149px 0 0.5px rgba(255,248,235,0.98),41px 124px 0 0.5px rgba(255,248,235,0.77),292px 375px 0 0.5px rgba(255,248,235,0.88),149px 168px 0 0.5px rgba(255,248,235,0.98),110px 68px 0 0.5px rgba(255,248,235,0.72),216px 288px 0 0.5px rgba(255,248,235,0.77),29px 150px 0 0.5px rgba(255,248,235,0.78),277px 352px 0 0.5px rgba(255,248,235,0.99),53px 245px 0 0.5px rgba(255,248,235,0.74),236px 229px 0 0.5px rgba(255,248,235,0.9),359px 327px 0 0.5px rgba(255,248,235,0.88),77px 362px 0 0.5px rgba(255,248,235,0.71),15px 303px 0 0.5px rgba(255,248,235,0.97),364px 219px 0 0.5px rgba(255,248,235,0.99),16px 366px 0 0.5px rgba(255,248,235,0.89),252px 94px 0 0.5px rgba(255,248,235,0.92),169px 129px 0 0.5px rgba(255,248,235,1.0),44px 291px 0 0.5px rgba(255,248,235,0.86),383px 82px 0 0.5px rgba(255,248,235,0.97),383px 126px 0 0.5px rgba(255,248,235,0.94);animation:tw 2.6s ease-in-out infinite alternate-reverse}
+@keyframes tw{from{opacity:1}to{opacity:.45}}
+.meteor{position:absolute;left:250px;top:40px;width:110px;height:1.5px;background:linear-gradient(90deg,rgba(255,250,235,.95),rgba(255,250,235,0));transform-origin:left center;opacity:0;animation:meteor 9s ease-out infinite;animation-delay:-3s}
+@keyframes meteor{0%,86%{opacity:0;transform:rotate(152deg) translateX(0)}88%{opacity:1}96%{opacity:0;transform:rotate(152deg) translateX(-150px)}100%{opacity:0}}
+.jetpath{position:absolute;left:0;top:300px;width:30px;height:26px;animation:jet 52s linear infinite;animation-delay:-20s}
+.jetpath::before,.jetpath::after{content:'';position:absolute;width:4px;height:4px;border-radius:50%;top:2px;right:16px;background:#FF5A5A;box-shadow:0 0 8px 2px rgba(255,80,80,.8);animation:blink 1.2s steps(1) infinite}
+.jetpath::after{top:20px;background:#5CFF9A;box-shadow:0 0 8px 2px rgba(80,255,150,.8);animation-delay:-.6s}
+@keyframes blink{50%{opacity:.25}}
+@keyframes jet{from{transform:translate(-60px,10px)}to{transform:translate(430px,-26px)}}
+.moon{position:absolute;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;background:#F3EEDD;box-shadow:inset -7px 1px 0 0 rgba(22,30,66,.88),0 0 26px 8px rgba(220,228,255,.22)}
+.mascot{animation:mbob 3.2s ease-in-out infinite}
+@keyframes mbob{50%{transform:translateY(-3px) rotate(-6deg)}}
+.press{transition:transform .2s cubic-bezier(.2,.8,.2,1.3)}
+.press:active{transform:scale(.97)}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #090C1A; font-family: 'General Sans', system-ui, sans-serif; color: #ECEEF6;">
+<div class="sky" aria-hidden="true"></div>
+<div class="stars" aria-hidden="true"></div><div class="stars2" aria-hidden="true"></div>
+<div class="meteor" aria-hidden="true"></div>
+<div class="jetpath" aria-hidden="true"></div>
+
+<div style="position: absolute; inset: 0; box-sizing: border-box; padding: 52px 16px 0; display: flex; flex-direction: column;">
+<header style="display: flex; align-items: center; justify-content: space-between; height: 30px;">
+<span class="eyebrow" style="font-size: 12px; text-shadow: 0 1px 10px rgba(0,0,0,.4);">Tuesday, 8 Dec</span>
+<span class="dg mono" style="padding: 6px 12px; border-radius: 999px; font-size: 12px;">8:50p · 21° · Clear</span>
+</header>
+
+<section aria-label="Today's arc" style="position: relative; height: 156px; margin: 6px 0 0;">
+<svg width="358" height="156" viewBox="0 0 358 156" aria-hidden="true" style="position: absolute; inset: 0; overflow: visible;">
+<path d="M292.2 75.9L295.8 79.1L300.2 83.1L304.6 87.1L309.0 91.3L313.3 95.5L317.7 99.7L322.1 104.1L326.5 108.4L330.9 112.8L335.2 117.2L339.6 121.6L344.0 126.0" fill="none" stroke="rgba(236,238,246,.55)" stroke-width="2" stroke-linecap="round" stroke-dasharray="0.5 8"></path>
+<path d="M14.0 126.0L16.5 123.5L19.0 121.0L21.5 118.5L24.0 115.9L26.5 113.4L29.0 111.0L31.5 108.5L34.0 106.0L36.4 103.5L38.9 101.1L41.4 98.6L43.9 96.2L46.4 93.8L48.9 91.4L51.4 89.0L53.9 86.7L56.4 84.4L58.9 82.1L61.4 79.8L63.9 77.5L66.4 75.3L68.9 73.1L71.4 71.0L73.9 68.8L76.3 66.7L78.8 64.6L81.3 62.6L83.8 60.6L86.3 58.6L88.8 56.7L91.3 54.8L93.8 53.0L96.3 51.2L98.8 49.4L101.3 47.7L103.8 46.0L106.3 44.4L108.8 42.8L111.3 41.3L113.8 39.8L116.2 38.4L118.7 37.0L121.2 35.6L123.7 34.3L126.2 33.1L128.7 31.9L131.2 30.8L133.7 29.7L138.1 27.9L142.5 26.3L146.8 24.9L151.2 23.7L155.6 22.6L160.0 21.7L164.4 21.0L168.8 20.5L173.1 20.2L177.5 20.0L181.9 20.0L186.3 20.3L190.7 20.7L195.0 21.2L199.4 22.0L203.8 22.9L208.2 24.1L212.6 25.4L216.9 26.8L221.3 28.5L225.7 30.3L230.1 32.3L234.5 34.4L238.9 36.7L243.2 39.2L247.6 41.8L252.0 44.6L256.4 47.5L260.8 50.5L265.1 53.7L269.5 57.0L273.9 60.4L278.3 63.9L282.7 67.6L287.0 71.3L291.4 75.1L292.2 75.9" fill="none" stroke="rgba(236,238,246,.85)" stroke-width="2" stroke-linecap="round"></path>
+</svg>
+<div aria-hidden="true" style="position: absolute; left: 16.3px; top: 128.7px; width: 1px; height: 7px; background: rgba(236,238,246,.6)"></div>
+<div class="moon" aria-hidden="true" style="left: 292.2px; top: 75.9px"></div>
+<sc-for list="{{arcDots}}" as="d" hint-placeholder-count="4">
+<div aria-hidden="true" style="position: absolute; left: {{d.x}}px; top: {{d.y}}px; width: 14px; height: 14px; margin: -7px 0 0 -7px; box-sizing: border-box; border-radius: 50%; border: 2px solid {{d.border}}; background: {{d.bg}}; box-shadow: 0 0 12px {{d.glow}};"></div>
+</sc-for>
+<div class="dg" style="position: absolute; left: 300px; top: 102px; transform: translateX(-50%); white-space: nowrap; padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 500;">Read · <span class="mono" style="font-size: 11.5px;">9:30p</span></div>
+<span class="mono" style="position: absolute; left: 4px; bottom: 2px; font-size: 11px; font-weight: 500; color: #ECEEF6; text-shadow: 0 1px 8px rgba(0,0,0,.5);">6:30a</span>
+<span class="mono" style="position: absolute; left: 50%; transform: translateX(-50%); bottom: 2px; font-size: 11px; letter-spacing: .02em; color: #ECEEF6; white-space: nowrap; text-shadow: 0 1px 8px rgba(0,0,0,.5);">moon up since 6:12p</span>
+<span class="mono" style="position: absolute; right: 4px; bottom: 2px; font-size: 11px; font-weight: 500; color: #ECEEF6; text-shadow: 0 1px 8px rgba(0,0,0,.5);">11:30p</span>
+</section>
+
+<section style="padding: 0 2px;">
+<h1 style="margin: 0; font-family: 'Gambetta', Georgia, serif; font-weight: 400; font-size: 46px; line-height: 1; letter-spacing: -0.015em; text-shadow: 0 2px 18px rgba(0,0,0,.4);">Good evening</h1>
+<p style="margin: 6px 0 0; font-size: 15px; line-height: 1.4; text-shadow: 0 1px 10px rgba(0,0,0,.5);">Three of four done. Time to wind down.</p>
+</section>
+
+<div aria-hidden="true" style="position: absolute; left: 230px; top: 300px; width: 260px; height: 200px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,154,139,.34), transparent); filter: blur(30px);"></div>
+<section class="dg" aria-label="Plan tomorrow" style="margin-top: 16px; padding: 16px; border-radius: 24px;">
+<span class="eyebrow" style="display: block; color: #A9B0C8;">Tonight · about 30 seconds</span>
+<div style="display: flex; align-items: flex-start; gap: 12px; margin-top: 10px; height: 72px;">
+<span aria-hidden="true" style="flex-shrink: 0; width: 40px; height: 40px; box-sizing: border-box; border-radius: 50%; background: rgba(255,255,255,.075); border: 1px solid rgba(255,255,255,.16); display: flex; align-items: center; justify-content: center;"><span class="mascot" style="display: flex;"><svg width="26" height="18" viewBox="0 0 26 18" aria-hidden="true"><path d="M25 8.5 1 1l5 7.5z" fill="#FFFFFF"/><path d="M25 8.5 1 16l5-7.5z" fill="#DCE3F2"/><path d="M25 8.5H6l-2 3.5z" fill="#AEBBDA"/></svg></span></span>
+<div style="min-width: 0;"><div style="font-family: 'Gambetta', Georgia, serif; font-size: 23px; line-height: 27px;">Plan tomorrow</div><div style="font-family: 'Gambetta', Georgia, serif; font-style: italic; font-size: 14.5px; line-height: 1.4; color: #A9B0C8; margin-top: 4px;">I've drafted it. Dijkstra in the morning, Pull day at seven.</div></div>
+</div>
+<sc-if value="{{notLater}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; gap: 10px; margin-top: 14px; height: 52px;">
+<button class="press" type="button" style="flex: 1; height: 52px; border: 0; border-radius: 999px; background: #EEF0F7; color: #090C1A; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer;">See the draft</button>
+<button class="press" type="button" onClick="{{snooze}}" style="width: 96px; height: 52px; border-radius: 999px; background: rgba(255,255,255,.045); border: 1px solid rgba(255,255,255,.18); color: #EEF0F7; font-family: inherit; font-size: 15px; font-weight: 500; cursor: pointer;">Later</button>
+</div>
+</sc-if>
+<sc-if value="{{isLater}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 14px; height: 52px;">
+<span style="font-size: 14px; line-height: 1.35; color: #ECEEF6;">Okay. I'll nudge you at 9:15p.</span>
+<button type="button" onClick="{{undo}}" style="flex-shrink: 0; min-width: 64px; height: 44px; border: 0; border-radius: 999px; background: rgba(255,255,255,.075); border: 1px solid rgba(255,255,255,.16); color: #EEF0F7; font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer;">Undo</button>
+</div>
+</sc-if>
+</section>
+
+<section class="dg" aria-label="Today so far" style="margin-top: 12px; padding: 14px 16px 8px; border-radius: 24px;">
+<div style="display: flex; justify-content: space-between; align-items: baseline; height: 16px;"><span class="eyebrow" style="color: #A9B0C8;">Today</span><span class="mono" style="font-size: 12px; color: #A9B0C8;">3 / 4</span></div>
+<ul style="list-style: none; margin: 4px 0 0; padding: 0;">
+<sc-for list="{{rows}}" as="t" hint-placeholder-count="4">
+<li style="display: flex; align-items: center; gap: 12px; height: 36px; border-top: {{t.line}};">
+<sc-if value="{{t.done}}" hint-placeholder-val="{{ true }}"><span style="flex-shrink: 0; width: 20px; height: 20px; border-radius: 50%; background: {{t.c}}; display: flex; align-items: center; justify-content: center;"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#090C1A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span></sc-if>
+<sc-if value="{{t.open}}" hint-placeholder-val="{{ false }}"><span style="flex-shrink: 0; width: 20px; height: 20px; box-sizing: border-box; border-radius: 50%; border: 1.6px solid rgba(236,238,246,.5);"></span></sc-if>
+<span style="flex: 1; min-width: 0; font-size: 14px; font-weight: 500; opacity: {{t.opacity}}; text-decoration: {{t.deco}};">{{t.title}}</span>
+<span class="mono" style="font-size: 12px; color: #A9B0C8;">{{t.time}}</span>
+</li>
+</sc-for>
+</ul>
+</section>
+</div>
+
+<nav aria-label="Main" style="position: absolute; left: 16px; right: 16px; bottom: 22px; display: flex; gap: 10px; align-items: center;">
+<div class="dg" style="flex: 1; height: 58px; box-sizing: border-box; padding: 5px; border-radius: 999px; display: flex;">
+<a href="#" aria-current="page" style="flex: 1; display: flex; align-items: center; justify-content: center; border-radius: 999px; background: #EEF0F7; color: #090C1A; text-decoration: none; font-size: 13.5px; font-weight: 600;">Today</a>
+<a href="#" style="flex: 1; display: flex; align-items: center; justify-content: center; color: #ECEEF6; text-decoration: none; font-size: 13.5px; font-weight: 500;">Plans</a>
+<a href="#" style="flex: 1; display: flex; align-items: center; justify-content: center; color: #ECEEF6; text-decoration: none; font-size: 13.5px; font-weight: 500;">Memories</a>
+</div>
+<button class="dg" type="button" aria-label="Open chat" style="flex-shrink: 0; width: 58px; height: 58px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0;"><span class="mascot" style="display: flex;"><svg width="26" height="18" viewBox="0 0 26 18" aria-hidden="true"><path d="M25 8.5 1 1l5 7.5z" fill="#FFFFFF"/><path d="M25 8.5 1 16l5-7.5z" fill="#DCE3F2"/><path d="M25 8.5H6l-2 3.5z" fill="#AEBBDA"/></svg></span></button>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { later: false, tasks: [
+      { title: 'BFS & DFS, 3 problems', time: '7:30a', c: '#8B7CFF', x: 33.4, y: 106.5, done: true },
+      { title: 'Revise topological sort', time: '4:00p', c: '#8B7CFF', x: 198.4, y: 21.8, done: true },
+      { title: 'Push day', time: '7:15p', c: '#FF7A55', x: 261.5, y: 51.0, done: true },
+      { title: 'Read 20 pages', time: '9:30p', c: '#3CC79A', x: 305.2, y: 87.7, done: false } ] };
+  }
+  renderVals() {
+    var self = this;
+    var rows = this.state.tasks.map(function (t, i) {
+      return { title: t.title, time: t.time, c: t.c, done: t.done, open: !t.done,
+        deco: t.done ? 'line-through' : 'none', opacity: t.done ? 0.6 : 1,
+        line: i ? '1px solid rgba(238,240,247,.08)' : '0' };
+    });
+    var arcDots = this.state.tasks.map(function (t) {
+      return { x: t.x, y: t.y, border: t.done ? 'rgba(255,255,255,.9)' : t.c, bg: t.done ? t.c : 'rgba(255,255,255,.92)', glow: t.c + '99' };
+    });
+    return {
+      rows: rows, arcDots: arcDots,
+      isLater: this.state.later, notLater: !this.state.later,
+      snooze: function () { self.setState({ later: true }); },
+      undo: function () { self.setState({ later: false }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

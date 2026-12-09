@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Year in review · 01 Open</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap">
+<style>
+body{margin:0}
+@font-face{font-family:'Gambetta';src:url(/_blob/a6883a5034719ae82f2f285179f50f39) format('woff2');font-weight:400;font-style:normal}
+@font-face{font-family:'Gambetta';src:url(/_blob/08c05b01a915c7d1f7397e18488c5148) format('woff2');font-weight:500;font-style:normal}
+@font-face{font-family:'Gambetta';src:url(/_blob/86ae41a1342008b224a535f770ad8485) format('woff2');font-weight:400;font-style:italic}
+@font-face{font-family:'General Sans';src:url(/_blob/1a46aafb7ede16108365e0befa20a97f) format('woff2');font-weight:400}
+@font-face{font-family:'General Sans';src:url(/_blob/0f4e7a920b84824314877b5784a4f13f) format('woff2');font-weight:500}
+@font-face{font-family:'General Sans';src:url(/_blob/6481d3bb899243fd19d02979d8c45ae0) format('woff2');font-weight:600}
+.mono{font-family:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:500}
+.label{font-size:12px;line-height:16px;font-weight:500;letter-spacing:.08em;text-transform:uppercase}
+.hero{background:linear-gradient(180deg,#FFFFFF 0%,#E9E6E0 55%,#BDB8AE 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sh{text-shadow:0 1px 12px rgba(0,0,0,.35)}
+.tx-full{position:absolute;left:0;right:0;top:0;background:var(--u) center/cover}
+.tx{overflow:hidden;background-position:center;background-size:cover}
+.tx-gold{background-image:url(/_blob/a0870c946c2cdb429c33e4677c60482a)}
+.tx-violet{background-image:url(/_blob/0a810daff165002073dc1cc28c1f37e9)}
+.tx-ember{background-image:url(/_blob/4e3d0b1f39ef3e467b0167c8e1b9ec98)}
+.tx-ocean{background-image:url(/_blob/373ccab7ea0c6f22252717a2f8f06d51)}
+.tx-jade{background-image:url(/_blob/e795b948b49a11c43068faf57ddabe23)}
+.press{transition:transform .18s ease,background .2s,border-color .2s,color .2s}
+.press:active{transform:scale(.98)}
+.pin{cursor:pointer;transition:transform .18s ease}
+.pin:active{transform:scale(.92)}
+.rise{animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
+.grow{animation:grow .6s cubic-bezier(.2,.8,.2,1) both}
+.bob{animation:bob 6s ease-in-out infinite alternate;transform-origin:50% 50%}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes grow{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+@keyframes bob{from{transform:translate(0,0) rotate(-2deg)}to{transform:translate(-22px,-10px) rotate(2deg)}}
+@media (prefers-reduced-motion:reduce){.rise,.grow,.bob{animation:none}.press,.pin{transition:none}}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: {{t.bg}}; color: {{t.ink}}; font-family: 'General Sans', system-ui, sans-serif; -webkit-font-smoothing: antialiased;">
+<div class="tx-full" aria-hidden="true" style="--u: url(/_blob/a0870c946c2cdb429c33e4677c60482a); height: 560px; -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 55%, transparent 100%); mask-image: linear-gradient(180deg, #000 0%, #000 55%, transparent 100%);"><div style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.45), rgba(0,0,0,0) 70%);"></div></div>
+<div style="position: absolute; left: 20px; right: 20px; top: 56px; display: flex; gap: 4px;">
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="5"><span style="flex: 1; height: 2px; border-radius: 1px; background: {{s.bg}};"></span></sc-for>
+</div>
+<div style="position: absolute; left: 20px; right: 20px; top: 68px; height: 44px; display: flex; justify-content: space-between; align-items: center;">
+<span class="label sh" style="color: rgba(255,255,255,.85);">Year in review</span>
+<span class="mono sh" style="font-size: 13px; color: #FFFFFF;">01 / 05</span>
+</div>
+
+<div class="rise sh" style="position: absolute; left: 20px; top: 136px; color: #FFFFFF; display: flex;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12.0 9.4 16.4 11.5 17.5 16.2 14.4 20.0 9.6 20.0 6.5 16.2 7.6 11.5z"/><path d="M8.2 11.6 12 15.4l4.6-2.2M12 15.4l-1.6 5"/><path d="M3 13.5a9 9 0 0 1 18 0"/><circle cx="12" cy="4.5" r="1.4" fill="currentColor" stroke="none"/></svg></div>
+<h1 class="hero rise" style="position: absolute; left: 20px; top: 176px; margin: 0; font-size: 120px; line-height: 108px; font-weight: 600; letter-spacing: -0.05em; filter: drop-shadow(0 1px 14px rgba(0,0,0,.35)); animation-delay: .1s;">2026</h1>
+<div class="rise label sh" style="position: absolute; left: 20px; top: 300px; color: rgba(255,255,255,.88); animation-delay: .25s;">Jan to Dec · twelve months</div>
+<section aria-label="Begin the year in review" style="position: absolute; left: 20px; right: 20px; bottom: 28px; box-sizing: border-box; padding: 16px; border-radius: 12px; background: {{t.panel}}; border: 1px solid {{t.line}};">
+<div class="label" style="color: {{t.muted}};">Rocky</div>
+<p style="margin: 8px 0 0; font-family: 'Gambetta', Georgia, serif; font-style: italic; font-size: 19px; line-height: 26px; color: {{t.ink2}};">{{line}}</p>
+<button class="press" type="button" onClick="{{begin}}" style="margin-top: 16px; width: 100%; height: 52px; padding: 0 20px; border: 0; border-radius: 10px; background: {{t.btnBg}}; color: {{t.btnInk}}; font-family: inherit; font-size: 16px; font-weight: 500; letter-spacing: .005em; cursor: pointer; display: flex; align-items: center; justify-content: space-between;">{{label}}<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg></button>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"$preview":{"width":390,"height":844}}'>
+var THEMES = {
+  dark:  { bg:'#0D0D0E', panel:'#151516', panel2:'#1C1C1E', line:'#262628', lineHi:'#38383B',
+           ink:'#F4F4F2', ink2:'#C9C9C6', muted:'#8C8C90', faint:'#5C5C60',
+           btnBg:'#F4F4F2', btnInk:'#0D0D0E', accent:'#3DD27A', accentInk:'#0D0D0E',
+           accentSoft:'rgba(61,210,122,.12)', gold:'#D8AE62', goldSoft:'rgba(216,174,98,.12)',
+           dsa:'#A096FF', fit:'#FF8F66', life:'#6FA8FF', track:'#232325',
+           nav:'rgba(13,13,14,.86)', scrim:'rgba(0,0,0,.62)' },
+  light: { bg:'#F6F5F2', panel:'#FFFFFF', panel2:'#F0EFEB', line:'#E5E3DE', lineHi:'#D2D0CA',
+           ink:'#111112', ink2:'#3A3A3C', muted:'#6B6B6F', faint:'#A3A3A7',
+           btnBg:'#111112', btnInk:'#FFFFFF', accent:'#1F9D55', accentInk:'#FFFFFF',
+           accentSoft:'rgba(31,157,85,.10)', gold:'#A87B2E', goldSoft:'rgba(168,123,46,.10)',
+           dsa:'#6C5CE7', fit:'#E0603A', life:'#2F6FD6', track:'#E9E7E2',
+           nav:'rgba(246,245,242,.88)', scrim:'rgba(17,17,18,.42)' }
+};
+function stepBars(n, on, off) { return [0, 1, 2, 3, 4].map(function (i) { return { bg: i < n ? on : off }; }); }
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { go: false }; }
+  renderVals() {
+    var self = this;
+    var t = THEMES[this.props.theme === 'light' ? 'light' : 'dark'];
+    return {
+      t: t, steps: stepBars(1, 'rgba(255,255,255,.95)', 'rgba(255,255,255,.3)'),
+      line: 'Twelve months, in about a minute. I kept notes along the way. Shall we walk through it together?',
+      label: this.state.go ? 'Taking off...' : 'Begin',
+      begin: function () { self.setState({ go: !self.state.go }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

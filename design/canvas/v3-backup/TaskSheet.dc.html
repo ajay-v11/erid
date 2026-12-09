@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Task sheet · Push day</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap">
+<style>
+body{margin:0}
+@font-face{font-family:'Gambetta';src:url(/_blob/a6883a5034719ae82f2f285179f50f39) format('woff2');font-weight:400;font-style:normal}
+@font-face{font-family:'Gambetta';src:url(/_blob/08c05b01a915c7d1f7397e18488c5148) format('woff2');font-weight:500;font-style:normal}
+@font-face{font-family:'Gambetta';src:url(/_blob/86ae41a1342008b224a535f770ad8485) format('woff2');font-weight:400;font-style:italic}
+@font-face{font-family:'General Sans';src:url(/_blob/1a46aafb7ede16108365e0befa20a97f) format('woff2');font-weight:400}
+@font-face{font-family:'General Sans';src:url(/_blob/0f4e7a920b84824314877b5784a4f13f) format('woff2');font-weight:500}
+@font-face{font-family:'General Sans';src:url(/_blob/6481d3bb899243fd19d02979d8c45ae0) format('woff2');font-weight:600}
+.sheetin{animation:sheetin .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes sheetin{from{transform:translateY(40px);opacity:.6}}
+.mascot{animation:mbob 3.2s ease-in-out infinite}
+@keyframes mbob{50%{transform:translateY(-3px) rotate(-6deg)}}
+.fade{animation:fade .35s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(3px)}}
+.launch{position:absolute;z-index:60;pointer-events:none;animation:launch 1.3s cubic-bezier(.45,.05,.35,1) forwards}
+@keyframes launch{0%{transform:translate(0,0) rotate(-10deg) scale(1.1);opacity:1}35%{transform:translate(120px,-90px) rotate(-38deg)}100%{transform:translate(330px,-520px) rotate(-30deg) scale(.5);opacity:.8}}
+button,a,textarea{font-family:inherit}
+button:active{opacity:.85}
+@media (prefers-reduced-motion:reduce){.sheetin,.mascot,.fade,.launch{animation:none}}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: {{t.bg}}; font-family: 'General Sans', system-ui, sans-serif; color: {{t.ink}};">
+<div aria-hidden="true" style="position: absolute; left: -65px; top: -210px; width: 520px; height: 420px; background: radial-gradient(closest-side, {{t.topGlow}}, transparent);"></div>
+<div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 390px; height: 220px; opacity: {{t.starO}};"><span style="position: absolute; left: 130px; top: 135px; width: 1px; height: 1px; border-radius: 50%; background: #fff; opacity: 0.7;"></span><span style="position: absolute; left: 255px; top: 97px; width: 1px; height: 1px; border-radius: 50%; background: #fff; opacity: 0.3;"></span><span style="position: absolute; left: 20px; top: 160px; width: 1.5px; height: 1.5px; border-radius: 50%; background: #fff; opacity: 0.5;"></span><span style="position: absolute; left: 40px; top: 114px; width: 1.5px; height: 1.5px; border-radius: 50%; background: #fff; opacity: 0.5;"></span><span style="position: absolute; left: 151px; top: 102px; width: 1px; height: 1px; border-radius: 50%; background: #fff; opacity: 0.5;"></span><span style="position: absolute; left: 119px; top: 64px; width: 1.5px; height: 1.5px; border-radius: 50%; background: #fff; opacity: 0.5;"></span><span style="position: absolute; left: 149px; top: 107px; width: 1px; height: 1px; border-radius: 50%; background: #fff; opacity: 0.5;"></span><span style="position: absolute; left: 158px; top: 153px; width: 1px; height: 1px; border-radius: 50%; background: #fff; opacity: 0.5;"></span><span style="position: absolute; left: 353px; top: 157px; width: 1.5px; height: 1.5px; border-radius: 50%; background: #fff; opacity: 0.4;"></span><span style="position: absolute; left: 101px; top: 121px; width: 1px; height: 1px; border-radius: 50%; background: #fff; opacity: 0.5;"></span><span style="position: absolute; left: 55px; top: 198px; width: 1px; height: 1px; border-radius: 50%; background: #fff; opacity: 0.3;"></span><span style="position: absolute; left: 159px; top: 204px; width: 1.5px; height: 1.5px; border-radius: 50%; background: #fff; opacity: 0.5;"></span><span style="position: absolute; left: 270px; top: 107px; width: 1px; height: 1px; border-radius: 50%; background: #fff; opacity: 0.7;"></span><span style="position: absolute; left: 316px; top: 131px; width: 1px; height: 1px; border-radius: 50%; background: #fff; opacity: 0.7;"></span></div>
+
+<!-- Today, dimmed -->
+<div aria-hidden="true" style="position: absolute; inset: 0; box-sizing: border-box; padding: 52px 16px 0;">
+<div style="height: 54px;">
+<div style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11px; line-height: 14px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: {{t.muted}};">Tuesday, 8 Dec</div>
+<div style="margin-top: 4px; font-family: 'Gambetta', Georgia, serif; font-size: 34px; line-height: 36px;">Today</div>
+</div>
+<div style="background: {{t.glass}}; border: 1px solid {{t.edge}}; -webkit-backdrop-filter: blur(20px) saturate(1.2); backdrop-filter: blur(20px) saturate(1.2); margin-top: 16px; padding: 8px 16px; border-radius: 24px;">
+<div style="height: 48px; display: flex; align-items: center; font-size: 14.5px; font-weight: 500;">BFS &amp; DFS, 3 problems</div>
+<div style="height: 48px; display: flex; align-items: center; font-size: 14.5px; font-weight: 500; border-top: 1px solid {{t.faint}};">Revise topological sort</div>
+<div style="height: 48px; display: flex; align-items: center; font-size: 14.5px; font-weight: 500; border-top: 1px solid {{t.faint}};">Push day</div>
+<div style="height: 48px; display: flex; align-items: center; font-size: 14.5px; font-weight: 500; border-top: 1px solid {{t.faint}};">Read 20 pages</div>
+</div>
+</div>
+<div aria-hidden="true" style="position: absolute; inset: 0; background: {{t.scrim}};"></div>
+
+<div aria-hidden="true" style="position: absolute; left: 50px; top: 90px; width: 300px; height: 220px; border-radius: 50%; background: radial-gradient(closest-side, {{t.fitG}}, transparent); filter: blur(30px);"></div>
+
+<section class="sheetin" aria-label="Task: Push day" style="background: {{t.sheet}}; border: 1px solid {{t.edgeHi}}; border-bottom: 0; -webkit-backdrop-filter: blur(24px) saturate(1.2); backdrop-filter: blur(24px) saturate(1.2); position: absolute; left: 0; right: 0; bottom: 0; box-sizing: border-box; padding: 12px 16px 24px; border-radius: 28px 28px 0 0; z-index: 10;">
+<div aria-hidden="true" style="width: 36px; height: 5px; border-radius: 3px; background: {{t.line2}}; margin: 0 auto;"></div>
+
+<div style="margin-top: 14px; display: flex; align-items: center; justify-content: space-between; height: 44px;">
+<span style="display: inline-flex; align-items: center; gap: 8px; height: 28px; padding: 0 12px 0 8px; border-radius: 999px; background: {{t.accT}}; color: {{t.accent}}; font-size: 12.5px; font-weight: 600;"><span aria-hidden="true" style="display: flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 50%; background: {{t.mcBg}};"><svg width="13" height="9" viewBox="0 0 26 18" aria-hidden="true"><path d="M25 8.5 1 1l5 7.5z" fill="#FFFFFF"/><path d="M25 8.5 1 16l5-7.5z" fill="#DCE3F2"/><path d="M25 8.5H6l-2 3.5z" fill="#AEBBDA"/></svg></span>Moved from yesterday</span>
+<button type="button" aria-label="Close" style="width: 44px; height: 44px; margin-right: -10px; border: 0; padding: 0; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center; color: {{t.muted}};"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</div>
+
+<h2 style="margin: 2px 0 0; font-family: 'Gambetta', Georgia, serif; font-weight: 400; font-size: 32px; line-height: 34px; letter-spacing: -0.015em; text-decoration: {{deco}};">Push day</h2>
+<div style="margin-top: 2px; height: 20px; font-size: 14.5px; line-height: 20px; color: {{t.muted}};">Today, Tuesday 8 Dec</div>
+
+<div style="margin-top: 14px; display: flex; gap: 10px;">
+<button type="button" aria-label="Time: 7:15 in the evening. Tap to change" style="flex: 1; min-width: 0; height: 62px; box-sizing: border-box; padding: 0 14px; border: 1px solid {{t.edge}}; border-radius: 16px; background: {{t.glass2}}; cursor: pointer; text-align: left; color: {{t.ink}};">
+<span style="display: block; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11px; line-height: 14px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: {{t.muted}};">Time</span>
+<span style="display: flex; align-items: center; gap: 6px; margin-top: 4px; font-size: 15px; line-height: 20px; font-weight: 500;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></svg><span style="font-family: 'Geist Mono', ui-monospace, monospace; font-weight: 500;">7:15p</span></span>
+</button>
+<button type="button" aria-label="Goal: Fitness, Push. Tap to change" style="flex: 1; min-width: 0; height: 62px; box-sizing: border-box; padding: 0 14px; border: 1px solid {{t.edge}}; border-radius: 16px; background: {{t.glass2}}; cursor: pointer; text-align: left; color: {{t.ink}};">
+<span style="display: block; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11px; line-height: 14px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: {{t.muted}};">Goal</span>
+<span style="display: flex; align-items: center; gap: 8px; margin-top: 4px; font-size: 15px; line-height: 20px; font-weight: 500;"><span aria-hidden="true" style="width: 9px; height: 9px; border-radius: 50%; background: {{t.fit}};"></span>Fitness › Push</span>
+</button>
+</div>
+
+<div style="margin-top: 14px;">
+<label for="task-notes" style="display: block; height: 14px; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11px; line-height: 14px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: {{t.muted}};">Notes</label>
+<textarea id="task-notes" rows="2" style="display: block; margin-top: 6px; width: 100%; box-sizing: border-box; height: 68px; padding: 12px 14px; border: 1px solid {{t.edge}}; border-radius: 16px; outline: 0; resize: none; background: {{t.glass2}}; color: {{t.ink}}; font-size: 14.5px; line-height: 21px;">Bench 3×8, overhead press, dips. Start lighter than before the break.</textarea>
+</div>
+
+<div style="margin-top: 14px;">
+<div style="height: 14px; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11px; line-height: 14px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: {{t.muted}};">History</div>
+<ul style="list-style: none; margin: 6px 0 0; padding: 0;">
+<li style="position: relative; display: flex; align-items: center; gap: 12px; height: 26px;">
+<span style="position: relative; flex-shrink: 0; width: 20px; height: 26px;"><span aria-hidden="true" style="position: absolute; left: 9px; top: 13px; bottom: 0; width: 0; border-left: 2px dotted {{t.line2}};"></span><span aria-hidden="true" style="position: absolute; left: 5px; top: 9px; width: 10px; height: 10px; box-sizing: border-box; border-radius: 50%; border: 2px solid {{t.line2}}; background: {{t.glass2}};"></span></span>
+<span style="font-size: 13px; color: {{t.muted}};">Planned for Mon 7 Dec</span>
+</li>
+<li style="display: flex; align-items: center; gap: 12px; height: 26px;">
+<span style="position: relative; flex-shrink: 0; width: 20px; height: 26px; display: flex; align-items: center; justify-content: center;"><span aria-hidden="true" style="position: absolute; left: 9px; top: 0; height: 13px; width: 0; border-left: 2px dotted {{t.line2}};"></span><span aria-hidden="true" style="display: flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 50%; background: {{t.mcBg}};"><svg width="12" height="8" viewBox="0 0 26 18" aria-hidden="true"><path d="M25 8.5 1 1l5 7.5z" fill="#FFFFFF"/><path d="M25 8.5 1 16l5-7.5z" fill="#DCE3F2"/><path d="M25 8.5H6l-2 3.5z" fill="#AEBBDA"/></svg></span></span>
+<span style="font-size: 13px; color: {{t.ink}}; font-weight: 500;">Moved Mon → Tue by your agent</span>
+</li>
+</ul>
+</div>
+
+<button type="button" onClick="{{toggleDone}}" style="margin-top: 16px; width: 100%; height: 52px; border: 0; border-radius: 999px; background: {{t.btnBg}}; color: {{t.btnInk}}; font-size: 15px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; ">
+<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="{{t.btnInk}}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>{{doneLabel}}</button>
+
+<div style="margin-top: 14px;">
+<div style="height: 20px; font-size: 14.5px; line-height: 20px; font-weight: 500;">Move to…</div>
+<div style="margin-top: 2px; display: flex; gap: 8px;">
+<sc-for list="{{moves}}" as="m" hint-placeholder-count="3">
+<button type="button" onClick="{{m.tap}}" aria-pressed="{{m.pressed}}" style="flex: 1; height: 44px; padding: 0; border: 0; background: transparent; cursor: pointer;"><span style="display: flex; align-items: center; justify-content: center; height: 40px; box-sizing: border-box; border-radius: 999px; background: {{m.bg}}; border: 1px solid {{m.border}}; color: {{m.fg}}; font-size: 14px; font-weight: 500;">{{m.label}}</span></button>
+</sc-for>
+</div>
+<div class="fade" style="margin-top: 2px; height: 40px; font-family: 'Gambetta', Georgia, serif; font-style: italic; font-size: 14px; line-height: 20px; color: {{t.muted}};">{{hint}}</div>
+</div>
+
+<button type="button" onClick="{{toggleSkip}}" style="margin-top: 6px; width: 100%; height: 52px; box-sizing: border-box; padding: 0 16px; border: 1px solid {{t.line2}}; border-radius: 999px; background: transparent; color: {{t.ink}}; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+<span style="font-size: 14.5px; line-height: 18px; font-weight: 500;">{{skipLabel}}</span>
+<span style="font-size: 12px; line-height: 16px; color: {{t.muted}};">{{skipHint}}</span>
+</button>
+</section>
+
+<sc-if value="{{flying}}" hint-placeholder-val="{{ false }}">
+<div class="launch" aria-hidden="true" style="left: 150px; top: 640px; filter: drop-shadow(0 4px 6px rgba(20,30,60,.3));"><svg width="30" height="21" viewBox="0 0 26 18" aria-hidden="true"><path d="M25 8.5 1 1l5 7.5z" fill="#FFFFFF"/><path d="M25 8.5 1 16l5-7.5z" fill="#DCE3F2"/><path d="M25 8.5H6l-2 3.5z" fill="#AEBBDA"/></svg></div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"$preview":{"width":390,"height":844}}'>
+var THEMES = {
+  dark:  { bg:'#090C1A', bg2:'#0E1226', ink:'#EEF0F7', muted:'#A3AAC2', faint:'rgba(238,240,247,.08)',
+           glass:'rgba(255,255,255,.045)', glass2:'rgba(255,255,255,.075)', edge:'rgba(255,255,255,.10)',
+           edgeHi:'rgba(255,255,255,.16)', btnBg:'#EEF0F7', btnInk:'#090C1A', accent:'#FF9A8B',
+           dsa:'#8B7CFF', fit:'#FF7A55', life:'#3CC79A', glowA:.34, track:'rgba(255,255,255,.08)',
+           p1:'#EEF0F7', p2:'#A3AAC2', p3:'#6E7599', b1:'#090C1A', b2:'#3A4163', b3:'#6E7599',
+           mcBg:'rgba(255,255,255,.12)', line2:'rgba(255,255,255,.18)', scrim:'rgba(3,5,14,.6)',
+           sheet:'rgba(18,22,46,.86)', topGlow:'rgba(70,86,200,.28)', starO:1, tintA:.16, edgeA:.4 },
+  light: { bg:'#F4F2EE', bg2:'#ECE9E3', ink:'#1E2A3B', muted:'#5C6677', faint:'rgba(30,42,59,.07)',
+           glass:'rgba(255,255,255,.55)', glass2:'rgba(255,255,255,.75)', edge:'rgba(30,42,59,.08)',
+           edgeHi:'rgba(255,255,255,.95)', btnBg:'#1E2A3B', btnInk:'#F6F1E9', accent:'#C4574C',
+           dsa:'#6C5CE7', fit:'#E8552F', life:'#168A61', glowA:.22, track:'rgba(30,42,59,.08)',
+           p1:'#1E2A3B', p2:'#5C6677', p3:'#8A93A6', b1:'#F6F1E9', b2:'#C9CFDB', b3:'#9AA3B8',
+           mcBg:'#1E2A3B', line2:'rgba(30,42,59,.18)', scrim:'rgba(30,42,59,.42)',
+           sheet:'rgba(250,248,244,.9)', topGlow:'rgba(140,160,250,.22)', starO:0, tintA:.12, edgeA:.4 }
+};
+function rgba(h, a) {
+  var n = parseInt(h.slice(1), 16);
+  return 'rgba(' + (n >> 16 & 255) + ',' + (n >> 8 & 255) + ',' + (n & 255) + ',' + a + ')';
+}
+function makeTheme(name) {
+  var t = Object.assign({}, THEMES[name === 'light' ? 'light' : 'dark']);
+  ['dsa', 'fit', 'life', 'accent'].forEach(function (k) {
+    var key = k === 'accent' ? 'acc' : k;
+    t[key + 'T'] = rgba(t[k], t.tintA);
+    t[key + 'E'] = rgba(t[k], t.edgeA);
+    t[key + 'G'] = rgba(t[k], t.glowA);
+  });
+  return t;
+}
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { done: false, move: null, moved: false, skipped: false, flying: false };
+  }
+  componentWillUnmount() { clearTimeout(this.t); }
+  toggleDone() {
+    var self = this, nowDone = !this.state.done;
+    clearTimeout(this.t);
+    this.setState({ done: nowDone, flying: false, skipped: false });
+    if (nowDone) {
+      setTimeout(function () { self.setState({ flying: true }); }, 20);
+      this.t = setTimeout(function () { self.setState({ flying: false }); }, 1500);
+    }
+  }
+  pick(name) {
+    if (this.state.move === name && !this.state.moved) this.setState({ moved: true, done: false, skipped: false });
+    else this.setState({ move: name, moved: false });
+  }
+  renderVals() {
+    var self = this, s = this.state, t = makeTheme(this.props.theme);
+    var hints = {
+      Tomorrow: 'Pull is tomorrow at 7p. Back to back works.',
+      Thursday: 'Thursday evening is open. Easy fit.',
+      Weekend: 'Saturday morning is free. Easy fit.'
+    };
+    var moves = ['Tomorrow', 'Thursday', 'Weekend'].map(function (n) {
+      var on = s.move === n;
+      return {
+        label: on && s.moved ? n + ' · set' : n, pressed: on ? 'true' : 'false',
+        bg: on ? t.btnBg : t.glass2, fg: on ? t.btnInk : t.ink,
+        border: on ? t.btnBg : t.line2,
+        tap: function () { self.pick(n); }
+      };
+    });
+    var hint = "Pick a day and I'll find the time.";
+    if (s.move) hint = s.moved ? 'Moved to ' + s.move + '. Nothing else changes.' : hints[s.move] + ' Tap again to confirm.';
+    return {
+      t: t, deco: s.done ? 'line-through' : 'none',
+      doneLabel: s.done ? 'Done. Nicely done' : 'Done',
+      toggleDone: function () { self.toggleDone(); },
+      moves: moves, hint: hint,
+      skipLabel: s.skipped ? 'Skipped for this week' : 'Skip this week',
+      skipHint: s.skipped ? "It'll be waiting next week. Tap to undo" : "No worries, it'll be here next week",
+      toggleSkip: function () { self.setState({ skipped: !self.state.skipped, done: false }); },
+      flying: s.flying
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Moment sheet</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap">
+<style>
+body{margin:0}
+@font-face{font-family:'Gambetta';src:url(/_blob/a6883a5034719ae82f2f285179f50f39) format('woff2');font-weight:400;font-style:normal}
+@font-face{font-family:'Gambetta';src:url(/_blob/08c05b01a915c7d1f7397e18488c5148) format('woff2');font-weight:500;font-style:normal}
+@font-face{font-family:'Gambetta';src:url(/_blob/86ae41a1342008b224a535f770ad8485) format('woff2');font-weight:400;font-style:italic}
+@font-face{font-family:'General Sans';src:url(/_blob/1a46aafb7ede16108365e0befa20a97f) format('woff2');font-weight:400}
+@font-face{font-family:'General Sans';src:url(/_blob/0f4e7a920b84824314877b5784a4f13f) format('woff2');font-weight:500}
+@font-face{font-family:'General Sans';src:url(/_blob/6481d3bb899243fd19d02979d8c45ae0) format('woff2');font-weight:600}
+.mono{font-family:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:500}
+.label{font-size:12px;line-height:16px;font-weight:500;letter-spacing:.08em;text-transform:uppercase}
+.press{transition:transform .18s ease,background .2s,border-color .2s,color .2s}
+.press:active{transform:scale(.98)}
+.noscroll{scrollbar-width:none}
+.noscroll::-webkit-scrollbar{display:none}
+button,a,input,textarea{font-family:inherit}
+@media (prefers-reduced-motion:reduce){.wv,.sh{animation:none}}
+.plate{background:url(/_blob/3a81e6acdfde6309f15667b15ca715f1) center top / cover no-repeat}
+.wv{animation:wv .6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes wv{from{opacity:0;transform:translateY(10px)}}
+.sh{animation:sh .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes sh{from{opacity:0;transform:translateY(40px)}}
+</style>
+</helmet>
+<div style="position:relative;width:390px;height:844px;overflow:hidden;background:{{t.bg}};color:{{t.ink}};font-family:'General Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased;">
+<div class="plate" aria-hidden="true" style="position:absolute;left:0;top:0;width:390px;height:470px;-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 57%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000 57%,transparent 100%);"></div>
+<div style="position:absolute;inset:0;box-sizing:border-box;padding:52px 20px 0;">
+<header style="height:56px;margin-top:0;text-shadow:0 1px 12px rgba(0,0,0,.35);"><div class="label" style="color:rgba(255,255,255,.85);">Tuesday, 8 Dec · day 36 of 84</div><h1 style="margin:4px 0 0;font-family:'Gambetta',Georgia,serif;font-weight:500;font-size:28px;line-height:34px;letter-spacing:-0.022em;color:#FFFFFF;">Good evening</h1></header>
+<div style="margin-top:24px;"><div class="label" style="height:16px;margin-bottom:12px;color:rgba(255,255,255,.85);text-shadow:0 1px 12px rgba(0,0,0,.35);">Today</div>
+<section aria-label="Today" style="padding:0 16px;border-radius:12px;background:{{t.panel}};border:1px solid {{t.line}};">
+<div style="height:48px;box-sizing:border-box;display:flex;align-items:center;gap:12px;"><span aria-hidden="true" style="flex-shrink:0;width:22px;height:22px;border-radius:50%;background:{{t.accent}};color:{{t.accentInk}};display:flex;align-items:center;justify-content:center;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span style="flex:1;font-size:15px;font-weight:500;color:{{t.muted}};">BFS &amp; DFS, 3 problems</span><span class="mono" style="font-size:12px;color:{{t.muted}};">7:30A</span></div>
+<div style="height:48px;box-sizing:border-box;display:flex;align-items:center;gap:12px;border-top:1px solid {{t.line}};"><span aria-hidden="true" style="flex-shrink:0;width:22px;height:22px;border-radius:50%;box-sizing:border-box;border:1.5px solid {{t.lineHi}};"></span><span style="flex:1;font-size:15px;font-weight:500;color:{{t.ink}};">Revise topological sort</span><span class="mono" style="font-size:12px;color:{{t.muted}};">4:00P</span></div>
+<sc-if value="{{done}}" hint-placeholder-val="{{ false }}"><div class="wv" style="box-sizing:border-box;min-height:64px;margin:0 -8px 8px;padding:8px;border-radius:8px;display:flex;align-items:center;gap:12px;background:{{t.accentSoft}};border:1px solid {{t.accent}};"><sc-if value="{{photo}}" hint-placeholder-val="{{ true }}"><div data-picture-slot style="flex-shrink:0;box-sizing:border-box;background:{{t.panel2}};border:1px dashed {{t.lineHi}};display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;font-family:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:500;font-size:10px;line-height:13px;letter-spacing:.04em;color:{{t.ink2}};width:48px;height:48px;border-radius:8px;">chai</div></sc-if><sc-if value="{{noPhoto}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="flex-shrink:0;width:48px;height:48px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:{{t.accent}};background:{{t.panel2}};"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19z"></path></svg></span></sc-if><span style="flex:1;min-width:0;"><span style="display:block;font-size:15px;line-height:20px;">{{text}}</span><span class="mono" style="display:block;margin-top:2px;font-size:12px;line-height:16px;color:{{t.muted}};">{{wovenMeta}}</span></span></div></sc-if>
+<div style="height:48px;box-sizing:border-box;display:flex;align-items:center;gap:12px;border-top:1px solid {{t.line}};"><span aria-hidden="true" style="flex-shrink:0;width:22px;height:22px;border-radius:50%;box-sizing:border-box;border:1.5px solid {{t.lineHi}};"></span><span style="flex:1;font-size:15px;font-weight:500;color:{{t.ink}};">Push day</span><span class="mono" style="font-size:12px;color:{{t.muted}};">7:15P</span></div>
+<div style="height:48px;box-sizing:border-box;display:flex;align-items:center;gap:12px;border-top:1px solid {{t.line}};"><span aria-hidden="true" style="flex-shrink:0;width:22px;height:22px;border-radius:50%;box-sizing:border-box;border:1.5px solid {{t.lineHi}};"></span><span style="flex:1;font-size:15px;font-weight:500;color:{{t.ink}};">Read 20 pages</span><span class="mono" style="font-size:12px;color:{{t.muted}};">9:30P</span></div>
+</section></div>
+<section aria-label="Rocky note" style="margin-top:12px;box-sizing:border-box;padding:16px;border-radius:12px;background:{{t.panel}};border:1px solid {{t.line}};"><span class="label" style="display:block;color:{{t.muted}};">Rocky</span><p style="margin:8px 0 0;font-size:15px;line-height:22px;color:{{t.ink2}};">Plan tomorrow whenever you are ready.</p></section>
+</div>
+<nav aria-label="Main" style="position:absolute;left:0;right:0;bottom:0;height:84px;box-sizing:border-box;padding:10px 8px 22px;display:flex;background:{{t.nav}};-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-top:1px solid {{t.line}};">
+<a href="#" aria-current="page" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;color:{{t.ink}};text-decoration:none;font-size:12px;line-height:16px;font-weight:500;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"></path></svg>Today</a>
+<a href="#" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;color:{{t.muted}};text-decoration:none;font-size:12px;line-height:16px;font-weight:500;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5z"></path><path d="M3 12.5l9 5 9-5M3 16.5l9 5 9-5"></path></svg>Plans</a>
+<a href="#" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;color:{{t.muted}};text-decoration:none;font-size:12px;line-height:16px;font-weight:500;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 5h12l3 4.5-2.5 6.5H11l-4 3.5v-3.5H5.5L3 9.5z"/><circle cx="9" cy="10.5" r=".6" fill="currentColor" stroke="none"/><circle cx="12" cy="10.5" r=".6" fill="currentColor" stroke="none"/><circle cx="15" cy="10.5" r=".6" fill="currentColor" stroke="none"/></svg>Rocky</a>
+<a href="#" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;color:{{t.muted}};text-decoration:none;font-size:12px;line-height:16px;font-weight:500;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 5 7 4.6 4 5v13c3-.4 6 0 8 1.5 2-1.5 5-1.9 8-1.5V5c-3-.4-6 0-8 1.5zM12 6.5v13"></path></svg>Memories</a>
+</nav>
+
+<sc-if value="{{open}}" hint-placeholder-val="{{ true }}"><div aria-hidden="true" style="position:absolute;inset:0;background:{{t.scrim}};"></div>
+<section class="sh" role="dialog" aria-label="New moment" style="position:absolute;left:0;right:0;bottom:0;box-sizing:border-box;padding:10px 20px 30px;border-radius:16px 16px 0 0;background:{{t.panel}};border-top:1px solid {{t.lineHi}};">
+<div aria-hidden="true" style="width:36px;height:5px;border-radius:3px;background:{{t.lineHi}};margin:0 auto;"></div>
+<div style="margin-top:4px;height:44px;display:flex;align-items:center;justify-content:space-between;"><span class="label" style="color:{{t.muted}};">New moment · now · 6:42P</span><button type="button" aria-label="Close" onClick="{{closeSheet}}" style="margin-right:-12px;width:44px;height:44px;border:0;padding:0;background:transparent;color:{{t.muted}};cursor:pointer;display:flex;align-items:center;justify-content:center;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+<textarea aria-label="One line about this moment" onChange="{{onText}}" placeholder="A line about right now" style="display:block;width:100%;box-sizing:border-box;margin:8px 0 0;height:64px;padding:0;border:0;outline:0;resize:none;background:transparent;color:{{t.ink}};caret-color:{{t.accent}};font-family:'Gambetta',Georgia,serif;font-size:22px;line-height:28px;letter-spacing:-0.022em;">{{text}}</textarea>
+<div style="height:1px;background:{{t.line}};"></div><div class="mono" style="height:18px;display:flex;justify-content:flex-end;align-items:center;font-size:12px;color:{{t.muted}};">{{count}} / 140</div>
+<div style="margin-top:14px;"><div class="label" style="height:16px;margin-bottom:8px;color:{{t.muted}};">Photo</div><div style="display:flex;align-items:center;gap:8px;"><sc-if value="{{photo}}" hint-placeholder-val="{{ true }}"><div data-picture-slot style="flex-shrink:0;box-sizing:border-box;background:{{t.panel2}};border:1px dashed {{t.lineHi}};display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;font-family:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:500;font-size:10px;line-height:13px;letter-spacing:.04em;color:{{t.ink2}};width:64px;height:64px;border-radius:8px;margin-right:4px;">chai</div><button type="button" onClick="{{removePhoto}}" class="press" style="height:44px;padding:0 16px;border-radius:10px;cursor:pointer;font-size:15px;font-weight:500;color:{{t.ink}};background:transparent;border:1px solid {{t.lineHi}};">Replace</button><button type="button" onClick="{{removePhoto}}" style="height:44px;padding:0 12px;border:0;background:transparent;cursor:pointer;font-size:15px;color:{{t.muted}};">Remove</button></sc-if><sc-if value="{{noPhoto}}" hint-placeholder-val="{{ false }}"><button type="button" aria-label="Add a photo" onClick="{{addPhoto}}" class="press" style="flex-shrink:0;width:64px;height:64px;box-sizing:border-box;border-radius:8px;margin-right:4px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:{{t.ink}};background:transparent;border:1px dashed {{t.lineHi}};"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v18M5 12h18"></path></svg></button><button type="button" onClick="{{addPhoto}}" class="press" style="height:44px;padding:0 16px;border-radius:10px;cursor:pointer;font-size:15px;font-weight:500;color:{{t.ink}};background:transparent;border:1px solid {{t.lineHi}};">Take photo</button><button type="button" onClick="{{addPhoto}}" class="press" style="height:44px;padding:0 16px;border-radius:10px;cursor:pointer;font-size:15px;font-weight:500;color:{{t.ink}};background:transparent;border:1px solid {{t.lineHi}};">Library</button></sc-if></div></div>
+<div style="margin-top:18px;"><div class="label" style="height:16px;margin-bottom:8px;color:{{t.muted}};">Mood, if you like</div><div role="group" aria-label="Mood word" style="display:flex;gap:8px;"><sc-for list="{{moods}}" as="m" hint-placeholder-count="5"><button type="button" aria-pressed="{{m.pressed}}" onClick="{{m.pick}}" class="press" style="flex:1;height:36px;padding:0;border-radius:8px;cursor:pointer;font-size:14px;font-weight:500;color:{{m.fg}};background:{{m.bg}};border:1px solid {{m.bd}};">{{m.label}}</button></sc-for></div></div>
+<button type="button" onClick="{{weave}}" aria-disabled="{{blocked}}" class="press" style="margin-top:20px;width:100%;height:52px;border-radius:10px;border:0;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;font-size:16px;font-weight:500;letter-spacing:.005em;background:{{t.btnBg}};color:{{t.btnInk}};opacity:{{weaveO}};"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12.0 9.4 16.4 11.5 17.5 16.2 14.4 20.0 9.6 20.0 6.5 16.2 7.6 11.5z"/><path d="M8.2 11.6 12 15.4l4.6-2.2M12 15.4l-1.6 5"/><path d="M3 13.5a9 9 0 0 1 18 0"/><circle cx="12" cy="4.5" r="1.4" fill="currentColor" stroke="none"/></svg>Weave into today</button>
+</section></sc-if>
+<sc-if value="{{done}}" hint-placeholder-val="{{ false }}"><div class="wv" role="status" style="position:absolute;left:20px;right:20px;bottom:100px;height:52px;box-sizing:border-box;padding:0 6px 0 16px;border-radius:10px;display:flex;align-items:center;gap:10px;background:{{t.panel2}};border:1px solid {{t.lineHi}};"><span aria-hidden="true" style="display:flex;color:{{t.accent}};"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span style="flex:1;font-size:15px;font-weight:500;">Woven into today</span><button type="button" onClick="{{reopen}}" style="height:44px;padding:0 16px;border:0;background:transparent;cursor:pointer;font-size:15px;font-weight:500;color:{{t.accent}};">Undo</button></div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"$preview":{"width":390,"height":844}}'>
+var THEMES = {
+  dark:  { bg:'#0D0D0E', panel:'#151516', panel2:'#1C1C1E', line:'#262628', lineHi:'#38383B',
+           ink:'#F4F4F2', ink2:'#C9C9C6', muted:'#8C8C90', faint:'#5C5C60',
+           btnBg:'#F4F4F2', btnInk:'#0D0D0E', accent:'#3DD27A', accentInk:'#0D0D0E',
+           accentSoft:'rgba(61,210,122,.12)', gold:'#D8AE62', goldSoft:'rgba(216,174,98,.12)',
+           dsa:'#A096FF', fit:'#FF8F66', life:'#6FA8FF', track:'#232325',
+           nav:'rgba(13,13,14,.86)', scrim:'rgba(0,0,0,.62)' },
+  light: { bg:'#F6F5F2', panel:'#FFFFFF', panel2:'#F0EFEB', line:'#E5E3DE', lineHi:'#D2D0CA',
+           ink:'#111112', ink2:'#3A3A3C', muted:'#6B6B6F', faint:'#A3A3A7',
+           btnBg:'#111112', btnInk:'#FFFFFF', accent:'#1F9D55', accentInk:'#FFFFFF',
+           accentSoft:'rgba(31,157,85,.10)', gold:'#A87B2E', goldSoft:'rgba(168,123,46,.10)',
+           dsa:'#6C5CE7', fit:'#E0603A', life:'#2F6FD6', track:'#E9E7E2',
+           nav:'rgba(246,245,242,.88)', scrim:'rgba(17,17,18,.38)' }
+};
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { text: 'chai on the balcony after the graphs session', photo: true, mood: 'Good', done: false };
+  }
+  renderVals() {
+    var t = THEMES[this.props.theme === 'light' ? 'light' : 'dark'];
+    var self = this;
+    var s = this.state;
+    var words = ['Heavy', 'Low', 'Okay', 'Good', 'Bright'];
+    var moods = words.map(function (w) {
+      var on = s.mood === w;
+      return {
+        label: w, pressed: on ? 'true' : 'false', fg: on ? t.bg : t.ink, bg: on ? t.ink : 'transparent', bd: on ? t.ink : t.lineHi,
+        pick: function () { self.setState({ mood: on ? '' : w }); }
+      };
+    });
+    var empty = s.text.replace(/\s/g, '').length === 0;
+    return {
+      t: t, moods: moods, text: s.text, count: s.text.length,
+      photo: s.photo, noPhoto: !s.photo, done: s.done, open: !s.done,
+      blocked: empty ? 'true' : 'false', weaveO: empty ? 0.4 : 1,
+      wovenMeta: '6:42P' + (s.mood ? ' · ' + s.mood : '') + ' · woven in',
+      onText: function (e) { self.setState({ text: e && e.target ? e.target.value.slice(0, 140) : '' }); },
+      addPhoto: function () { self.setState({ photo: true }); },
+      removePhoto: function () { self.setState({ photo: false }); },
+      weave: function () { if (s.text.replace(/\s/g, '').length > 0) { self.setState({ done: true }); } },
+      reopen: function () { self.setState({ done: false }); },
+      closeSheet: function () { self.setState({ done: false }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

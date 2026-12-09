@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Home · midday 12:40 pm</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap">
+<style>
+body{margin:0}
+@font-face{font-family:'Gambetta';src:url(/_blob/a6883a5034719ae82f2f285179f50f39) format('woff2');font-weight:400;font-style:normal}
+@font-face{font-family:'Gambetta';src:url(/_blob/86ae41a1342008b224a535f770ad8485) format('woff2');font-weight:400;font-style:italic}
+@font-face{font-family:'General Sans';src:url(/_blob/1a46aafb7ede16108365e0befa20a97f) format('woff2');font-weight:400}
+@font-face{font-family:'General Sans';src:url(/_blob/0f4e7a920b84824314877b5784a4f13f) format('woff2');font-weight:500}
+@font-face{font-family:'General Sans';src:url(/_blob/6481d3bb899243fd19d02979d8c45ae0) format('woff2');font-weight:600}
+.sky{position:absolute;inset:0;background:url(/_blob/1875d8490e70c488815d72c660c20137) center/cover no-repeat}
+.cl{position:absolute;background-position:center;background-size:contain;background-repeat:no-repeat;animation:drift var(--d) ease-in-out infinite alternate}
+.cl-cum{background-image:url(/_blob/d54833e50aa3461ccdce32c023da30d6)}
+.cl-wisp{background-image:url(/_blob/c32440ea50443227da9c02d03f883d8f)}
+@keyframes drift{from{transform:translateX(-14px)}to{transform:translateX(18px)}}
+.glass{background:rgba(9,12,26,.44);-webkit-backdrop-filter:blur(20px) saturate(1.2);backdrop-filter:blur(20px) saturate(1.2);border:1px solid rgba(255,255,255,.12)}
+.mono{font-family:'Geist Mono',ui-monospace,monospace;font-weight:500}
+.bird{width:26px;height:29px;background:url(/_blob/3f30a31ad9607e2eb186f78c6c76d479) 0 0/104px 29px no-repeat;animation:flap .55s steps(4) infinite}
+@keyframes flap{to{background-position:-104px 0}}
+.flock{position:absolute;left:0;top:150px;animation:across 28s linear infinite;animation-delay:-6s}
+@keyframes across{from{transform:translate(-80px,20px)}to{transform:translate(500px,-30px)}}
+.jetpath{position:absolute;left:0;top:78px;width:240px;height:26px;animation:jet 46s linear infinite;animation-delay:-14s}
+.jetpath.night{top:110px;width:30px;animation-duration:52s;animation-delay:-20s}
+.jetpath.night::before,.jetpath.night::after{content:'';position:absolute;width:4px;height:4px;border-radius:50%;top:2px;right:16px;background:#FF5A5A;box-shadow:0 0 8px 2px rgba(255,80,80,.8);animation:blink 1.2s steps(1) infinite}
+.jetpath.night::after{top:20px;background:#5CFF9A;box-shadow:0 0 8px 2px rgba(80,255,150,.8);animation-delay:-.6s}
+@keyframes blink{50%{opacity:.25}}
+.trail{position:absolute;right:24px;height:2px;width:210px;border-radius:2px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.75))}
+@keyframes jet{from{transform:translate(-260px,10px) rotate(-4deg)}to{transform:translate(420px,-26px) rotate(-4deg)}}
+.balloon{position:absolute;left:300px;top:210px;width:28px;animation:bob 7s ease-in-out infinite alternate}
+@keyframes bob{from{transform:translate(0,0) rotate(-2deg)}to{transform:translate(-26px,-10px) rotate(2deg)}}
+.prop{position:absolute;left:0;top:118px;width:54px;animation:prop 24s linear infinite;animation-delay:-8s}
+@keyframes prop{0%{transform:translate(-70px,0) rotate(0)}25%{transform:translate(60px,-8px) rotate(-3deg)}50%{transform:translate(190px,4px) rotate(2deg)}75%{transform:translate(320px,-6px) rotate(-2deg)}100%{transform:translate(460px,0) rotate(0)}}
+.stars,.stars2{position:absolute;left:0;top:0;width:1px;height:1px;border-radius:50%;background:transparent}
+.stars{box-shadow:none;animation:tw 4s ease-in-out infinite alternate}
+.stars2{box-shadow:none;animation:tw 2.6s ease-in-out infinite alternate-reverse}
+@keyframes tw{from{opacity:1}to{opacity:.45}}
+.meteor{position:absolute;left:250px;top:40px;width:110px;height:1.5px;background:linear-gradient(90deg,rgba(255,250,235,.95),rgba(255,250,235,0));transform-origin:left center;opacity:0;animation:meteor 9s ease-out infinite;animation-delay:-3s}
+@keyframes meteor{0%,86%{opacity:0;transform:rotate(152deg) translateX(0)}88%{opacity:1}96%{opacity:0;transform:rotate(152deg) translateX(-150px)}100%{opacity:0}}
+.fly{position:absolute;width:4px;height:4px;border-radius:50%;background:#FFEFA0;box-shadow:0 0 10px 4px rgba(255,234,140,.55);animation:float 9s ease-in-out infinite alternate,glow 3.2s ease-in-out infinite}
+@keyframes float{from{transform:translate(0,0)}to{transform:translate(14px,-22px)}}
+@keyframes glow{0%,100%{opacity:.1}50%{opacity:1}}
+.mascot{animation:mbob 3.2s ease-in-out infinite}
+@keyframes mbob{50%{transform:translateY(-3px) rotate(-6deg)}}
+.check{transition:transform .25s cubic-bezier(.2,.8,.2,1.4)}
+.check:active{transform:scale(.88)}
+.launch{position:absolute;z-index:60;pointer-events:none;animation:launch 1.4s cubic-bezier(.45,.05,.35,1) forwards}
+@keyframes launch{0%{transform:translate(0,0) rotate(-10deg) scale(1.2);opacity:1}35%{transform:translate(140px,-120px) rotate(-40deg) scale(1.05)}100%{transform:translate(360px,-470px) rotate(-30deg) scale(.55);opacity:.9}}
+.sun{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:radial-gradient(circle,#FFFDF4 0 45%,rgba(255,236,190,.9) 60%,rgba(255,220,160,0) 72%);box-shadow:0 0 40px 18px rgba(255,226,170,.45),0 0 120px 60px rgba(255,214,150,.22)}
+.moon{position:absolute;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;background:#F3EEDD;box-shadow:inset -7px 1px 0 0 rgba(22,30,66,.88),0 0 26px 8px rgba(220,228,255,.22)}
+
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #0B1026; font-family: 'General Sans', system-ui, sans-serif; color: #FFFFFF;">
+<div class="sky" aria-hidden="true"></div>
+
+<div class="cl cl-cum" aria-hidden="true" style="left: 150px; top: 170px; width: 330px; height: 220px; opacity: 0.95; filter: none; --d: 60s"></div><div class="cl cl-wisp" aria-hidden="true" style="left: -60px; top: 90px; width: 280px; height: 120px; opacity: 0.75; filter: none; --d: 80s"></div><div class="cl cl-cum" aria-hidden="true" style="left: -120px; top: 250px; width: 260px; height: 170px; opacity: 0.8; filter: brightness(1.03); --d: 75s"></div>
+<div class="jetpath" aria-hidden="true"><div class="trail" style="top: 9px"></div><div class="trail" style="top: 17px"></div><img src="/_blob/b7251e982e90158c32264487e142f3c3" alt="" style="position: absolute; right: 0; top: 0; width: 34px"></div><img class="balloon" src="/_blob/16fd32febb26ccd979d7a6afb95cd058" alt="" aria-hidden="true">
+
+<div style="position: absolute; inset: 0; box-sizing: border-box; padding: 52px 16px 0; display: flex; flex-direction: column;">
+<header style="display: flex; align-items: center; justify-content: space-between; height: 30px;">
+<span style="font-size: 12px; font-family: 'Geist Mono', ui-monospace, monospace; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; text-shadow: 0 1px 10px rgba(0,0,0,.25);">Tuesday, 8 Dec</span>
+<span class="glass" style="padding: 6px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 500; color: #F4F6FB; font-family: 'Geist Mono', ui-monospace, monospace;">27° · Few clouds</span>
+</header>
+
+<section aria-label="Today's arc" style="position: relative; height: 156px; margin: 6px 0 0;">
+<svg width="358" height="156" viewBox="0 0 358 156" aria-hidden="true" style="position: absolute; inset: 0; overflow: visible;">
+<path d="M133.7 29.7L138.1 27.9L142.5 26.3L146.8 24.9L151.2 23.7L155.6 22.6L160.0 21.7L164.4 21.0L168.8 20.5L173.1 20.2L177.5 20.0L181.9 20.0L186.3 20.3L190.7 20.7L195.0 21.2L199.4 22.0L203.8 22.9L208.2 24.1L212.6 25.4L216.9 26.8L221.3 28.5L225.7 30.3L230.1 32.3L234.5 34.4L238.9 36.7L243.2 39.2L247.6 41.8L252.0 44.6L256.4 47.5L260.8 50.5L265.1 53.7L269.5 57.0L273.9 60.4L278.3 63.9L282.7 67.6L287.0 71.3L291.4 75.1L295.8 79.1L300.2 83.1L304.6 87.1L309.0 91.3L313.3 95.5L317.7 99.7L322.1 104.1L326.5 108.4L330.9 112.8L335.2 117.2L339.6 121.6L344.0 126.0" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2" stroke-linecap="round" stroke-dasharray="0.5 8"></path>
+<path d="M14.0 126.0L16.5 123.5L19.0 121.0L21.5 118.5L24.0 115.9L26.5 113.4L29.0 111.0L31.5 108.5L34.0 106.0L36.4 103.5L38.9 101.1L41.4 98.6L43.9 96.2L46.4 93.8L48.9 91.4L51.4 89.0L53.9 86.7L56.4 84.4L58.9 82.1L61.4 79.8L63.9 77.5L66.4 75.3L68.9 73.1L71.4 71.0L73.9 68.8L76.3 66.7L78.8 64.6L81.3 62.6L83.8 60.6L86.3 58.6L88.8 56.7L91.3 54.8L93.8 53.0L96.3 51.2L98.8 49.4L101.3 47.7L103.8 46.0L106.3 44.4L108.8 42.8L111.3 41.3L113.8 39.8L116.2 38.4L118.7 37.0L121.2 35.6L123.7 34.3L126.2 33.1L128.7 31.9L131.2 30.8L133.7 29.7" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="2" stroke-linecap="round"></path>
+</svg>
+<div aria-hidden="true" style="position: absolute; left: 16.3px; top: 128.7px; width: 1px; height: 7px; background: rgba(255,255,255,.7)"></div><div aria-hidden="true" style="position: absolute; left: 228.5px; top: 36.6px; width: 1px; height: 7px; background: rgba(255,255,255,.7)"></div>
+<div class="sun" style="left: 133.7px; top: 29.7px"></div>
+<sc-for list="{{arcDots}}" as="d" hint-placeholder-count="4">
+<div aria-hidden="true" style="position: absolute; left: {{d.x}}px; top: {{d.y}}px; width: 14px; height: 14px; margin: -7px 0 0 -7px; box-sizing: border-box; border-radius: 50%; border: 2px solid {{d.border}}; background: {{d.bg}}; box-shadow: 0 0 12px {{d.glow}}; transition: background .5s, border-color .5s;"></div>
+</sc-for>
+<sc-if value="{{hasNext}}" hint-placeholder-val="{{ true }}">
+<div class="glass" style="position: absolute; left: {{labelX}}px; top: {{labelY}}px; transform: translateX(-50%); white-space: nowrap; padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 500; color: #F4F6FB;">{{nextShort}} · <span class="mono">{{nextTime}}</span></div>
+</sc-if>
+<span style="position: absolute; left: 4px; bottom: 2px; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 10.5px; font-weight: 500; opacity: .9; text-shadow: 0 1px 8px rgba(0,0,0,.3);">6:30a</span>
+<span style="position: absolute; left: 50%; transform: translateX(-50%); bottom: 2px; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 10.5px; font-weight: 500; opacity: .9; white-space: nowrap; text-shadow: 0 1px 8px rgba(0,0,0,.3);">sun 6:37a – 5:33p</span>
+<span style="position: absolute; right: 4px; bottom: 2px; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 10.5px; font-weight: 500; opacity: .9; text-shadow: 0 1px 8px rgba(0,0,0,.3);">11:30p</span>
+</section>
+
+<section style="padding: 0 2px;">
+<h1 style="margin: 0; font-family: 'Gambetta', Georgia, serif; font-weight: 400; font-size: 46px; line-height: 1; letter-spacing: -0.015em; text-shadow: 0 2px 18px rgba(0,0,0,.22);">Good afternoon</h1>
+<p style="margin: 6px 0 0; font-size: 15px; line-height: 1.4; opacity: .92; text-shadow: 0 1px 10px rgba(0,0,0,.25);">Morning done. Three left, all light.</p>
+</section>
+
+<section class="glass" style="margin-top: 16px; padding: 14px 16px; border-radius: 24px; color: #F4F6FB; display: flex; flex-direction: column; gap: 8px;">
+<span style="font-size: 11px; line-height: 14px; font-family: 'Geist Mono', ui-monospace, monospace; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: #D3D8E4;">Up next · {{nextTime}}</span>
+<div style="display: flex; align-items: center; gap: 12px;">
+<div style="flex-shrink: 0; width: 44px; height: 44px; border-radius: 14px; display: flex; align-items: center; justify-content: center; color: #FFFFFF; background: linear-gradient(160deg, {{nextColor}}, {{nextColor2}}); box-shadow: inset 0 1px 0 rgba(255,255,255,.4);">
+<sc-if value="{{isDsa}}" hint-placeholder-val="{{ true }}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="6" r="2.2"></circle><circle cx="18" cy="7" r="2.2"></circle><circle cx="8" cy="18" r="2.2"></circle><circle cx="18" cy="17" r="2.2"></circle><path d="M8 7h8M7 8l1 8M10 17.6l6-.4M18 9.2v5.6"></path></svg></sc-if>
+<sc-if value="{{isGym}}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6.5 7v10M17.5 7v10M3.5 9.5v5M20.5 9.5v5M6.5 12h11"></path></svg></sc-if>
+<sc-if value="{{isRead}}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 5 7 4.6 4 5v13c3-.4 6 0 8 1.5 2-1.5 5-1.9 8-1.5V5c-3-.4-6 0-8 1.5zM12 6.5v13"></path></svg></sc-if>
+</div>
+<div style="min-width: 0;"><div style="font-family: 'Gambetta', Georgia, serif; font-size: 21px; line-height: 1.15;">{{nextTitle}}</div><div style="font-size: 12.5px; color: #D3D8E4; margin-top: 2px;">{{nextMeta}}</div></div>
+</div>
+</section>
+
+<section class="glass" style="margin-top: 12px; padding: 14px 16px 8px; border-radius: 24px; color: #F4F6FB;">
+<div style="display: flex; justify-content: space-between; align-items: baseline; height: 16px;"><span style="font-size: 11px; font-family: 'Geist Mono', ui-monospace, monospace; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: #D3D8E4;">Today</span><span class="mono" style="font-size: 12px; color: #D3D8E4;">{{doneCount}} / 4</span></div>
+<ul style="list-style: none; margin: 4px 0 0; padding: 0;">
+<sc-for list="{{rows}}" as="t" hint-placeholder-count="4">
+<li style="display: flex; align-items: center; gap: 12px; height: 48px; border-top: {{t.line}};">
+<button class="check" type="button" onClick="{{t.toggle}}" aria-label="{{t.aria}}" style="flex-shrink: 0; width: 44px; height: 44px; margin: 0 -9px; border: 0; padding: 0; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center;">
+<sc-if value="{{t.done}}" hint-placeholder-val="{{ false }}"><span style="width: 24px; height: 24px; border-radius: 50%; background: linear-gradient(160deg, #8F82FF, #6A5AE8); box-shadow: 0 2px 8px rgba(106,90,232,.45); display: flex; align-items: center; justify-content: center;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span></sc-if>
+<sc-if value="{{t.open}}" hint-placeholder-val="{{ true }}"><span style="width: 24px; height: 24px; box-sizing: border-box; border-radius: 50%; border: 1.6px solid rgba(255,255,255,.55);"></span></sc-if>
+</button>
+<div style="flex: 1; min-width: 0; opacity: {{t.opacity}};"><div style="font-size: 14.5px; font-weight: 500; line-height: 1.25; text-decoration: {{t.deco}};">{{t.title}}</div><div style="font-size: 12px; color: #D3D8E4; margin-top: 1px;">{{t.meta}}</div></div>
+<span style="font-size: 12px; color: #D3D8E4; font-family: 'Geist Mono', ui-monospace, monospace;">{{t.time}}</span>
+</li>
+</sc-for>
+</ul>
+</section>
+
+<section class="glass" style="margin-top: 12px; padding: 12px 16px; border-radius: 22px; color: #F4F6FB; display: flex; align-items: center; gap: 12px;">
+<span class="mascot" aria-hidden="true" style="flex-shrink: 0; display: flex;"><svg width="26" height="18" viewBox="0 0 26 18" aria-hidden="true"><path d="M25 8.5 1 1l5 7.5z" fill="#FFFFFF"/><path d="M25 8.5 1 16l5-7.5z" fill="#DCE3F2"/><path d="M25 8.5H6l-2 3.5z" fill="#AEBBDA"/></svg></span>
+<p style="margin: 0; font-size: 13.5px; line-height: 1.4;">Nice work on graphs. Topo sort is a quick 15 minute revision after lunch.</p>
+</section>
+</div>
+
+<nav aria-label="Main" style="position: absolute; left: 16px; right: 16px; bottom: 22px; display: flex; gap: 10px; align-items: center;">
+<div class="glass" style="flex: 1; height: 58px; box-sizing: border-box; padding: 5px; border-radius: 999px; display: flex; color: #F4F6FB;">
+<a href="#" aria-current="page" style="flex: 1; display: flex; align-items: center; justify-content: center; border-radius: 999px; background: rgba(255,255,255,.16); color: inherit; text-decoration: none; font-size: 13.5px; font-weight: 600; ">Today</a>
+<a href="#" style="flex: 1; display: flex; align-items: center; justify-content: center; color: inherit; text-decoration: none; font-size: 13.5px; font-weight: 500; opacity: .8;">Plans</a>
+<a href="#" style="flex: 1; display: flex; align-items: center; justify-content: center; color: inherit; text-decoration: none; font-size: 13.5px; font-weight: 500; opacity: .8;">Memories</a>
+</div>
+<button class="glass" type="button" aria-label="Open chat" style="flex-shrink: 0; width: 58px; height: 58px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0;"><span class="mascot" style="display: flex;"><svg width="26" height="18" viewBox="0 0 26 18" aria-hidden="true"><path d="M25 8.5 1 1l5 7.5z" fill="#FFFFFF"/><path d="M25 8.5 1 16l5-7.5z" fill="#DCE3F2"/><path d="M25 8.5H6l-2 3.5z" fill="#AEBBDA"/></svg></span></button>
+</nav>
+
+<sc-if value="{{flying}}" hint-placeholder-val="{{ false }}">
+<div class="launch" aria-hidden="true" style="left: 30px; top: {{flyTop}}px; filter: drop-shadow(0 4px 6px rgba(20,30,60,.3));"><svg width="30" height="21" viewBox="0 0 26 18" aria-hidden="true"><path d="M25 8.5 1 1l5 7.5z" fill="#FFFFFF"/><path d="M25 8.5 1 16l5-7.5z" fill="#DCE3F2"/><path d="M25 8.5H6l-2 3.5z" fill="#AEBBDA"/></svg></div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { tasks: [{"title": "BFS & DFS, 3 problems", "short": "Graphs", "meta": "DSA \u00b7 Graphs", "time": "7:30a", "at": 450, "c": "#7B6CF6", "kind": "dsa", "x": 33.4, "y": 106.5, "done": true}, {"title": "Revise topological sort", "short": "Topo sort", "meta": "DSA \u00b7 15 min", "time": "4:00p", "at": 960, "c": "#7B6CF6", "kind": "dsa", "x": 198.4, "y": 21.8, "done": false}, {"title": "Push day", "short": "Push day", "meta": "Gym \u00b7 moved from yesterday", "time": "7:15p", "at": 1155, "c": "#F2643F", "kind": "gym", "x": 261.5, "y": 51.0, "done": false}, {"title": "Read 20 pages", "short": "Read", "meta": "Life \u00b7 before bed", "time": "9:30p", "at": 1290, "c": "#1E9E70", "kind": "read", "x": 305.2, "y": 87.7, "done": false}], flying: false, flyTop: 0 };
+  }
+  componentWillUnmount() { clearTimeout(this.t); }
+  toggle(i) {
+    var self = this;
+    var tasks = this.state.tasks.map(function (t, j) { return j === i ? Object.assign({}, t, { done: !t.done }) : t; });
+    var nowDone = tasks[i].done;
+    clearTimeout(this.t);
+    this.setState({ tasks: tasks, flying: false });
+    if (nowDone) {
+      setTimeout(function () { self.setState({ flying: true, flyTop: 486 + i * 48 }); }, 20);
+      this.t = setTimeout(function () { self.setState({ flying: false }); }, 1500);
+    }
+  }
+  renderVals() {
+    var self = this, now = 760, tasks = this.state.tasks;
+    var next = null;
+    tasks.forEach(function (t) { if (!next && !t.done && t.at >= now) next = t; });
+    if (!next) tasks.forEach(function (t) { if (!next && !t.done) next = t; });
+    var done = tasks.filter(function (t) { return t.done; }).length;
+    var rows = tasks.map(function (t, i) {
+      return {
+        title: t.title, meta: t.meta, time: t.time, done: t.done, open: !t.done,
+        deco: t.done ? 'line-through' : 'none', opacity: t.done ? 0.55 : 1,
+        line: i ? '1px solid rgba(255,255,255,.10)' : '0',
+        aria: (t.done ? 'Mark not done: ' : 'Mark done: ') + t.title,
+        toggle: function () { self.toggle(i); }
+      };
+    });
+    var arcDots = tasks.map(function (t) {
+      return { x: t.x, y: t.y, border: t.done ? 'rgba(255,255,255,.9)' : t.c, bg: t.done ? t.c : 'rgba(255,255,255,.92)', glow: t.c + '99' };
+    });
+    var c2 = { '#7B6CF6': '#5B4BD6', '#F2643F': '#D9472A', '#1E9E70': '#137A55' };
+    return {
+      rows: rows, arcDots: arcDots, doneCount: done, hasNext: !!next,
+      nextTitle: next ? next.title : 'All done for today',
+      nextMeta: next ? next.meta : 'Enjoy the evening',
+      nextShort: next ? next.short : '', nextTime: next ? next.time : 'done',
+      nextColor: next ? next.c : '#7B6CF6', nextColor2: next ? c2[next.c] : '#5B4BD6',
+      isDsa: !next || next.kind === 'dsa', isGym: !!next && next.kind === 'gym', isRead: !!next && next.kind === 'read',
+      labelX: next ? Math.min(300, Math.max(58, next.x)) : 0, labelY: next ? (next.y < 60 ? next.y + 12 : next.y - 34) : 0,
+      flying: this.state.flying, flyTop: this.state.flyTop
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mood C · Just say it</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+@font-face{font-family:'Gambetta';src:url(/_blob/a6883a5034719ae82f2f285179f50f39) format('woff2');font-weight:400;font-style:normal}
+@font-face{font-family:'Gambetta';src:url(/_blob/08c05b01a915c7d1f7397e18488c5148) format('woff2');font-weight:500;font-style:normal}
+@font-face{font-family:'Gambetta';src:url(/_blob/86ae41a1342008b224a535f770ad8485) format('woff2');font-weight:400;font-style:italic}
+@font-face{font-family:'General Sans';src:url(/_blob/1a46aafb7ede16108365e0befa20a97f) format('woff2');font-weight:400}
+@font-face{font-family:'General Sans';src:url(/_blob/0f4e7a920b84824314877b5784a4f13f) format('woff2');font-weight:500}
+@font-face{font-family:'General Sans';src:url(/_blob/6481d3bb899243fd19d02979d8c45ae0) format('woff2');font-weight:600}
+.stars{position:absolute;left:0;top:0;width:1px;height:1px;border-radius:50%;background:transparent;box-shadow:180px 240px 0 0px rgba(255,248,235,0.34),248px 99px 0 0px rgba(255,248,235,0.69),219px 75px 0 0px rgba(255,248,235,0.69),299px 67px 0 0px rgba(255,248,235,0.58),201px 254px 0 0px rgba(255,248,235,0.56),317px 96px 0 0px rgba(255,248,235,0.34),333px 119px 0 0px rgba(255,248,235,0.75),219px 229px 0 0px rgba(255,248,235,0.47),382px 294px 0 0px rgba(255,248,235,0.5),283px 102px 0 0px rgba(255,248,235,0.53),269px 75px 0 0px rgba(255,248,235,0.44),50px 306px 0 0px rgba(255,248,235,0.31),363px 117px 0 0px rgba(255,248,235,0.52),320px 308px 0 0px rgba(255,248,235,0.42),11px 248px 0 0px rgba(255,248,235,0.44),353px 163px 0 0px rgba(255,248,235,0.53),181px 286px 0 0px rgba(255,248,235,0.52),129px 227px 0 0px rgba(255,248,235,0.48),134px 161px 0 0px rgba(255,248,235,0.59),108px 169px 0 0px rgba(255,248,235,0.47),304px 222px 0 0px rgba(255,248,235,0.39),74px 314px 0 0px rgba(255,248,235,0.46),26px 92px 0 0px rgba(255,248,235,0.73),147px 146px 0 0px rgba(255,248,235,0.35),247px 200px 0 0px rgba(255,248,235,0.72),217px 255px 0 0px rgba(255,248,235,0.58),258px 221px 0 0px rgba(255,248,235,0.62),325px 291px 0 0px rgba(255,248,235,0.44);animation:tw 4s ease-in-out infinite alternate}
+@keyframes tw{from{opacity:.9}to{opacity:.35}}
+.mascot{animation:mbob 3.2s ease-in-out infinite}
+@keyframes mbob{50%{transform:translateY(-3px) rotate(-6deg)}}
+.up{animation:up .55s cubic-bezier(.2,.8,.2,1) both}
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.say::placeholder{color:#A9B0C8;opacity:1}
+.say:focus{outline:none}
+.press{transition:transform .2s cubic-bezier(.2,.8,.2,1.3),background .25s,color .25s}
+.press:active{transform:scale(.97)}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #0B1026; font-family: 'General Sans', system-ui, sans-serif; color: #ECEEF6;">
+<div class="stars" aria-hidden="true"></div>
+
+<div style="position: absolute; inset: 0; box-sizing: border-box; padding: 52px 16px 0;">
+<header style="display: flex; align-items: center; justify-content: space-between; height: 44px;">
+<button type="button" aria-label="Back" style="width: 44px; height: 44px; margin-left: -10px; border: 0; background: transparent; color: #ECEEF6; display: flex; align-items: center; justify-content: center; cursor: pointer;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
+<span style="font-size: 12.5px; font-weight: 500; color: #A9B0C8;">2 of 3</span>
+</header>
+<div aria-hidden="true" style="display: flex; gap: 6px; height: 4px; margin-top: 8px;"><span style="flex: 1; border-radius: 2px; background: rgba(236,238,246,.7);"></span><span style="flex: 1; border-radius: 2px; background: #ECEEF6;"></span><span style="flex: 1; border-radius: 2px; background: rgba(255,255,255,.14);"></span></div>
+
+<div style="display: flex; align-items: center; gap: 10px; margin-top: 32px; height: 40px;">
+<span aria-hidden="true" style="width: 40px; height: 40px; border-radius: 50%; background: #1C2244; display: flex; align-items: center; justify-content: center;"><span class="mascot" style="display: flex;"><svg width="26" height="18" viewBox="0 0 26 18" aria-hidden="true"><path d="M25 8.5 1 1l5 7.5z" fill="#FFFFFF"/><path d="M25 8.5 1 16l5-7.5z" fill="#DCE3F2"/><path d="M25 8.5H6l-2 3.5z" fill="#AEBBDA"/></svg></span></span>
+<span style="font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #A9B0C8;">Companion</span>
+</div>
+<p style="margin: 12px 0 0; font-family: 'Gambetta', Georgia, serif; font-style: italic; font-size: 26px; line-height: 32px; letter-spacing: -0.005em;">That was a lot of graphs. How are you landing?</p>
+
+<div role="group" aria-label="Quick replies" style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 20px;">
+<sc-for list="{{replies}}" as="r" hint-placeholder-count="4">
+<button class="press" type="button" aria-pressed="{{r.on}}" onClick="{{r.pick}}" style="height: 48px; padding: 0 12px; border-radius: 999px; font-family: inherit; font-size: 14.5px; font-weight: 500; cursor: pointer; background: {{r.bg}}; color: {{r.ink}}; border: {{r.bd}};">{{r.label}}</button>
+</sc-for>
+</div>
+
+<sc-if value="{{answered}}" hint-placeholder-val="{{ true }}">
+<div class="up" style="display: flex; justify-content: flex-end; margin-top: 16px;">
+<span style="max-width: 250px; box-sizing: border-box; padding: 12px 16px; border-radius: 20px 20px 6px 20px; background: #1C2244; font-size: 14.5px; line-height: 20px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{said}}</span>
+</div>
+<section class="up" aria-live="polite" style="margin-top: 12px; padding: 16px; border-radius: 24px; background: #151A33; border: 1px solid rgba(255,255,255,.08);">
+<div style="display: flex; align-items: center; gap: 12px; height: 44px;">
+<span aria-hidden="true" style="position: relative; flex-shrink: 0; width: 44px; height: 44px; border-radius: 50%; overflow: hidden; background: radial-gradient(circle at 50% 42%, {{c1}}, {{c2}} 70%);"><span style="position: absolute; left: 6px; bottom: 7px; width: 26px; height: 11px; border-radius: 999px; background: rgba(255,255,255,.55);"></span><span style="position: absolute; left: 16px; bottom: 11px; width: 22px; height: 10px; border-radius: 999px; background: rgba(255,255,255,.4);"></span></span>
+<div style="min-width: 0;"><div style="font-size: 11px; line-height: 14px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #A9B0C8;">I'm hearing</div><div style="font-family: 'Gambetta', Georgia, serif; font-size: 22px; line-height: 26px;">{{inferWord}}</div></div>
+</div>
+<p style="margin: 8px 0 0; font-family: 'Gambetta', Georgia, serif; font-style: italic; font-size: 15px; line-height: 21px; color: #C3C9DD;">{{inferSub}}</p>
+<sc-if value="{{asking}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; gap: 8px; margin-top: 14px;">
+<button class="press" type="button" onClick="{{confirm}}" style="flex: 1; height: 44px; border: 0; border-radius: 999px; background: #ECEEF6; color: #0B1026; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer;">Yes, that's it</button>
+<button class="press" type="button" onClick="{{reset}}" style="width: 112px; height: 44px; border-radius: 999px; background: transparent; border: 1px solid rgba(236,238,246,.28); color: #ECEEF6; font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer;">Not quite</button>
+</div>
+</sc-if>
+<sc-if value="{{confirmed}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; align-items: center; gap: 8px; margin-top: 14px; height: 44px;">
+<span style="width: 22px; height: 22px; border-radius: 50%; background: #ECEEF6; display: flex; align-items: center; justify-content: center;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0B1026" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+<span style="flex: 1; font-size: 14px;">Noted. I'll go easy on tomorrow.</span>
+<button type="button" onClick="{{reset}}" style="height: 44px; padding: 0 8px; border: 0; background: transparent; color: #C3C9DD; font-family: inherit; font-size: 13px; text-decoration: underline; cursor: pointer;">Change</button>
+</div>
+</sc-if>
+</section>
+</sc-if>
+</div>
+
+<div style="position: absolute; left: 16px; right: 16px; bottom: 92px; height: 52px; box-sizing: border-box; display: flex; align-items: center; gap: 4px; padding: 0 4px 0 18px; border-radius: 999px; background: #151A33; border: 1px solid rgba(255,255,255,.1);">
+<input class="say" type="text" aria-label="Say more" placeholder="Say more…" value="{{typed}}" onChange="{{onType}}" style="flex: 1; min-width: 0; height: 44px; border: 0; background: transparent; color: #ECEEF6; font-family: inherit; font-size: 15px;">
+<button class="press" type="button" aria-label="Send" onClick="{{send}}" style="flex-shrink: 0; width: 44px; height: 44px; border: 0; border-radius: 50%; background: #ECEEF6; color: #0B1026; display: flex; align-items: center; justify-content: center; cursor: pointer;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"></path></svg></button>
+</div>
+
+<div style="position: absolute; left: 16px; right: 16px; bottom: 28px;">
+<button class="press" type="button" style="width: 100%; height: 52px; border: 0; border-radius: 999px; background: #ECEEF6; color: #0B1026; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer; opacity: {{contOp}};">Continue</button>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { pick: -1, typed: '', said: '', confirmed: false }; }
+  renderVals() {
+    var self = this, st = this.state;
+    var R = [
+      { label: 'Pretty good', w: 'Mostly sunny', s: "Good, with a little tiredness around the edges. I'll keep tomorrow light on the evening.", c1: '#FFE9A8', c2: '#F4B36B' },
+      { label: 'Tired but proud', w: 'Clearing after rain', s: 'Worn out in a good way. You earned that.', c1: '#CFE3FA', c2: '#6F9FE0' },
+      { label: 'Kind of flat', w: 'Cloudy', s: 'Not bad, just muted. Nothing needs fixing.', c1: '#E4E8F3', c2: '#8E9BBE' },
+      { label: 'Wiped out', w: 'Rainy', s: 'Running on empty. Tomorrow can be gentler.', c1: '#A9B8E6', c2: '#566BAE' } ];
+    var C = { w: 'Quiet and mixed', s: "I'll read the rest and keep it in mind.", c1: '#D6CCF5', c2: '#8D7FD0' };
+    var replies = R.map(function (r, i) {
+      var on = st.pick === i;
+      return { label: r.label, on: on, bg: on ? '#ECEEF6' : 'transparent', ink: on ? '#0B1026' : '#ECEEF6',
+        bd: on ? '1px solid #ECEEF6' : '1px solid rgba(236,238,246,.28)',
+        pick: function () { self.setState({ pick: i, said: r.label, confirmed: false }); } };
+    });
+    var cur = st.pick === 99 ? C : (st.pick >= 0 ? R[st.pick] : C);
+    return {
+      replies: replies, answered: st.pick !== -1, said: st.said,
+      inferWord: cur.w, inferSub: cur.s, c1: cur.c1, c2: cur.c2,
+      asking: !st.confirmed, confirmed: st.confirmed,
+      typed: st.typed, contOp: st.confirmed ? 1 : 0.35,
+      onType: function (e) { self.setState({ typed: e.target.value }); },
+      send: function () { var t = self.state.typed.trim(); if (t) self.setState({ pick: 99, said: t, typed: '', confirmed: false }); },
+      confirm: function () { self.setState({ confirmed: true }); },
+      reset: function () { self.setState({ pick: -1, said: '', confirmed: false }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

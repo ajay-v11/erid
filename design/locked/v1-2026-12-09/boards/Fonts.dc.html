@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Type pairings</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Onest:wght@400;500;600&amp;family=Bricolage+Grotesque:opsz,wght@12..96,400..700&amp;family=Figtree:wght@400;500;600&amp;display=swap">
+<style>
+@font-face{font-family:'Zodiak';src:url(/_blob/b431ebcf7e9c0f14f646f464d174296a) format('woff2');font-weight:400;font-style:normal}
+@font-face{font-family:'Zodiak';src:url(/_blob/662aa82ecdb3101e22384641af56a903) format('woff2');font-weight:400;font-style:italic}
+@font-face{font-family:'Satoshi';src:url(/_blob/614d7873484da68c39386c6db2db1f3e) format('woff2');font-weight:400}
+@font-face{font-family:'Satoshi';src:url(/_blob/d8b3d8f3003e0171b6e895d4369112e6) format('woff2');font-weight:500}
+@font-face{font-family:'Satoshi';src:url(/_blob/b6665c410eafe1b5c03a04c366dcf721) format('woff2');font-weight:700}
+@font-face{font-family:'Gambetta';src:url(/_blob/a6883a5034719ae82f2f285179f50f39) format('woff2');font-weight:400;font-style:normal}
+@font-face{font-family:'Gambetta';src:url(/_blob/08c05b01a915c7d1f7397e18488c5148) format('woff2');font-weight:500;font-style:normal}
+@font-face{font-family:'Gambetta';src:url(/_blob/86ae41a1342008b224a535f770ad8485) format('woff2');font-weight:400;font-style:italic}
+@font-face{font-family:'General Sans';src:url(/_blob/1a46aafb7ede16108365e0befa20a97f) format('woff2');font-weight:400}
+@font-face{font-family:'General Sans';src:url(/_blob/0f4e7a920b84824314877b5784a4f13f) format('woff2');font-weight:500}
+@font-face{font-family:'General Sans';src:url(/_blob/6481d3bb899243fd19d02979d8c45ae0) format('woff2');font-weight:600}
+body{margin:0}
+a{color:#C4574C}a:hover{color:#9E3F36}
+</style>
+</helmet>
+<div style="width: 1800px; box-sizing: border-box; padding: 64px 40px 56px; background: #F6F1E9; color: #1E2A3B; font-family: 'Onest', system-ui, sans-serif;">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 40px;">
+<div>
+<div style="font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 600; color: #5C6677;">Companion · type pairings</div>
+<h1 style="margin: 10px 0 0; font-size: 40px; font-weight: 500; letter-spacing: -0.01em;">Same screen, four voices</h1>
+</div>
+<p style="margin: 0; max-width: 520px; font-size: 15px; line-height: 1.55; color: #5C6677;">Each column sets the same Today content: a big heading, an italic moment, body copy, tasks, numbers, a button and a chat bubble on the night theme. Pick the one that sounds like you.</p>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px;">
+<sc-for list="{{pairs}}" as="p" hint-placeholder-count="4">
+<div style="display: flex; flex-direction: column; gap: 22px; padding: 28px; border-radius: 28px; background: #FFFFFF; box-shadow: 0 1px 2px rgba(30,42,59,.05), 0 24px 48px -32px rgba(30,42,59,.3);">
+
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-family: {{p.body}};">
+<span style="font-size: 15px; font-weight: 600;">{{p.num}} · {{p.name}}</span>
+<span style="font-size: 12px; color: #5C6677; text-align: right;">{{p.source}}</span>
+</div>
+
+<div style="font-family: {{p.display}};">
+<div style="font-size: 60px; line-height: 0.98; letter-spacing: {{p.track}}; font-weight: {{p.dw}};">Good morning</div>
+<div style="font-size: 26px; line-height: 1.2; font-style: italic; margin-top: 10px; color: #C4574C;">a gentle breeze kind of day</div>
+</div>
+
+<p style="margin: 0; font-family: {{p.body}}; font-size: 16px; line-height: 1.55; color: #1E2A3B;">You planned this last night. Graphs at 7:30, gym after work, and an easy evening with a book.</p>
+
+<div style="display: flex; flex-direction: column; gap: 14px; padding: 16px 18px; border-radius: 20px; background: #F6F1E9; font-family: {{p.body}};">
+<div style="display: flex; align-items: center; gap: 12px;"><span style="width: 22px; height: 22px; border-radius: 50%; background: #6C5CE7; flex-shrink: 0;"></span><span style="flex: 1;"><span style="display: block; font-size: 16px; font-weight: 500;">BFS &amp; DFS, 3 problems</span><span style="font-size: 13px; color: #5C6677;">DSA · Graphs · step 14 of 40</span></span><span style="font-size: 13px; color: #5C6677;">7:30a</span></div>
+<div style="display: flex; align-items: center; gap: 12px;"><span style="width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid rgba(30,42,59,.3); box-sizing: border-box; flex-shrink: 0;"></span><span style="flex: 1;"><span style="display: block; font-size: 16px; font-weight: 500;">Push day</span><span style="font-size: 13px; color: #5C6677;">Gym · moved from yesterday</span></span><span style="font-size: 13px; color: #5C6677;">7:15p</span></div>
+</div>
+
+<div style="display: flex; align-items: flex-end; gap: 14px;">
+<span style="font-family: {{p.display}}; font-size: 64px; line-height: 0.9; font-weight: {{p.dw}};">38%</span>
+<span style="font-family: {{p.body}}; font-size: 13px; line-height: 1.4; color: #5C6677; padding-bottom: 6px;">DSA Sprint<br>day 34 of 90 · locked</span>
+</div>
+
+<a href="#" style="display: flex; align-items: center; justify-content: space-between; min-height: 52px; padding: 0 6px 0 22px; border-radius: 999px; background: #1E2A3B; color: #F6F1E9; text-decoration: none; font-family: {{p.body}}; font-size: 15px; font-weight: 600;">Set tomorrow<span style="width: 40px; height: 40px; border-radius: 50%; background: rgba(246,241,233,.14); display: flex; align-items: center; justify-content: center;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+
+<div style="padding: 18px; border-radius: 22px; background: #0B1026; display: flex; flex-direction: column; gap: 10px;">
+<div style="font-family: {{p.display}}; font-size: 24px; color: #ECEEF6;">Winding down</div>
+<div style="align-self: flex-start; max-width: 88%; padding: 11px 15px; border-radius: 18px 18px 18px 6px; background: #151A33; color: #ECEEF6; font-family: {{p.body}}; font-size: 15px; line-height: 1.45;">Gym slipped yesterday, so I moved push day here and kept Thursday light.</div>
+<div style="align-self: flex-end; padding: 10px 14px; border-radius: 18px 18px 6px 18px; background: #FF9A8B; color: #0B1026; font-family: {{p.body}}; font-size: 15px; font-weight: 500;">perfect, thanks</div>
+</div>
+
+<div style="font-family: {{p.display}}; font-size: 30px; line-height: 1.2; color: #5C6677; letter-spacing: {{p.track}};">Aa Gg Rr &amp; 0123456789</div>
+<p style="margin: 0; font-family: {{p.body}}; font-size: 13px; line-height: 1.5; color: #5C6677;">{{p.note}}</p>
+</div>
+</sc-for>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1800,"height":1380}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      pairs: [
+        { num: '1', name: 'Instrument Serif + Onest', source: 'Google Fonts · OFL', display: "'Instrument Serif', Georgia, serif", body: "'Onest', system-ui, sans-serif", dw: 400, track: '-0.01em', note: 'Elegant journal headings with a cheeky italic; warm, very readable interface text. Serif only comes in one weight.' },
+        { num: '2', name: 'Zodiak + Satoshi', source: 'Fontshare · ITF free licence', display: "'Zodiak', Georgia, serif", body: "'Satoshi', system-ui, sans-serif", dw: 400, track: '-0.02em', note: 'The most premium and editorial: sharper contrast in the serif, crisp modern geometric sans.' },
+        { num: '3', name: 'Bricolage Grotesque + Figtree', source: 'Google Fonts · OFL', display: "'Bricolage Grotesque', system-ui, sans-serif", body: "'Figtree', system-ui, sans-serif", dw: 600, track: '-0.03em', note: 'The most playful: quirky display sans with character at big sizes, friendly geometric body. No true italic in the display face.' },
+        { num: '4', name: 'Gambetta + General Sans', source: 'Fontshare · ITF free licence', display: "'Gambetta', Georgia, serif", body: "'General Sans', system-ui, sans-serif", dw: 400, track: '-0.015em', note: 'Soft and storybook-like: rounder, gentler serif with a calm, neutral sans underneath.' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B1026">
+<title>Companion · Home sky</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Onest:wght@400;500;600&family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Figtree:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=zodiak@400&f[]=satoshi@400,500,700&display=swap">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=gambetta@400,500&f[]=general-sans@400,500,600&display=swap">
+<link rel="stylesheet" href="/src/styles.css">
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<canvas id="flyers" aria-hidden="true"></canvas>
+
+<main class="home" id="home">
+  <header class="top">
+    <button class="date" id="date" type="button" aria-label="Show sky controls">Tuesday, 8 Dec</button>
+    <span class="chip glass" id="wx">—</span>
+  </header>
+
+  <section class="arc" id="arc" aria-label="Today's arc">
+    <svg id="arc-svg" aria-hidden="true"><path id="arc-past"/><path id="arc-future"/></svg>
+    <div id="arc-marks"></div>
+  </section>
+
+  <section class="hero">
+    <h1 id="greeting">Good morning</h1>
+    <p id="subline">Two things left, no rush.</p>
+  </section>
+
+  <section class="card glass next" id="next">
+    <span class="eyebrow" id="next-label">Up next</span>
+    <div class="next-row">
+      <div class="next-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="6" cy="6" r="2.2"/><circle cx="18" cy="7" r="2.2"/><circle cx="8" cy="18" r="2.2"/><circle cx="18" cy="17" r="2.2"/><path d="M8 7h8M7 8l1 8M10 17.6l6-.4M18 9.2v5.6"/></svg></div>
+      <div><div class="next-title">Graphs: BFS &amp; DFS</div><div class="muted">7:30 – 8:30 · 3 problems</div></div>
+    </div>
+  </section>
+
+  <section class="card glass tasks">
+    <div class="tasks-head"><span class="eyebrow">Today</span><span class="muted" id="done-count">1 of 4</span></div>
+    <ul id="tasks"></ul>
+  </section>
+
+  <section class="card glass note">
+    <span class="mascot" aria-hidden="true"></span>
+    <p>Gym slipped yesterday, so I moved push day here and kept Thursday light.</p>
+  </section>
+</main>
+
+<nav class="tabbar" aria-label="Main">
+  <div class="tabs glass">
+    <a class="tab active" href="#">Today</a>
+    <a class="tab" href="#">Plans</a>
+    <a class="tab" href="#">Memories</a>
+  </div>
+  <button class="chatbtn glass" type="button" aria-label="Open chat"><span class="mascot big"></span></button>
+</nav>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<aside class="debug glass" id="debug" hidden>
+  <div class="debug-row"><strong>Sky controls</strong><button type="button" id="debug-close" aria-label="Close">×</button></div>
+  <label>Time <span id="t-label"></span><input id="t" type="range" min="0" max="1439" step="5"></label>
+  <div class="debug-row">
+    <button type="button" id="t-real">Real time</button>
+    <button type="button" id="t-play">Play day</button>
+  </div>
+  <label>Weather
+    <select id="w">
+      <option value="auto">Live (Open-Meteo)</option>
+      <option value="clear">Clear</option><option value="cloudy">Cloudy</option>
+      <option value="overcast">Overcast</option><option value="rain">Rain</option>
+    </select>
+  </label>
+  <label>Fonts
+    <select id="font">
+      <option value="4">Gambetta + General Sans (chosen)</option>
+      <option value="1">Instrument Serif + Onest</option>
+      <option value="2">Zodiak + Satoshi</option>
+      <option value="3">Bricolage Grotesque + Figtree</option>
+    </select>
+  </label>
+  <div class="debug-row wrap">
+    <button type="button" data-spawn="jet">Plane</button>
+    <button type="button" data-spawn="birds">Birds</button>
+    <button type="button" data-spawn="meteor">Shooting star</button>
+    <button type="button" data-spawn="paper">Paper plane</button>
+  </div>
+  <div class="muted small" id="loc"></div>
+</aside>
+
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Goal · Fitness</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap">
+<style>
+body{margin:0}
+@font-face{font-family:'Gambetta';src:url(/_blob/a6883a5034719ae82f2f285179f50f39) format('woff2');font-weight:400;font-style:normal}
+@font-face{font-family:'Gambetta';src:url(/_blob/08c05b01a915c7d1f7397e18488c5148) format('woff2');font-weight:500;font-style:normal}
+@font-face{font-family:'Gambetta';src:url(/_blob/86ae41a1342008b224a535f770ad8485) format('woff2');font-weight:400;font-style:italic}
+@font-face{font-family:'General Sans';src:url(/_blob/1a46aafb7ede16108365e0befa20a97f) format('woff2');font-weight:400}
+@font-face{font-family:'General Sans';src:url(/_blob/0f4e7a920b84824314877b5784a4f13f) format('woff2');font-weight:500}
+@font-face{font-family:'General Sans';src:url(/_blob/6481d3bb899243fd19d02979d8c45ae0) format('woff2');font-weight:600}
+.pop{animation:pop .6s cubic-bezier(.2,.8,.2,1.3) both}
+@keyframes pop{from{opacity:0;transform:translateY(6px) scale(.85)}}
+.pulse{animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(242,100,63,.12)}}
+button,a{font-family:inherit}
+a:active,button:active{opacity:.8}
+@media (prefers-reduced-motion:reduce){.pop,.pulse{animation:none}}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 1176px; overflow: hidden; background: {{t.bg}}; font-family: 'General Sans', system-ui, sans-serif; color: {{t.ink}};">
+<div aria-hidden="true" style="position: absolute; left: -65px; top: -210px; width: 520px; height: 420px; background: radial-gradient(closest-side, {{t.topGlow}}, transparent);"></div>
+<div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 390px; height: 220px; opacity: {{t.starO}};"><span style="position: absolute; left: 130px; top: 135px; width: 1px; height: 1px; border-radius: 50%; background: #fff; opacity: 0.7;"></span><span style="position: absolute; left: 255px; top: 97px; width: 1px; height: 1px; border-radius: 50%; background: #fff; opacity: 0.3;"></span><span style="position: absolute; left: 20px; top: 160px; width: 1.5px; height: 1.5px; border-radius: 50%; background: #fff; opacity: 0.5;"></span><span style="position: absolute; left: 40px; top: 114px; width: 1.5px; height: 1.5px; border-radius: 50%; background: #fff; opacity: 0.5;"></span><span style="position: absolute; left: 151px; top: 102px; width: 1px; height: 1px; border-radius: 50%; background: #fff; opacity: 0.5;"></span><span style="position: absolute; left: 119px; top: 64px; width: 1.5px; height: 1.5px; border-radius: 50%; background: #fff; opacity: 0.5;"></span><span style="position: absolute; left: 149px; top: 107px; width: 1px; height: 1px; border-radius: 50%; background: #fff; opacity: 0.5;"></span><span style="position: absolute; left: 158px; top: 153px; width: 1px; height: 1px; border-radius: 50%; background: #fff; opacity: 0.5;"></span><span style="position: absolute; left: 353px; top: 157px; width: 1.5px; height: 1.5px; border-radius: 50%; background: #fff; opacity: 0.4;"></span><span style="position: absolute; left: 101px; top: 121px; width: 1px; height: 1px; border-radius: 50%; background: #fff; opacity: 0.5;"></span><span style="position: absolute; left: 55px; top: 198px; width: 1px; height: 1px; border-radius: 50%; background: #fff; opacity: 0.3;"></span><span style="position: absolute; left: 159px; top: 204px; width: 1.5px; height: 1.5px; border-radius: 50%; background: #fff; opacity: 0.5;"></span><span style="position: absolute; left: 270px; top: 107px; width: 1px; height: 1px; border-radius: 50%; background: #fff; opacity: 0.7;"></span><span style="position: absolute; left: 316px; top: 131px; width: 1px; height: 1px; border-radius: 50%; background: #fff; opacity: 0.7;"></span></div>
+<div aria-hidden="true" style="position: absolute; left: 200px; top: 150px; width: 260px; height: 200px; border-radius: 50%; background: radial-gradient(closest-side, {{t.fitG}}, transparent); filter: blur(30px);"></div>
+<div aria-hidden="true" style="position: absolute; left: -90px; top: 740px; width: 260px; height: 200px; border-radius: 50%; background: radial-gradient(closest-side, {{t.fitG}}, transparent); filter: blur(30px);"></div>
+<div style="position: absolute; inset: 0; box-sizing: border-box; padding: 52px 16px 0;">
+
+<div style="display: flex; align-items: center; justify-content: space-between; height: 44px;">
+<button type="button" aria-label="Back to Plans" style="background: {{t.glass2}}; border: 1px solid {{t.edge}}; -webkit-backdrop-filter: blur(24px) saturate(1.2); backdrop-filter: blur(24px) saturate(1.2); width: 44px; height: 44px; border-radius: 50%; padding: 0; cursor: pointer; display: flex; align-items: center; justify-content: center; color: {{t.ink}};"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
+<button type="button" style="height: 44px; padding: 0 18px; border-radius: 999px; background: transparent; border: 1px solid {{t.line2}}; color: {{t.ink}}; font-size: 14px; font-weight: 500; cursor: pointer;">Edit split</button>
+</div>
+<div style="margin-top: 2px; height: 54px;">
+<div style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11px; line-height: 14px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: {{t.fit}};">Goal</div>
+<h1 style="margin: 4px 0 0; font-family: 'Gambetta', Georgia, serif; font-weight: 400; font-size: 34px; line-height: 36px; letter-spacing: -0.015em;">Fitness</h1>
+</div>
+
+<!-- next session -->
+<section aria-label="Next session" style="background: {{t.glass}}; border: 1px solid {{t.fitE}}; -webkit-backdrop-filter: blur(20px) saturate(1.2); backdrop-filter: blur(20px) saturate(1.2); margin-top: 14px; padding: 18px; border-radius: 24px;">
+<div style="height: 14px; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11px; line-height: 14px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: {{t.muted}};">Next session · tonight 7:15p</div>
+<div style="margin-top: 10px; display: flex; align-items: center; gap: 12px; height: 50px;">
+<span style="flex-shrink: 0; width: 44px; height: 44px; border-radius: 14px; display: flex; align-items: center; justify-content: center; color: {{t.fit}}; background: {{t.fitT}}; border: 1px solid {{t.fitE}}; box-sizing: border-box; "><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6.5 7v10M17.5 7v10M3.5 9.5v5M20.5 9.5v5M6.5 12h11"></path></svg></span>
+<div style="min-width: 0;"><div style="font-family: 'Gambetta', Georgia, serif; font-size: 24px; line-height: 28px;">Push day</div><div style="font-size: 12.5px; line-height: 18px; color: {{t.muted}};">Moved from Monday · chest &amp; shoulders</div></div>
+</div>
+<button type="button" onClick="{{toggleStart}}" style="margin-top: 14px; width: 100%; height: 48px; border: 0; border-radius: 999px; background: {{t.btnBg}}; color: {{t.btnInk}}; font-size: 14.5px; font-weight: 600; cursor: pointer;">{{startLabel}}</button>
+</section>
+
+<!-- week target -->
+<section aria-label="This week" style="background: {{t.glass}}; border: 1px solid {{t.edge}}; -webkit-backdrop-filter: blur(20px) saturate(1.2); backdrop-filter: blur(20px) saturate(1.2); margin-top: 12px; padding: 18px; border-radius: 24px;">
+<div style="display: flex; align-items: center; justify-content: space-between; height: 30px;">
+<span style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11px; line-height: 14px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: {{t.muted}};">Week 50 · target 3×</span>
+<span style="font-family: 'Gambetta', Georgia, serif; font-size: 26px; line-height: 30px; color: {{t.fit}};">1 <span style="font-size: 15px; color: {{t.muted}};">of 3</span></span>
+</div>
+<div style="margin-top: 14px; display: flex; height: 66px;">
+<div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px;">
+<span class="pop" style="width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: {{t.fit}}; "><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{t.bg}}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+<span style="font-size: 12px; line-height: 16px; color: {{t.muted}};">Done</span>
+</div>
+<div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px;">
+<span class="pulse" style="box-sizing: border-box; width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 2px dashed {{t.fit}}; background: {{t.fitT}};"><svg width="20" height="14" viewBox="0 0 26 18" aria-hidden="true"><path d="M25 8.5 1 1l5 7.5z" fill="{{t.p1}}"/><path d="M25 8.5 1 16l5-7.5z" fill="{{t.p2}}"/><path d="M25 8.5H6l-2 3.5z" fill="{{t.p3}}"/></svg></span>
+<span style="font-size: 12px; line-height: 16px; color: {{t.ink}}; font-weight: 500;">Tonight</span>
+</div>
+<div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px;">
+<span style="box-sizing: border-box; width: 44px; height: 44px; border-radius: 50%; border: 2px solid {{t.line2}};"></span>
+<span style="font-size: 12px; line-height: 16px; color: {{t.muted}};">Open</span>
+</div>
+</div>
+<p style="margin: 12px 0 0; height: 18px; font-family: 'Gambetta', Georgia, serif; font-style: italic; font-size: 14px; line-height: 18px; color: {{t.muted}};">Pace this phase is 2.6 a week. Plenty of room.</p>
+</section>
+
+<!-- split -->
+<section aria-label="Your split" style="background: {{t.glass}}; border: 1px solid {{t.edge}}; -webkit-backdrop-filter: blur(20px) saturate(1.2); backdrop-filter: blur(20px) saturate(1.2); margin-top: 12px; padding: 18px; border-radius: 24px;">
+<div style="height: 14px; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11px; line-height: 14px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: {{t.muted}};">Your split</div>
+<div style="margin-top: 12px; display: flex; gap: 8px;">
+<sc-for list="{{split}}" as="s" hint-placeholder-count="3">
+<div style="position: relative; flex: 1; min-width: 0; box-sizing: border-box; height: 108px; padding: 12px; border-radius: 16px; background: {{s.bg}}; border: {{s.border}};">
+<span style="display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; color: {{s.t_fit}};" aria-hidden="true">
+<sc-if value="{{s.isPush}}" hint-placeholder-val="{{ true }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V6M6 11l6-6 6 6"></path></svg></sc-if>
+<sc-if value="{{s.isPull}}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v13M6 13l6 6 6-6"></path></svg></sc-if>
+<sc-if value="{{s.isLegs}}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4l-1 8 3 8M15 4l1 8-3 8M8 12h8"></path></svg></sc-if>
+</span>
+<div style="margin-top: 8px; font-size: 15px; line-height: 18px; font-weight: 600;">{{s.name}}</div>
+<div style="margin-top: 2px; font-size: 12px; line-height: 16px; color: {{s.t_muted}};">{{s.focus}}</div>
+<sc-if value="{{s.isNext}}" hint-placeholder-val="{{ true }}"><span style="position: absolute; top: 10px; right: 10px; height: 20px; display: inline-flex; align-items: center; padding: 0 8px; border-radius: 999px; background: {{s.t_btnBg}}; color: {{s.t_btnInk}}; font-size: 11px; font-weight: 600;">Next</span></sc-if>
+</div>
+</sc-for>
+</div>
+</section>
+
+<!-- consistency -->
+<section aria-label="Last eight weeks" style="background: {{t.glass}}; border: 1px solid {{t.edge}}; -webkit-backdrop-filter: blur(20px) saturate(1.2); backdrop-filter: blur(20px) saturate(1.2); margin-top: 12px; padding: 18px; border-radius: 24px;">
+<div style="display: flex; align-items: center; justify-content: space-between; height: 20px;">
+<span style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11px; line-height: 14px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: {{t.muted}};">Last eight weeks</span>
+<span style="font-size: 12.5px; color: {{t.muted}};"><span style="font-family: 'Geist Mono', ui-monospace, monospace; font-weight: 500; color: {{t.fit}};">2.6</span> a week</span>
+</div>
+<div style="margin-top: 12px; display: flex; gap: 6px;">
+<sc-for list="{{weeks}}" as="w" hint-placeholder-count="8">
+<div class="pop" style="animation-delay: {{w.delay}}ms; flex: 1; min-width: 0; box-sizing: border-box; height: 76px; padding: 8px 0; border-radius: 14px; background: {{w.bg}}; border: {{w.border}}; display: flex; flex-direction: column; align-items: center;">
+<span style="display: flex; height: 24px; color: {{w.t_fit}};" aria-hidden="true">
+<sc-if value="{{w.isSun}}" hint-placeholder-val="{{ true }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"></path></svg></sc-if>
+<sc-if value="{{w.isPart}}" hint-placeholder-val="{{ false }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8.5" cy="8.5" r="3"></circle><path d="M8.5 3v1M3 8.5h1M4.8 4.8l.7.7M12.2 4.8l-.7.7"></path><path d="M8.5 20h8.5a3.5 3.5 0 0 0 .4-7A5 5 0 0 0 8.2 14 3 3 0 0 0 8.5 20z"></path></svg></sc-if>
+<sc-if value="{{w.isCloud}}" hint-placeholder-val="{{ false }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 11.5 3.3 3.3 0 0 0 7 18z"></path></svg></sc-if>
+</span>
+<span style="margin-top: 4px; font-size: 13px; line-height: 16px; font-weight: 600; font-family: 'Geist Mono', ui-monospace, monospace; font-weight: 500; font-variant-numeric: tabular-nums;">{{w.count}}×</span>
+<span style="margin-top: 2px; font-size: 11px; line-height: 14px; color: {{w.t_muted}};">{{w.label}}</span>
+</div>
+</sc-for>
+</div>
+<p style="margin: 12px 0 0; font-size: 12.5px; line-height: 18px; color: {{t.muted}};">Clear skies for 3 sessions, a little cloud for 2. Seven weeks in, 2.6 a week on average. This week is still taking shape.</p>
+</section>
+
+<!-- recent -->
+<section aria-label="Recent sessions" style="background: {{t.glass}}; border: 1px solid {{t.edge}}; -webkit-backdrop-filter: blur(20px) saturate(1.2); backdrop-filter: blur(20px) saturate(1.2); margin-top: 12px; padding: 18px 18px 6px; border-radius: 24px;">
+<div style="height: 14px; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11px; line-height: 14px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: {{t.muted}};">Recent sessions</div>
+<ul style="list-style: none; margin: 4px 0 0; padding: 0;">
+<sc-for list="{{recent}}" as="r" hint-placeholder-count="3">
+<li style="display: flex; align-items: center; gap: 12px; height: 52px; border-top: {{r.line}};">
+<span style="flex-shrink: 0; width: 40px; height: 40px; border-radius: 12px; background: {{r.t_glass2}}; border: 1px solid {{r.t_track}}; display: flex; flex-direction: column; align-items: center; justify-content: center;"><span style="font-size: 11px; line-height: 12px; color: {{r.t_muted}}; font-weight: 500;">{{r.dow}}</span><span style="font-family: 'Gambetta', Georgia, serif; font-size: 17px; line-height: 19px;">{{r.day}}</span></span>
+<span style="flex: 1; min-width: 0;"><span style="display: block; font-size: 14.5px; font-weight: 500; line-height: 1.25;">{{r.title}}</span><span style="display: block; font-size: 12px; color: {{r.t_muted}}; margin-top: 1px;">{{r.meta}}</span></span>
+<sc-if value="{{r.done}}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="width: 24px; height: 24px; border-radius: 50%; background: {{r.t_fitT}}; display: flex; align-items: center; justify-content: center;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="{{r.t_fit}}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span></sc-if>
+<sc-if value="{{r.moved}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="display: flex; color: {{r.t_muted}};"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></sc-if>
+</li>
+</sc-for>
+</ul>
+</section>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"$preview":{"width":390,"height":1176}}'>
+var THEMES = {
+  dark:  { bg:'#090C1A', bg2:'#0E1226', ink:'#EEF0F7', muted:'#A3AAC2', faint:'rgba(238,240,247,.08)',
+           glass:'rgba(255,255,255,.045)', glass2:'rgba(255,255,255,.075)', edge:'rgba(255,255,255,.10)',
+           edgeHi:'rgba(255,255,255,.16)', btnBg:'#EEF0F7', btnInk:'#090C1A', accent:'#FF9A8B',
+           dsa:'#8B7CFF', fit:'#FF7A55', life:'#3CC79A', glowA:.34, track:'rgba(255,255,255,.08)',
+           p1:'#EEF0F7', p2:'#A3AAC2', p3:'#6E7599', b1:'#090C1A', b2:'#3A4163', b3:'#6E7599',
+           mcBg:'rgba(255,255,255,.12)', line2:'rgba(255,255,255,.18)', scrim:'rgba(3,5,14,.6)',
+           sheet:'rgba(18,22,46,.86)', topGlow:'rgba(70,86,200,.28)', starO:1, tintA:.16, edgeA:.4 },
+  light: { bg:'#F4F2EE', bg2:'#ECE9E3', ink:'#1E2A3B', muted:'#5C6677', faint:'rgba(30,42,59,.07)',
+           glass:'rgba(255,255,255,.55)', glass2:'rgba(255,255,255,.75)', edge:'rgba(30,42,59,.08)',
+           edgeHi:'rgba(255,255,255,.95)', btnBg:'#1E2A3B', btnInk:'#F6F1E9', accent:'#C4574C',
+           dsa:'#6C5CE7', fit:'#E8552F', life:'#168A61', glowA:.22, track:'rgba(30,42,59,.08)',
+           p1:'#1E2A3B', p2:'#5C6677', p3:'#8A93A6', b1:'#F6F1E9', b2:'#C9CFDB', b3:'#9AA3B8',
+           mcBg:'#1E2A3B', line2:'rgba(30,42,59,.18)', scrim:'rgba(30,42,59,.42)',
+           sheet:'rgba(250,248,244,.9)', topGlow:'rgba(140,160,250,.22)', starO:0, tintA:.12, edgeA:.4 }
+};
+function rgba(h, a) {
+  var n = parseInt(h.slice(1), 16);
+  return 'rgba(' + (n >> 16 & 255) + ',' + (n >> 8 & 255) + ',' + (n & 255) + ',' + a + ')';
+}
+function withT(arr, t) {
+  return arr.map(function (o) {
+    var r = Object.assign({}, o);
+    Object.keys(t).forEach(function (k) { r['t_' + k] = t[k]; });
+    return r;
+  });
+}
+function makeTheme(name) {
+  var t = Object.assign({}, THEMES[name === 'light' ? 'light' : 'dark']);
+  ['dsa', 'fit', 'life', 'accent'].forEach(function (k) {
+    var key = k === 'accent' ? 'acc' : k;
+    t[key + 'T'] = rgba(t[k], t.tintA);
+    t[key + 'E'] = rgba(t[k], t.edgeA);
+    t[key + 'G'] = rgba(t[k], t.glowA);
+  });
+  return t;
+}
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { started: false };
+  }
+  renderVals() {
+    var self = this, t = makeTheme(this.props.theme);
+    var split = [
+      { name: 'Push', focus: 'Chest · shoulders', isPush: true, isPull: false, isLegs: false, isNext: true, bg: t.fitT, border: '1px solid ' + t.fitE },
+      { name: 'Pull', focus: 'Back · biceps', isPush: false, isPull: true, isLegs: false, isNext: false, bg: t.glass2, border: '1px solid ' + t.faint },
+      { name: 'Legs', focus: 'Quads · glutes', isPush: false, isPull: false, isLegs: true, isNext: false, bg: t.glass2, border: '1px solid ' + t.faint }
+    ];
+    var raw = [['W43', 3], ['W44', 2], ['W45', 3], ['W46', 2], ['W47', 3], ['W48', 2], ['W49', 3], ['W50', 1]];
+    var weeks = raw.map(function (r, i) {
+      var c = r[1], cur = i === 7;
+      return {
+        label: r[0], count: c, delay: i * 60,
+        isSun: c === 3, isPart: c === 2, isCloud: c === 1,
+        bg: c === 3 ? rgba(t.fit, .24) : (c === 2 ? rgba(t.fit, .15) : rgba(t.fit, .07)),
+        border: cur ? '1.5px dashed ' + t.fit : '1px solid ' + t.faint
+      };
+    });
+    var recent = [
+      { dow: 'Mon', day: '7', title: 'Push day', meta: 'Moved to tonight', done: false, moved: true, line: '0' },
+      { dow: 'Sat', day: '5', title: 'Legs', meta: 'Done', done: true, moved: false, line: '1px solid ' + t.faint },
+      { dow: 'Thu', day: '3', title: 'Pull', meta: 'Done', done: true, moved: false, line: '1px solid ' + t.faint }
+    ];
+    var out = {
+      t: t, split: split, weeks: weeks, recent: recent,
+      startLabel: this.state.started ? 'Session started. Tap to pause' : 'Start session',
+      toggleStart: function () { self.setState({ started: !self.state.started }); }
+    };
+    out.recent = withT(out.recent, t);
+    out.split = withT(out.split, t);
+    out.weeks = withT(out.weeks, t);
+    return out;
+  }
+}
+</script>
+</body>
+</html>

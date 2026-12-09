@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Home · midday</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap">
+<style>
+body{margin:0}
+@font-face{font-family:'Gambetta';src:url(/_blob/a6883a5034719ae82f2f285179f50f39) format('woff2');font-weight:400;font-style:normal}
+@font-face{font-family:'Gambetta';src:url(/_blob/08c05b01a915c7d1f7397e18488c5148) format('woff2');font-weight:500;font-style:normal}
+@font-face{font-family:'Gambetta';src:url(/_blob/86ae41a1342008b224a535f770ad8485) format('woff2');font-weight:400;font-style:italic}
+@font-face{font-family:'General Sans';src:url(/_blob/1a46aafb7ede16108365e0befa20a97f) format('woff2');font-weight:400}
+@font-face{font-family:'General Sans';src:url(/_blob/0f4e7a920b84824314877b5784a4f13f) format('woff2');font-weight:500}
+@font-face{font-family:'General Sans';src:url(/_blob/6481d3bb899243fd19d02979d8c45ae0) format('woff2');font-weight:600}
+.mono{font-family:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:500}
+.label{font-size:12px;line-height:16px;font-weight:500;letter-spacing:.06em;text-transform:uppercase}
+.hero{background:linear-gradient(180deg,#FFFFFF 0%,#E9E6E0 55%,#BDB8AE 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.press{transition:transform .18s ease,background .2s,border-color .2s,color .2s}
+.press:active{transform:scale(.98)}
+.sky{position:absolute;inset:0;opacity:1;background:url(/_blob/1875d8490e70c488815d72c660c20137) center 30%/cover no-repeat}
+.cl{position:absolute;background-position:center;background-size:contain;background-repeat:no-repeat;animation:drift var(--d) ease-in-out infinite alternate}
+.cl-cum{background-image:url(/_blob/d54833e50aa3461ccdce32c023da30d6)}
+.cl-wisp{background-image:url(/_blob/c32440ea50443227da9c02d03f883d8f)}
+@keyframes drift{from{transform:translateX(-14px)}to{transform:translateX(18px)}}
+.bird{width:20px;height:22px;background:url(/_blob/3f30a31ad9607e2eb186f78c6c76d479) 0 0/80px 22px no-repeat;animation:flap .55s steps(4) infinite}
+@keyframes flap{to{background-position:-80px 0}}
+.flock{position:absolute;left:0;top:262px;animation:across 28s linear infinite;animation-delay:-9s}
+@keyframes across{from{transform:translate(-80px,20px)}to{transform:translate(420px,-30px)}}
+.jetpath{position:absolute;left:0;top:66px;width:240px;height:26px;animation:jet 46s linear infinite;animation-delay:-24s}
+.trail{position:absolute;right:24px;height:2px;width:210px;border-radius:2px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.75))}
+@keyframes jet{from{transform:translate(-260px,10px) rotate(-4deg)}to{transform:translate(420px,-26px) rotate(-4deg)}}
+.balloon{position:absolute;left:300px;top:110px;width:26px;animation:bob 7s ease-in-out infinite alternate}
+@keyframes bob{from{transform:translate(0,0) rotate(-2deg)}to{transform:translate(-22px,-10px) rotate(2deg)}}
+.sun{position:absolute;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;background:radial-gradient(circle,#FFFDF4 0 45%,rgba(255,236,190,.9) 60%,rgba(255,220,160,0) 72%);box-shadow:0 0 26px 10px rgba(255,226,170,.42)}
+.check{transition:transform .25s cubic-bezier(.2,.8,.2,1.4)}
+.check:active{transform:scale(.88)}
+.launch{position:absolute;z-index:60;pointer-events:none;animation:launch 1.4s cubic-bezier(.45,.05,.35,1) forwards}
+@keyframes launch{0%{transform:translate(0,0) rotate(-10deg) scale(1.2);opacity:1}35%{transform:translate(140px,-120px) rotate(-40deg) scale(1.05)}100%{transform:translate(300px,-440px) rotate(-30deg) scale(.55);opacity:.9}}
+.sh{text-shadow:0 1px 12px rgba(0,0,0,.35)}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: {{t.bg}}; color: {{t.ink}}; font-family: 'General Sans', system-ui, sans-serif;">
+<div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 390px; height: 470px; overflow: hidden; background: #2A4C86; -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 57%, transparent 100%); mask-image: linear-gradient(180deg, #000 0%, #000 57%, transparent 100%);">
+<div class="sky"></div>
+<div class="cl cl-wisp" style="left: -40px; top: 80px; width: 260px; height: 100px; opacity: .7; --d: 80s"></div>
+<div class="cl cl-cum" style="left: 170px; top: 250px; width: 270px; height: 170px; opacity: .95; --d: 60s"></div>
+<div class="cl cl-cum" style="left: -110px; top: 310px; width: 250px; height: 160px; opacity: .8; --d: 75s"></div>
+<div class="jetpath"><div class="trail" style="top: 9px"></div><div class="trail" style="top: 17px"></div><img src="/_blob/b7251e982e90158c32264487e142f3c3" alt="" style="position: absolute; right: 0; top: 0; width: 30px"></div><img class="balloon" src="/_blob/16fd32febb26ccd979d7a6afb95cd058" alt="">
+<div style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.38), rgba(0,0,0,0) 65%);"></div>
+<svg width="390" height="470" viewBox="0 0 390 470" style="position: absolute; inset: 0; overflow: visible;">
+<path d="{{futurePath}}" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2" stroke-linecap="round" stroke-dasharray="0.5 8"></path>
+<path d="{{pastPath}}" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="2" stroke-linecap="round"></path>
+</svg>
+<div class="sun" style="left: {{sunX}}px; top: {{sunY}}px"></div>
+<sc-for list="{{arcDots}}" as="d" hint-placeholder-count="4">
+<div style="position: absolute; left: {{d.x}}px; top: {{d.y}}px; width: 12px; height: 12px; margin: -6px 0 0 -6px; box-sizing: border-box; border-radius: 50%; border: 2px solid {{d.border}}; background: {{d.bg}}; transition: background .5s, border-color .5s;"></div>
+</sc-for>
+<span class="mono sh" style="position: absolute; left: 24px; top: 346px; font-size: 10.5px; color: rgba(255,255,255,.9);">6:30a</span>
+<span class="mono sh" style="position: absolute; left: 0; right: 0; text-align: center; top: 346px; font-size: 10.5px; color: rgba(255,255,255,.9);">sun 6:37a – 5:33p</span>
+<span class="mono sh" style="position: absolute; right: 24px; top: 346px; font-size: 10.5px; color: rgba(255,255,255,.9);">11:30p</span>
+</div>
+<div style="position: absolute; inset: 0; box-sizing: border-box; padding: 52px 24px 0;">
+<header style="display: flex; align-items: center; justify-content: space-between; height: 56px;">
+<span aria-hidden="true" style="display: flex; color: #FFFFFF; filter: drop-shadow(0 1px 6px rgba(0,0,0,.35));"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12.0 9.4 16.4 11.5 17.5 16.2 14.4 20.0 9.6 20.0 6.5 16.2 7.6 11.5z"/><path d="M8.2 11.6 12 15.4l4.6-2.2M12 15.4l-1.6 5"/><path d="M3 13.5a9 9 0 0 1 18 0"/><circle cx="12" cy="4.5" r="1.4" fill="currentColor" stroke="none"/></svg></span>
+<button type="button" aria-label="Profile and settings" style="width: 44px; height: 44px; margin-right: -10px; border: 0; background: transparent; filter: drop-shadow(0 1px 6px rgba(0,0,0,.35)); color: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6"></circle><path d="M4.8 20c.6-3.6 3.6-5.6 7.2-5.6s6.6 2 7.2 5.6"></path></svg></button>
+</header>
+<h1 class="sh" style="margin: 0; font-family: 'Gambetta', Georgia, serif; font-size: 32px; line-height: 38px; letter-spacing: -0.01em;"><span style="font-weight: 500; color: #FFFFFF;">Good</span> <span style="font-weight: 400; color: rgba(255,255,255,.84);">afternoon</span></h1>
+<p class="sh" style="margin: 4px 0 0; font-size: 15px; line-height: 22px; color: rgba(255,255,255,.9);">{{sub}}</p>
+<div style="margin-top: 20px; display: flex; align-items: baseline; gap: 8px; height: 58px;"><span class="hero" style="font-size: 64px; line-height: 58px; font-weight: 600; letter-spacing: -0.045em; filter: drop-shadow(0 1px 12px rgba(0,0,0,.35));">{{heroNum}}</span><span class="sh" style="font-size: 18px; font-weight: 500; color: rgba(255,255,255,.85);">{{heroUnit}}</span><span class="sh" style="margin-left: auto; font-size: 13px; line-height: 18px; font-weight: 500; color: rgba(255,255,255,.92);">27° · Few clouds</span></div>
+<section aria-label="Up next" style="margin-top: 122px; border-radius: 12px; overflow: hidden; border: 1px solid {{t.line}}; background: {{t.panelA}};">
+<div style="height: 72px; box-sizing: border-box; padding: 16px 20px; background: {{t.panel}}; display: flex; align-items: center; gap: 12px;">
+<div style="flex-shrink: 0; width: 40px; height: 40px; border-radius: 8px; background: #FFFFFF; color: {{tileColor}}; display: flex; align-items: center; justify-content: center;">
+<sc-if value="{{isDsa}}" hint-placeholder-val="{{ true }}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="6" r="2.2"></circle><circle cx="18" cy="7" r="2.2"></circle><circle cx="8" cy="18" r="2.2"></circle><circle cx="18" cy="17" r="2.2"></circle><path d="M8 7h8M7 8l1 8M10 17.6l6-.4M18 9.2v5.6"></path></svg></sc-if>
+<sc-if value="{{isGym}}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6.5 7v10M17.5 7v10M3.5 9.5v5M20.5 9.5v5M6.5 12h11"></path></svg></sc-if>
+<sc-if value="{{isRead}}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 5 7 4.6 4 5v13c3-.4 6 0 8 1.5 2-1.5 5-1.9 8-1.5V5c-3-.4-6 0-8 1.5zM12 6.5v13"></path></svg></sc-if>
+</div>
+<div style="flex: 1; min-width: 0;"><div style="font-size: 16px; line-height: 20px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{nextTitle}}</div><div style="font-size: 13px; line-height: 18px; color: {{t.muted}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{nextMeta}}</div></div>
+<span class="mono" style="flex-shrink: 0; font-size: 13px; color: {{t.ink2}};">{{nextTime}}</span>
+</div>
+</section>
+<div style="display: flex; justify-content: space-between; align-items: baseline; margin-top: 24px; height: 16px;"><span class="label" style="color: {{t.muted}};">Today</span><span class="mono" style="font-size: 13px; color: {{t.muted}};">{{doneCount}} / 4</span></div>
+<section aria-label="Today's tasks" style="margin-top: 8px; padding: 0 20px; border-radius: 12px; background: {{t.panel}}; border: 1px solid {{t.line}};">
+<ul style="list-style: none; margin: 0; padding: 0;">
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="4">
+<li style="position: relative; display: flex; align-items: center; gap: 12px; height: 56px;">
+<div aria-hidden="true" style="position: absolute; top: 0; left: 34px; right: 0; height: 1px; background: {{r.lineColor}};"></div>
+<button class="check" type="button" onClick="{{r.toggle}}" aria-label="{{r.aria}}" style="flex-shrink: 0; width: 44px; height: 44px; margin: 0 -11px; border: 0; padding: 0; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center;">
+<sc-if value="{{r.done}}" hint-placeholder-val="{{ false }}"><span style="width: 22px; height: 22px; border-radius: 50%; background: {{t.accent}}; display: flex; align-items: center; justify-content: center;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="{{t.accentInk}}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span></sc-if>
+<sc-if value="{{r.open}}" hint-placeholder-val="{{ true }}"><span style="width: 22px; height: 22px; box-sizing: border-box; border-radius: 50%; border: 1.5px solid {{t.lineHi}};"></span></sc-if>
+</button>
+<div style="flex: 1; min-width: 0;"><div style="font-size: 15px; font-weight: 500; line-height: 20px; color: {{r.titleColor}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{r.title}}</div><div style="font-size: 13px; line-height: 18px; color: {{t.muted}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"><span style="display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: {{r.c}}; margin-right: 6px; vertical-align: 1px;"></span>{{r.meta}}</div></div>
+<span class="mono" style="flex-shrink: 0; width: 44px; text-align: right; font-size: 12px; color: {{t.muted}};">{{r.time}}</span>
+</li>
+</sc-for>
+</ul>
+</section>
+</div>
+
+<nav aria-label="Main" style="position: absolute; left: 0; right: 0; bottom: 0; height: 84px; box-sizing: border-box; padding: 8px 8px 22px; display: flex; background: {{t.nav}}; -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); border-top: 1px solid {{t.line}};">
+<a href="#" aria-current="page" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: {{t.ink}}; text-decoration: none; font-size: 12px; line-height: 16px; font-weight: 500;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M8.2 12.4l2.6 2.6 5-5.4"></path></svg>Today</a>
+<a href="#" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: {{t.muted}}; text-decoration: none; font-size: 12px; line-height: 16px; font-weight: 500;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h10"></path></svg>Plans</a>
+<a href="#" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: {{t.muted}}; text-decoration: none; font-size: 12px; line-height: 16px; font-weight: 500;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 5h12l3 4.5-2.5 6.5H11l-4 3.5v-3.5H5.5L3 9.5z"/><circle cx="9" cy="10.5" r=".6" fill="currentColor" stroke="none"/><circle cx="12" cy="10.5" r=".6" fill="currentColor" stroke="none"/><circle cx="15" cy="10.5" r=".6" fill="currentColor" stroke="none"/></svg>Rocky</a>
+<a href="#" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: {{t.muted}}; text-decoration: none; font-size: 12px; line-height: 16px; font-weight: 500;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 5 7 4.6 4 5v13c3-.4 6 0 8 1.5 2-1.5 5-1.9 8-1.5V5c-3-.4-6 0-8 1.5zM12 6.5v13"></path></svg>Memories</a>
+</nav>
+
+<sc-if value="{{flying}}" hint-placeholder-val="{{ false }}">
+<div class="launch" aria-hidden="true" style="left: 30px; top: {{flyTop}}px; color: {{t.ink}};"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12.0 9.4 16.4 11.5 17.5 16.2 14.4 20.0 9.6 20.0 6.5 16.2 7.6 11.5z"/><path d="M8.2 11.6 12 15.4l4.6-2.2M12 15.4l-1.6 5"/><path d="M3 13.5a9 9 0 0 1 18 0"/><circle cx="12" cy="4.5" r="1.4" fill="currentColor" stroke="none"/></svg></div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { tasks: [
+      { title: 'BFS & DFS, 3 problems', short: 'Graphs', meta: 'DSA · Graphs', time: '7:30a', at: 450, kind: 'dsa', done: true },
+      { title: 'Revise topological sort', short: 'Topo sort', meta: 'DSA · 15 min', time: '4:00p', at: 960, kind: 'dsa', done: false },
+      { title: 'Push day', short: 'Push day', meta: 'Gym · moved from yesterday', time: '7:15p', at: 1155, kind: 'gym', done: false },
+      { title: 'Read 20 pages', short: 'Read', meta: 'Life · before bed', time: '9:30p', at: 1290, kind: 'read', done: false } ],
+      flying: false, flyTop: 0 };
+  }
+  componentWillUnmount() { clearTimeout(this.t); }
+  toggle(i, d) {
+    var self = this;
+    var tasks = this.state.tasks.map(function (t, j) { return j === i ? Object.assign({}, t, { done: !t.done }) : t; });
+    var nowDone = tasks[i].done;
+    clearTimeout(this.t);
+    this.setState({ tasks: tasks, flying: false });
+    if (nowDone) {
+      setTimeout(function () { self.setState({ flying: true, flyTop: 508 + d * 56 }); }, 20);
+      this.t = setTimeout(function () { self.setState({ flying: false }); }, 1500);
+    }
+  }
+  renderVals() {
+    var self = this, now = 760, tasks = this.state.tasks;
+    var THEMES = {
+      dark:  { bg:'#0D0D0E', panel:'#151516', panelA:'#151516D9', panel2:'#1C1C1E', line:'#262628', lineHi:'#38383B',
+               ink:'#F4F4F2', ink2:'#C9C9C6', muted:'#8C8C90', faint:'#5C5C60',
+               btnBg:'#F4F4F2', btnInk:'#0D0D0E', accent:'#3DD27A', accentInk:'#0D0D0E', nextInk:'#3DD27A',
+               gold:'#D8AE62', dsa:'#A096FF', fit:'#FF8F66', life:'#6FA8FF', track:'#232325',
+               nav:'rgba(13,13,14,.86)' },
+      light: { bg:'#F6F5F2', panel:'#FFFFFF', panelA:'#FFFFFFD9', panel2:'#F0EFEB', line:'#E5E3DE', lineHi:'#D2D0CA',
+               ink:'#111112', ink2:'#3A3A3C', muted:'#6B6B6F', faint:'#A3A3A7',
+               btnBg:'#111112', btnInk:'#FFFFFF', accent:'#1F9D55', accentInk:'#FFFFFF', nextInk:'#14753F',
+               gold:'#A87B2E', dsa:'#6C5CE7', fit:'#E0603A', life:'#2F6FD6', track:'#E9E7E2',
+               nav:'rgba(246,245,242,.88)' }
+    };
+    var t = THEMES[this.props.theme === 'light' ? 'light' : 'dark'];
+    var SKY = { dsa: '#A096FF', gym: '#FF8F66', read: '#6FA8FF' };
+    var TILE = { dsa: '#5B4BD6', gym: '#D9472A', read: '#2F6FD6' };
+    var GOAL = { dsa: t.dsa, gym: t.fit, read: t.life };
+    var NEXTMODE = false;
+    function frac(at) { return (at - 390) / 1020; }
+    function pt(f) { return [24 + 342 * f, 330 - 40 * Math.sin(Math.PI * f)]; }
+    function path(f0, f1) {
+      var s = '', f, p, n = 28, k;
+      for (k = 0; k <= n; k++) { f = f0 + (f1 - f0) * k / n; p = pt(f); s += (k ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1); }
+      return s;
+    }
+    var fNow = frac(now), sun = pt(fNow);
+    var next = null;
+    tasks.forEach(function (x) { if (!next && !x.done && x.at >= now) next = x; });
+    if (!next) tasks.forEach(function (x) { if (!next && !x.done) next = x; });
+    var done = tasks.filter(function (x) { return x.done; }).length;
+    var left = tasks.length - done;
+    var words = ['Nothing', 'One', 'Two', 'Three', 'Four'];
+    var sub = 'Tuesday 8 Dec · ' + (done > 0 ? 'morning done, ' : '') + words[left].toLowerCase() + ' left';
+    if (left === 0) sub = 'Tuesday 8 Dec · all done, well played';
+    if (done === 1) sub = 'Morning done. Three left, all light.';
+    var order = tasks.map(function (x, i) { return i; });
+    if (NEXTMODE) {
+      var ni = next ? tasks.indexOf(next) : -1;
+      var rest = order.filter(function (i) { return i !== ni && !tasks[i].done; }).concat(order.filter(function (i) { return i !== ni && tasks[i].done; }));
+      order = ni >= 0 ? [ni].concat(rest) : rest;
+    }
+    var rows = order.map(function (i, d) {
+      var x = tasks[i], isNext = NEXTMODE && d === 0 && !x.done;
+      return {
+        title: x.title, meta: x.meta, time: x.time, done: x.done, open: !x.done, c: GOAL[x.kind],
+        titleColor: x.done ? t.muted : t.ink,
+        lineColor: (d && !isNext && !(NEXTMODE && d === 1 && !tasks[order[0]].done)) ? t.line : 'transparent',
+        bg: isNext ? t.panel2 : 'transparent',
+        nextWord: isNext ? 'Next · ' : '', nextInk: t.nextInk,
+        timeColor: isNext ? t.ink2 : t.muted,
+        aria: (x.done ? 'Mark not done: ' : 'Mark done: ') + x.title,
+        toggle: function () { self.toggle(i, d); }
+      };
+    });
+    var arcDots = tasks.map(function (x) {
+      var p = pt(frac(x.at)), c = SKY[x.kind];
+      return { x: p[0].toFixed(1), y: p[1].toFixed(1), border: x.done ? 'rgba(255,255,255,.9)' : c, bg: x.done ? c : 'rgba(255,255,255,.92)' };
+    });
+    return {
+      t: t, sub: sub, heroNum: left > 0 ? String(left) : 'All', heroUnit: left > 0 ? 'left today' : 'done today', doneCount: done, rows: rows, arcDots: arcDots,
+      pastPath: path(0, fNow), futurePath: path(fNow, 1),
+      sunX: sun[0].toFixed(1), sunY: sun[1].toFixed(1),
+      nextTitle: next ? next.title : 'All done for today',
+      nextMeta: next ? 'Up next · ' + next.meta : 'Enjoy the evening',
+      nextTime: next ? next.time : 'done',
+      tileColor: next ? TILE[next.kind] : TILE.dsa,
+      isDsa: !next || next.kind === 'dsa', isGym: !!next && next.kind === 'gym', isRead: !!next && next.kind === 'read',
+      flying: this.state.flying, flyTop: this.state.flyTop
+    };
+  }
+}
+</script>
+</body>
+</html>

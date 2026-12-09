@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Evening · Tomorrow, drafted</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap">
+<style>
+body{margin:0}
+@font-face{font-family:'Gambetta';src:url(/_blob/a6883a5034719ae82f2f285179f50f39) format('woff2');font-weight:400;font-style:normal}
+@font-face{font-family:'Gambetta';src:url(/_blob/08c05b01a915c7d1f7397e18488c5148) format('woff2');font-weight:500;font-style:normal}
+@font-face{font-family:'Gambetta';src:url(/_blob/86ae41a1342008b224a535f770ad8485) format('woff2');font-weight:400;font-style:italic}
+@font-face{font-family:'General Sans';src:url(/_blob/1a46aafb7ede16108365e0befa20a97f) format('woff2');font-weight:400}
+@font-face{font-family:'General Sans';src:url(/_blob/0f4e7a920b84824314877b5784a4f13f) format('woff2');font-weight:500}
+@font-face{font-family:'General Sans';src:url(/_blob/6481d3bb899243fd19d02979d8c45ae0) format('woff2');font-weight:600}
+.mono{font-family:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:500}
+.eyebrow{font-family:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:500;font-size:11px;line-height:14px;letter-spacing:.08em;text-transform:uppercase}
+.stars{position:absolute;left:0;top:0;width:1px;height:1px;border-radius:50%;background:transparent;box-shadow:52px 96px 0 0 rgba(255,255,255,.55),131px 70px 0 0 rgba(255,255,255,.4),204px 112px 0 .5px rgba(255,255,255,.6),287px 78px 0 0 rgba(255,255,255,.5),343px 132px 0 0 rgba(255,255,255,.35),24px 168px 0 0 rgba(255,255,255,.4),97px 148px 0 .5px rgba(255,255,255,.55),176px 190px 0 0 rgba(255,255,255,.3),248px 164px 0 0 rgba(255,255,255,.45),318px 206px 0 0 rgba(255,255,255,.4),366px 74px 0 .5px rgba(255,255,255,.6),156px 40px 0 0 rgba(255,255,255,.5),262px 36px 0 0 rgba(255,255,255,.35),72px 204px 0 0 rgba(255,255,255,.3);animation:tw 4s ease-in-out infinite alternate}
+@keyframes tw{from{opacity:.9}to{opacity:.4}}
+.press{transition:transform .2s cubic-bezier(.2,.8,.2,1.3),background .25s,color .25s,border-color .25s}
+.press:active{transform:scale(.97)}
+.glass{-webkit-backdrop-filter:blur(20px) saturate(1.2);backdrop-filter:blur(20px) saturate(1.2)}
+.mascot{animation:mbob 3.2s ease-in-out infinite}
+@keyframes mbob{50%{transform:translateY(-3px) rotate(-6deg)}}
+.row{cursor:grab;transition:background .25s}
+.row:active{background:var(--faint)}
+.fade{animation:fade .7s ease both}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.rise{animation:rise .8s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.glide{position:absolute;left:30px;top:560px;animation:glide 3.4s cubic-bezier(.4,.1,.3,1) .5s both}
+@keyframes glide{0%{transform:translate(0,0) rotate(-6deg) scale(1);opacity:0}12%{opacity:1}100%{transform:translate(380px,-420px) rotate(-26deg) scale(.5);opacity:0}}
+.trail{position:absolute;left:30px;top:572px;width:120px;height:0;border-top:2px dotted var(--muted);transform-origin:left center;transform:rotate(-48deg);animation:trail 3.4s ease-out .5s both}
+@keyframes trail{0%{opacity:0;width:0}20%{opacity:.7;width:90px}100%{opacity:0;width:260px;transform:rotate(-48deg) translateX(200px)}}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: {{t.bg}}; color: {{t.ink}}; font-family: 'General Sans', system-ui, sans-serif; --faint: {{t.faint}}; --muted: {{t.muted}}; --ink: {{t.ink}};">
+<div aria-hidden="true" style="position: absolute; left: -65px; top: -210px; width: 520px; height: 420px; background: radial-gradient(closest-side, {{t.topGlow}}, transparent); pointer-events: none;"></div>
+<div aria-hidden="true" style="position: absolute; inset: 0; opacity: {{t.starOp}}; pointer-events: none;"><div class="stars"></div></div>
+<div aria-hidden="true" style="position: absolute; left: 240px; top: 330px; width: 260px; height: 200px; border-radius: 50%; background: radial-gradient(closest-side, {{dsaBloom}}, transparent); filter: blur(30px);"></div>
+<div aria-hidden="true" style="position: absolute; left: -100px; top: 520px; width: 260px; height: 200px; border-radius: 50%; background: radial-gradient(closest-side, {{fitBloom}}, transparent); filter: blur(30px);"></div>
+
+<div style="position: absolute; inset: 0; box-sizing: border-box; padding: 52px 16px 0;">
+<header style="display: flex; align-items: center; justify-content: space-between; height: 44px;">
+<button type="button" aria-label="Back" style="width: 44px; height: 44px; margin-left: -10px; border: 0; background: transparent; color: {{t.ink}}; display: flex; align-items: center; justify-content: center; cursor: pointer;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
+<span class="mono" style="font-size: 12px; letter-spacing: .08em; color: {{t.muted}};">03 / 03</span>
+</header>
+<div aria-hidden="true" style="display: flex; gap: 6px; height: 3px; margin-top: 8px;"><span style="flex: 1; border-radius: 2px; background: {{t.muted}};"></span><span style="flex: 1; border-radius: 2px; background: {{t.muted}};"></span><span style="flex: 1; border-radius: 2px; background: {{t.ink}};"></span></div>
+
+<span class="eyebrow" style="display: block; margin-top: 24px; color: {{t.muted}};">Wed 9 Dec</span>
+<h1 style="margin: 10px 0 0; font-family: 'Gambetta', Georgia, serif; font-weight: 400; font-size: 34px; line-height: 36px; letter-spacing: -0.015em;">Here's tomorrow.</h1>
+
+<section class="glass" aria-label="Why I drafted it this way" style="display: flex; align-items: center; gap: 12px; margin-top: 16px; padding: 14px 16px; border-radius: 24px; background: {{t.glass}}; border: 1px solid {{t.edge}}; -webkit-backdrop-filter: blur(20px) saturate(1.2); backdrop-filter: blur(20px) saturate(1.2);">
+<span aria-hidden="true" style="flex-shrink: 0; width: 36px; height: 36px; box-sizing: border-box; border-radius: 50%; background: {{t.glass2}}; border: 1px solid {{t.edgeHi}}; display: flex; align-items: center; justify-content: center;"><span class="mascot" style="display: flex;"><svg width="22" height="15" viewBox="0 0 26 18" aria-hidden="true"><path d="M25 8.5 1 1l5 7.5z" fill="{{t.pl1}}"/><path d="M25 8.5 1 16l5-7.5z" fill="{{t.pl2}}"/><path d="M25 8.5H6l-2 3.5z" fill="{{t.pl3}}"/></svg></span></span>
+<p style="margin: 0; font-family: 'Gambetta', Georgia, serif; font-style: italic; font-size: 17px; line-height: 22px;">Kept the morning light since today ran long.</p>
+</section>
+
+<section aria-label="Tomorrow's arc" style="position: relative; height: 112px; margin-top: 12px;">
+<svg width="358" height="112" viewBox="0 0 358 112" aria-hidden="true" style="position: absolute; inset: 0;">
+<path d="M14.0 94.2L16.5 92.4L19.0 90.7L21.5 88.9L24.0 87.1L26.5 85.4L29.0 83.7L31.5 81.9L34.0 80.2L36.4 78.4L38.9 76.8L41.4 75.0L43.9 73.3L46.4 71.7L48.9 70.0L51.4 68.3L53.9 66.7L56.4 65.1L58.9 63.5L61.4 61.9L63.9 60.2L66.4 58.7L68.9 57.2L71.4 55.7L73.9 54.2L76.3 52.7L78.8 51.2L81.3 49.8L83.8 48.4L86.3 47.0L88.8 45.7L91.3 44.4L93.8 43.1L96.3 41.8L98.8 40.6L101.3 39.4L103.8 38.2L106.3 37.1L108.8 36.0L111.3 34.9L113.8 33.9L116.2 32.9L118.7 31.9L121.2 30.9L123.7 30.0L126.2 29.2L128.7 28.3L131.2 27.6L133.7 26.8L138.1 25.5L142.5 24.4L146.8 23.4L151.2 22.6L155.6 21.8L160.0 21.2L164.4 20.7L168.8 20.4L173.1 20.1L177.5 20.0L181.9 20.0L186.3 20.2L190.7 20.5L195.0 20.8L199.4 21.4L203.8 22.0L208.2 22.9L212.6 23.8L216.9 24.8L221.3 25.9L225.7 27.2L230.1 28.6L234.5 30.1L238.9 31.7L243.2 33.4L247.6 35.3L252.0 37.2L256.4 39.2L260.8 41.3L265.1 43.6L269.5 45.9L273.9 48.3L278.3 50.7L282.7 53.3L287.0 55.9L291.4 58.6L295.8 61.4L300.2 64.2L304.6 67.0L309.0 69.9L313.3 72.8L317.7 75.8L322.1 78.9L326.5 81.9L330.9 85.0L335.2 88.0L339.6 91.1L344.0 94.2" fill="none" stroke="{{t.muted}}" stroke-opacity=".6" stroke-width="2" stroke-linecap="round" stroke-dasharray="0.5 8"></path>
+</svg>
+<sc-for list="{{dots}}" as="d" hint-placeholder-count="4">
+<div aria-hidden="true" style="position: absolute; left: {{d.x}}px; top: {{d.y}}px; width: 14px; height: 14px; margin: -7px 0 0 -7px; box-sizing: border-box; border-radius: 50%; border: 2px solid {{t.bg}}; background: {{d.c}}; box-shadow: 0 0 12px {{d.glow}};"></div>
+</sc-for>
+<span class="mono" style="position: absolute; left: 4px; bottom: 0; font-size: 11px; line-height: 14px; color: {{t.muted}};">6:30a</span>
+<span class="mono" style="position: absolute; right: 4px; bottom: 0; font-size: 11px; line-height: 14px; color: {{t.muted}};">11:30p</span>
+</section>
+
+<section class="glass" aria-label="Tomorrow's plan" style="margin-top: 12px; padding: 4px 8px; border-radius: 24px; background: {{t.glass}}; border: 1px solid {{t.edge}}; -webkit-backdrop-filter: blur(20px) saturate(1.2); backdrop-filter: blur(20px) saturate(1.2);">
+<ul style="list-style: none; margin: 0; padding: 0;">
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="4">
+<li class="row" style="display: flex; align-items: center; gap: 10px; height: 56px; padding: 0 8px; border-radius: 16px; border-top: {{r.line}};">
+<svg width="14" height="20" viewBox="0 0 14 20" fill="{{r.grip}}" aria-hidden="true" style="flex-shrink: 0;"><circle cx="4" cy="4" r="1.6"/><circle cx="10" cy="4" r="1.6"/><circle cx="4" cy="10" r="1.6"/><circle cx="10" cy="10" r="1.6"/><circle cx="4" cy="16" r="1.6"/><circle cx="10" cy="16" r="1.6"/></svg>
+<span aria-hidden="true" style="flex-shrink: 0; width: 10px; height: 10px; border-radius: 50%; background: {{r.c}};"></span>
+<div style="flex: 1; min-width: 0;"><div style="font-size: 14.5px; font-weight: 500; line-height: 19px;">{{r.title}}</div><div style="font-size: 12px; line-height: 16px; color: {{t.muted}};">{{r.meta}}</div></div>
+<span class="mono" style="flex-shrink: 0; height: 30px; box-sizing: border-box; padding: 0 12px; border-radius: 999px; background: {{t.glass2}}; border: {{r.chipBd}}; display: flex; align-items: center; font-size: 12px;">{{r.time}}</span>
+</li>
+</sc-for>
+</ul>
+</section>
+<p style="margin: 12px 0 0; font-size: 12.5px; line-height: 18px; color: {{t.muted}};">{{hint}}</p>
+</div>
+
+<div style="position: absolute; left: 16px; right: 16px; bottom: 28px; display: flex; gap: 10px;">
+<button class="press" type="button" aria-pressed="{{tweak}}" onClick="{{toggleTweak}}" style="width: 112px; height: 52px; border-radius: 999px; background: {{tweakBg}}; border: 1px solid {{t.edgeHi}}; color: {{t.ink}}; font-family: inherit; font-size: 15px; font-weight: 500; cursor: pointer;">Tweak</button>
+<button class="press" type="button" onClick="{{apply}}" style="flex: 1; height: 52px; border: 0; border-radius: 999px; background: {{t.btnBg}}; color: {{t.btnInk}}; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer;">Apply plan</button>
+</div>
+
+<sc-if value="{{applied}}" hint-placeholder-val="{{ false }}">
+<div class="fade" role="status" style="position: absolute; inset: 0; background: {{t.bg}};">
+<div aria-hidden="true" style="position: absolute; left: -65px; top: -210px; width: 520px; height: 420px; background: radial-gradient(closest-side, {{t.topGlow}}, transparent); pointer-events: none;"></div>
+<div aria-hidden="true" style="position: absolute; inset: 0; opacity: {{t.starOp}}; pointer-events: none;"><div class="stars"></div></div>
+<div aria-hidden="true" style="position: absolute; left: -60px; top: 330px; width: 320px; height: 240px; border-radius: 50%; background: radial-gradient(closest-side, {{accBloom}}, transparent); filter: blur(30px);"></div>
+<div style="position: absolute; left: 16px; right: 16px; top: 250px;">
+<div aria-hidden="true" style="width: 56px; height: 56px; box-sizing: border-box; border-radius: 50%; background: {{t.glass2}}; border: 1px solid {{t.edgeHi}}; display: flex; align-items: center; justify-content: center;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{t.ink}}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></div>
+<h2 class="rise" style="margin: 24px 0 0; font-family: 'Gambetta', Georgia, serif; font-style: italic; font-weight: 400; font-size: 44px; line-height: 46px; letter-spacing: -0.015em;">Tomorrow's set.</h2>
+<p class="rise" style="margin: 8px 0 0; font-family: 'Gambetta', Georgia, serif; font-weight: 400; font-size: 34px; line-height: 38px; color: {{t.muted}}; animation-delay: .25s;">Sleep well.</p>
+<p class="rise" style="margin: 20px 0 0; font-size: 14px; line-height: 20px; color: {{t.muted}}; animation-delay: .45s;">Four things, first up Dijkstra at <span class="mono" style="font-size: 13px;">7:30a</span>.</p>
+</div>
+<div class="trail" aria-hidden="true"></div>
+<div class="glide" aria-hidden="true"><svg width="30" height="21" viewBox="0 0 26 18" aria-hidden="true"><path d="M25 8.5 1 1l5 7.5z" fill="{{t.pl1}}"/><path d="M25 8.5 1 16l5-7.5z" fill="{{t.pl2}}"/><path d="M25 8.5H6l-2 3.5z" fill="{{t.pl3}}"/></svg></div>
+<div style="position: absolute; left: 16px; right: 16px; bottom: 28px; display: flex; gap: 10px;">
+<button class="press" type="button" onClick="{{undo}}" style="width: 112px; height: 52px; border-radius: 999px; background: {{t.glass}}; border: 1px solid {{t.edgeHi}}; color: {{t.ink}}; font-family: inherit; font-size: 15px; font-weight: 500; cursor: pointer;">Undo</button>
+<button class="press" type="button" style="flex: 1; height: 52px; border: 0; border-radius: 999px; background: {{t.btnBg}}; color: {{t.btnInk}}; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer;">Good night</button>
+</div>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { applied: false, tweak: false, tasks: [
+      { title: 'Dijkstra, 2 problems', meta: 'DSA · Graphs', time: '7:30a', g: 'dsa', x: 33.4, y: 80.6 },
+      { title: 'Call Mom', meta: 'Life · untagged', time: '6:00p', g: 'ink', x: 237.2, y: 31.1 },
+      { title: 'Pull day', meta: 'Gym · Pull', time: '7:00p', g: 'fit', x: 256.6, y: 39.4 },
+      { title: 'Read 20 pages', meta: 'Life · before bed', time: '9:30p', g: 'life', x: 305.2, y: 67.4 } ] };
+  }
+  renderVals() {
+    var self = this, tw = this.state.tweak;
+var THEMES = {
+  dark:  { bg:'#090C1A', bg2:'#0E1226', ink:'#EEF0F7', muted:'#A3AAC2', faint:'rgba(238,240,247,.08)',
+           glass:'rgba(255,255,255,.045)', glass2:'rgba(255,255,255,.075)', edge:'rgba(255,255,255,.10)',
+           edgeHi:'rgba(255,255,255,.16)', btnBg:'#EEF0F7', btnInk:'#090C1A', accent:'#FF9A8B',
+           dsa:'#8B7CFF', fit:'#FF7A55', life:'#3CC79A', glowA:.34, track:'rgba(255,255,255,.08)',
+           topGlow:'rgba(70,86,200,.28)', starOp:1, pl1:'#FFFFFF', pl2:'#DCE3F2', pl3:'#AEBBDA' },
+  light: { bg:'#F4F2EE', bg2:'#ECE9E3', ink:'#1E2A3B', muted:'#5C6677', faint:'rgba(30,42,59,.07)',
+           glass:'rgba(255,255,255,.55)', glass2:'rgba(255,255,255,.75)', edge:'rgba(30,42,59,.08)',
+           edgeHi:'rgba(255,255,255,.95)', btnBg:'#1E2A3B', btnInk:'#F6F1E9', accent:'#C4574C',
+           dsa:'#6C5CE7', fit:'#E8552F', life:'#168A61', glowA:.22, track:'rgba(30,42,59,.08)',
+           topGlow:'rgba(140,160,250,.22)', starOp:0, pl1:'#1E2A3B', pl2:'#5C6677', pl3:'#8A93A6' }
+};
+function rgba(hex, a) { var n = parseInt(hex.slice(1), 16); return 'rgba(' + (n >> 16 & 255) + ',' + (n >> 8 & 255) + ',' + (n & 255) + ',' + a + ')'; }
+    var t = THEMES[this.props.theme === 'light' ? 'light' : 'dark'];
+    var rows = this.state.tasks.map(function (k, i) {
+      return { title: k.title, meta: k.meta, time: k.time, c: t[k.g],
+        line: i ? '1px solid ' + t.faint : '0',
+        grip: tw ? t.ink : t.muted,
+        chipBd: tw ? '1px solid ' + t.ink : '1px solid ' + t.edge };
+    });
+    var dots = this.state.tasks.map(function (k) { return { x: k.x, y: k.y, c: t[k.g], glow: rgba(t[k.g] === t.ink ? '#8B93B0' : t[k.g], 0.6) }; });
+    return {
+      t: t, rows: rows, dots: dots, tweak: tw, applied: this.state.applied,
+      dsaBloom: rgba(t.dsa, t.glowA), fitBloom: rgba(t.fit, t.glowA * 0.7), accBloom: rgba(t.accent, t.glowA * 0.7),
+      tweakBg: tw ? t.glass2 : t.glass,
+      hint: tw ? 'Drag to reorder, or tap a time to nudge it.' : 'Drag to reorder. Nothing changes until you tap Apply.',
+      toggleTweak: function () { self.setState({ tweak: !self.state.tweak }); },
+      apply: function () { self.setState({ applied: true }); },
+      undo: function () { self.setState({ applied: false }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

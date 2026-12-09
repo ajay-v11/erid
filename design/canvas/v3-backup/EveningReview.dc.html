@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Evening · look back on today</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap">
+<style>
+body{margin:0}
+@font-face{font-family:'Gambetta';src:url(/_blob/a6883a5034719ae82f2f285179f50f39) format('woff2');font-weight:400;font-style:normal}
+@font-face{font-family:'Gambetta';src:url(/_blob/08c05b01a915c7d1f7397e18488c5148) format('woff2');font-weight:500;font-style:normal}
+@font-face{font-family:'Gambetta';src:url(/_blob/86ae41a1342008b224a535f770ad8485) format('woff2');font-weight:400;font-style:italic}
+@font-face{font-family:'General Sans';src:url(/_blob/1a46aafb7ede16108365e0befa20a97f) format('woff2');font-weight:400}
+@font-face{font-family:'General Sans';src:url(/_blob/0f4e7a920b84824314877b5784a4f13f) format('woff2');font-weight:500}
+@font-face{font-family:'General Sans';src:url(/_blob/6481d3bb899243fd19d02979d8c45ae0) format('woff2');font-weight:600}
+.mono{font-family:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:500}
+.eyebrow{font-family:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:500;font-size:11px;line-height:14px;letter-spacing:.08em;text-transform:uppercase}
+.stars{position:absolute;left:0;top:0;width:1px;height:1px;border-radius:50%;background:transparent;box-shadow:52px 96px 0 0 rgba(255,255,255,.55),131px 70px 0 0 rgba(255,255,255,.4),204px 112px 0 .5px rgba(255,255,255,.6),287px 78px 0 0 rgba(255,255,255,.5),343px 132px 0 0 rgba(255,255,255,.35),24px 168px 0 0 rgba(255,255,255,.4),97px 148px 0 .5px rgba(255,255,255,.55),176px 190px 0 0 rgba(255,255,255,.3),248px 164px 0 0 rgba(255,255,255,.45),318px 206px 0 0 rgba(255,255,255,.4),366px 74px 0 .5px rgba(255,255,255,.6),156px 40px 0 0 rgba(255,255,255,.5),262px 36px 0 0 rgba(255,255,255,.35),72px 204px 0 0 rgba(255,255,255,.3);animation:tw 4s ease-in-out infinite alternate}
+@keyframes tw{from{opacity:.9}to{opacity:.4}}
+.press{transition:transform .2s cubic-bezier(.2,.8,.2,1.3),background .25s,color .25s,border-color .25s}
+.press:active{transform:scale(.97)}
+.glass{-webkit-backdrop-filter:blur(20px) saturate(1.2);backdrop-filter:blur(20px) saturate(1.2)}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: {{t.bg}}; color: {{t.ink}}; font-family: 'General Sans', system-ui, sans-serif; --faint: {{t.faint}}; --muted: {{t.muted}}; --ink: {{t.ink}};">
+<div aria-hidden="true" style="position: absolute; left: -65px; top: -210px; width: 520px; height: 420px; background: radial-gradient(closest-side, {{t.topGlow}}, transparent); pointer-events: none;"></div>
+<div aria-hidden="true" style="position: absolute; inset: 0; opacity: {{t.starOp}}; pointer-events: none;"><div class="stars"></div></div>
+<div aria-hidden="true" style="position: absolute; left: 230px; top: 250px; width: 260px; height: 200px; border-radius: 50%; background: radial-gradient(closest-side, {{dsaBloom}}, transparent); filter: blur(30px);"></div>
+<div aria-hidden="true" style="position: absolute; left: -90px; top: 470px; width: 260px; height: 200px; border-radius: 50%; background: radial-gradient(closest-side, {{lifeBloom}}, transparent); filter: blur(30px);"></div>
+
+<div style="position: absolute; inset: 0; box-sizing: border-box; padding: 52px 16px 0;">
+<header style="display: flex; align-items: center; justify-content: space-between; height: 44px;">
+<button type="button" aria-label="Close evening ritual" style="width: 44px; height: 44px; margin-left: -10px; border: 0; background: transparent; color: {{t.ink}}; display: flex; align-items: center; justify-content: center; cursor: pointer;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+<span class="mono" style="font-size: 12px; letter-spacing: .08em; color: {{t.muted}};">01 / 03</span>
+</header>
+<div aria-hidden="true" style="display: flex; gap: 6px; height: 3px; margin-top: 8px;"><span style="flex: 1; border-radius: 2px; background: {{t.ink}};"></span><span style="flex: 1; border-radius: 2px; background: {{t.track}};"></span><span style="flex: 1; border-radius: 2px; background: {{t.track}};"></span></div>
+
+<span class="eyebrow" style="display: block; margin-top: 24px; color: {{t.muted}};">Evening · Tue 8 Dec</span>
+<h1 style="margin: 10px 0 0; font-family: 'Gambetta', Georgia, serif; font-weight: 400; font-size: 34px; line-height: 36px; letter-spacing: -0.015em;">A steady Tuesday.</h1>
+<p style="margin: 6px 0 0; font-size: 15px; line-height: 22px; color: {{t.muted}};">Here's the day, as it happened.</p>
+
+<section class="glass" aria-label="Done today" style="margin-top: 16px; padding: 14px 16px 6px; border-radius: 24px; background: {{t.glass}}; border: 1px solid {{t.edge}}; -webkit-backdrop-filter: blur(20px) saturate(1.2); backdrop-filter: blur(20px) saturate(1.2);">
+<div style="display: flex; justify-content: space-between; align-items: baseline; height: 16px;"><span class="eyebrow" style="color: {{t.muted}};">Done</span><span class="mono" style="font-size: 12px; color: {{t.muted}};">3 / 4</span></div>
+<ul style="list-style: none; margin: 6px 0 0; padding: 0;">
+<sc-for list="{{done}}" as="r" hint-placeholder-count="3">
+<li style="display: flex; align-items: center; gap: 12px; height: 42px; border-top: {{r.line}};">
+<span style="flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%; background: {{r.c}}; display: flex; align-items: center; justify-content: center;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="{{t.btnInk}}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+<span style="flex: 1; min-width: 0; font-size: 14.5px; font-weight: 500;">{{r.title}}</span>
+<span class="mono" style="font-size: 12px; color: {{t.muted}};">{{r.time}}</span>
+</li>
+</sc-for>
+</ul>
+</section>
+
+<section class="glass" aria-label="Not yet today" style="margin-top: 12px; padding: 14px 16px; border-radius: 24px; background: {{t.glass}}; border: 1px solid {{t.edge}}; -webkit-backdrop-filter: blur(20px) saturate(1.2); backdrop-filter: blur(20px) saturate(1.2);">
+<div style="display: flex; justify-content: space-between; align-items: baseline; height: 16px;"><span class="eyebrow" style="color: {{t.muted}};">Not yet</span><span class="mono" style="font-size: 12px; color: {{t.muted}};">1 / 4</span></div>
+<div style="display: flex; align-items: center; gap: 12px; margin-top: 8px; height: 38px;">
+<span aria-hidden="true" style="flex-shrink: 0; width: 22px; height: 22px; box-sizing: border-box; border-radius: 50%; border: 1.6px solid {{t.life}};"></span>
+<div style="flex: 1; min-width: 0;"><div style="font-size: 14.5px; font-weight: 500; line-height: 20px;">Read 20 pages</div><div style="font-size: 12px; line-height: 16px; color: {{t.muted}};">Life · planned for <span class="mono" style="font-size: 11.5px;">9:30p</span></div></div>
+</div>
+<div role="group" aria-label="What to do with Read 20 pages" style="display: flex; gap: 8px; margin-top: 12px;">
+<button class="press" type="button" aria-pressed="{{carryOn}}" onClick="{{pickCarry}}" style="flex: 1; height: 44px; border-radius: 999px; font-family: inherit; font-size: 13.5px; font-weight: 500; cursor: pointer; background: {{carryBg}}; color: {{carryInk}}; border: {{carryBd}};">Carry to tomorrow</button>
+<button class="press" type="button" aria-pressed="{{letOn}}" onClick="{{pickLet}}" style="flex: 1; height: 44px; border-radius: 999px; font-family: inherit; font-size: 13.5px; font-weight: 500; cursor: pointer; background: {{letBg}}; color: {{letInk}}; border: {{letBd}};">Let it go</button>
+</div>
+</section>
+
+<section aria-label="A moment from today" style="margin-top: 12px;">
+<div data-picture-slot="a photo from today" style="position: relative; height: 128px; box-sizing: border-box; border-radius: 20px; background: {{t.glass}}; border: 1px dashed {{t.edgeHi}}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="{{t.muted}}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="6" width="17" height="13" rx="3"></rect><circle cx="12" cy="12.5" r="3.2"></circle><path d="M8.5 6l1.2-2h4.6l1.2 2"></path></svg>
+<span style="font-size: 13.5px; font-weight: 500; color: {{t.ink}};">a photo from today</span>
+<span style="font-family: 'Gambetta', Georgia, serif; font-style: italic; font-size: 14px; color: {{t.muted}};">One small moment worth keeping?</span>
+</div>
+</section>
+</div>
+
+<div style="position: absolute; left: 16px; right: 16px; bottom: 28px;">
+<button class="press" type="button" style="width: 100%; height: 52px; border: 0; border-radius: 999px; background: {{t.btnBg}}; color: {{t.btnInk}}; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer;">Continue</button>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { carry: true }; }
+  renderVals() {
+    var self = this, c = this.state.carry;
+var THEMES = {
+  dark:  { bg:'#090C1A', bg2:'#0E1226', ink:'#EEF0F7', muted:'#A3AAC2', faint:'rgba(238,240,247,.08)',
+           glass:'rgba(255,255,255,.045)', glass2:'rgba(255,255,255,.075)', edge:'rgba(255,255,255,.10)',
+           edgeHi:'rgba(255,255,255,.16)', btnBg:'#EEF0F7', btnInk:'#090C1A', accent:'#FF9A8B',
+           dsa:'#8B7CFF', fit:'#FF7A55', life:'#3CC79A', glowA:.34, track:'rgba(255,255,255,.08)',
+           topGlow:'rgba(70,86,200,.28)', starOp:1, pl1:'#FFFFFF', pl2:'#DCE3F2', pl3:'#AEBBDA' },
+  light: { bg:'#F4F2EE', bg2:'#ECE9E3', ink:'#1E2A3B', muted:'#5C6677', faint:'rgba(30,42,59,.07)',
+           glass:'rgba(255,255,255,.55)', glass2:'rgba(255,255,255,.75)', edge:'rgba(30,42,59,.08)',
+           edgeHi:'rgba(255,255,255,.95)', btnBg:'#1E2A3B', btnInk:'#F6F1E9', accent:'#C4574C',
+           dsa:'#6C5CE7', fit:'#E8552F', life:'#168A61', glowA:.22, track:'rgba(30,42,59,.08)',
+           topGlow:'rgba(140,160,250,.22)', starOp:0, pl1:'#1E2A3B', pl2:'#5C6677', pl3:'#8A93A6' }
+};
+function rgba(hex, a) { var n = parseInt(hex.slice(1), 16); return 'rgba(' + (n >> 16 & 255) + ',' + (n >> 8 & 255) + ',' + (n & 255) + ',' + a + ')'; }
+    var t = THEMES[this.props.theme === 'light' ? 'light' : 'dark'];
+    var on = { bg: t.btnBg, ink: t.btnInk, bd: '1px solid ' + t.btnBg };
+    var off = { bg: t.glass, ink: t.ink, bd: '1px solid ' + t.edgeHi };
+    var line = '1px solid ' + t.faint;
+    var done = [
+      { title: 'BFS & DFS, 3 problems', time: '7:30a', c: t.dsa, line: '0' },
+      { title: 'Revise topological sort', time: '4:00p', c: t.dsa, line: line },
+      { title: 'Push day', time: '7:15p', c: t.fit, line: line } ];
+    return {
+      t: t, done: done,
+      dsaBloom: rgba(t.dsa, t.glowA), lifeBloom: rgba(t.life, t.glowA * 0.8),
+      carryOn: c, letOn: !c,
+      carryBg: (c ? on : off).bg, carryInk: (c ? on : off).ink, carryBd: (c ? on : off).bd,
+      letBg: (c ? off : on).bg, letInk: (c ? off : on).ink, letBd: (c ? off : on).bd,
+      pickCarry: function () { self.setState({ carry: true }); },
+      pickLet: function () { self.setState({ carry: false }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

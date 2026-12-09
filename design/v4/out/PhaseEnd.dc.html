@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>End of phase</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap">
+<style>
+body{margin:0}
+@font-face{font-family:'Gambetta';src:url(/_blob/a6883a5034719ae82f2f285179f50f39) format('woff2');font-weight:400;font-style:normal}
+@font-face{font-family:'Gambetta';src:url(/_blob/08c05b01a915c7d1f7397e18488c5148) format('woff2');font-weight:500;font-style:normal}
+@font-face{font-family:'Gambetta';src:url(/_blob/86ae41a1342008b224a535f770ad8485) format('woff2');font-weight:400;font-style:italic}
+@font-face{font-family:'General Sans';src:url(/_blob/1a46aafb7ede16108365e0befa20a97f) format('woff2');font-weight:400}
+@font-face{font-family:'General Sans';src:url(/_blob/0f4e7a920b84824314877b5784a4f13f) format('woff2');font-weight:500}
+@font-face{font-family:'General Sans';src:url(/_blob/6481d3bb899243fd19d02979d8c45ae0) format('woff2');font-weight:600}
+.mono{font-family:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:500}
+.label{font-size:12px;line-height:16px;font-weight:500;letter-spacing:.08em;text-transform:uppercase}
+.press{transition:transform .18s ease,background .2s,border-color .2s,color .2s}
+.press:active{transform:scale(.98)}
+.hero{background:linear-gradient(180deg,#FFFFFF 0%,#E9E6E0 55%,#BDB8AE 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+button,a,input{font-family:inherit}
+.fld:focus{outline:2px solid currentColor;outline-offset:1px}
+.tex{background:linear-gradient(90deg,rgba(0,0,0,.55),rgba(0,0,0,0) 65%),url(/_blob/a0870c946c2cdb429c33e4677c60482a) center/cover no-repeat}
+.rise{animation:rise 1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.press{transition:none}.rise{animation:none}}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: {{t.bg}}; color: {{t.ink}}; font-family: 'General Sans', system-ui, sans-serif; -webkit-font-smoothing: antialiased;">
+<div style="position: absolute; left: 0; right: 0; top: 0; box-sizing: border-box; padding: 52px 20px 0;">
+
+<header style="display: flex; align-items: center; height: 56px; gap: 8px; color: {{t.ink}};">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M21.5 3 2.5 10.2l7 2.6L21.5 3z"></path><path d="M21.5 3 9.5 12.8V20l3.6-4.4"></path><path d="M21.5 3l-4.2 16.2-7.8-6.4"></path></svg>
+<span style="font-family: 'Gambetta', Georgia, serif; font-size: 22px; line-height: 28px; font-weight: 400; color: {{t.ink2}};">End of phase</span>
+</header>
+
+<section aria-label="Phase result" class="rise" style="margin-top: 16px; border-radius: 12px; overflow: hidden; border: 1px solid {{t.line}};">
+<div class="tex" style="height: 160px; box-sizing: border-box; padding: 16px;">
+<span style="display: inline-block; padding: 6px 10px; border-radius: 6px; background: rgba(0,0,0,.55); color: #F4E6C8; font-size: 13px; line-height: 16px; font-weight: 500;">End of phase · 25 Jan</span>
+<div style="display: flex; align-items: baseline; gap: 8px; margin-top: 8px;"><span class="hero" style="font-size: 64px; line-height: 64px; font-weight: 600; letter-spacing: -0.05em;">{{pct}}%</span><span style="font-size: 17px; line-height: 24px; font-weight: 500; color: rgba(255,255,255,.7);">of your goals</span></div>
+<div style="margin-top: 4px; font-size: 14px; line-height: 18px; color: rgba(255,255,255,.78);">Of what you committed to, averaged across three.</div>
+</div>
+<div style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; background: {{t.panel}};">
+<span aria-hidden="true" style="flex-shrink: 0; width: 40px; height: 40px; border-radius: 8px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; color: #111112;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M21.5 3 2.5 10.2l7 2.6L21.5 3z"></path><path d="M21.5 3 9.5 12.8V20l3.6-4.4"></path><path d="M21.5 3l-4.2 16.2-7.8-6.4"></path></svg></span>
+<div style="flex: 1; min-width: 0;"><div style="font-size: 16px; line-height: 20px; font-weight: 500;">DSA Sprint</div><div style="font-size: 13px; line-height: 18px; color: {{t.muted}};"><span class="mono" style="font-size: 12px;">12 weeks · 3 Nov to 25 Jan</span></div></div>
+</div>
+</section>
+
+<div class="rise" style="margin-top: 32px; display: flex; gap: 8px; animation-delay: .15s;">
+<sc-for list="{{tiles}}" as="g" hint-placeholder-count="3">
+<div style="flex: 1; min-width: 0; box-sizing: border-box; height: 72px; padding: 12px; border-radius: 12px; background: {{t.panel}}; border: 1px solid {{t.line}};">
+<div style="font-size: 13px; line-height: 16px; color: {{t.muted}};"><span aria-hidden="true" style="display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: {{g.c}}; margin-right: 6px; vertical-align: 1px;"></span>{{g.l}}</div>
+<div style="margin-top: 2px; font-size: 20px; line-height: 28px; font-weight: 600;">{{g.v}}</div>
+</div>
+</sc-for>
+</div>
+
+<section aria-label="Milestone" class="rise" style="position: relative; margin-top: 40px; box-sizing: border-box; height: 56px; border-radius: 12px; border: 1px solid {{t.goldLine}}; display: flex; align-items: center; justify-content: center; gap: 10px; animation-delay: .3s; font-size: 14px; font-weight: 500;">
+<span class="label" style="position: absolute; left: 50%; top: -9px; transform: translateX(-50%); padding: 0 10px; background: {{t.bg}}; color: {{t.goldText}}; white-space: nowrap;">Phase complete</span>
+<span>12 weeks</span><span aria-hidden="true" style="color: {{t.goldText}};">·</span><span>3 goals</span><span aria-hidden="true" style="color: {{t.goldText}};">·</span><span>{{pct}}% overall</span>
+</section>
+
+<p class="rise" style="margin: 24px 0 0; font-family: 'Gambetta', Georgia, serif; font-style: italic; font-size: 16px; line-height: 24px; color: {{t.ink2}}; animation-delay: .4s;">Twelve weeks is a long time to keep showing up, and you did. Seventy-two percent is real, and so is everything you learned on the way.</p>
+
+<div style="margin-top: 24px; height: 104px;">
+<sc-if value="{{choosing}}" hint-placeholder-val="{{ true }}">
+<div>
+<button class="press" type="button" onClick="{{next}}" style="width: 100%; height: 52px; border: 0; border-radius: 10px; background: {{t.btnBg}}; color: {{t.btnInk}}; font-size: 16px; font-weight: 500; letter-spacing: .005em; cursor: pointer; display: flex; align-items: center; justify-content: space-between; padding: 0 20px;"><span>Start next phase</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
+<button class="press" type="button" onClick="{{later}}" style="margin-top: 8px; width: 100%; height: 44px; border-radius: 10px; background: transparent; border: 1px solid {{t.lineHi}}; color: {{t.ink}}; font-size: 15px; font-weight: 500; cursor: pointer;">Not now</button>
+</div>
+</sc-if>
+<sc-if value="{{chosen}}" hint-placeholder-val="{{ false }}">
+<div style="height: 104px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center;">
+<span aria-hidden="true" style="width: 22px; height: 22px; border-radius: 50%; background: {{t.accent}}; display: flex; align-items: center; justify-content: center;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="{{t.accentInk}}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+<span style="font-family: 'Gambetta', Georgia, serif; font-style: italic; font-size: 17px; line-height: 24px;">{{doneLine}}</span>
+<button type="button" onClick="{{undo}}" style="height: 44px; margin-top: -8px; border: 0; background: transparent; color: {{t.accent}}; font-size: 15px; font-weight: 500; cursor: pointer;">Back</button>
+</div>
+</sc-if>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { choice: '' }; }
+  renderVals() {
+    var self = this, st = this.state;
+    var THEMES = {
+      dark:  { bg:'#0D0D0E', panel:'#151516', panel2:'#1C1C1E', line:'#262628', lineHi:'#38383B',
+               ink:'#F4F4F2', ink2:'#C9C9C6', muted:'#8C8C90', faint:'#5C5C60',
+               btnBg:'#F4F4F2', btnInk:'#0D0D0E', accent:'#3DD27A', accentInk:'#0D0D0E',
+               gold:'#D8AE62', goldText:'#D8AE62', goldLine:'rgba(216,174,98,.45)',
+               dsa:'#A096FF', fit:'#FF8F66', life:'#6FA8FF', track:'#232325',
+               nav:'rgba(13,13,14,.86)' },
+      light: { bg:'#F6F5F2', panel:'#FFFFFF', panel2:'#F0EFEB', line:'#E5E3DE', lineHi:'#D2D0CA',
+               ink:'#111112', ink2:'#3A3A3C', muted:'#6B6B6F', faint:'#A3A3A7',
+               btnBg:'#111112', btnInk:'#FFFFFF', accent:'#1F9D55', accentInk:'#FFFFFF',
+               gold:'#A87B2E', goldText:'#8A6220', goldLine:'rgba(168,123,46,.45)',
+               dsa:'#6C5CE7', fit:'#E0603A', life:'#2F6FD6', track:'#E9E7E2',
+               nav:'rgba(246,245,242,.88)' }
+    };
+    var t = THEMES[this.props.theme === 'light' ? 'light' : 'dark'];
+    var goals = [
+      { l: 'Roadmap', p: 56, c: t.dsa },
+      { l: 'Fitness', p: 93, c: t.fit },
+      { l: 'Books', p: 67, c: t.life }
+    ];
+    var sum = 0;
+    var tiles = goals.map(function (g) { sum += g.p; return { l: g.l, v: g.p + '%', c: g.c }; });
+    var cc = st.choice;
+    return {
+      t: t, pct: Math.round(sum / goals.length), tiles: tiles,
+      choosing: cc === '', chosen: cc !== '',
+      doneLine: cc === 'next' ? 'Lovely. Let us shape the next one.' : 'Rest first. It will be here when you are.',
+      next: function () { self.setState({ choice: 'next' }); },
+      later: function () { self.setState({ choice: 'later' }); },
+      undo: function () { self.setState({ choice: '' }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

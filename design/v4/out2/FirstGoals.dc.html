@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>First goals</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap">
+<style>
+body{margin:0}
+@font-face{font-family:'Gambetta';src:url(/_blob/a6883a5034719ae82f2f285179f50f39) format('woff2');font-weight:400;font-style:normal}
+@font-face{font-family:'Gambetta';src:url(/_blob/08c05b01a915c7d1f7397e18488c5148) format('woff2');font-weight:500;font-style:normal}
+@font-face{font-family:'Gambetta';src:url(/_blob/86ae41a1342008b224a535f770ad8485) format('woff2');font-weight:400;font-style:italic}
+@font-face{font-family:'General Sans';src:url(/_blob/1a46aafb7ede16108365e0befa20a97f) format('woff2');font-weight:400}
+@font-face{font-family:'General Sans';src:url(/_blob/0f4e7a920b84824314877b5784a4f13f) format('woff2');font-weight:500}
+@font-face{font-family:'General Sans';src:url(/_blob/6481d3bb899243fd19d02979d8c45ae0) format('woff2');font-weight:600}
+button,input{font-family:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.mono{font-family:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:500}
+.label{font-size:12px;line-height:16px;font-weight:500;letter-spacing:.08em;text-transform:uppercase}
+.press{transition:transform .18s ease,background .2s,border-color .2s,color .2s}
+.press:active{transform:scale(.98)}
+.hero{background:linear-gradient(180deg,#FFFFFF 0%,#E9E6E0 55%,#BDB8AE 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sh{text-shadow:0 1px 12px rgba(0,0,0,.35)}
+.pop{animation:pop .3s cubic-bezier(.2,.8,.2,1.4) both}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+.fade{animation:fade .3s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.cl,.bird,.flock,.fade,.pop,.sk,.dot3 span,.shimmer{animation:none}}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: {{t.bg}}; color: {{t.ink}}; font-family: 'General Sans', system-ui, sans-serif; -webkit-font-smoothing: antialiased;">
+<div style="position: absolute; left: 0; right: 0; top: 0; bottom: 92px; overflow-y: auto; box-sizing: border-box; padding: 52px 20px 24px;">
+<header style="display: flex; align-items: center; gap: 12px; height: 56px; margin-left: -8px;"><button class="press" type="button" aria-label="Back" style="width: 44px; height: 44px; border: 0; background: transparent; color: {{t.ink}}; display: flex; align-items: center; justify-content: center;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><div role="img" aria-label="Step 1 of 3" style="flex: 1; display: flex; gap: 4px; margin-left: -12px;"><span style="flex: 1; height: 4px; border-radius: 2px; background: {{t.ink}};"></span><span style="flex: 1; height: 4px; border-radius: 2px; background: {{t.track}};"></span><span style="flex: 1; height: 4px; border-radius: 2px; background: {{t.track}};"></span></div><span class="mono" style="font-size: 13px; color: {{t.muted}};">1 of 3</span></header>
+<h1 style="margin: 16px 0 0; font-family: 'Gambetta', Georgia, serif; font-size: 28px; line-height: 34px; letter-spacing: -0.022em;"><span style="font-weight: 500;">What are you</span> <span style="font-weight: 400; color: {{t.ink2}};">working on?</span></h1>
+<p style="margin: 4px 0 0; font-size: 14px; line-height: 20px; color: {{t.muted}};">Pick one to three. You can change them any time.</p>
+<div style="display: flex; justify-content: space-between; align-items: baseline; margin-top: 24px;"><span id="areas" class="label" style="color: {{t.muted}};">Goal areas</span><span class="mono" style="font-size: 13px; color: {{t.muted}};">{{count}} / 3</span></div>
+<div role="group" aria-labelledby="areas" style="margin-top: 12px; display: flex; flex-direction: column; gap: 8px;">
+<sc-for list="{{areas}}" as="a" hint-placeholder-count="5">
+<button class="press" type="button" role="checkbox" aria-checked="{{a.checked}}" onClick="{{a.tap}}" style="width: 100%; height: 64px; box-sizing: border-box; padding: 0 16px; border-radius: 12px; background: {{a.bg}}; border: 1px solid {{a.bd}}; color: {{t.ink}}; text-align: left; display: flex; align-items: center; gap: 12px;">
+<span aria-hidden="true" style="flex-shrink: 0; width: 8px; height: 8px; box-sizing: border-box; border-radius: 50%; background: {{a.dotBg}}; border: {{a.dotBd}};"></span>
+<span style="flex: 1; min-width: 0;"><span style="display: block; font-size: 15px; line-height: 20px; font-weight: 500;">{{a.name}}</span><span style="display: block; font-size: 13px; line-height: 18px; color: {{t.muted}};">{{a.meta}}</span></span>
+<span aria-hidden="true" style="flex-shrink: 0; width: 22px; height: 22px; box-sizing: border-box; border-radius: 50%; background: {{a.fill}}; border: {{a.ring}}; display: flex; align-items: center; justify-content: center;"><sc-if value="{{a.on}}" hint-placeholder-val="{{ true }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="{{t.accentInk}}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></sc-if></span>
+</button>
+</sc-for>
+</div>
+<div style="margin-top: 24px;"><div id="len" class="label" style="color: {{t.muted}};">First phase length</div>
+<div role="group" aria-labelledby="len" style="margin-top: 12px; display: flex; gap: 8px;">
+<sc-for list="{{chips}}" as="c" hint-placeholder-count="3">
+<button class="press" type="button" aria-pressed="{{c.pressed}}" onClick="{{c.tap}}" style="flex: 1; min-width: 0; height: 44px; padding: 0; border-radius: 8px; font-size: 14px; font-weight: 500; background: {{c.bg}}; color: {{c.fg}}; border: 1px solid {{c.bd}};">{{c.label}}</button>
+</sc-for>
+</div>
+<p style="margin: 12px 0 0; font-size: 13px; line-height: 18px; color: {{t.muted}};">A phase is a fixed stretch. Weeks and days inside it stay flexible.</p>
+</div>
+</div>
+<div style="position: absolute; left: 0; right: 0; bottom: 0; box-sizing: border-box; height: 92px; padding: 14px 20px 0; background: {{t.nav}}; -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); border-top: 1px solid {{t.line}};">
+<button class="press" type="button" style="width: 100%; height: 52px; border: 0; border-radius: 10px; background: {{t.btnBg}}; color: {{t.btnInk}}; font-size: 16px; font-weight: 500; letter-spacing: .005em; padding: 0 20px; display: flex; align-items: center; justify-content: space-between; opacity: {{contOp}};"><span>Continue</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"$preview":{"width":390,"height":844}}'>
+var THEMES = {
+  dark:  { bg:'#0D0D0E', panel:'#151516', panelA:'#151516D9', panel2:'#1C1C1E', line:'#262628', lineHi:'#38383B',
+           ink:'#F4F4F2', ink2:'#C9C9C6', muted:'#8C8C90', faint:'#5C5C60',
+           btnBg:'#F4F4F2', btnInk:'#0D0D0E', accent:'#3DD27A', accentInk:'#0D0D0E',
+           gold:'#D8AE62', dsa:'#A096FF', fit:'#FF8F66', life:'#6FA8FF', track:'#232325',
+           nav:'rgba(13,13,14,.86)', infoBg:'#1B2A55', infoInk:'#E6ECFF', board:'#050506' },
+  light: { bg:'#F6F5F2', panel:'#FFFFFF', panelA:'#FFFFFFD9', panel2:'#F0EFEB', line:'#E5E3DE', lineHi:'#D2D0CA',
+           ink:'#111112', ink2:'#3A3A3C', muted:'#6B6B6F', faint:'#A3A3A7',
+           btnBg:'#111112', btnInk:'#FFFFFF', accent:'#1F9D55', accentInk:'#FFFFFF',
+           gold:'#A87B2E', dsa:'#6C5CE7', fit:'#E0603A', life:'#2F6FD6', track:'#E9E7E2',
+           nav:'rgba(246,245,242,.88)', infoBg:'#E6ECFA', infoInk:'#1B2A55', board:'#E4E3DE' }
+};
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { sel: [true, true, false, false, false], weeks: 8 }; }
+  renderVals() {
+    var self = this, st = this.state;
+    var t = THEMES[this.props.theme === 'light' ? 'light' : 'dark'];
+    var defs = [
+      { name: 'DSA prep', meta: 'Roadmap, problems, revision', c: t.dsa },
+      { name: 'Fitness', meta: 'Gym, running, steady movement', c: t.fit },
+      { name: 'Reading', meta: 'Books and daily pages', c: t.life },
+      { name: 'Writing', meta: 'Journal, essays, notes', c: t.gold },
+      { name: 'Custom', meta: 'Something of your own', c: null }
+    ];
+    var count = st.sel.filter(function (x) { return x; }).length;
+    var areas = defs.map(function (d, i) {
+      var on = st.sel[i];
+      return {
+        name: d.name, meta: d.meta, on: on, checked: on ? 'true' : 'false',
+        bg: on ? t.panel2 : t.panel, bd: on ? t.ink : t.line,
+        dotBg: d.c || 'transparent', dotBd: d.c ? '0' : '1.5px solid ' + t.muted,
+        fill: on ? t.accent : 'transparent', ring: on ? '0' : '1.5px solid ' + t.lineHi,
+        tap: function () {
+          var a = st.sel.slice();
+          if (!a[i] && count >= 3) return;
+          a[i] = !a[i];
+          self.setState({ sel: a });
+        }
+      };
+    });
+    var chips = [4, 8, 12].map(function (w) {
+      var on = st.weeks === w;
+      return { label: w + ' weeks', pressed: on ? 'true' : 'false', bg: on ? t.ink : 'transparent', fg: on ? t.bg : t.ink, bd: on ? t.ink : t.lineHi,
+        tap: function () { self.setState({ weeks: w }); } };
+    });
+    return { t: t, areas: areas, chips: chips, count: count, contOp: count ? 1 : 0.4 };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>On this day · resurfaced memory</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap">
+<style>
+@font-face{font-family:'Gambetta';src:url(/_blob/a6883a5034719ae82f2f285179f50f39) format('woff2');font-weight:400;font-style:normal}
+@font-face{font-family:'Gambetta';src:url(/_blob/08c05b01a915c7d1f7397e18488c5148) format('woff2');font-weight:500;font-style:normal}
+@font-face{font-family:'Gambetta';src:url(/_blob/86ae41a1342008b224a535f770ad8485) format('woff2');font-weight:400;font-style:italic}
+@font-face{font-family:'General Sans';src:url(/_blob/1a46aafb7ede16108365e0befa20a97f) format('woff2');font-weight:400}
+@font-face{font-family:'General Sans';src:url(/_blob/0f4e7a920b84824314877b5784a4f13f) format('woff2');font-weight:500}
+@font-face{font-family:'General Sans';src:url(/_blob/6481d3bb899243fd19d02979d8c45ae0) format('woff2');font-weight:600}
+body{margin:0}
+.mono{font-family:'Geist Mono',ui-monospace,Menlo,monospace;font-weight:500}
+.eb{font-family:'Geist Mono',ui-monospace,Menlo,monospace;font-weight:500;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.gl{-webkit-backdrop-filter:blur(20px) saturate(1.2);backdrop-filter:blur(20px) saturate(1.2);position:relative}
+.btn:active{transform:scale(.98)}
+.btn:focus-visible,.pin:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.rise{animation:rise 1.2s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.mascot{animation:mbob 3.2s ease-in-out infinite}
+@keyframes mbob{50%{transform:translateY(-3px) rotate(-6deg)}}
+.bar{transform-origin:left center;animation:grow 1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.sky{position:absolute;inset:-20px;background:url(/_blob/3a81e6acdfde6309f15667b15ca715f1) center/cover no-repeat}
+.otd{animation:rise 1.2s cubic-bezier(.2,.8,.2,1) both;animation-delay:.2s}
+@media (prefers-reduced-motion:reduce){.otd,.rise,.mascot{animation:none}}
+
+</style>
+</helmet>
+
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #090C1A; font-family: 'General Sans', system-ui, sans-serif; color: #EEF0F7;">
+<div class="sky" aria-hidden="true"></div>
+
+<div style="position: absolute; left: 20px; right: 20px; top: 56px;">
+<div class="eb" style="color: rgba(238,240,247,.85); line-height: 14px; text-shadow: 0 1px 10px rgba(10,15,50,.7);">Tuesday 8 December</div>
+<h1 style="margin: 4px 0 0; font-family: 'Gambetta', Georgia, serif; font-weight: 400; font-size: 34px; line-height: 38px; letter-spacing: -0.015em; color: #F4F6FC; text-shadow: 0 2px 24px rgba(20,30,90,.55);">Good evening</h1>
+</div>
+
+<div class="gl" style="position: absolute; left: 16px; right: 16px; top: 128px; height: 64px; box-sizing: border-box; padding: 0 16px; border-radius: 20px; background: {{c.bg}}; border: 1px solid {{c.edge}}; color: {{c.ink}}; display: flex; align-items: center; gap: 12px;">
+<span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; background: {{t.fit}}; flex-shrink: 0;"></span>
+<div style="flex: 1; min-width: 0;"><div style="font-size: 14.5px; font-weight: 500; line-height: 18px;">Push day</div><div style="font-size: 12.5px; line-height: 16px; color: {{c.muted}};">Moved from yesterday</div></div>
+<span class="mono" style="font-size: 12px; color: {{c.muted}};">7:15p</span>
+</div>
+
+<div style="position: absolute; left: 16px; right: 16px; top: 208px; height: 216px;">
+<div aria-hidden="true" style="position: absolute; left: -24px; top: 90px; width: 260px; height: 200px; border-radius: 50%; background: radial-gradient(closest-side, {{b.acc}}, transparent); filter: blur(30px);"></div>
+<section aria-label="On this day, 2025" class="gl otd" style="position: relative; box-sizing: border-box; height: 216px; padding: 14px; border-radius: 24px; background: {{c.bg}}; border: 1px solid {{c.edgeHi}}; color: {{c.ink}};">
+<sc-if value="{{showCard}}" hint-placeholder-val="{{ true }}">
+<div>
+<div style="display: flex; justify-content: space-between; align-items: center; height: 20px;">
+<span class="eb" style="color: {{c.muted}}; line-height: 14px;">On this day · 2025</span>
+<span class="mascot" aria-hidden="true" style="display: inline-flex; width: 24px; height: 24px; border-radius: 50%; background: {{t.mascBg}}; align-items: center; justify-content: center;"><svg width="15" height="11" viewBox="0 0 26 18" aria-hidden="true"><path d="M25 8.5 1 1l5 7.5z" fill="#FFFFFF"/><path d="M25 8.5 1 16l5-7.5z" fill="#DCE3F2"/><path d="M25 8.5H6l-2 3.5z" fill="#AEBBDA"/></svg></span>
+</div>
+<div style="margin-top: 10px; display: flex; gap: 14px;">
+<div data-picture-slot style="width: 100px; height: 100px; flex-shrink: 0; box-sizing: border-box; padding: 6px; border-radius: 16px; background: {{c.slot}}; border: 1px dashed {{c.edgeHi}}; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 11px; line-height: 14px; color: {{c.muted}};">Evening walk · 8 Dec 2025</div>
+<div style="flex: 1; min-width: 0;">
+<p style="margin: 0; font-family: 'Gambetta', Georgia, serif; font-style: italic; font-size: 18px; line-height: 24px;">A year ago tonight you found a quiet place to walk.</p>
+<div class="mono" style="margin-top: 8px; font-size: 11px; line-height: 14px; color: {{c.muted}};">MON 8 DEC 2025 · 7:42P</div>
+</div>
+</div>
+<div style="margin-top: 14px; display: flex; gap: 8px;">
+<button class="btn" type="button" onClick="{{open}}" style="flex: 1; height: 44px; border: 0; border-radius: 999px; background: {{t.btnBg}}; color: {{t.btnInk}}; font-family: inherit; font-size: 14.5px; font-weight: 600; cursor: pointer;">Open</button>
+<button class="btn" type="button" onClick="{{later}}" style="flex: 1; height: 44px; border-radius: 999px; background: transparent; border: 1px solid {{c.edge}}; color: {{c.ink}}; font-family: inherit; font-size: 14.5px; font-weight: 600; cursor: pointer;">Not now</button>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{showDone}}" hint-placeholder-val="{{ false }}">
+<div style="height: 186px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center;">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{t.accent}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+<span style="font-family: 'Gambetta', Georgia, serif; font-style: italic; font-size: 18px; line-height: 24px;">{{doneLine}}</span>
+<button type="button" onClick="{{undo}}" style="height: 44px; border: 0; background: transparent; color: {{c.muted}}; font-family: inherit; font-size: 12.5px; cursor: pointer;">Bring it back</button>
+</div>
+</sc-if>
+</section>
+</div>
+
+<div class="gl" style="position: absolute; left: 16px; right: 16px; top: 440px; height: 64px; box-sizing: border-box; padding: 0 16px; border-radius: 20px; background: {{c.bg}}; border: 1px solid {{c.edge}}; color: {{c.ink}}; display: flex; align-items: center; gap: 12px;">
+<span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; background: {{t.life}}; flex-shrink: 0;"></span>
+<div style="flex: 1; min-width: 0;"><div style="font-size: 14.5px; font-weight: 500; line-height: 18px;">Read 20 pages</div><div style="font-size: 12.5px; line-height: 16px; color: {{c.muted}};">Reading</div></div>
+<span class="mono" style="font-size: 12px; color: {{c.muted}};">9:30p</span>
+</div>
+
+<nav aria-label="Main" style="position: absolute; left: 16px; right: 16px; bottom: 24px; height: 64px; display: flex; gap: 8px;">
+<div class="gl" style="flex: 1; display: flex; align-items: center; padding: 8px; box-sizing: border-box; border-radius: 32px; background: {{c.bg}}; border: 1px solid {{c.edge}}; -webkit-backdrop-filter: blur(24px) saturate(1.2); backdrop-filter: blur(24px) saturate(1.2);">
+<a href="#" aria-current="page" style="flex: 1; height: 48px; border-radius: 24px; background: {{t.btnBg}}; color: {{t.btnInk}}; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; text-decoration: none;">Today</a>
+<a href="#" style="flex: 1; height: 48px; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 500; color: {{c.ink}}; text-decoration: none;">Plans</a>
+<a href="#" style="flex: 1; height: 48px; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 500; color: {{c.ink}}; text-decoration: none;">Memories</a>
+</div>
+<button class="btn gl" type="button" aria-label="Chat with your agent" style="width: 64px; height: 64px; flex-shrink: 0; padding: 0; border-radius: 50%; background: {{c.bg}}; border: 1px solid {{c.edge}}; display: flex; align-items: center; justify-content: center; cursor: pointer;"><svg width="26" height="18" viewBox="0 0 26 18" aria-hidden="true"><path d="M25 8.5 1 1l5 7.5z" fill="#FFFFFF"/><path d="M25 8.5 1 16l5-7.5z" fill="#DCE3F2"/><path d="M25 8.5H6l-2 3.5z" fill="#AEBBDA"/></svg></button>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"$preview":{"width":390,"height":844}}'>
+var THEMES = {
+  dark:  { bg:'#090C1A', bg2:'#0E1226', ink:'#EEF0F7', muted:'#A3AAC2', faint:'rgba(238,240,247,.08)',
+           glass:'rgba(255,255,255,.045)', glass2:'rgba(255,255,255,.075)', edge:'rgba(255,255,255,.10)',
+           edgeHi:'rgba(255,255,255,.16)', btnBg:'#EEF0F7', btnInk:'#090C1A', accent:'#FF9A8B',
+           dsa:'#8B7CFF', fit:'#FF7A55', life:'#3CC79A', glowA:.34, track:'rgba(255,255,255,.08)',
+           glow:'rgba(70,86,200,.28)', mascBg:'rgba(255,255,255,.10)', sun:'#FFCF7D', starDisp:'block' },
+  light: { bg:'#F4F2EE', bg2:'#ECE9E3', ink:'#1E2A3B', muted:'#5C6677', faint:'rgba(30,42,59,.07)',
+           glass:'rgba(255,255,255,.55)', glass2:'rgba(255,255,255,.75)', edge:'rgba(30,42,59,.08)',
+           edgeHi:'rgba(255,255,255,.95)', btnBg:'#1E2A3B', btnInk:'#F6F1E9', accent:'#C4574C',
+           dsa:'#6C5CE7', fit:'#E8552F', life:'#168A61', glowA:.22, track:'rgba(30,42,59,.08)',
+           glow:'rgba(140,160,250,.22)', mascBg:'#1E2A3B', sun:'#C77D0A', starDisp:'none' }
+};
+function rgba(hex, a) { var n = parseInt(hex.slice(1), 16); return 'rgba(' + (n >> 16) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')'; }
+function stepBars(t, n) { return [0, 1, 2, 3, 4].map(function (i) { return { bg: i < n ? t.ink : t.track }; }); }
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { st: '' }; }
+  renderVals() {
+    var self = this, st = this.state.st;
+    var t = THEMES[this.props.theme === 'light' ? 'light' : 'dark'];
+    var dark = this.props.theme !== 'light';
+    var c = dark
+      ? { bg: 'rgba(9,12,26,.62)', edge: 'rgba(255,255,255,.16)', edgeHi: 'rgba(255,255,255,.22)', ink: t.ink, muted: t.muted, slot: 'rgba(255,255,255,.06)' }
+      : { bg: 'rgba(244,242,238,.88)', edge: 'rgba(30,42,59,.10)', edgeHi: 'rgba(255,255,255,.95)', ink: t.ink, muted: t.muted, slot: 'rgba(30,42,59,.05)' };
+    return {
+      t: t, c: c, b: { acc: rgba(t.accent, t.glowA) },
+      showCard: st === '', showDone: st !== '',
+      doneLine: st === 'open' ? 'Opening it in Memories.' : 'Tucked away. It will be here next year.',
+      open: function () { self.setState({ st: 'open' }); },
+      later: function () { self.setState({ st: 'later' }); },
+      undo: function () { self.setState({ st: '' }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

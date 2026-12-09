@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Goal · DSA roadmap</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap">
+<style>
+body{margin:0}
+@font-face{font-family:'Gambetta';src:url(/_blob/a6883a5034719ae82f2f285179f50f39) format('woff2');font-weight:400;font-style:normal}
+@font-face{font-family:'Gambetta';src:url(/_blob/08c05b01a915c7d1f7397e18488c5148) format('woff2');font-weight:500;font-style:normal}
+@font-face{font-family:'Gambetta';src:url(/_blob/86ae41a1342008b224a535f770ad8485) format('woff2');font-weight:400;font-style:italic}
+@font-face{font-family:'General Sans';src:url(/_blob/1a46aafb7ede16108365e0befa20a97f) format('woff2');font-weight:400}
+@font-face{font-family:'General Sans';src:url(/_blob/0f4e7a920b84824314877b5784a4f13f) format('woff2');font-weight:500}
+@font-face{font-family:'General Sans';src:url(/_blob/6481d3bb899243fd19d02979d8c45ae0) format('woff2');font-weight:600}
+.mascot{animation:mbob 3.2s ease-in-out infinite}
+@keyframes mbob{50%{transform:translateY(-3px) rotate(-6deg)}}
+.bar{transform-origin:left center;animation:grow 1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes grow{from{transform:scaleX(0)}}
+.halo{animation:halo 2.6s ease-out infinite}
+@keyframes halo{0%{transform:scale(.8);opacity:.55}100%{transform:scale(1.5);opacity:0}}
+button,a{font-family:inherit}
+a:active,button:active{opacity:.8}
+@media (prefers-reduced-motion:reduce){.mascot,.bar,.halo{animation:none}}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 1400px; overflow: hidden; background: {{t.bg}}; font-family: 'General Sans', system-ui, sans-serif; color: {{t.ink}};">
+<div aria-hidden="true" style="position: absolute; left: -65px; top: -210px; width: 520px; height: 420px; background: radial-gradient(closest-side, {{t.topGlow}}, transparent);"></div>
+<div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 390px; height: 220px; opacity: {{t.starO}};"><span style="position: absolute; left: 130px; top: 135px; width: 1px; height: 1px; border-radius: 50%; background: #fff; opacity: 0.7;"></span><span style="position: absolute; left: 255px; top: 97px; width: 1px; height: 1px; border-radius: 50%; background: #fff; opacity: 0.3;"></span><span style="position: absolute; left: 20px; top: 160px; width: 1.5px; height: 1.5px; border-radius: 50%; background: #fff; opacity: 0.5;"></span><span style="position: absolute; left: 40px; top: 114px; width: 1.5px; height: 1.5px; border-radius: 50%; background: #fff; opacity: 0.5;"></span><span style="position: absolute; left: 151px; top: 102px; width: 1px; height: 1px; border-radius: 50%; background: #fff; opacity: 0.5;"></span><span style="position: absolute; left: 119px; top: 64px; width: 1.5px; height: 1.5px; border-radius: 50%; background: #fff; opacity: 0.5;"></span><span style="position: absolute; left: 149px; top: 107px; width: 1px; height: 1px; border-radius: 50%; background: #fff; opacity: 0.5;"></span><span style="position: absolute; left: 158px; top: 153px; width: 1px; height: 1px; border-radius: 50%; background: #fff; opacity: 0.5;"></span><span style="position: absolute; left: 353px; top: 157px; width: 1.5px; height: 1.5px; border-radius: 50%; background: #fff; opacity: 0.4;"></span><span style="position: absolute; left: 101px; top: 121px; width: 1px; height: 1px; border-radius: 50%; background: #fff; opacity: 0.5;"></span><span style="position: absolute; left: 55px; top: 198px; width: 1px; height: 1px; border-radius: 50%; background: #fff; opacity: 0.3;"></span><span style="position: absolute; left: 159px; top: 204px; width: 1.5px; height: 1.5px; border-radius: 50%; background: #fff; opacity: 0.5;"></span><span style="position: absolute; left: 270px; top: 107px; width: 1px; height: 1px; border-radius: 50%; background: #fff; opacity: 0.7;"></span><span style="position: absolute; left: 316px; top: 131px; width: 1px; height: 1px; border-radius: 50%; background: #fff; opacity: 0.7;"></span></div>
+<div aria-hidden="true" style="position: absolute; left: 200px; top: 150px; width: 260px; height: 200px; border-radius: 50%; background: radial-gradient(closest-side, {{t.dsaG}}, transparent); filter: blur(30px);"></div>
+<div aria-hidden="true" style="position: absolute; left: -60px; top: 680px; width: 260px; height: 200px; border-radius: 50%; background: radial-gradient(closest-side, {{t.dsaG}}, transparent); filter: blur(30px);"></div>
+<div style="position: absolute; inset: 0; box-sizing: border-box; padding: 52px 16px 0;">
+
+<div style="display: flex; align-items: center; justify-content: space-between; height: 44px;">
+<button type="button" aria-label="Back to Plans" style="background: {{t.glass2}}; border: 1px solid {{t.edge}}; -webkit-backdrop-filter: blur(24px) saturate(1.2); backdrop-filter: blur(24px) saturate(1.2); width: 44px; height: 44px; border-radius: 50%; padding: 0; cursor: pointer; display: flex; align-items: center; justify-content: center; color: {{t.ink}};"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
+<button type="button" style="height: 44px; padding: 0 18px; border-radius: 999px; background: transparent; border: 1px solid {{t.line2}}; color: {{t.ink}}; font-size: 14px; font-weight: 500; cursor: pointer; display: flex; align-items: center; gap: 8px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"></path></svg>Edit roadmap</button>
+</div>
+
+<div style="margin-top: 2px; height: 54px;">
+<div style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11px; line-height: 14px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: {{t.dsa}};">Goal</div>
+<h1 style="margin: 4px 0 0; font-family: 'Gambetta', Georgia, serif; font-weight: 400; font-size: 34px; line-height: 36px; letter-spacing: -0.015em;">DSA roadmap</h1>
+</div>
+
+<!-- progress -->
+<section aria-label="Progress" style="background: {{t.glass}}; border: 1px solid {{t.edge}}; -webkit-backdrop-filter: blur(20px) saturate(1.2); backdrop-filter: blur(20px) saturate(1.2); margin-top: 14px; padding: 18px; border-radius: 24px;">
+<div style="display: flex; align-items: baseline; gap: 8px; height: 50px;">
+<span style="font-family: 'Gambetta', Georgia, serif; font-size: 56px; line-height: 50px; letter-spacing: -0.02em; color: {{t.dsa}};">10</span>
+<span style="font-size: 14px; color: {{t.muted}};">of 16 sections done</span>
+</div>
+<div style="margin-top: 12px; display: flex; gap: 3px;" aria-hidden="true">
+<sc-for list="{{strip}}" as="s" hint-placeholder-count="16"><span style="flex: 1; height: 10px; border-radius: 5px; background: {{s.bg}};"></span></sc-for>
+</div>
+<div style="margin-top: 14px;">
+<div style="display: flex; justify-content: space-between; align-items: center; height: 18px;"><span style="font-size: 13px; color: {{t.muted}};">Phase goal · Graphs + DP</span><span style="font-family: 'Geist Mono', ui-monospace, monospace; font-weight: 500; font-size: 13px; font-weight: 500; color: {{t.dsa}};">41%</span></div>
+<div style="margin-top: 6px; height: 6px; border-radius: 3px; background: {{t.dsaT}}; overflow: hidden;"><div class="bar" style="width: 41%; height: 6px; border-radius: 3px; background: {{t.dsa}};"></div></div>
+</div>
+</section>
+
+<!-- trail -->
+<ul aria-label="Roadmap sections" style="list-style: none; margin: 20px 0 0; padding: 0;">
+
+<sc-for list="{{done}}" as="d" hint-placeholder-count="10">
+<li style="display: flex; align-items: center; gap: 8px; height: 30px;">
+<span style="position: relative; flex-shrink: 0; width: 44px; height: 30px;">
+<span aria-hidden="true" style="position: absolute; left: 19.5px; top: {{d.top}}; bottom: 0; width: 3px; border-radius: 2px; background: {{d.t_dsaE}};"></span>
+<span aria-hidden="true" style="position: absolute; left: 13px; top: 7px; width: 16px; height: 16px; border-radius: 50%; background: {{d.t_dsa}}; display: flex; align-items: center; justify-content: center;"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="{{d.t_bg}}" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+</span>
+<span style="flex: 1; font-size: 14px; color: {{d.t_muted}};">{{d.name}}</span>
+<span style="font-size: 12px; color: {{d.t_muted}};">Done</span>
+</li>
+</sc-for>
+
+<li style="display: flex; gap: 8px;">
+<span style="position: relative; flex-shrink: 0; width: 44px;">
+<span aria-hidden="true" style="position: absolute; left: 19.5px; top: 0; height: 38px; width: 3px; border-radius: 2px; background: {{t.dsaE}};"></span>
+<span aria-hidden="true" style="position: absolute; left: 19.5px; top: 38px; bottom: 0; width: 0; border-left: 3px dotted {{t.line2}};"></span>
+<span aria-hidden="true" class="halo" style="position: absolute; left: 3px; top: 20px; width: 36px; height: 36px; margin-top: -2px; border-radius: 50%; background: {{t.dsaE}};"></span>
+<span aria-hidden="true" style="position: absolute; left: 3px; top: 18px; box-sizing: border-box; width: 36px; height: 36px; border-radius: 50%; background: {{t.bg2}}; border: 2px solid {{t.dsa}}; display: flex; align-items: center; justify-content: center;"><span style="display: flex; transform: rotate(90deg);"><span class="mascot" style="display: flex;"><svg width="22" height="15" viewBox="0 0 26 18" aria-hidden="true"><path d="M25 8.5 1 1l5 7.5z" fill="{{t.p1}}"/><path d="M25 8.5 1 16l5-7.5z" fill="{{t.p2}}"/><path d="M25 8.5H6l-2 3.5z" fill="{{t.p3}}"/></svg></span></span></span>
+</span>
+<div style="background: {{t.glass}}; border: 1px solid {{t.edge}}; -webkit-backdrop-filter: blur(20px) saturate(1.2); backdrop-filter: blur(20px) saturate(1.2); flex: 1; min-width: 0; margin: 8px 0; padding: 16px; border-radius: 24px; border-color: {{t.dsaE}};">
+<div style="display: flex; align-items: flex-start; justify-content: space-between;">
+<div>
+<div style="font-family: 'Gambetta', Georgia, serif; font-size: 24px; line-height: 28px;">Graphs</div>
+<div style="margin-top: 2px; font-size: 12.5px; line-height: 18px; color: {{t.muted}};">You are here · <span style="font-family: 'Geist Mono', ui-monospace, monospace; font-weight: 500; font-size: 12px;">8</span> topics to go</div>
+</div>
+<span style="font-family: 'Gambetta', Georgia, serif; font-size: 24px; line-height: 28px; color: {{t.dsa}};">64%</span>
+</div>
+<div style="margin-top: 12px; height: 8px; border-radius: 4px; background: {{t.dsaT}}; overflow: hidden;"><div class="bar" style="width: 64%; height: 8px; border-radius: 4px; background: {{t.dsa}};"></div></div>
+<p style="margin: 12px 0 0; font-size: 13px; line-height: 19px; color: {{t.muted}};"><span style="color: {{t.ink}}; font-family: 'Geist Mono', ui-monospace, monospace; font-weight: 500; font-size: 12px;">14 / 22</span> <span style="color: {{t.ink}}; font-weight: 500;">done:</span> BFS, DFS, topo sort, union-find + 10 more</p>
+<div style="margin-top: 14px; height: 14px; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11px; line-height: 14px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: {{t.muted}};">Up next</div>
+<ul style="list-style: none; margin: 6px 0 0; padding: 0;">
+<li style="display: flex; align-items: center; gap: 10px; height: 56px; box-sizing: border-box; padding: 0 12px; margin: 0 -12px; border-radius: 16px; background: {{t.dsaT}};">
+<span aria-hidden="true" style="flex-shrink: 0; width: 18px; height: 18px; box-sizing: border-box; border-radius: 50%; border: 2px solid {{t.dsa}};"></span>
+<span style="flex: 1; min-width: 0;"><span style="display: block; font-size: 14.5px; font-weight: 500; line-height: 1.25;">Dijkstra</span><span style="display: block; font-size: 12px; color: {{t.dsa}}; line-height: 1.3;">In tomorrow's draft · <span style="font-family: 'Geist Mono', ui-monospace, monospace; font-weight: 500; font-size: 11.5px;">7:30a</span></span></span>
+<span style="font-size: 12.5px; color: {{t.muted}}; font-family: 'Geist Mono', ui-monospace, monospace; font-weight: 500; font-variant-numeric: tabular-nums;">2 problems</span>
+</li>
+<sc-for list="{{upNext}}" as="it" hint-placeholder-count="3">
+<li style="display: flex; align-items: center; gap: 10px; height: 44px;">
+<span aria-hidden="true" style="flex-shrink: 0; width: 18px; height: 18px; box-sizing: border-box; border-radius: 50%; border: 1.6px solid {{it.t_line2}};"></span>
+<span style="flex: 1; font-size: 14.5px; font-weight: 500;">{{it.name}}</span>
+<span style="font-size: 12.5px; color: {{it.t_muted}}; font-family: 'Geist Mono', ui-monospace, monospace; font-weight: 500; font-variant-numeric: tabular-nums;">{{it.count}}</span>
+</li>
+</sc-for>
+<li style="display: flex; align-items: center; gap: 10px; height: 32px;"><span aria-hidden="true" style="flex-shrink: 0; width: 18px; text-align: center; color: {{t.muted}}; font-size: 14px; line-height: 1;">+</span><span style="font-size: 13px; color: {{t.muted}};">4 more topics</span></li>
+</ul>
+<button type="button" onClick="{{toggleQueue}}" style="margin-top: 12px; width: 100%; height: 52px; box-sizing: border-box; padding: 0 16px; border: 0; border-radius: 999px; background: {{t.btnBg}}; color: {{t.btnInk}}; cursor: pointer; display: flex; align-items: center; gap: 10px; font-size: 14.5px; font-weight: 600; ">
+<span style="display: flex; flex-shrink: 0;"><svg width="22" height="15" viewBox="0 0 26 18" aria-hidden="true"><path d="M25 8.5 1 1l5 7.5z" fill="{{t.b1}}"/><path d="M25 8.5 1 16l5-7.5z" fill="{{t.b2}}"/><path d="M25 8.5H6l-2 3.5z" fill="{{t.b3}}"/></svg></span>
+<span style="flex: 1; text-align: left;">{{ctaLabel}}</span>
+<span style="font-size: 12px; font-weight: 500; color: {{t.muted}};">{{ctaMeta}}</span>
+</button>
+</div>
+</li>
+
+<sc-for list="{{future}}" as="f" hint-placeholder-count="6">
+<li style="display: flex; align-items: center; gap: 8px; height: 36px;">
+<span style="position: relative; flex-shrink: 0; width: 44px; height: 36px;">
+<span aria-hidden="true" style="position: absolute; left: 19.5px; top: 0; height: {{f.h}}; width: 0; border-left: 3px dotted {{f.t_line2}};"></span>
+<span aria-hidden="true" style="position: absolute; left: 14px; top: 12px; width: 14px; height: 14px; box-sizing: border-box; border-radius: 50%; background: {{f.t_bg}}; border: 2px solid {{f.t_line2}};"></span>
+</span>
+<span style="flex: 1; font-size: 14px; color: {{f.t_muted}};">{{f.name}}</span>
+<sc-if value="{{f.phase}}" hint-placeholder-val="{{ false }}"><span style="height: 22px; display: inline-flex; align-items: center; padding: 0 9px; border-radius: 999px; background: {{f.t_dsaT}}; color: {{f.t_dsa}}; font-size: 11.5px; font-weight: 600;">Phase goal</span></sc-if>
+</li>
+</sc-for>
+</ul>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"$preview":{"width":390,"height":1400}}'>
+var THEMES = {
+  dark:  { bg:'#090C1A', bg2:'#0E1226', ink:'#EEF0F7', muted:'#A3AAC2', faint:'rgba(238,240,247,.08)',
+           glass:'rgba(255,255,255,.045)', glass2:'rgba(255,255,255,.075)', edge:'rgba(255,255,255,.10)',
+           edgeHi:'rgba(255,255,255,.16)', btnBg:'#EEF0F7', btnInk:'#090C1A', accent:'#FF9A8B',
+           dsa:'#8B7CFF', fit:'#FF7A55', life:'#3CC79A', glowA:.34, track:'rgba(255,255,255,.08)',
+           p1:'#EEF0F7', p2:'#A3AAC2', p3:'#6E7599', b1:'#090C1A', b2:'#3A4163', b3:'#6E7599',
+           mcBg:'rgba(255,255,255,.12)', line2:'rgba(255,255,255,.18)', scrim:'rgba(3,5,14,.6)',
+           sheet:'rgba(18,22,46,.86)', topGlow:'rgba(70,86,200,.28)', starO:1, tintA:.16, edgeA:.4 },
+  light: { bg:'#F4F2EE', bg2:'#ECE9E3', ink:'#1E2A3B', muted:'#5C6677', faint:'rgba(30,42,59,.07)',
+           glass:'rgba(255,255,255,.55)', glass2:'rgba(255,255,255,.75)', edge:'rgba(30,42,59,.08)',
+           edgeHi:'rgba(255,255,255,.95)', btnBg:'#1E2A3B', btnInk:'#F6F1E9', accent:'#C4574C',
+           dsa:'#6C5CE7', fit:'#E8552F', life:'#168A61', glowA:.22, track:'rgba(30,42,59,.08)',
+           p1:'#1E2A3B', p2:'#5C6677', p3:'#8A93A6', b1:'#F6F1E9', b2:'#C9CFDB', b3:'#9AA3B8',
+           mcBg:'#1E2A3B', line2:'rgba(30,42,59,.18)', scrim:'rgba(30,42,59,.42)',
+           sheet:'rgba(250,248,244,.9)', topGlow:'rgba(140,160,250,.22)', starO:0, tintA:.12, edgeA:.4 }
+};
+function rgba(h, a) {
+  var n = parseInt(h.slice(1), 16);
+  return 'rgba(' + (n >> 16 & 255) + ',' + (n >> 8 & 255) + ',' + (n & 255) + ',' + a + ')';
+}
+function withT(arr, t) {
+  return arr.map(function (o) {
+    var r = Object.assign({}, o);
+    Object.keys(t).forEach(function (k) { r['t_' + k] = t[k]; });
+    return r;
+  });
+}
+function makeTheme(name) {
+  var t = Object.assign({}, THEMES[name === 'light' ? 'light' : 'dark']);
+  ['dsa', 'fit', 'life', 'accent'].forEach(function (k) {
+    var key = k === 'accent' ? 'acc' : k;
+    t[key + 'T'] = rgba(t[k], t.tintA);
+    t[key + 'E'] = rgba(t[k], t.edgeA);
+    t[key + 'G'] = rgba(t[k], t.glowA);
+  });
+  return t;
+}
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { queued: false };
+  }
+  toggleQueue() { this.setState({ queued: !this.state.queued }); }
+  renderVals() {
+    var self = this, t = makeTheme(this.props.theme);
+    var doneNames = ['Arrays & Hashing', 'Two Pointers', 'Sliding Window', 'Stack', 'Binary Search', 'Linked List', 'Trees', 'Tries', 'Heap', 'Backtracking'];
+    var done = doneNames.map(function (n, i) { return { name: n, top: i === 0 ? '15px' : '0' }; });
+    var strip = [];
+    for (var i = 0; i < 16; i++) {
+      var bg = t.track;
+      if (i < 10) bg = t.dsa;
+      else if (i === 10) bg = 'linear-gradient(90deg,' + t.dsa + ' 64%,' + t.dsaT + ' 64%)';
+      strip.push({ bg: bg });
+    }
+    var futureNames = ['1-D DP', '2-D DP', 'Greedy', 'Intervals', 'Math & Geometry', 'Bit Manipulation'];
+    var future = futureNames.map(function (n, i) {
+      return { name: n, h: i === futureNames.length - 1 ? '18px' : '36px', phase: i < 2 };
+    });
+    var q = this.state.queued;
+    var out = {
+      t: t, done: done, strip: strip, future: future,
+      upNext: [
+        { name: 'Bellman-Ford', count: '2 problems' },
+        { name: 'Prim', count: '2 problems' },
+        { name: 'Kruskal', count: '2 problems' }
+      ],
+      ctaLabel: q ? "On tomorrow's plan" : 'Next up: Dijkstra',
+      ctaMeta: q ? 'Undo' : '2 problems',
+      toggleQueue: function () { self.toggleQueue(); }
+    };
+    out.done = withT(out.done, t);
+    out.future = withT(out.future, t);
+    out.upNext = withT(out.upNext, t);
+    return out;
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Add memory</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap">
+<style>
+body{margin:0}
+@font-face{font-family:'Gambetta';src:url(/_blob/a6883a5034719ae82f2f285179f50f39) format('woff2');font-weight:400;font-style:normal}
+@font-face{font-family:'Gambetta';src:url(/_blob/08c05b01a915c7d1f7397e18488c5148) format('woff2');font-weight:500;font-style:normal}
+@font-face{font-family:'Gambetta';src:url(/_blob/86ae41a1342008b224a535f770ad8485) format('woff2');font-weight:400;font-style:italic}
+@font-face{font-family:'General Sans';src:url(/_blob/1a46aafb7ede16108365e0befa20a97f) format('woff2');font-weight:400}
+@font-face{font-family:'General Sans';src:url(/_blob/0f4e7a920b84824314877b5784a4f13f) format('woff2');font-weight:500}
+@font-face{font-family:'General Sans';src:url(/_blob/6481d3bb899243fd19d02979d8c45ae0) format('woff2');font-weight:600}
+.mascot{animation:mbob 3.2s ease-in-out infinite}
+@keyframes mbob{50%{transform:translateY(-3px) rotate(-6deg)}}
+.noscroll{scrollbar-width:none}
+.noscroll::-webkit-scrollbar{display:none}
+button,a,input,textarea{font-family:inherit}
+a:active,button:active{opacity:.8}
+@media (prefers-reduced-motion:reduce){.mascot,.wv,.sh{animation:none}}
+
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 1500px; overflow: hidden; background: {{t.bg}}; font-family: 'General Sans', system-ui, sans-serif; color: {{t.ink}};">
+<div aria-hidden="true" style="position: absolute; left: -65px; top: -210px; width: 520px; height: 420px; background: radial-gradient(closest-side, {{t.topGlow}}, transparent);"></div>
+<div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 390px; height: 220px; opacity: {{t.starO}};"><span style="position: absolute; left: 173px; top: 78px; width: 1.5px; height: 1.5px; border-radius: 50%; background: #fff; opacity: .7;"></span><span style="position: absolute; left: 32px; top: 58px; width: 1px; height: 1px; border-radius: 50%; background: #fff; opacity: .5;"></span><span style="position: absolute; left: 306px; top: 54px; width: 1px; height: 1px; border-radius: 50%; background: #fff; opacity: .3;"></span><span style="position: absolute; left: 52px; top: 151px; width: 1.5px; height: 1.5px; border-radius: 50%; background: #fff; opacity: .3;"></span><span style="position: absolute; left: 131px; top: 63px; width: 1.5px; height: 1.5px; border-radius: 50%; background: #fff; opacity: .3;"></span><span style="position: absolute; left: 297px; top: 71px; width: 1px; height: 1px; border-radius: 50%; background: #fff; opacity: .7;"></span><span style="position: absolute; left: 329px; top: 189px; width: 1px; height: 1px; border-radius: 50%; background: #fff; opacity: .7;"></span><span style="position: absolute; left: 307px; top: 141px; width: 1px; height: 1px; border-radius: 50%; background: #fff; opacity: .3;"></span><span style="position: absolute; left: 31px; top: 182px; width: 1px; height: 1px; border-radius: 50%; background: #fff; opacity: .5;"></span><span style="position: absolute; left: 222px; top: 76px; width: 1px; height: 1px; border-radius: 50%; background: #fff; opacity: .7;"></span><span style="position: absolute; left: 165px; top: 183px; width: 1px; height: 1px; border-radius: 50%; background: #fff; opacity: .3;"></span><span style="position: absolute; left: 305px; top: 186px; width: 1px; height: 1px; border-radius: 50%; background: #fff; opacity: .5;"></span><span style="position: absolute; left: 57px; top: 180px; width: 1px; height: 1px; border-radius: 50%; background: #fff; opacity: .7;"></span></div>
+<div aria-hidden="true" style="position: absolute; left: -120px; top: 190px; width: 280px; height: 220px; border-radius: 50%; background: radial-gradient(closest-side, {{t.lifeG}}, transparent); filter: blur(30px);"></div><div aria-hidden="true" style="position: absolute; left: 200px; top: 980px; width: 260px; height: 190px; border-radius: 50%; background: radial-gradient(closest-side, {{t.accG}}, transparent); filter: blur(30px);"></div>
+<div style="position: absolute; inset: 0; box-sizing: border-box; padding: 52px 16px 0;">
+<header style="display: flex; align-items: center; justify-content: space-between; height: 44px;"><button type="button" aria-label="Close" style="width: 44px; height: 44px; border-radius: 50%; padding: 0; cursor: pointer; display: flex; align-items: center; justify-content: center; color: {{t.ink}}; background: {{t.glass}}; border: 1px solid {{t.edge}};"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><button type="button" style="height: 44px; padding: 0 22px; border-radius: 999px; border: 0; cursor: pointer; font-size: 14.5px; font-weight: 600; background: {{t.btnBg}}; color: {{t.btnInk}};">Save</button></header>
+<div style="margin-top: 20px;"><div style="font-family: 'Geist Mono', ui-monospace, monospace; font-weight: 500; font-size: 11px; line-height: 14px; letter-spacing: .08em; text-transform: uppercase; color: {{t.muted}};">New memory · big one</div><h1 style="margin: 4px 0 0; font-family: 'Gambetta', Georgia, serif; font-weight: 400; font-size: 34px; line-height: 36px; letter-spacing: -0.015em;">What happened?</h1></div>
+<section aria-label="Photos" style="margin-top: 24px;"><div style="display: flex; justify-content: space-between; align-items: center; height: 14px; margin-bottom: 8px;"><label style="font-family: 'Geist Mono', ui-monospace, monospace; font-weight: 500; font-size: 11px; line-height: 14px; letter-spacing: .08em; text-transform: uppercase; color: {{t.muted}};">Photos</label><span style="font-family: 'Geist Mono', ui-monospace, monospace; font-weight: 500; font-size: 11px; line-height: 14px; letter-spacing: .08em; text-transform: uppercase; color: {{t.muted}};">46 selected</span></div><div class="noscroll" style="display: flex; gap: 8px; margin: 0 -16px; padding: 0 16px; overflow-x: auto; height: 150px;"><div style="position: relative; flex-shrink: 0;"><div data-picture-slot style="flex-shrink: 0; box-sizing: border-box; width: 120px; height: 150px; border-radius: 14px; background: {{t.glass}}; border: 1px dashed {{t.line2}}; display: flex; align-items: center; justify-content: center; text-align: center; overflow: hidden; border-radius: 18px; border-style: solid; border-color: {{t.edgeHi}}; background: {{t.glass2}}; font-family: 'Geist Mono', ui-monospace, monospace; font-weight: 500; font-size: 10px; line-height: 13px; letter-spacing: .04em; color: {{t.muted}};">Coorg · cover</div><span style="position: absolute; left: 8px; top: 8px; height: 20px; padding: 0 8px; display: flex; align-items: center; border-radius: 999px; background: {{t.btnBg}}; color: {{t.btnInk}}; font-family: 'Geist Mono', ui-monospace, monospace; font-weight: 500; font-size: 9.5px; letter-spacing: .06em;">COVER</span></div><div data-picture-slot style="flex-shrink: 0; box-sizing: border-box; width: 96px; height: 150px; border-radius: 14px; background: {{t.glass}}; border: 1px dashed {{t.line2}}; display: flex; align-items: center; justify-content: center; text-align: center; overflow: hidden; border-radius: 18px; font-family: 'Geist Mono', ui-monospace, monospace; font-weight: 500; font-size: 10px; line-height: 13px; letter-spacing: .04em; color: {{t.muted}};">Coorg · 2</div><div data-picture-slot style="flex-shrink: 0; box-sizing: border-box; width: 96px; height: 150px; border-radius: 14px; background: {{t.glass}}; border: 1px dashed {{t.line2}}; display: flex; align-items: center; justify-content: center; text-align: center; overflow: hidden; border-radius: 18px; font-family: 'Geist Mono', ui-monospace, monospace; font-weight: 500; font-size: 10px; line-height: 13px; letter-spacing: .04em; color: {{t.muted}};">Coorg · 3</div><div data-picture-slot style="flex-shrink: 0; box-sizing: border-box; width: 96px; height: 150px; border-radius: 14px; background: {{t.glass}}; border: 1px dashed {{t.line2}}; display: flex; align-items: center; justify-content: center; text-align: center; overflow: hidden; border-radius: 18px; font-family: 'Geist Mono', ui-monospace, monospace; font-weight: 500; font-size: 10px; line-height: 13px; letter-spacing: .04em; color: {{t.muted}};">Coorg · 4</div><button type="button" aria-label="Add photos" style="flex-shrink: 0; width: 96px; height: 150px; box-sizing: border-box; border-radius: 18px; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: {{t.ink}}; background: transparent; border: 1px dashed {{t.edgeHi}};"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span style="font-family: 'Geist Mono', ui-monospace, monospace; font-weight: 500; font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; color: {{t.muted}};">Add</span></button></div></section>
+<section style="margin-top: 22px;"><div style="display: flex; justify-content: space-between; align-items: center; height: 14px; margin-bottom: 8px;"><label style="font-family: 'Geist Mono', ui-monospace, monospace; font-weight: 500; font-size: 11px; line-height: 14px; letter-spacing: .08em; text-transform: uppercase; color: {{t.muted}};">Title</label></div><input type="text" value="{{title}}" onChange="{{onTitle}}" aria-label="Title" id="am-title" style="display: block; width: 100%; box-sizing: border-box; border-radius: 18px; outline: 0; color: {{t.ink}}; background: {{t.glass}}; border: 1px solid {{t.edge}}; -webkit-backdrop-filter: blur(20px) saturate(1.2); backdrop-filter: blur(20px) saturate(1.2); caret-color: {{t.accent}}; height: 56px; padding: 0 16px; font-family: 'Gambetta', Georgia, serif; font-size: 19px;"></section>
+<section style="margin-top: 22px;"><div style="display: flex; justify-content: space-between; align-items: center; height: 14px; margin-bottom: 8px;"><label style="font-family: 'Geist Mono', ui-monospace, monospace; font-weight: 500; font-size: 11px; line-height: 14px; letter-spacing: .08em; text-transform: uppercase; color: {{t.muted}};">Dates</label></div><div style="display: flex; align-items: center; gap: 8px;"><button type="button" aria-label="Start date, 14 November" style="height: 44px; box-sizing: border-box; padding: 0 14px; border-radius: 999px; cursor: pointer; color: {{t.ink}}; background: {{t.glass2}}; border: 1px solid {{t.edgeHi}}; font-family: 'Geist Mono', ui-monospace, monospace; font-weight: 500; font-size: 12.5px; letter-spacing: .04em;">14 NOV</button><span aria-hidden="true" style="display: flex; color: {{t.muted}};"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span><button type="button" aria-label="End date, 16 November" style="height: 44px; box-sizing: border-box; padding: 0 14px; border-radius: 999px; cursor: pointer; color: {{t.ink}}; background: {{t.glass2}}; border: 1px solid {{t.edgeHi}}; font-family: 'Geist Mono', ui-monospace, monospace; font-weight: 500; font-size: 12.5px; letter-spacing: .04em;">16 NOV</button><span style="margin-left: 4px; font-family: 'Geist Mono', ui-monospace, monospace; font-weight: 500; font-size: 12px; letter-spacing: .06em; color: {{t.muted}};">3 DAYS</span></div></section>
+<section style="margin-top: 22px;"><div style="display: flex; justify-content: space-between; align-items: center; height: 14px; margin-bottom: 8px;"><label style="font-family: 'Geist Mono', ui-monospace, monospace; font-weight: 500; font-size: 11px; line-height: 14px; letter-spacing: .08em; text-transform: uppercase; color: {{t.muted}};">Place</label><button type="button" style="height: 22px; padding: 0; border: 0; background: transparent; cursor: pointer; font-family: 'Geist Mono', ui-monospace, monospace; font-weight: 500; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: {{t.muted}};">+ add stops</button></div><div style="position: relative;"><span aria-hidden="true" style="position: absolute; left: 16px; top: 0; height: 56px; display: flex; align-items: center; color: {{t.muted}};"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg></span><input type="text" value="{{place}}" onChange="{{onPlace}}" aria-label="Place" style="display: block; width: 100%; box-sizing: border-box; border-radius: 18px; outline: 0; color: {{t.ink}}; background: {{t.glass}}; border: 1px solid {{t.edge}}; -webkit-backdrop-filter: blur(20px) saturate(1.2); backdrop-filter: blur(20px) saturate(1.2); caret-color: {{t.accent}}; height: 56px; padding: 0 16px 0 42px; font-size: 15px;"></div></section>
+<section style="margin-top: 22px;"><div style="display: flex; justify-content: space-between; align-items: center; height: 14px; margin-bottom: 8px;"><label style="font-family: 'Geist Mono', ui-monospace, monospace; font-weight: 500; font-size: 11px; line-height: 14px; letter-spacing: .08em; text-transform: uppercase; color: {{t.muted}};">With</label></div><div style="display: flex; flex-wrap: wrap; gap: 8px;"><sc-for list="{{people}}" as="p" hint-placeholder-count="5"><button type="button" aria-pressed="{{p.pressed}}" onClick="{{p.toggle}}" style="height: 44px; box-sizing: border-box; padding: 0 14px 0 8px; border-radius: 999px; cursor: pointer; display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; color: {{p.fg}}; background: {{p.bg}}; border: 1px solid {{p.bd}};"><span aria-hidden="true" style="width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Gambetta', Georgia, serif; font-size: 15px; color: {{p.c}}; background: {{p.tint}};">{{p.initial}}</span>{{p.name}}</button></sc-for><button type="button" style="height: 44px; box-sizing: border-box; padding: 0 16px 0 12px; border-radius: 999px; cursor: pointer; display: flex; align-items: center; gap: 6px; font-size: 14px; color: {{t.muted}}; background: transparent; border: 1px dashed {{t.edgeHi}};"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Add</button></div></section>
+<section style="margin-top: 22px;"><div style="display: flex; justify-content: space-between; align-items: center; height: 14px; margin-bottom: 8px;"><label style="font-family: 'Geist Mono', ui-monospace, monospace; font-weight: 500; font-size: 11px; line-height: 14px; letter-spacing: .08em; text-transform: uppercase; color: {{t.muted}};">Tags</label></div><div style="display: flex; flex-wrap: wrap; gap: 8px;"><sc-for list="{{tags}}" as="g" hint-placeholder-count="5"><button type="button" aria-pressed="{{g.pressed}}" onClick="{{g.toggle}}" style="height: 44px; box-sizing: border-box; padding: 0 16px; border-radius: 999px; cursor: pointer; font-size: 14px; font-weight: 500; color: {{g.fg}}; background: {{g.bg}}; border: 1px solid {{g.bd}};">{{g.name}}</button></sc-for><button type="button" style="height: 44px; box-sizing: border-box; padding: 0 16px 0 12px; border-radius: 999px; cursor: pointer; display: flex; align-items: center; gap: 6px; font-size: 14px; color: {{t.muted}}; background: transparent; border: 1px dashed {{t.edgeHi}};"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Tag</button></div></section>
+<section style="margin-top: 22px;"><div style="display: flex; justify-content: space-between; align-items: center; height: 14px; margin-bottom: 8px;"><label style="font-family: 'Geist Mono', ui-monospace, monospace; font-weight: 500; font-size: 11px; line-height: 14px; letter-spacing: .08em; text-transform: uppercase; color: {{t.muted}};">Note</label></div><div style="box-sizing: border-box; padding: 14px; border-radius: 20px; background: {{t.glass2}}; border: 1px solid {{t.edgeHi}}; -webkit-backdrop-filter: blur(20px) saturate(1.2); backdrop-filter: blur(20px) saturate(1.2);"><div style="display: flex; gap: 12px; align-items: flex-start;"><span class="mascot" aria-hidden="true" style="flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%; background: {{t.mcBg}}; display: flex; align-items: center; justify-content: center;"><svg width="20" height="14" viewBox="0 0 26 18" aria-hidden="true"><path d="M25 8.5 1 1l5 7.5z" fill="{{t.p1}}"/><path d="M25 8.5 1 16l5-7.5z" fill="{{t.p2}}"/><path d="M25 8.5H6l-2 3.5z" fill="{{t.p3}}"/></svg></span><p style="margin: 0; font-family: 'Gambetta', Georgia, serif; font-style: italic; font-size: 14.5px; line-height: 20px;">{{agentLine}}</p></div><sc-if value="{{notDrafted}}" hint-placeholder-val="{{ true }}"><div style="margin: 12px 0 0 44px; display: flex; gap: 8px;"><button type="button" onClick="{{draft}}" style="height: 44px; padding: 0 20px; border-radius: 999px; border: 0; cursor: pointer; font-size: 14px; font-weight: 600; background: {{t.btnBg}}; color: {{t.btnInk}};">Draft it</button><button type="button" style="height: 44px; padding: 0 18px; border-radius: 999px; cursor: pointer; font-size: 14px; font-weight: 500; color: {{t.ink}}; background: transparent; border: 1px solid {{t.edgeHi}};">I will write it</button></div></sc-if><sc-if value="{{drafted}}" hint-placeholder-val="{{ false }}"><div style="margin: 12px 0 0 44px; display: flex; align-items: center; gap: 12px; min-height: 44px;"><span style="font-family: 'Geist Mono', ui-monospace, monospace; font-weight: 500; font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; color: {{t.muted}};">Drafted from 46 photos</span><button type="button" onClick="{{undo}}" style="height: 44px; padding: 0 4px; border: 0; background: transparent; cursor: pointer; font-size: 13.5px; text-decoration: underline; color: {{t.muted}};">Undo</button></div></sc-if></div><textarea aria-label="Note" onChange="{{onNote}}" placeholder="What do you want to remember?" style="display: block; width: 100%; box-sizing: border-box; border-radius: 18px; outline: 0; color: {{t.ink}}; background: {{t.glass}}; border: 1px solid {{t.edge}}; -webkit-backdrop-filter: blur(20px) saturate(1.2); backdrop-filter: blur(20px) saturate(1.2); caret-color: {{t.accent}}; margin-top: 10px; height: 140px; padding: 14px 16px; resize: none; font-size: 14.5px; line-height: 21px;">{{note}}</textarea></section>
+<section style="margin-top: 22px; box-sizing: border-box; padding: 14px 16px; min-height: 72px; border-radius: 22px; display: flex; align-items: center; gap: 12px; background: {{t.glass}}; border: 1px solid {{t.edge}}; -webkit-backdrop-filter: blur(20px) saturate(1.2); backdrop-filter: blur(20px) saturate(1.2);"><div style="flex: 1;"><div style="font-size: 14.5px; font-weight: 500; line-height: 20px;">Show on year timeline</div><div style="margin-top: 2px; font-size: 12.5px; line-height: 17px; color: {{t.muted}};">{{tlHint}}</div></div><button type="button" role="switch" aria-checked="{{tlChecked}}" aria-label="Show on year timeline" onClick="{{toggleTl}}" style="flex-shrink: 0; width: 60px; height: 44px; padding: 0; border: 0; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center;"><span style="position: relative; display: block; width: 52px; height: 32px; border-radius: 16px; background: {{tlTrack}}; border: 1px solid {{t.edgeHi}}; box-sizing: border-box;"><span style="position: absolute; top: 3px; left: {{tlLeft}}px; width: 24px; height: 24px; border-radius: 50%; background: {{tlKnob}};"></span></span></button></section>
+<button type="button" style="margin-top: 24px; width: 100%; height: 52px; border-radius: 999px; border: 0; cursor: pointer; font-size: 15px; font-weight: 600; background: {{t.btnBg}}; color: {{t.btnInk}};">Save memory</button>
+</div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"$preview":{"width":390,"height":1500}}'>
+var THEMES = {
+  dark:  { bg:'#090C1A', bg2:'#0E1226', ink:'#EEF0F7', muted:'#A3AAC2', faint:'rgba(238,240,247,.08)',
+           glass:'rgba(255,255,255,.045)', glass2:'rgba(255,255,255,.075)', edge:'rgba(255,255,255,.10)',
+           edgeHi:'rgba(255,255,255,.16)', btnBg:'#EEF0F7', btnInk:'#090C1A', accent:'#FF9A8B',
+           dsa:'#8B7CFF', fit:'#FF7A55', life:'#3CC79A', glowA:.34, track:'rgba(255,255,255,.08)',
+           p1:'#EEF0F7', p2:'#A3AAC2', p3:'#6E7599', mcBg:'rgba(255,255,255,.12)', line2:'rgba(255,255,255,.18)',
+           scrim:'rgba(3,5,14,.6)', sheet:'rgba(18,22,46,.86)', topGlow:'rgba(70,86,200,.28)', starO:1,
+           tintA:.16, edgeA:.4, rail:'rgba(163,170,194,.5)', bgRgb:'9,12,26' },
+  light: { bg:'#F4F2EE', bg2:'#ECE9E3', ink:'#1E2A3B', muted:'#5C6677', faint:'rgba(30,42,59,.07)',
+           glass:'rgba(255,255,255,.55)', glass2:'rgba(255,255,255,.75)', edge:'rgba(30,42,59,.08)',
+           edgeHi:'rgba(255,255,255,.95)', btnBg:'#1E2A3B', btnInk:'#F6F1E9', accent:'#C4574C',
+           dsa:'#6C5CE7', fit:'#E8552F', life:'#168A61', glowA:.22, track:'rgba(30,42,59,.08)',
+           p1:'#1E2A3B', p2:'#5C6677', p3:'#8A93A6', mcBg:'#1E2A3B', line2:'rgba(30,42,59,.18)',
+           scrim:'rgba(30,42,59,.42)', sheet:'rgba(250,248,244,.9)', topGlow:'rgba(140,160,250,.22)', starO:0,
+           tintA:.12, edgeA:.4, rail:'rgba(92,102,119,.5)', bgRgb:'244,242,238' }
+};
+function rgba(h, a) {
+  var n = parseInt(h.slice(1), 16);
+  return 'rgba(' + (n >> 16 & 255) + ',' + (n >> 8 & 255) + ',' + (n & 255) + ',' + a + ')';
+}
+function makeTheme(name) {
+  var t = Object.assign({}, THEMES[name === 'light' ? 'light' : 'dark']);
+  ['dsa', 'fit', 'life', 'accent'].forEach(function (k) {
+    var key = k === 'accent' ? 'acc' : k;
+    t[key + 'T'] = rgba(t[k], t.tintA);
+    t[key + 'E'] = rgba(t[k], t.edgeA);
+    t[key + 'G'] = rgba(t[k], t.glowA);
+  });
+  t.bgT = 'rgba(' + t.bgRgb + ',0)';
+  t.bgM = 'rgba(' + t.bgRgb + ',.6)';
+  return t;
+}
+
+var DRAFT = 'Three days away with the college gang. Left Bengaluru early on Friday, two nights at a coffee estate near Madikeri, Abbey Falls in the rain on Saturday. A slow drive home on Sunday.';
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      title: 'Coorg weekend with college friends', place: 'Madikeri, Coorg', note: '', drafted: false, prev: '', onTl: true,
+      people: { Aarav: true, Meera: true, Kabir: true, Isha: false, Rohan: true },
+      tags: { friends: true, trip: true, family: false, fitness: false, milestone: false }
+    };
+  }
+  renderVals() {
+    var t = makeTheme(this.props.theme);
+    var self = this;
+    var tints = { Aarav: 'dsa', Meera: 'life', Kabir: 'fit', Isha: 'dsa', Rohan: 'life' };
+    function pill(on) {
+      return { pressed: on ? 'true' : 'false', fg: on ? t.ink : t.muted, bg: on ? t.glass2 : t.glass, bd: on ? t.edgeHi : t.edge };
+    }
+    var people = Object.keys(this.state.people).map(function (n) {
+      var o = pill(self.state.people[n]);
+      o.name = n; o.initial = n.charAt(0); o.c = t[tints[n]]; o.tint = t[tints[n] + 'T'];
+      o.toggle = function () { var p = Object.assign({}, self.state.people); p[n] = !p[n]; self.setState({ people: p }); };
+      return o;
+    });
+    var tags = Object.keys(this.state.tags).map(function (n) {
+      var o = pill(self.state.tags[n]);
+      o.name = n;
+      o.toggle = function () { var p = Object.assign({}, self.state.tags); p[n] = !p[n]; self.setState({ tags: p }); };
+      return o;
+    });
+    var d = this.state.drafted;
+    var on = this.state.onTl;
+    return {
+      t: t, people: people, tags: tags,
+      title: this.state.title, place: this.state.place, note: this.state.note,
+      onTitle: function (e) { self.setState({ title: e && e.target ? e.target.value : '' }); },
+      onPlace: function (e) { self.setState({ place: e && e.target ? e.target.value : '' }); },
+      onNote: function (e) { self.setState({ note: e && e.target ? e.target.value : '' }); },
+      drafted: d, notDrafted: !d,
+      agentLine: d ? 'Drafted. It is yours to rewrite, nothing is saved until you say so.' : 'I can draft the note from your photos: Madikeri and Abbey Falls, 14 to 16 Nov.',
+      draft: function () { self.setState({ prev: self.state.note, note: DRAFT, drafted: true }); },
+      undo: function () { self.setState({ note: self.state.prev, drafted: false }); },
+      tlChecked: on ? 'true' : 'false',
+      tlTrack: on ? t.lifeE : t.track, tlKnob: on ? t.ink : t.muted, tlLeft: on ? 24 : 3,
+      tlHint: on ? 'Appears under November in your 2026 journey' : 'Kept in Memories, left off the year timeline',
+      toggleTl: function () { self.setState({ onTl: !self.state.onTl }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

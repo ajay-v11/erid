@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Welcome</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap">
+<style>
+body{margin:0}
+@font-face{font-family:'Gambetta';src:url(/_blob/a6883a5034719ae82f2f285179f50f39) format('woff2');font-weight:400;font-style:normal}
+@font-face{font-family:'Gambetta';src:url(/_blob/08c05b01a915c7d1f7397e18488c5148) format('woff2');font-weight:500;font-style:normal}
+@font-face{font-family:'Gambetta';src:url(/_blob/86ae41a1342008b224a535f770ad8485) format('woff2');font-weight:400;font-style:italic}
+@font-face{font-family:'General Sans';src:url(/_blob/1a46aafb7ede16108365e0befa20a97f) format('woff2');font-weight:400}
+@font-face{font-family:'General Sans';src:url(/_blob/0f4e7a920b84824314877b5784a4f13f) format('woff2');font-weight:500}
+@font-face{font-family:'General Sans';src:url(/_blob/6481d3bb899243fd19d02979d8c45ae0) format('woff2');font-weight:600}
+button,input{font-family:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.mono{font-family:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:500}
+.label{font-size:12px;line-height:16px;font-weight:500;letter-spacing:.08em;text-transform:uppercase}
+.press{transition:transform .18s ease,background .2s,border-color .2s,color .2s}
+.press:active{transform:scale(.98)}
+.hero{background:linear-gradient(180deg,#FFFFFF 0%,#E9E6E0 55%,#BDB8AE 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sh{text-shadow:0 1px 12px rgba(0,0,0,.35)}
+.pop{animation:pop .3s cubic-bezier(.2,.8,.2,1.4) both}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+.fade{animation:fade .3s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@keyframes drift{from{transform:translateX(-14px)}to{transform:translateX(18px)}}
+.cl{position:absolute;background-position:center;background-size:contain;background-repeat:no-repeat;animation:drift var(--d) ease-in-out infinite alternate}
+.cl-cum{background-image:url(/_blob/d54833e50aa3461ccdce32c023da30d6)}
+.cl-wisp{background-image:url(/_blob/c32440ea50443227da9c02d03f883d8f)}
+.bird{width:20px;height:22px;background:url(/_blob/3f30a31ad9607e2eb186f78c6c76d479) 0 0/80px 22px no-repeat;animation:flap .55s steps(4) infinite}
+@keyframes flap{to{background-position:-80px 0}}
+.flock{position:absolute;left:0;animation:across 28s linear infinite}
+@keyframes across{from{transform:translate(-80px,20px)}to{transform:translate(420px,-30px)}}
+.sun{position:absolute;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;background:radial-gradient(circle,#FFFDF4 0 45%,rgba(255,236,190,.9) 60%,rgba(255,220,160,0) 72%);box-shadow:0 0 26px 10px rgba(255,226,170,.42)}
+.check{transition:transform .25s cubic-bezier(.2,.8,.2,1.4)}
+.check:active{transform:scale(.88)}
+.sky{position:absolute;inset:0;background:url(/_blob/d7e724c8e13eac3d9ecfc7cf08128206) center 30%/cover no-repeat}
+.flock{top:300px;animation-delay:-9s}
+@media (prefers-reduced-motion:reduce){.cl,.bird,.flock,.fade,.pop,.sk,.dot3 span,.shimmer{animation:none}}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: {{t.bg}}; color: {{t.ink}}; font-family: 'General Sans', system-ui, sans-serif; -webkit-font-smoothing: antialiased;">
+<div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 390px; height: 600px; overflow: hidden; background: #3A5A8C; -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 55%, transparent 100%); mask-image: linear-gradient(180deg, #000 0%, #000 55%, transparent 100%);">
+<div class="sky"></div>
+<div class="cl cl-wisp" style="left: -40px; top: 110px; width: 260px; height: 100px; opacity: .7; --d: 80s"></div>
+<div class="cl cl-cum" style="left: 190px; top: 340px; width: 270px; height: 170px; opacity: .95; --d: 60s"></div>
+<div class="cl cl-cum" style="left: -120px; top: 400px; width: 250px; height: 160px; opacity: .8; --d: 75s"></div>
+<div class="flock"><div class="bird"></div></div>
+<svg width="390" height="600" viewBox="0 0 390 600" style="position: absolute; inset: 0; overflow: visible;"><path d="M20 440 C 100 440, 180 400, 252 318" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="2" stroke-linecap="round" stroke-dasharray="0.5 8"/></svg>
+<div style="position: absolute; left: 252px; top: 236px; color: #FFFFFF; filter: drop-shadow(0 2px 14px rgba(0,0,0,.35));"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M21.5 3 2.5 10.2l7 2.6L21.5 3z"/><path d="M21.5 3 9.5 12.8V20l3.6-4.4"/><path d="M21.5 3l-4.2 16.2-7.8-6.4"/></svg></div>
+</div>
+<div style="position: absolute; left: 0; right: 0; top: 0; box-sizing: border-box; padding: 52px 20px 0;">
+<div style="display: flex; align-items: center; gap: 8px; height: 56px; color: #FFFFFF; filter: drop-shadow(0 1px 6px rgba(0,0,0,.35));"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M21.5 3 2.5 10.2l7 2.6L21.5 3z"/><path d="M21.5 3 9.5 12.8V20l3.6-4.4"/><path d="M21.5 3l-4.2 16.2-7.8-6.4"/></svg><span style="font-family: 'Gambetta', Georgia, serif; font-size: 22px; line-height: 28px;">Companion</span></div>
+</div>
+<div style="position: absolute; left: 20px; right: 20px; bottom: 34px;">
+<h1 style="margin: 0; font-family: 'Gambetta', Georgia, serif; font-size: 40px; line-height: 44px; letter-spacing: -0.022em;"><span style="display: block; font-weight: 500;">Your days,</span><span style="display: block; font-weight: 400; color: {{t.ink2}};">kept well.</span></h1>
+<p style="margin: 12px 0 0; font-size: 15px; line-height: 22px; color: {{t.muted}};">A calm place for your goals and your days, with a companion that plans them alongside you.</p>
+<div role="img" aria-label="Page 1 of 3" style="margin-top: 24px; height: 8px; display: flex; align-items: center; gap: 6px;"><span style="width: 20px; height: 6px; border-radius: 3px; background: {{t.ink}};"></span><span style="width: 6px; height: 6px; border-radius: 3px; background: {{t.lineHi}};"></span><span style="width: 6px; height: 6px; border-radius: 3px; background: {{t.lineHi}};"></span></div>
+<button class="press" type="button" style="margin-top: 24px; width: 100%; height: 52px; border: 0; border-radius: 10px; background: {{t.btnBg}}; color: {{t.btnInk}}; font-size: 16px; font-weight: 500; letter-spacing: .005em; padding: 0 20px; display: flex; align-items: center; justify-content: space-between;"><span>Get started</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"$preview":{"width":390,"height":844}}'>
+var THEMES = {
+  dark:  { bg:'#0D0D0E', panel:'#151516', panelA:'#151516D9', panel2:'#1C1C1E', line:'#262628', lineHi:'#38383B',
+           ink:'#F4F4F2', ink2:'#C9C9C6', muted:'#8C8C90', faint:'#5C5C60',
+           btnBg:'#F4F4F2', btnInk:'#0D0D0E', accent:'#3DD27A', accentInk:'#0D0D0E',
+           gold:'#D8AE62', dsa:'#A096FF', fit:'#FF8F66', life:'#6FA8FF', track:'#232325',
+           nav:'rgba(13,13,14,.86)', infoBg:'#1B2A55', infoInk:'#E6ECFF', board:'#050506' },
+  light: { bg:'#F6F5F2', panel:'#FFFFFF', panelA:'#FFFFFFD9', panel2:'#F0EFEB', line:'#E5E3DE', lineHi:'#D2D0CA',
+           ink:'#111112', ink2:'#3A3A3C', muted:'#6B6B6F', faint:'#A3A3A7',
+           btnBg:'#111112', btnInk:'#FFFFFF', accent:'#1F9D55', accentInk:'#FFFFFF',
+           gold:'#A87B2E', dsa:'#6C5CE7', fit:'#E0603A', life:'#2F6FD6', track:'#E9E7E2',
+           nav:'rgba(246,245,242,.88)', infoBg:'#E6ECFA', infoInk:'#1B2A55', board:'#E4E3DE' }
+};
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = {}; }
+  renderVals() { return { t: THEMES[this.props.theme === 'light' ? 'light' : 'dark'] }; }
+}
+</script>
+</body>
+</html>

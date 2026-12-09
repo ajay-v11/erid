@@ -1,0 +1,462 @@
+[
+ {
+  "page": "Home",
+  "pageSlug": "home",
+  "title": "Home · dawn",
+  "file": "HomeDawn.html",
+  "name": "HomeDawn",
+  "w": 390,
+  "h": 844,
+  "themed": true
+ },
+ {
+  "page": "Home",
+  "pageSlug": "home",
+  "title": "Home · midday",
+  "file": "HomeMidday.html",
+  "name": "HomeMidday",
+  "w": 390,
+  "h": 844,
+  "themed": true
+ },
+ {
+  "page": "Home",
+  "pageSlug": "home",
+  "title": "Home · golden hour",
+  "file": "HomeGolden.html",
+  "name": "HomeGolden",
+  "w": 390,
+  "h": 844,
+  "themed": true
+ },
+ {
+  "page": "Home",
+  "pageSlug": "home",
+  "title": "Home · night",
+  "file": "HomeNight.html",
+  "name": "HomeNight",
+  "w": 390,
+  "h": 844,
+  "themed": true
+ },
+ {
+  "page": "Home",
+  "pageSlug": "home",
+  "title": "Home · evening (8:50p)",
+  "file": "EveningHome.html",
+  "name": "EveningHome",
+  "w": 390,
+  "h": 844,
+  "themed": true
+ },
+ {
+  "page": "Home",
+  "pageSlug": "home",
+  "title": "Home · desktop · midday",
+  "file": "DesktopHome.html",
+  "name": "DesktopHome",
+  "w": 1440,
+  "h": 900,
+  "themed": true
+ },
+ {
+  "page": "Rituals",
+  "pageSlug": "rituals",
+  "title": "Evening review",
+  "file": "EveningReview.html",
+  "name": "EveningReview",
+  "w": 390,
+  "h": 844,
+  "themed": true
+ },
+ {
+  "page": "Rituals",
+  "pageSlug": "rituals",
+  "title": "Mood · Dial and a line",
+  "file": "MoodB.html",
+  "name": "MoodB",
+  "w": 390,
+  "h": 844,
+  "themed": true
+ },
+ {
+  "page": "Rituals",
+  "pageSlug": "rituals",
+  "title": "Evening plan · Tomorrow",
+  "file": "EveningPlan.html",
+  "name": "EveningPlan",
+  "w": 390,
+  "h": 844,
+  "themed": true
+ },
+ {
+  "page": "Rituals",
+  "pageSlug": "rituals",
+  "title": "Reminder · 9:15 pm lock screen",
+  "file": "Reminder.html",
+  "name": "Reminder",
+  "w": 390,
+  "h": 844,
+  "themed": false
+ },
+ {
+  "page": "Rituals",
+  "pageSlug": "rituals",
+  "title": "Week check-in · Friday evening",
+  "file": "WeekCheckin.html",
+  "name": "WeekCheckin",
+  "w": 390,
+  "h": 930,
+  "themed": true
+ },
+ {
+  "page": "Rituals",
+  "pageSlug": "rituals",
+  "title": "Week 50 review · Sunday",
+  "file": "WeekReview.html",
+  "name": "WeekReview",
+  "w": 390,
+  "h": 920,
+  "themed": true
+ },
+ {
+  "page": "Rituals",
+  "pageSlug": "rituals",
+  "title": "Week 51 · Set the week",
+  "file": "WeekPlan.html",
+  "name": "WeekPlan",
+  "w": 390,
+  "h": 844,
+  "themed": true
+ },
+ {
+  "page": "Rituals",
+  "pageSlug": "rituals",
+  "title": "Month review · November",
+  "file": "MonthReview.html",
+  "name": "MonthReview",
+  "w": 390,
+  "h": 860,
+  "themed": true
+ },
+ {
+  "page": "Rituals",
+  "pageSlug": "rituals",
+  "title": "Set January",
+  "file": "MonthSet.html",
+  "name": "MonthSet",
+  "w": 390,
+  "h": 844,
+  "themed": true
+ },
+ {
+  "page": "Rituals",
+  "pageSlug": "rituals",
+  "title": "New phase",
+  "file": "PhaseCreate.html",
+  "name": "PhaseCreate",
+  "w": 390,
+  "h": 844,
+  "themed": true
+ },
+ {
+  "page": "Rituals",
+  "pageSlug": "rituals",
+  "title": "Phase end · Astrophage tribute",
+  "file": "PhaseEnd.html",
+  "name": "PhaseEnd",
+  "w": 390,
+  "h": 844,
+  "themed": true
+ },
+ {
+  "page": "Plans & goals",
+  "pageSlug": "plans-and-goals",
+  "title": "Plans",
+  "file": "Plans.html",
+  "name": "Plans",
+  "w": 390,
+  "h": 1560,
+  "themed": true
+ },
+ {
+  "page": "Plans & goals",
+  "pageSlug": "plans-and-goals",
+  "title": "Goal · DSA prep",
+  "file": "GoalDSA.html",
+  "name": "GoalDSA",
+  "w": 390,
+  "h": 1290,
+  "themed": true
+ },
+ {
+  "page": "Plans & goals",
+  "pageSlug": "plans-and-goals",
+  "title": "Goal · Fitness",
+  "file": "GoalFitness.html",
+  "name": "GoalFitness",
+  "w": 390,
+  "h": 1300,
+  "themed": true
+ },
+ {
+  "page": "Plans & goals",
+  "pageSlug": "plans-and-goals",
+  "title": "Roadmap edit · DSA (v4)",
+  "file": "RoadmapEdit.html",
+  "name": "RoadmapEdit",
+  "w": 390,
+  "h": 1530,
+  "themed": true
+ },
+ {
+  "page": "Plans & goals",
+  "pageSlug": "plans-and-goals",
+  "title": "Quick add (v4)",
+  "file": "QuickAdd.html",
+  "name": "QuickAdd",
+  "w": 390,
+  "h": 844,
+  "themed": true
+ },
+ {
+  "page": "Plans & goals",
+  "pageSlug": "plans-and-goals",
+  "title": "Task sheet · Push day (v4)",
+  "file": "TaskSheet.html",
+  "name": "TaskSheet",
+  "w": 390,
+  "h": 844,
+  "themed": true
+ },
+ {
+  "page": "Agent & settings",
+  "pageSlug": "agent-and-settings",
+  "title": "Chat · Erid (v4)",
+  "file": "AgentChat.html",
+  "name": "AgentChat",
+  "w": 390,
+  "h": 844,
+  "themed": true
+ },
+ {
+  "page": "Agent & settings",
+  "pageSlug": "agent-and-settings",
+  "title": "What I know about you · Erid",
+  "file": "AgentMemory.html",
+  "name": "AgentMemory",
+  "w": 390,
+  "h": 1840,
+  "themed": true
+ },
+ {
+  "page": "Agent & settings",
+  "pageSlug": "agent-and-settings",
+  "title": "Persona · Erid",
+  "file": "Persona.html",
+  "name": "Persona",
+  "w": 390,
+  "h": 944,
+  "themed": true
+ },
+ {
+  "page": "Agent & settings",
+  "pageSlug": "agent-and-settings",
+  "title": "Settings · Erid",
+  "file": "Settings.html",
+  "name": "Settings",
+  "w": 390,
+  "h": 1690,
+  "themed": true
+ },
+ {
+  "page": "Memories",
+  "pageSlug": "memories",
+  "title": "Memories",
+  "file": "MemoriesTab.html",
+  "name": "MemoriesTab",
+  "w": 390,
+  "h": 2310,
+  "themed": true
+ },
+ {
+  "page": "Memories",
+  "pageSlug": "memories",
+  "title": "Trip detail",
+  "file": "TripDetail.html",
+  "name": "TripDetail",
+  "w": 390,
+  "h": 2320,
+  "themed": true
+ },
+ {
+  "page": "Memories",
+  "pageSlug": "memories",
+  "title": "Add memory",
+  "file": "AddMemory.html",
+  "name": "AddMemory",
+  "w": 390,
+  "h": 1500,
+  "themed": true
+ },
+ {
+  "page": "Memories",
+  "pageSlug": "memories",
+  "title": "Moment sheet",
+  "file": "MomentSheet.html",
+  "name": "MomentSheet",
+  "w": 390,
+  "h": 844,
+  "themed": true
+ },
+ {
+  "page": "Memories",
+  "pageSlug": "memories",
+  "title": "Year in review · 01 Open",
+  "file": "YearOpen.html",
+  "name": "YearOpen",
+  "w": 390,
+  "h": 844,
+  "themed": true
+ },
+ {
+  "page": "Memories",
+  "pageSlug": "memories",
+  "title": "Year in review · 02 Phases",
+  "file": "YearPhases.html",
+  "name": "YearPhases",
+  "w": 390,
+  "h": 844,
+  "themed": true
+ },
+ {
+  "page": "Memories",
+  "pageSlug": "memories",
+  "title": "Year in review · 03 Memories",
+  "file": "YearMemories.html",
+  "name": "YearMemories",
+  "w": 390,
+  "h": 844,
+  "themed": true
+ },
+ {
+  "page": "Memories",
+  "pageSlug": "memories",
+  "title": "Year in review · 04 Mood",
+  "file": "YearMood.html",
+  "name": "YearMood",
+  "w": 390,
+  "h": 844,
+  "themed": true
+ },
+ {
+  "page": "Memories",
+  "pageSlug": "memories",
+  "title": "Year in review · 05 Close",
+  "file": "YearClose.html",
+  "name": "YearClose",
+  "w": 390,
+  "h": 844,
+  "themed": true
+ },
+ {
+  "page": "Memories",
+  "pageSlug": "memories",
+  "title": "On this day · Erid",
+  "file": "OnThisDay.html",
+  "name": "OnThisDay",
+  "w": 390,
+  "h": 844,
+  "themed": true
+ },
+ {
+  "page": "First run & states",
+  "pageSlug": "first-run-and-states",
+  "title": "Welcome to Erid",
+  "file": "Welcome.html",
+  "name": "Welcome",
+  "w": 390,
+  "h": 844,
+  "themed": true
+ },
+ {
+  "page": "First run & states",
+  "pageSlug": "first-run-and-states",
+  "title": "First goals",
+  "file": "FirstGoals.html",
+  "name": "FirstGoals",
+  "w": 390,
+  "h": 844,
+  "themed": true
+ },
+ {
+  "page": "First run & states",
+  "pageSlug": "first-run-and-states",
+  "title": "First companion",
+  "file": "FirstCompanion.html",
+  "name": "FirstCompanion",
+  "w": 390,
+  "h": 844,
+  "themed": true
+ },
+ {
+  "page": "First run & states",
+  "pageSlug": "first-run-and-states",
+  "title": "Home · day 1",
+  "file": "HomeDay1.html",
+  "name": "HomeDay1",
+  "w": 390,
+  "h": 844,
+  "themed": true
+ },
+ {
+  "page": "First run & states",
+  "pageSlug": "first-run-and-states",
+  "title": "States",
+  "file": "States.html",
+  "name": "States",
+  "w": 1760,
+  "h": 1000,
+  "themed": true
+ },
+ {
+  "page": "Foundations",
+  "pageSlug": "foundations",
+  "title": "Components · Erid",
+  "file": "Components.html",
+  "name": "Components",
+  "w": 1440,
+  "h": 5256,
+  "themed": true
+ },
+ {
+  "page": "Foundations",
+  "pageSlug": "foundations",
+  "title": "Identity · Erid",
+  "file": "Identity.html",
+  "name": "Identity",
+  "w": 1440,
+  "h": 900,
+  "themed": true
+ },
+ {
+  "page": "Brand",
+  "pageSlug": "brand",
+  "title": "Brand · Erid + Rocky concepts",
+  "file": "Brand.html",
+  "name": "Brand",
+  "w": 1440,
+  "h": 1060,
+  "themed": false
+ },
+ {
+  "page": "Brand",
+  "pageSlug": "brand",
+  "title": "Rocky · nav icon options",
+  "file": "RockyIcons.html",
+  "name": "RockyIcons",
+  "w": 1456,
+  "h": 1368,
+  "themed": false
+ }
+]

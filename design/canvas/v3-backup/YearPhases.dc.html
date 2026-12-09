@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Year in review · 02 Phases</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap">
+<style>
+@font-face{font-family:'Gambetta';src:url(/_blob/a6883a5034719ae82f2f285179f50f39) format('woff2');font-weight:400;font-style:normal}
+@font-face{font-family:'Gambetta';src:url(/_blob/08c05b01a915c7d1f7397e18488c5148) format('woff2');font-weight:500;font-style:normal}
+@font-face{font-family:'Gambetta';src:url(/_blob/86ae41a1342008b224a535f770ad8485) format('woff2');font-weight:400;font-style:italic}
+@font-face{font-family:'General Sans';src:url(/_blob/1a46aafb7ede16108365e0befa20a97f) format('woff2');font-weight:400}
+@font-face{font-family:'General Sans';src:url(/_blob/0f4e7a920b84824314877b5784a4f13f) format('woff2');font-weight:500}
+@font-face{font-family:'General Sans';src:url(/_blob/6481d3bb899243fd19d02979d8c45ae0) format('woff2');font-weight:600}
+body{margin:0}
+.mono{font-family:'Geist Mono',ui-monospace,Menlo,monospace;font-weight:500}
+.eb{font-family:'Geist Mono',ui-monospace,Menlo,monospace;font-weight:500;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.gl{-webkit-backdrop-filter:blur(20px) saturate(1.2);backdrop-filter:blur(20px) saturate(1.2);position:relative}
+.btn:active{transform:scale(.98)}
+.btn:focus-visible,.pin:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.rise{animation:rise 1.2s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.mascot{animation:mbob 3.2s ease-in-out infinite}
+@keyframes mbob{50%{transform:translateY(-3px) rotate(-6deg)}}
+.bar{transform-origin:left center;animation:grow 1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+</style>
+</helmet>
+
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: {{t.bg}}; font-family: 'General Sans', system-ui, sans-serif; color: {{t.ink}};">
+<div aria-hidden="true" style="position: absolute; left: -65px; top: -210px; width: 520px; height: 420px; background: radial-gradient(closest-side, {{t.glow}}, transparent);"></div>
+<div aria-hidden="true" style="position: absolute; inset: 0; display: {{t.starDisp}};">
+<span style="position:absolute;left:34px;top:30px;width:1.5px;height:1.5px;border-radius:50%;background:#fff;opacity:.5"></span>
+<span style="position:absolute;left:92px;top:124px;width:1px;height:1px;border-radius:50%;background:#fff;opacity:.4"></span>
+<span style="position:absolute;left:148px;top:44px;width:1px;height:1px;border-radius:50%;background:#fff;opacity:.6"></span>
+<span style="position:absolute;left:214px;top:150px;width:1.5px;height:1.5px;border-radius:50%;background:#fff;opacity:.35"></span>
+<span style="position:absolute;left:262px;top:36px;width:1.5px;height:1.5px;border-radius:50%;background:#fff;opacity:.7"></span>
+<span style="position:absolute;left:318px;top:92px;width:1px;height:1px;border-radius:50%;background:#fff;opacity:.45"></span>
+<span style="position:absolute;left:360px;top:24px;width:1px;height:1px;border-radius:50%;background:#fff;opacity:.55"></span>
+<span style="position:absolute;left:24px;top:186px;width:1px;height:1px;border-radius:50%;background:#fff;opacity:.3"></span>
+<span style="position:absolute;left:338px;top:178px;width:1.5px;height:1.5px;border-radius:50%;background:#fff;opacity:.4"></span>
+</div>
+<div style="position: absolute; left: 16px; right: 16px; top: 56px; display: flex; justify-content: space-between; align-items: center; height: 28px;">
+<span class="eb" style="color: {{t.muted}};">Year in review</span>
+<span class="mono" style="font-size: 12px; color: {{t.ink}};">02 / 05</span>
+</div>
+<div style="position: absolute; left: 16px; right: 16px; top: 94px; display: flex; gap: 4px;">
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="5"><span style="flex: 1; height: 3px; border-radius: 2px; background: {{s.bg}};"></span></sc-for>
+</div>
+
+<h1 class="rise" style="position: absolute; left: 16px; right: 16px; top: 112px; margin: 0; font-family: 'Gambetta', Georgia, serif; font-weight: 400; font-size: 34px; line-height: 38px; letter-spacing: -0.015em;">Two chapters</h1>
+<p style="position: absolute; left: 16px; right: 16px; top: 154px; margin: 0; font-size: 14px; line-height: 20px; color: {{t.muted}};">Spring Reset and the DSA Sprint, laid across the twelve months of 2026.</p>
+
+<section aria-label="Months and phases" class="gl" style="position: absolute; left: 16px; right: 16px; top: 206px; height: 384px; box-sizing: border-box; padding: 12px; border-radius: 24px; background: {{t.glass}}; border: 1px solid {{t.edge}};">
+<div style="position: relative; height: 360px;">
+<sc-for list="{{months}}" as="m" hint-placeholder-count="12">
+<div style="position: absolute; left: 0; right: 0; top: {{m.top}}px; height: 30px; border-top: 1px solid {{m.line}};"><span class="mono" style="position: absolute; left: 0; top: 8px; font-size: 11px; line-height: 14px; letter-spacing: .06em; color: {{m.col}};">{{m.n}}</span></div>
+</sc-for>
+<div class="bar" style="position: absolute; left: 44px; right: 0; top: 63px; height: 84px; box-sizing: border-box; border-radius: 14px; background: {{c.springBg}}; border: 1px solid {{c.springEdge}};">
+<div style="display: flex; justify-content: space-between; align-items: baseline; padding: 10px 12px 0;"><span style="font-family: 'Gambetta', Georgia, serif; font-size: 18px; line-height: 24px;">Spring Reset</span><span style="font-family: 'Gambetta', Georgia, serif; font-size: 24px; line-height: 24px;">74%</span></div>
+<div class="mono" style="padding: 2px 12px 0; font-size: 11px; line-height: 14px; color: {{t.muted}};">MAR – MAY · ENDED</div>
+<div style="position: absolute; left: 12px; right: 12px; bottom: 12px; height: 4px; border-radius: 2px; background: {{t.track}};"><div style="width: 74%; height: 4px; border-radius: 2px; background: {{t.life}};"></div></div>
+</div>
+<div class="bar" style="position: absolute; left: 44px; right: 0; top: 303px; bottom: 0; box-sizing: border-box; border-radius: 14px 14px 0 0; background: {{c.dsaBg}}; border: 1px solid {{c.dsaEdge}}; border-bottom: 0; animation-delay: .2s;">
+<div style="display: flex; justify-content: space-between; align-items: center; height: 29px; padding: 0 12px;"><span style="font-family: 'Gambetta', Georgia, serif; font-size: 18px; line-height: 24px;">DSA Sprint</span><span class="mono" style="font-size: 11px; line-height: 14px; color: {{t.muted}};">DAY 36 / 84</span></div>
+<div class="mono" style="padding: 8px 12px 0; font-size: 11px; line-height: 14px; color: {{t.muted}};">ONGOING · TODAY 8 DEC → 25 JAN</div>
+</div>
+<span aria-hidden="true" style="position: absolute; left: 40px; top: 334px; width: 8px; height: 8px; border-radius: 50%; background: {{t.accent}};"></span>
+</div>
+</section>
+
+<div style="position: absolute; left: 16px; right: 16px; top: 602px; height: 116px; display: flex; gap: 8px;">
+<div style="position: relative; width: 134px; flex-shrink: 0;">
+<div aria-hidden="true" style="position: absolute; left: -16px; bottom: -22px; width: 150px; height: 100px; border-radius: 50%; background: radial-gradient(closest-side, {{b.dsa}}, transparent); filter: blur(26px);"></div>
+<div class="gl" style="position: relative; box-sizing: border-box; height: 116px; padding: 12px; border-radius: 20px; background: {{t.glass}}; border: 1px solid {{t.edge}};">
+<div style="display: flex; align-items: center; gap: 6px; font-size: 12px; line-height: 14px; color: {{t.muted}};"><span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 50%; background: {{t.dsa}};"></span>DSA problems</div>
+<div style="margin-top: 8px; font-family: 'Gambetta', Georgia, serif; font-size: 56px; line-height: 50px; letter-spacing: -0.02em;">286</div>
+<div class="mono" style="margin-top: 6px; font-size: 11px; line-height: 14px; color: {{t.muted}};">5.9 / wk</div>
+</div></div>
+<div style="position: relative; width: 122px; flex-shrink: 0;">
+<div aria-hidden="true" style="position: absolute; left: -10px; bottom: -22px; width: 140px; height: 100px; border-radius: 50%; background: radial-gradient(closest-side, {{b.fit}}, transparent); filter: blur(26px);"></div>
+<div class="gl" style="position: relative; box-sizing: border-box; height: 116px; padding: 12px; border-radius: 20px; background: {{t.glass}}; border: 1px solid {{t.edge}};">
+<div style="display: flex; align-items: center; gap: 6px; font-size: 12px; line-height: 14px; color: {{t.muted}};"><span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 50%; background: {{t.fit}};"></span>Gym sessions</div>
+<div style="margin-top: 8px; font-family: 'Gambetta', Georgia, serif; font-size: 56px; line-height: 50px; letter-spacing: -0.02em;">118</div>
+<div class="mono" style="margin-top: 6px; font-size: 11px; line-height: 14px; color: {{t.muted}};">2.4 / wk</div>
+</div></div>
+<div style="position: relative; width: 86px; flex-shrink: 0;">
+<div aria-hidden="true" style="position: absolute; left: -8px; bottom: -22px; width: 100px; height: 100px; border-radius: 50%; background: radial-gradient(closest-side, {{b.life}}, transparent); filter: blur(26px);"></div>
+<div class="gl" style="position: relative; box-sizing: border-box; height: 116px; padding: 12px; border-radius: 20px; background: {{t.glass}}; border: 1px solid {{t.edge}};">
+<div style="display: flex; align-items: center; gap: 6px; font-size: 12px; line-height: 14px; color: {{t.muted}};"><span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 50%; background: {{t.life}};"></span>Books</div>
+<div style="margin-top: 8px; font-family: 'Gambetta', Georgia, serif; font-size: 56px; line-height: 50px; letter-spacing: -0.02em;">9</div>
+<div class="mono" style="margin-top: 6px; font-size: 11px; line-height: 14px; color: {{t.muted}};">1 / 38 d</div>
+</div></div>
+</div>
+<div style="position: absolute; left: 16px; right: 16px; top: 764px; display: flex; gap: 8px;">
+<button class="btn gl" type="button" aria-label="Back" style="width: 52px; height: 52px; border-radius: 50%; background: {{t.glass}}; border: 1px solid {{t.edge}}; color: {{t.ink}}; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6"/></svg></button>
+<button class="btn" type="button" style="flex: 1; height: 52px; border: 0; border-radius: 999px; background: {{t.btnBg}}; color: {{t.btnInk}}; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer;">Continue</button>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"$preview":{"width":390,"height":844}}'>
+var THEMES = {
+  dark:  { bg:'#090C1A', bg2:'#0E1226', ink:'#EEF0F7', muted:'#A3AAC2', faint:'rgba(238,240,247,.08)',
+           glass:'rgba(255,255,255,.045)', glass2:'rgba(255,255,255,.075)', edge:'rgba(255,255,255,.10)',
+           edgeHi:'rgba(255,255,255,.16)', btnBg:'#EEF0F7', btnInk:'#090C1A', accent:'#FF9A8B',
+           dsa:'#8B7CFF', fit:'#FF7A55', life:'#3CC79A', glowA:.34, track:'rgba(255,255,255,.08)',
+           glow:'rgba(70,86,200,.28)', mascBg:'rgba(255,255,255,.10)', sun:'#FFCF7D', starDisp:'block' },
+  light: { bg:'#F4F2EE', bg2:'#ECE9E3', ink:'#1E2A3B', muted:'#5C6677', faint:'rgba(30,42,59,.07)',
+           glass:'rgba(255,255,255,.55)', glass2:'rgba(255,255,255,.75)', edge:'rgba(30,42,59,.08)',
+           edgeHi:'rgba(255,255,255,.95)', btnBg:'#1E2A3B', btnInk:'#F6F1E9', accent:'#C4574C',
+           dsa:'#6C5CE7', fit:'#E8552F', life:'#168A61', glowA:.22, track:'rgba(30,42,59,.08)',
+           glow:'rgba(140,160,250,.22)', mascBg:'#1E2A3B', sun:'#C77D0A', starDisp:'none' }
+};
+function rgba(hex, a) { var n = parseInt(hex.slice(1), 16); return 'rgba(' + (n >> 16) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')'; }
+function stepBars(t, n) { return [0, 1, 2, 3, 4].map(function (i) { return { bg: i < n ? t.ink : t.track }; }); }
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = {}; }
+  renderVals() {
+    var t = THEMES[this.props.theme === 'light' ? 'light' : 'dark'];
+    var names = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+    var months = names.map(function (n, i) {
+      return { n: n, top: i * 30, col: i === 11 ? t.ink : t.muted, line: i === 0 ? 'transparent' : t.faint };
+    });
+    return {
+      t: t, months: months, steps: stepBars(t, 2),
+      b: { dsa: rgba(t.dsa, t.glowA), fit: rgba(t.fit, t.glowA), life: rgba(t.life, t.glowA) },
+      c: { springBg: rgba(t.life, .16), springEdge: rgba(t.life, .45), dsaBg: rgba(t.dsa, .18), dsaEdge: rgba(t.dsa, .5) }
+    };
+  }
+}
+</script>
+</body>
+</html>

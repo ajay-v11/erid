@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>End of phase</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap">
+<style>
+body{margin:0}
+@font-face{font-family:'Gambetta';src:url(/_blob/a6883a5034719ae82f2f285179f50f39) format('woff2');font-weight:400;font-style:normal}
+@font-face{font-family:'Gambetta';src:url(/_blob/08c05b01a915c7d1f7397e18488c5148) format('woff2');font-weight:500;font-style:normal}
+@font-face{font-family:'Gambetta';src:url(/_blob/86ae41a1342008b224a535f770ad8485) format('woff2');font-weight:400;font-style:italic}
+@font-face{font-family:'General Sans';src:url(/_blob/1a46aafb7ede16108365e0befa20a97f) format('woff2');font-weight:400}
+@font-face{font-family:'General Sans';src:url(/_blob/0f4e7a920b84824314877b5784a4f13f) format('woff2');font-weight:500}
+@font-face{font-family:'General Sans';src:url(/_blob/6481d3bb899243fd19d02979d8c45ae0) format('woff2');font-weight:600}
+.mono{font-family:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:500}
+.label{font-size:12px;line-height:16px;font-weight:500;letter-spacing:.08em;text-transform:uppercase}
+.press{transition:transform .18s ease,background .2s,border-color .2s,color .2s}
+.press:active{transform:scale(.98)}
+.hero{background:linear-gradient(180deg,#FFFFFF 0%,#E9E6E0 55%,#BDB8AE 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+button,a,input{font-family:inherit}
+.fld:focus{outline:2px solid currentColor;outline-offset:1px}
+.rise{animation:rise 1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.press{transition:none}.rise{animation:none}}
+.sh{text-shadow:0 1px 14px rgba(0,0,0,.45)}
+.glow{filter:drop-shadow(0 0 22px rgba(255,77,122,.45))}
+.mote{position:absolute;border-radius:50%;background:radial-gradient(circle,#FFE3EC 0%,#FF5C8A 45%,rgba(255,60,110,0) 72%);animation-name:mdrift,mtw;animation-timing-function:linear,ease-in-out;animation-iteration-count:infinite,infinite;animation-direction:normal,alternate}
+@keyframes mdrift{from{transform:translate(0,0)}to{transform:translate(-14px,-60px)}}
+@keyframes mtw{from{filter:brightness(.6)}to{filter:brightness(1.5)}}
+.scene{animation:breathe 14s ease-in-out infinite alternate;transform-origin:50% 0;-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 72%,transparent 96%);mask-image:linear-gradient(180deg,#000 0%,#000 72%,transparent 96%)}
+@keyframes breathe{from{transform:scale(1)}to{transform:scale(1.05)}}
+@media (prefers-reduced-motion:reduce){.mote,.scene{animation:none}}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: {{t.bg}}; color: {{t.ink}}; font-family: 'General Sans', system-ui, sans-serif; -webkit-font-smoothing: antialiased;">
+
+<div class="scene" aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; height: 600px; background: #12040A url(/_blob/9b01f0aecb47c4880d5f1a588fd6c1cf) center 12%/cover no-repeat;"></div>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; height: 600px; background: radial-gradient(120% 60% at 0% 22%, rgba(10,3,6,.62) 0%, rgba(10,3,6,0) 60%), linear-gradient(180deg, rgba(10,3,6,.55) 0%, rgba(10,3,6,0) 22%, rgba(10,3,6,0) 58%, {{t.fadeMid}} 82%, {{t.bg}} 100%);"></div>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; height: 600px; overflow: hidden; pointer-events: none;">
+<sc-for list="{{motes}}" as="m" hint-placeholder-count="12"><span class="mote" style="left: {{m.x}}px; top: {{m.y}}px; width: {{m.s}}px; height: {{m.s}}px; animation-duration: {{m.d}}s, {{m.tw}}s; animation-delay: {{m.dl}}s, {{m.dl}}s; opacity: {{m.o}};"></span></sc-for>
+</div>
+
+<header style="position: absolute; left: 20px; right: 20px; top: 52px; display: flex; align-items: center; height: 56px; gap: 8px; color: #FFFFFF;">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12.0 9.4 16.4 11.5 17.5 16.2 14.4 20.0 9.6 20.0 6.5 16.2 7.6 11.5z"/><path d="M8.2 11.6 12 15.4l4.6-2.2M12 15.4l-1.6 5"/><path d="M3 13.5a9 9 0 0 1 18 0"/><circle cx="12" cy="4.5" r="1.4" fill="currentColor" stroke="none"/></svg>
+<span class="sh" style="font-family: 'Gambetta', Georgia, serif; font-size: 22px; line-height: 28px; font-weight: 400; color: rgba(255,255,255,.88);">End of phase</span>
+<span class="mono sh" style="margin-left: auto; font-size: 12px; color: rgba(255,255,255,.7);">25 JAN</span>
+</header>
+
+<section aria-label="Phase result" class="rise" style="position: absolute; left: 20px; right: 20px; top: 124px;">
+<div class="label sh" style="color: #FFC2D3;">DSA Sprint · phase complete</div>
+<div style="display: flex; align-items: baseline; gap: 8px; margin-top: 6px;"><span class="hero glow" style="font-family: 'Gambetta', Georgia, serif; font-size: 104px; line-height: 100px; font-weight: 500; letter-spacing: -0.04em;">{{pct}}%</span></div>
+<div class="sh" style="margin-top: 6px; max-width: 250px; font-size: 14px; line-height: 20px; color: rgba(255,255,255,.82);">Of what you committed to, averaged across three goals.</div>
+<div class="mono sh" style="margin-top: 6px; font-size: 12px; line-height: 16px; color: rgba(255,255,255,.7);">12 WEEKS · 3 NOV TO 25 JAN</div>
+</section>
+
+<div style="position: absolute; left: 20px; right: 20px; top: 476px;">
+<section aria-label="Rocky" class="rise" style="box-sizing: border-box; padding: 14px 16px; border-radius: 12px; background: {{t.glass}}; -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); border: 1px solid {{t.line}}; animation-delay: .3s;">
+<div style="display: flex; align-items: center; gap: 8px;"><span aria-hidden="true" style="flex-shrink:0;width:28px;height:28px;border-radius:50%;overflow:hidden;background:{{t.panel2}};display:inline-flex;align-items:center;justify-content:center;"><img src="/_blob/7202af0cd4633dcfb41fabc1f121ecfd" alt="" style="width:100%;height:100%;object-fit:contain;display:block;"></span><span class="label" style="color: {{t.muted}};">Rocky</span></div>
+<p style="margin: 8px 0 0; font-family: 'Gambetta', Georgia, serif; font-style: italic; font-size: 17px; line-height: 24px; color: {{t.ink}};">Amaze, amaze, amaze. Twelve weeks of showing up, and you did. {{pct}}% is real, and so is everything you learned on the way.</p>
+</section>
+
+<div class="rise" style="margin-top: 12px; display: flex; gap: 8px; animation-delay: .45s;">
+<sc-for list="{{tiles}}" as="g" hint-placeholder-count="3">
+<div style="flex: 1; min-width: 0; box-sizing: border-box; height: 64px; padding: 10px 12px; border-radius: 12px; background: {{t.panel}}; border: 1px solid {{t.line}};">
+<div style="font-size: 13px; line-height: 16px; color: {{t.muted}};"><span aria-hidden="true" style="display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: {{g.c}}; margin-right: 6px; vertical-align: 1px;"></span>{{g.l}}</div>
+<div class="mono" style="margin-top: 4px; font-size: 18px; line-height: 24px;">{{g.v}}</div>
+</div>
+</sc-for>
+</div>
+</div>
+
+<div style="position: absolute; left: 20px; right: 20px; bottom: 24px; height: 104px;">
+<sc-if value="{{choosing}}" hint-placeholder-val="{{ true }}">
+<div>
+<button class="press" type="button" onClick="{{next}}" style="width: 100%; height: 52px; border: 0; border-radius: 10px; background: {{t.btnBg}}; color: {{t.btnInk}}; font-size: 16px; font-weight: 500; letter-spacing: .005em; cursor: pointer; display: flex; align-items: center; justify-content: space-between; padding: 0 20px;"><span>Start next phase</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
+<button class="press" type="button" onClick="{{later}}" style="margin-top: 8px; width: 100%; height: 44px; border-radius: 10px; background: transparent; border: 1px solid {{t.lineHi}}; color: {{t.ink}}; font-size: 15px; font-weight: 500; cursor: pointer;">Not now</button>
+</div>
+</sc-if>
+<sc-if value="{{chosen}}" hint-placeholder-val="{{ false }}">
+<div style="height: 104px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center;">
+<span aria-hidden="true" style="width: 22px; height: 22px; border-radius: 50%; background: {{t.accent}}; display: flex; align-items: center; justify-content: center;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="{{t.accentInk}}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+<span style="font-family: 'Gambetta', Georgia, serif; font-style: italic; font-size: 17px; line-height: 24px;">{{doneLine}}</span>
+<button type="button" onClick="{{undo}}" style="height: 44px; margin-top: -8px; border: 0; background: transparent; color: {{t.accent}}; font-size: 15px; font-weight: 500; cursor: pointer;">Back</button>
+</div>
+</sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { choice: '' }; }
+  renderVals() {
+    var self = this, st = this.state;
+    var THEMES = {
+      dark:  { bg:'#0D0D0E', panel:'#151516', panel2:'#1C1C1E', line:'#262628', lineHi:'#38383B',
+               ink:'#F4F4F2', ink2:'#C9C9C6', muted:'#8C8C90', faint:'#5C5C60',
+               btnBg:'#F4F4F2', btnInk:'#0D0D0E', accent:'#3DD27A', accentInk:'#0D0D0E',
+               gold:'#D8AE62', goldText:'#D8AE62', goldLine:'rgba(216,174,98,.45)',
+               dsa:'#A096FF', fit:'#FF8F66', life:'#6FA8FF', track:'#232325',
+               nav:'rgba(13,13,14,.86)', glass:'rgba(21,21,22,.72)', fadeMid:'rgba(13,13,14,.7)' },
+      light: { bg:'#F6F5F2', panel:'#FFFFFF', panel2:'#F0EFEB', line:'#E5E3DE', lineHi:'#D2D0CA',
+               ink:'#111112', ink2:'#3A3A3C', muted:'#6B6B6F', faint:'#A3A3A7',
+               btnBg:'#111112', btnInk:'#FFFFFF', accent:'#1F9D55', accentInk:'#FFFFFF',
+               gold:'#A87B2E', goldText:'#8A6220', goldLine:'rgba(168,123,46,.45)',
+               dsa:'#6C5CE7', fit:'#E0603A', life:'#2F6FD6', track:'#E9E7E2',
+               nav:'rgba(246,245,242,.88)', glass:'rgba(255,255,255,.82)', fadeMid:'rgba(246,245,242,.6)' }
+    };
+    var t = THEMES[this.props.theme === 'light' ? 'light' : 'dark'];
+    var goals = [
+      { l: 'Roadmap', p: 56, c: t.dsa },
+      { l: 'Fitness', p: 93, c: t.fit },
+      { l: 'Books', p: 67, c: t.life }
+    ];
+    var sum = 0;
+    var tiles = goals.map(function (g) { sum += g.p; return { l: g.l, v: g.p + '%', c: g.c }; });
+    var motes = [], seed = 7;
+    function rnd() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
+    for (var i = 0; i < 34; i++) {
+      var big = i % 9 === 0;
+      motes.push({ x: Math.round(rnd() * 390), y: Math.round(rnd() * 470), s: big ? 10 + Math.round(rnd() * 8) : 2 + Math.round(rnd() * 4),
+        d: (9 + rnd() * 10).toFixed(1), tw: (1.6 + rnd() * 2.4).toFixed(1), dl: (-rnd() * 12).toFixed(1), o: big ? 0.55 : (0.6 + rnd() * 0.4).toFixed(2) });
+    }
+    var cc = st.choice;
+    return {
+      t: t, motes: motes, pct: Math.round(sum / goals.length), tiles: tiles,
+      choosing: cc === '', chosen: cc !== '',
+      doneLine: cc === 'next' ? 'Lovely. Let us shape the next one.' : 'Rest first. It will be here when you are.',
+      next: function () { self.setState({ choice: 'next' }); },
+      later: function () { self.setState({ choice: 'later' }); },
+      undo: function () { self.setState({ choice: '' }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

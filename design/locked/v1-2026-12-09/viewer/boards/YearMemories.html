@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Year in review · 03 Memories</title>
+<script src="../runtime.js"></script>
+</head>
+<body>
+<x-dc><template>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap">
+<style>
+body{margin:0}
+@font-face{font-family:'Gambetta';src:url(../../assets/a6883a5034719ae82f2f285179f50f39.woff2) format('woff2');font-weight:400;font-style:normal}
+@font-face{font-family:'Gambetta';src:url(../../assets/08c05b01a915c7d1f7397e18488c5148.woff2) format('woff2');font-weight:500;font-style:normal}
+@font-face{font-family:'Gambetta';src:url(../../assets/86ae41a1342008b224a535f770ad8485.woff2) format('woff2');font-weight:400;font-style:italic}
+@font-face{font-family:'General Sans';src:url(../../assets/1a46aafb7ede16108365e0befa20a97f.woff2) format('woff2');font-weight:400}
+@font-face{font-family:'General Sans';src:url(../../assets/0f4e7a920b84824314877b5784a4f13f.woff2) format('woff2');font-weight:500}
+@font-face{font-family:'General Sans';src:url(../../assets/6481d3bb899243fd19d02979d8c45ae0.woff2) format('woff2');font-weight:600}
+.mono{font-family:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:500}
+.label{font-size:12px;line-height:16px;font-weight:500;letter-spacing:.08em;text-transform:uppercase}
+.hero{background:linear-gradient(180deg,#FFFFFF 0%,#E9E6E0 55%,#BDB8AE 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sh{text-shadow:0 1px 12px rgba(0,0,0,.35)}
+.tx-full{position:absolute;left:0;right:0;top:0;background:var(--u) center/cover}
+.tx{overflow:hidden;background-position:center;background-size:cover}
+.tx-gold{background-image:url(../../assets/a0870c946c2cdb429c33e4677c60482a.png)}
+.tx-violet{background-image:url(../../assets/0a810daff165002073dc1cc28c1f37e9.png)}
+.tx-ember{background-image:url(../../assets/4e3d0b1f39ef3e467b0167c8e1b9ec98.png)}
+.tx-ocean{background-image:url(../../assets/373ccab7ea0c6f22252717a2f8f06d51.png)}
+.tx-jade{background-image:url(../../assets/e795b948b49a11c43068faf57ddabe23.png)}
+.press{transition:transform .18s ease,background .2s,border-color .2s,color .2s}
+.press:active{transform:scale(.98)}
+.pin{cursor:pointer;transition:transform .18s ease}
+.pin:active{transform:scale(.92)}
+.rise{animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
+.grow{animation:grow .6s cubic-bezier(.2,.8,.2,1) both}
+.bob{animation:bob 6s ease-in-out infinite alternate;transform-origin:50% 50%}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes grow{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+@keyframes bob{from{transform:translate(0,0) rotate(-2deg)}to{transform:translate(-22px,-10px) rotate(2deg)}}
+@media (prefers-reduced-motion:reduce){.rise,.grow,.bob{animation:none}.press,.pin{transition:none}}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: {{t.bg}}; color: {{t.ink}}; font-family: 'General Sans', system-ui, sans-serif; -webkit-font-smoothing: antialiased;">
+<div style="position: absolute; left: 20px; right: 20px; top: 56px; display: flex; gap: 4px;">
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="5"><span style="flex: 1; height: 2px; border-radius: 1px; background: {{s.bg}};"></span></sc-for>
+</div>
+<div style="position: absolute; left: 20px; right: 20px; top: 68px; height: 44px; display: flex; justify-content: space-between; align-items: center;">
+<span class="label " style="color: {{t.muted}};">Year in review</span>
+<span class="mono " style="font-size: 13px; color: {{t.ink}};">03 / 05</span>
+</div>
+
+<h1 class="rise" style="position: absolute; left: 20px; right: 20px; top: 120px; margin: 0; font-family: 'Gambetta', Georgia, serif; font-size: 40px; line-height: 46px; letter-spacing: -0.022em;"><span style="font-weight: 500; color: {{t.ink}};">Five</span> <span style="font-weight: 400; color: {{t.ink2}};">big days</span></h1>
+<section aria-label="Route across 2026" style="position: absolute; left: 20px; right: 20px; top: 176px; height: 156px;">
+<div style="display: flex; justify-content: space-between; align-items: center; height: 16px;">
+<span class="label" style="color: {{t.muted}};">Route · 2026</span>
+<span class="mono" style="font-size: 12px; color: {{t.muted}}; display: flex; align-items: center; gap: 12px;"><span style="display: inline-flex; align-items: center; gap: 4px;"><span aria-hidden="true" style="width: 6px; height: 6px; border-radius: 50%; background: {{t.life}};"></span>SPRING RESET</span><span style="display: inline-flex; align-items: center; gap: 4px;"><span aria-hidden="true" style="width: 6px; height: 6px; border-radius: 50%; background: {{t.dsa}};"></span>DSA SPRINT</span></span>
+</div>
+<div style="position: relative; width: 350px; height: 136px; margin-top: 4px;">
+<svg width="350" height="136" viewBox="0 0 350 136" fill="none" aria-hidden="true" style="position: absolute; left: 0; top: 0;">
+<path d="{{route}}" stroke="{{t.muted}}" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="1 5"/>
+<line x1="10" y1="{{base}}" x2="340" y2="{{base}}" stroke="{{t.lineHi}}" stroke-width="1"/>
+<rect x="{{spX}}" y="{{barY}}" width="{{spW}}" height="4" rx="2" fill="{{t.life}}"/>
+<rect x="{{dsX}}" y="{{barY}}" width="{{dsW}}" height="4" rx="2" fill="{{t.dsa}}"/>
+<circle cx="{{nowX}}" cy="{{base}}" r="3.2" fill="{{t.accent}}"/>
+</svg>
+<div style="position: absolute; left: 10px; top: {{labY}}px; width: 330px; display: flex;">
+<sc-for list="{{marks}}" as="k" hint-placeholder-count="12"><span class="mono" style="flex: 1; text-align: center; font-size: 11px; line-height: 12px; color: {{k.col}};">{{k.n}}</span></sc-for>
+</div>
+<div class="bob" aria-hidden="true" style="position: absolute; left: {{planeX}}px; top: {{planeY}}px; color: {{t.ink}};"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12.0 9.4 16.4 11.5 17.5 16.2 14.4 20.0 9.6 20.0 6.5 16.2 7.6 11.5z"/><path d="M8.2 11.6 12 15.4l4.6-2.2M12 15.4l-1.6 5"/><path d="M3 13.5a9 9 0 0 1 18 0"/><circle cx="12" cy="4.5" r="1.4" fill="currentColor" stroke="none"/></svg></div>
+<button class="pin" type="button" aria-label="{{p1.aria}}" aria-pressed="{{p1.pressed}}" onClick="{{p1.pick}}" style="position: absolute; left: {{p1.left}}px; top: {{p1.top}}px; width: 44px; height: 44px; padding: 0; border: 0; background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer;"><span style="width: {{p1.s}}px; height: {{p1.s}}px; box-sizing: border-box; border-radius: 50%; background: {{p1.bg}}; border: 2px solid {{p1.bd}};"></span></button>
+<span class="mono" style="position: absolute; left: {{p1.lx}}px; top: {{p1.ly}}px; width: 80px; text-align: center; font-size: 11px; line-height: 12px; letter-spacing: .04em; color: {{p1.lc}}; pointer-events: none;">{{p1.lab}}</span>
+<button class="pin" type="button" aria-label="{{p2.aria}}" aria-pressed="{{p2.pressed}}" onClick="{{p2.pick}}" style="position: absolute; left: {{p2.left}}px; top: {{p2.top}}px; width: 44px; height: 44px; padding: 0; border: 0; background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer;"><span style="width: {{p2.s}}px; height: {{p2.s}}px; box-sizing: border-box; border-radius: 50%; background: {{p2.bg}}; border: 2px solid {{p2.bd}};"></span></button>
+<span class="mono" style="position: absolute; left: {{p2.lx}}px; top: {{p2.ly}}px; width: 80px; text-align: center; font-size: 11px; line-height: 12px; letter-spacing: .04em; color: {{p2.lc}}; pointer-events: none;">{{p2.lab}}</span>
+<button class="pin" type="button" aria-label="{{p3.aria}}" aria-pressed="{{p3.pressed}}" onClick="{{p3.pick}}" style="position: absolute; left: {{p3.left}}px; top: {{p3.top}}px; width: 44px; height: 44px; padding: 0; border: 0; background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer;"><span style="width: {{p3.s}}px; height: {{p3.s}}px; box-sizing: border-box; border-radius: 50%; background: {{p3.bg}}; border: 2px solid {{p3.bd}};"></span></button>
+<span class="mono" style="position: absolute; left: {{p3.lx}}px; top: {{p3.ly}}px; width: 80px; text-align: center; font-size: 11px; line-height: 12px; letter-spacing: .04em; color: {{p3.lc}}; pointer-events: none;">{{p3.lab}}</span>
+<button class="pin" type="button" aria-label="{{p4.aria}}" aria-pressed="{{p4.pressed}}" onClick="{{p4.pick}}" style="position: absolute; left: {{p4.left}}px; top: {{p4.top}}px; width: 44px; height: 44px; padding: 0; border: 0; background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer;"><span style="width: {{p4.s}}px; height: {{p4.s}}px; box-sizing: border-box; border-radius: 50%; background: {{p4.bg}}; border: 2px solid {{p4.bd}};"></span></button>
+<span class="mono" style="position: absolute; left: {{p4.lx}}px; top: {{p4.ly}}px; width: 80px; text-align: center; font-size: 11px; line-height: 12px; letter-spacing: .04em; color: {{p4.lc}}; pointer-events: none;">{{p4.lab}}</span>
+<button class="pin" type="button" aria-label="{{p5.aria}}" aria-pressed="{{p5.pressed}}" onClick="{{p5.pick}}" style="position: absolute; left: {{p5.left}}px; top: {{p5.top}}px; width: 44px; height: 44px; padding: 0; border: 0; background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer;"><span style="width: {{p5.s}}px; height: {{p5.s}}px; box-sizing: border-box; border-radius: 50%; background: {{p5.bg}}; border: 2px solid {{p5.bd}};"></span></button>
+<span class="mono" style="position: absolute; left: {{p5.lx}}px; top: {{p5.ly}}px; width: 80px; text-align: center; font-size: 11px; line-height: 12px; letter-spacing: .04em; color: {{p5.lc}}; pointer-events: none;">{{p5.lab}}</span>
+</div>
+</section>
+<div style="position: absolute; left: 20px; right: 20px; top: 336px; box-sizing: border-box; height: 224px; padding: 12px; border-radius: 12px; overflow: hidden;" class="tx tx-gold">
+<div data-picture-slot style="display: {{m1.show}}; width: 326px; height: 200px; box-sizing: border-box; padding: 12px; border-radius: 8px; background: rgba(0,0,0,.32); border: 1px dashed rgba(255,255,255,.4); align-items: center; justify-content: center; text-align: center; font-size: 13px; line-height: 18px; color: rgba(255,255,255,.88);">Photo: first 5k run</div>
+<div data-picture-slot style="display: {{m2.show}}; width: 326px; height: 200px; box-sizing: border-box; padding: 12px; border-radius: 8px; background: rgba(0,0,0,.32); border: 1px dashed rgba(255,255,255,.4); align-items: center; justify-content: center; text-align: center; font-size: 13px; line-height: 18px; color: rgba(255,255,255,.88);">Photo: Mom's birthday dinner</div>
+<div data-picture-slot style="display: {{m3.show}}; width: 326px; height: 200px; box-sizing: border-box; padding: 12px; border-radius: 8px; background: rgba(0,0,0,.32); border: 1px dashed rgba(255,255,255,.4); align-items: center; justify-content: center; text-align: center; font-size: 13px; line-height: 18px; color: rgba(255,255,255,.88);">Photo: Rajmachi trek</div>
+<div data-picture-slot style="display: {{m4.show}}; width: 326px; height: 200px; box-sizing: border-box; padding: 12px; border-radius: 8px; background: rgba(0,0,0,.32); border: 1px dashed rgba(255,255,255,.4); align-items: center; justify-content: center; text-align: center; font-size: 13px; line-height: 18px; color: rgba(255,255,255,.88);">Photo: Hampi</div>
+<div data-picture-slot style="display: {{m5.show}}; width: 326px; height: 200px; box-sizing: border-box; padding: 12px; border-radius: 8px; background: rgba(0,0,0,.32); border: 1px dashed rgba(255,255,255,.4); align-items: center; justify-content: center; text-align: center; font-size: 13px; line-height: 18px; color: rgba(255,255,255,.88);">Photo: Coorg</div>
+</div>
+<div style="position: absolute; left: 20px; right: 20px; top: 568px; height: 108px; overflow: hidden;">
+<div style="display: {{m1.show}}; flex-direction: column;">
+<div style="font-family: 'Gambetta', Georgia, serif; font-size: 22px; line-height: 28px; letter-spacing: -0.022em; font-weight: 500;">{{m1.title}}</div>
+<div class="mono" style="margin-top: 4px; font-size: 12px; line-height: 16px; color: {{t.muted}};"><span style="color: {{t.ink}};">{{m1.date}}</span> · {{m1.meta}}</div>
+<p style="margin: 8px 0 0; font-size: 15px; line-height: 20px; color: {{t.ink2}};">{{m1.note}}</p>
+</div>
+<div style="display: {{m2.show}}; flex-direction: column;">
+<div style="font-family: 'Gambetta', Georgia, serif; font-size: 22px; line-height: 28px; letter-spacing: -0.022em; font-weight: 500;">{{m2.title}}</div>
+<div class="mono" style="margin-top: 4px; font-size: 12px; line-height: 16px; color: {{t.muted}};"><span style="color: {{t.ink}};">{{m2.date}}</span> · {{m2.meta}}</div>
+<p style="margin: 8px 0 0; font-size: 15px; line-height: 20px; color: {{t.ink2}};">{{m2.note}}</p>
+</div>
+<div style="display: {{m3.show}}; flex-direction: column;">
+<div style="font-family: 'Gambetta', Georgia, serif; font-size: 22px; line-height: 28px; letter-spacing: -0.022em; font-weight: 500;">{{m3.title}}</div>
+<div class="mono" style="margin-top: 4px; font-size: 12px; line-height: 16px; color: {{t.muted}};"><span style="color: {{t.ink}};">{{m3.date}}</span> · {{m3.meta}}</div>
+<p style="margin: 8px 0 0; font-size: 15px; line-height: 20px; color: {{t.ink2}};">{{m3.note}}</p>
+</div>
+<div style="display: {{m4.show}}; flex-direction: column;">
+<div style="font-family: 'Gambetta', Georgia, serif; font-size: 22px; line-height: 28px; letter-spacing: -0.022em; font-weight: 500;">{{m4.title}}</div>
+<div class="mono" style="margin-top: 4px; font-size: 12px; line-height: 16px; color: {{t.muted}};"><span style="color: {{t.ink}};">{{m4.date}}</span> · {{m4.meta}}</div>
+<p style="margin: 8px 0 0; font-size: 15px; line-height: 20px; color: {{t.ink2}};">{{m4.note}}</p>
+</div>
+<div style="display: {{m5.show}}; flex-direction: column;">
+<div style="font-family: 'Gambetta', Georgia, serif; font-size: 22px; line-height: 28px; letter-spacing: -0.022em; font-weight: 500;">{{m5.title}}</div>
+<div class="mono" style="margin-top: 4px; font-size: 12px; line-height: 16px; color: {{t.muted}};"><span style="color: {{t.ink}};">{{m5.date}}</span> · {{m5.meta}}</div>
+<p style="margin: 8px 0 0; font-size: 15px; line-height: 20px; color: {{t.ink2}};">{{m5.note}}</p>
+</div>
+</div>
+<div role="group" aria-label="The five memories" style="position: absolute; left: 20px; right: 20px; top: 684px; display: flex; justify-content: space-between;">
+<button class="press" type="button" aria-label="{{m1.aria}}" aria-pressed="{{m1.pressed}}" onClick="{{m1.pick}}" style="width: 62px; height: 62px; padding: 0; border: 0; background: transparent; cursor: pointer; color: {{t.muted}};"><div data-picture-slot style="width: 62px; height: 62px; box-sizing: border-box; padding: 4px; border-radius: 8px; background: {{t.panel}}; border: 1px {{m1.tb}} {{m1.tc}}; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 11px; line-height: 13px; font-family: 'General Sans', system-ui, sans-serif; color: {{t.muted}};">5k</div></button>
+<button class="press" type="button" aria-label="{{m2.aria}}" aria-pressed="{{m2.pressed}}" onClick="{{m2.pick}}" style="width: 62px; height: 62px; padding: 0; border: 0; background: transparent; cursor: pointer; color: {{t.muted}};"><div data-picture-slot style="width: 62px; height: 62px; box-sizing: border-box; padding: 4px; border-radius: 8px; background: {{t.panel}}; border: 1px {{m2.tb}} {{m2.tc}}; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 11px; line-height: 13px; font-family: 'General Sans', system-ui, sans-serif; color: {{t.muted}};">Mom</div></button>
+<button class="press" type="button" aria-label="{{m3.aria}}" aria-pressed="{{m3.pressed}}" onClick="{{m3.pick}}" style="width: 62px; height: 62px; padding: 0; border: 0; background: transparent; cursor: pointer; color: {{t.muted}};"><div data-picture-slot style="width: 62px; height: 62px; box-sizing: border-box; padding: 4px; border-radius: 8px; background: {{t.panel}}; border: 1px {{m3.tb}} {{m3.tc}}; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 11px; line-height: 13px; font-family: 'General Sans', system-ui, sans-serif; color: {{t.muted}};">Rajmachi</div></button>
+<button class="press" type="button" aria-label="{{m4.aria}}" aria-pressed="{{m4.pressed}}" onClick="{{m4.pick}}" style="width: 62px; height: 62px; padding: 0; border: 0; background: transparent; cursor: pointer; color: {{t.muted}};"><div data-picture-slot style="width: 62px; height: 62px; box-sizing: border-box; padding: 4px; border-radius: 8px; background: {{t.panel}}; border: 1px {{m4.tb}} {{m4.tc}}; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 11px; line-height: 13px; font-family: 'General Sans', system-ui, sans-serif; color: {{t.muted}};">Hampi</div></button>
+<button class="press" type="button" aria-label="{{m5.aria}}" aria-pressed="{{m5.pressed}}" onClick="{{m5.pick}}" style="width: 62px; height: 62px; padding: 0; border: 0; background: transparent; cursor: pointer; color: {{t.muted}};"><div data-picture-slot style="width: 62px; height: 62px; box-sizing: border-box; padding: 4px; border-radius: 8px; background: {{t.panel}}; border: 1px {{m5.tb}} {{m5.tc}}; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 11px; line-height: 13px; font-family: 'General Sans', system-ui, sans-serif; color: {{t.muted}};">Coorg</div></button>
+</div>
+<div style="position: absolute; left: 20px; right: 20px; top: 764px; display: flex; gap: 8px;">
+<button class="press" type="button" aria-label="Back" style="width: 52px; height: 52px; flex-shrink: 0; padding: 0; border-radius: 10px; background: transparent; border: 1px solid {{t.lineHi}}; color: {{t.ink}}; display: flex; align-items: center; justify-content: center; cursor: pointer;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6"/></svg></button>
+<button class="press" type="button" style="flex: 1; height: 52px; padding: 0 20px; border: 0; border-radius: 10px; background: {{t.btnBg}}; color: {{t.btnInk}}; font-family: inherit; font-size: 16px; font-weight: 500; letter-spacing: .005em; cursor: pointer; display: flex; align-items: center; justify-content: space-between;">Continue<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg></button>
+</div>
+
+</div>
+</template></x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"$preview":{"width":390,"height":844}}'>
+var THEMES = {
+  dark:  { bg:'#0D0D0E', panel:'#151516', panel2:'#1C1C1E', line:'#262628', lineHi:'#38383B',
+           ink:'#F4F4F2', ink2:'#C9C9C6', muted:'#8C8C90', faint:'#5C5C60',
+           btnBg:'#F4F4F2', btnInk:'#0D0D0E', accent:'#3DD27A', accentInk:'#0D0D0E',
+           accentSoft:'rgba(61,210,122,.12)', gold:'#D8AE62', goldSoft:'rgba(216,174,98,.12)',
+           dsa:'#A096FF', fit:'#FF8F66', life:'#6FA8FF', track:'#232325',
+           nav:'rgba(13,13,14,.86)', scrim:'rgba(0,0,0,.62)' },
+  light: { bg:'#F6F5F2', panel:'#FFFFFF', panel2:'#F0EFEB', line:'#E5E3DE', lineHi:'#D2D0CA',
+           ink:'#111112', ink2:'#3A3A3C', muted:'#6B6B6F', faint:'#A3A3A7',
+           btnBg:'#111112', btnInk:'#FFFFFF', accent:'#1F9D55', accentInk:'#FFFFFF',
+           accentSoft:'rgba(31,157,85,.10)', gold:'#A87B2E', goldSoft:'rgba(168,123,46,.10)',
+           dsa:'#6C5CE7', fit:'#E0603A', life:'#2F6FD6', track:'#E9E7E2',
+           nav:'rgba(246,245,242,.88)', scrim:'rgba(17,17,18,.42)' }
+};
+function stepBars(n, on, off) { return [0, 1, 2, 3, 4].map(function (i) { return { bg: i < n ? on : off }; }); }
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { sel: 4 }; }
+  renderVals() {
+    var self = this, sel = this.state.sel;
+    var t = THEMES[this.props.theme === 'light' ? 'light' : 'dark'];
+    function X(x) { return 10 + (x - 14) * 0.976; }
+    function Y(y) { return 22 + (y - 62) * 0.66; }
+    var names = ['J','F','M','A','M','J','J','A','S','O','N','D'];
+    var marks = names.map(function (n, i) { return { n: n, col: i === 11 ? t.ink : t.muted }; });
+    var pts = [[14,172],[60,176],[110,160],[158,150],[158,150],[176,146],[180,100],[195,100],[195,100],[212,100],[210,140],[226,140],[226,140],[245,140],[245,70],[263,70],[263,70],[280,70],[283,110],[301,110],[301,110],[325,110],[340,90],[352,62]];
+    function P(p) { return X(p[0]).toFixed(1) + ' ' + Y(p[1]).toFixed(1); }
+    var route = 'M' + P(pts[0]) + ' C ' + P(pts[1]) + ' ' + P(pts[2]) + ' ' + P(pts[3]);
+    for (var k = 4; k < pts.length; k += 4) route += ' C ' + P(pts[k + 1]) + ' ' + P(pts[k + 2]) + ' ' + P(pts[k + 3]);
+    var data = [
+      { title: 'First 5k run', date: '8 JUN · 2026', meta: '1 photo · fitness milestone', note: 'A small line on the map that says you can run five kilometres.', x: 158, y: 150, lab: '5K', up: false },
+      { title: 'Mom\'s birthday dinner', date: '19 JUL · 2026', meta: '12 photos · family', note: 'Everyone around one table.', x: 195, y: 100, lab: 'MOM', up: true },
+      { title: 'Monsoon trek, Rajmachi', date: '23 AUG · 1 DAY', meta: '18 photos · friends', note: 'A monsoon day on the trail with friends.', x: 226, y: 140, lab: 'RAJMACHI', up: false },
+      { title: 'Hampi, on your own', date: '2–5 OCT · 4 DAYS', meta: '61 photos · solo', note: 'Sunrise at Matanga Hill, then a coracle ride.', x: 263, y: 70, lab: 'HAMPI', up: true },
+      { title: 'Coorg with college friends', date: '14–16 NOV · 3 DAYS', meta: '46 photos · friends, trip', note: 'A coffee estate stay and Abbey Falls. It rained on day 2.', x: 301, y: 110, lab: 'COORG', up: false }
+    ];
+    var out = { t: t, marks: marks, steps: stepBars(3, t.ink, t.track), route: route,
+      base: (Y(182) + 10).toFixed(1), barY: (Y(182) + 8).toFixed(1), spX: X(69).toFixed(1), spW: (82 * 0.976).toFixed(1),
+      dsX: X(291).toFixed(1), dsW: (61 * 0.976).toFixed(1), nowX: X(323).toFixed(1), labY: (Y(182) + 18).toFixed(1),
+      planeX: (X(352) - 8).toFixed(1), planeY: (Y(62) - 20).toFixed(1) };
+    data.forEach(function (d, i) {
+      var n = i + 1, on = (sel === n), px = X(d.x), py = Y(d.y);
+      var pick = function () { self.setState({ sel: n }); };
+      out['p' + n] = { left: (px - 22).toFixed(1), top: (py - 22).toFixed(1), lx: (px - 40).toFixed(1), ly: (d.up ? py - 20 : py + 10).toFixed(1),
+        s: on ? 16 : 10, bg: on ? t.accent : t.ink, bd: on ? t.accentSoft : t.bg,
+        lc: on ? t.ink : t.muted, lab: d.lab, pick: pick, pressed: on ? 'true' : 'false', aria: d.title + ', ' + d.date };
+      out['m' + n] = { title: d.title, date: d.date, meta: d.meta, note: d.note, pick: pick, pressed: on ? 'true' : 'false',
+        aria: d.title + ', ' + d.date, show: on ? 'flex' : 'none', tb: on ? 'solid' : 'solid', tc: on ? t.ink : t.line };
+    });
+    return out;
+  }
+}
+</script>
+</body>
+</html>

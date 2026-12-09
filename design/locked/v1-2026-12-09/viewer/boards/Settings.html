@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Settings · Erid</title>
+<script src="../runtime.js"></script>
+</head>
+<body>
+<x-dc><template>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap">
+<style>
+body{margin:0}
+@font-face{font-family:'Gambetta';src:url(../../assets/a6883a5034719ae82f2f285179f50f39.woff2) format('woff2');font-weight:400;font-style:normal}
+@font-face{font-family:'Gambetta';src:url(../../assets/08c05b01a915c7d1f7397e18488c5148.woff2) format('woff2');font-weight:500;font-style:normal}
+@font-face{font-family:'Gambetta';src:url(../../assets/86ae41a1342008b224a535f770ad8485.woff2) format('woff2');font-weight:400;font-style:italic}
+@font-face{font-family:'General Sans';src:url(../../assets/1a46aafb7ede16108365e0befa20a97f.woff2) format('woff2');font-weight:400}
+@font-face{font-family:'General Sans';src:url(../../assets/0f4e7a920b84824314877b5784a4f13f.woff2) format('woff2');font-weight:500}
+@font-face{font-family:'General Sans';src:url(../../assets/6481d3bb899243fd19d02979d8c45ae0.woff2) format('woff2');font-weight:600}
+button,input,a{font-family:inherit}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.press{transition:transform .18s ease,background .2s,border-color .2s,color .2s}
+.press:active{transform:scale(.98)}
+.sw-track{transition:background .2s}
+.sw-knob{transition:left .2s cubic-bezier(.2,.8,.2,1)}
+.mono{font-family:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:500}
+.label{font-size:12px;line-height:16px;font-weight:500;letter-spacing:.08em;text-transform:uppercase}
+.row{display:flex;align-items:center;gap:12px;box-sizing:border-box;width:100%;padding:0;background:transparent;border:0;text-align:left}
+.t{font-size:15px;line-height:20px;font-weight:500}
+.m{font-size:13px;line-height:18px}
+input[type=range]{accent-color:var(--acc)}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 1690px; overflow: hidden; background: {{t.bg}}; color: {{t.ink}}; font-family: 'General Sans', system-ui, sans-serif; -webkit-font-smoothing: antialiased; --acc: {{t.accent}};">
+<div style="box-sizing: border-box; padding: 52px 20px 0;">
+
+<header style="display: flex; align-items: center; height: 56px;">
+<button class="press" type="button" aria-label="Back" style="display: flex; align-items: center; gap: 4px; height: 44px; margin-left: -8px; padding: 0 8px 0 4px; border: 0; background: transparent; color: {{t.ink}};"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg><span style="font-family: 'Gambetta', Georgia, serif; font-size: 22px; line-height: 28px; color: {{t.ink2}};">Rocky</span></button>
+</header>
+<h1 style="margin: 16px 0 0; font-family: 'Gambetta', Georgia, serif; font-size: 28px; line-height: 34px; letter-spacing: -0.022em; font-weight: 500;">Settings</h1>
+
+<!-- AGENT -->
+<section aria-labelledby="h-agent" style="margin-top: 24px;">
+<div id="h-agent" class="label" style="color: {{t.muted}};">Agent</div>
+<div style="margin-top: 12px; padding: 0 16px; border-radius: 12px; background: {{t.panel}}; border: 1px solid {{t.line}};">
+<a href="#" class="row" style="height: 56px; text-decoration: none; color: inherit;">
+<div style="flex: 1; min-width: 0;"><div class="t">Persona and system prompt</div><div class="m" style="color: {{t.muted}};">Warm, brief, a little playful</div></div>
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="{{t.muted}}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg>
+</a>
+<div class="row" style="height: 56px; border-top: 1px solid {{t.line}};">
+<div style="flex: 1; min-width: 0;"><div class="t">Model</div><div class="m" style="color: {{t.muted}};">Swappable, any current model</div></div>
+<span style="font-size: 14px; color: {{t.muted}};">Claude Sonnet</span>
+</div>
+<a href="#" class="row" style="height: 56px; border-top: 1px solid {{t.line}}; text-decoration: none; color: inherit;">
+<div style="flex: 1; min-width: 0;"><div class="t">What I know about you</div><div class="m" style="color: {{t.muted}};">{{memCount}} things remembered</div></div>
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="{{t.muted}}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg>
+</a>
+<div class="row" style="height: 56px; border-top: 1px solid {{t.line}};">
+<div style="flex: 1; min-width: 0;"><div class="t">Proactive messages</div><div class="m" style="color: {{t.muted}};">Only the night-before nudge, for now</div></div>
+<button class="press" type="button" onClick="{{pro.toggle}}" aria-pressed="{{pro.pressed}}" aria-label="Proactive messages" style="flex-shrink: 0; width: 44px; height: 44px; border: 0; padding: 0; background: transparent; display: flex; align-items: center;"><span class="sw-track" style="position: relative; display: block; width: 44px; height: 26px; border-radius: 13px; background: {{pro.track}};"><span class="sw-knob" style="position: absolute; top: 2px; left: {{pro.knob}}px; width: 22px; height: 22px; border-radius: 50%; background: #FFFFFF;"></span></span></button>
+</div>
+</div>
+</section>
+
+<!-- DAY -->
+<section aria-labelledby="h-day" style="margin-top: 32px;">
+<div id="h-day" class="label" style="color: {{t.muted}};">Day</div>
+<div style="margin-top: 12px; padding: 0 16px; border-radius: 12px; background: {{t.panel}}; border: 1px solid {{t.line}};">
+<div style="padding: 16px 0;">
+<div style="display: flex; align-items: baseline; justify-content: space-between; height: 24px;"><span class="t">Waking hours</span><span class="mono" style="font-size: 13px;">{{wakeText}} – {{sleepText}}</span></div>
+<svg width="316" height="94" viewBox="0 0 316 94" aria-hidden="true" style="display: block; margin-top: 8px; overflow: visible;">
+<path d="M12 70H304" fill="none" stroke="{{t.faint}}" stroke-width="2" stroke-linecap="round" stroke-dasharray="0.5 7"></path>
+<path d="{{arcPath}}" fill="none" stroke="{{t.ink}}" stroke-width="2" stroke-linecap="round"></path>
+<circle cx="{{wakeX}}" cy="70" r="6" fill="{{t.panel}}" stroke="{{t.ink}}" stroke-width="2"></circle>
+<circle cx="{{sleepX}}" cy="70" r="6" fill="{{t.panel}}" stroke="{{t.ink}}" stroke-width="2"></circle>
+<circle cx="{{sunX}}" cy="{{sunY}}" r="7" fill="{{t.gold}}" stroke="{{t.panel}}" stroke-width="2"></circle>
+<text x="12" y="90" font-size="11" fill="{{t.muted}}" font-family="Geist Mono, ui-monospace, monospace">12a</text>
+<text x="85" y="90" font-size="11" fill="{{t.muted}}" text-anchor="middle" font-family="Geist Mono, ui-monospace, monospace">6a</text>
+<text x="158" y="90" font-size="11" fill="{{t.muted}}" text-anchor="middle" font-family="Geist Mono, ui-monospace, monospace">12p</text>
+<text x="231" y="90" font-size="11" fill="{{t.muted}}" text-anchor="middle" font-family="Geist Mono, ui-monospace, monospace">6p</text>
+<text x="304" y="90" font-size="11" fill="{{t.muted}}" text-anchor="end" font-family="Geist Mono, ui-monospace, monospace">12a</text>
+</svg>
+<div style="display: flex; align-items: center; gap: 8px; height: 44px; margin-top: 8px;">
+<label for="wake" style="width: 64px; font-size: 14px;">Wake up</label>
+<input id="wake" type="range" min="240" max="600" step="30" value="{{wake}}" onChange="{{onWake}}" style="flex: 1; min-width: 0; height: 44px; margin: 0;">
+<span class="mono" style="width: 56px; text-align: right; font-size: 13px; color: {{t.muted}};">{{wakeText}}</span>
+</div>
+<div style="display: flex; align-items: center; gap: 8px; height: 44px;">
+<label for="sleep" style="width: 64px; font-size: 14px;">Sleep</label>
+<input id="sleep" type="range" min="1200" max="1440" step="30" value="{{sleep}}" onChange="{{onSleep}}" style="flex: 1; min-width: 0; height: 44px; margin: 0;">
+<span class="mono" style="width: 56px; text-align: right; font-size: 13px; color: {{t.muted}};">{{sleepText}}</span>
+</div>
+</div>
+<div class="row" style="height: 56px; border-top: 1px solid {{t.line}};">
+<div style="flex: 1; min-width: 0;"><div class="t">Night-before reminder</div><div class="m" style="color: {{t.muted}};">A nudge to plan tomorrow</div></div>
+<div style="display: flex; align-items: center; flex-shrink: 0; margin-right: -8px;">
+<button class="press" type="button" onClick="{{remLess}}" aria-label="Remind 15 minutes earlier" style="width: 44px; height: 44px; border: 0; padding: 0; background: transparent; color: {{t.ink}}; display: flex; align-items: center; justify-content: center;"><span style="width: 32px; height: 32px; border-radius: 8px; border: 1px solid {{t.lineHi}}; display: flex; align-items: center; justify-content: center;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"></path></svg></span></button>
+<span class="mono" style="width: 56px; text-align: center; font-size: 13px;">{{remText}}</span>
+<button class="press" type="button" onClick="{{remMore}}" aria-label="Remind 15 minutes later" style="width: 44px; height: 44px; border: 0; padding: 0; background: transparent; color: {{t.ink}}; display: flex; align-items: center; justify-content: center;"><span style="width: 32px; height: 32px; border-radius: 8px; border: 1px solid {{t.lineHi}}; display: flex; align-items: center; justify-content: center;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12M12 6v12"></path></svg></span></button>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SKY -->
+<section aria-labelledby="h-sky" style="margin-top: 32px;">
+<div id="h-sky" class="label" style="color: {{t.muted}};">Sky and appearance</div>
+<div style="margin-top: 12px; padding: 0 16px; border-radius: 12px; background: {{t.panel}}; border: 1px solid {{t.line}};">
+<div class="row" style="height: 56px;">
+<div style="flex: 1; min-width: 0;"><div class="t">Theme</div><div class="m" style="color: {{t.muted}};">Dark is the default</div></div>
+<div role="group" aria-label="Theme" style="flex-shrink: 0; display: flex; gap: 8px;">
+<button class="press" type="button" onClick="{{setDark}}" aria-pressed="{{darkPressed}}" style="height: 44px; padding: 0; border: 0; background: transparent;"><span style="display: flex; align-items: center; justify-content: center; box-sizing: border-box; width: 60px; height: 36px; border-radius: 8px; font-size: 14px; font-weight: 500; background: {{darkBg}}; color: {{t.ink}}; border: 1px solid {{darkBorder}};">Dark</span></button>
+<button class="press" type="button" onClick="{{setLight}}" aria-pressed="{{lightPressed}}" style="height: 44px; padding: 0; border: 0; background: transparent;"><span style="display: flex; align-items: center; justify-content: center; box-sizing: border-box; width: 60px; height: 36px; border-radius: 8px; font-size: 14px; font-weight: 500; background: {{lightBg}}; color: {{t.ink}}; border: 1px solid {{lightBorder}};">Light</span></button>
+</div>
+</div>
+<div class="row" style="height: 56px; border-top: 1px solid {{t.line}};">
+<div style="flex: 1; min-width: 0;"><div class="t">Location</div><div class="m" style="color: {{t.muted}};">From this device, never uploaded</div></div>
+<div role="group" aria-label="Location source" style="flex-shrink: 0; display: flex; gap: 8px;">
+<button class="press" type="button" onClick="{{locAuto}}" aria-pressed="{{autoPressed}}" style="height: 44px; padding: 0; border: 0; background: transparent;"><span style="display: flex; align-items: center; justify-content: center; box-sizing: border-box; width: 60px; height: 36px; border-radius: 8px; font-size: 14px; font-weight: 500; background: {{autoBg}}; color: {{t.ink}}; border: 1px solid {{autoBorder}};">Auto</span></button>
+<button class="press" type="button" onClick="{{locPin}}" aria-pressed="{{pinPressed}}" style="height: 44px; padding: 0; border: 0; background: transparent;"><span style="display: flex; align-items: center; justify-content: center; box-sizing: border-box; width: 60px; height: 36px; border-radius: 8px; font-size: 14px; font-weight: 500; background: {{pinBg}}; color: {{t.ink}}; border: 1px solid {{pinBorder}};">Pin</span></button>
+</div>
+</div>
+<div class="row" style="height: 56px; border-top: 1px solid {{t.line}};">
+<div style="flex: 1; min-width: 0;"><div class="t">Show weather</div><div class="m" style="color: {{t.muted}};">Open-Meteo, no account needed</div></div>
+<button class="press" type="button" onClick="{{weather.toggle}}" aria-pressed="{{weather.pressed}}" aria-label="Show weather" style="flex-shrink: 0; width: 44px; height: 44px; border: 0; padding: 0; background: transparent; display: flex; align-items: center;"><span class="sw-track" style="position: relative; display: block; width: 44px; height: 26px; border-radius: 13px; background: {{weather.track}};"><span class="sw-knob" style="position: absolute; top: 2px; left: {{weather.knob}}px; width: 22px; height: 22px; border-radius: 50%; background: #FFFFFF;"></span></span></button>
+</div>
+<div class="row" style="height: 56px; border-top: 1px solid {{t.line}};">
+<div style="flex: 1; min-width: 0;"><div class="t">Reduce motion</div><div class="m" style="color: {{t.muted}};">A calmer sky, no flying things</div></div>
+<button class="press" type="button" onClick="{{motion.toggle}}" aria-pressed="{{motion.pressed}}" aria-label="Reduce motion" style="flex-shrink: 0; width: 44px; height: 44px; border: 0; padding: 0; background: transparent; display: flex; align-items: center;"><span class="sw-track" style="position: relative; display: block; width: 44px; height: 26px; border-radius: 13px; background: {{motion.track}};"><span class="sw-knob" style="position: absolute; top: 2px; left: {{motion.knob}}px; width: 22px; height: 22px; border-radius: 50%; background: #FFFFFF;"></span></span></button>
+</div>
+</div>
+</section>
+
+<!-- DATA -->
+<section aria-labelledby="h-data" style="margin-top: 32px;">
+<div id="h-data" class="label" style="color: {{t.muted}};">Data</div>
+<div style="margin-top: 12px; padding: 0 16px; border-radius: 12px; background: {{t.panel}}; border: 1px solid {{t.line}};">
+<div class="row" style="height: 56px;">
+<div style="flex: 1; min-width: 0;"><div class="t">Back up to Cloudflare R2</div><div class="m" style="color: {{t.muted}};">Last backup {{lastBackup}}</div></div>
+<button class="press" type="button" onClick="{{r2.toggle}}" aria-pressed="{{r2.pressed}}" aria-label="Back up to Cloudflare R2" style="flex-shrink: 0; width: 44px; height: 44px; border: 0; padding: 0; background: transparent; display: flex; align-items: center;"><span class="sw-track" style="position: relative; display: block; width: 44px; height: 26px; border-radius: 13px; background: {{r2.track}};"><span class="sw-knob" style="position: absolute; top: 2px; left: {{r2.knob}}px; width: 22px; height: 22px; border-radius: 50%; background: #FFFFFF;"></span></span></button>
+</div>
+<button type="button" onClick="{{backupNow}}" class="row press" style="height: 56px; border-top: 1px solid {{t.line}}; color: {{t.ink}};">
+<div style="flex: 1; min-width: 0;"><div class="t">Back up now</div><div class="m" style="color: {{t.muted}};">Photos and everything you wrote</div></div>
+<span style="font-size: 15px; color: {{backupColor}}; font-weight: 500;">{{backupLabel}}</span>
+</button>
+<a href="#" class="row" style="height: 56px; border-top: 1px solid {{t.line}}; text-decoration: none; color: inherit;">
+<div style="flex: 1; min-width: 0;"><div class="t">Export everything</div><div class="m" style="color: {{t.muted}};">One zip, yours to keep</div></div>
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{t.muted}}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"></path></svg>
+</a>
+<div class="row" style="height: 56px; border-top: 1px solid {{t.line}};">
+<div style="flex: 1; min-width: 0;"><div class="t">Keep a local copy</div><div class="m" style="color: {{t.muted}};">Also saved on this device</div></div>
+<button class="press" type="button" onClick="{{local.toggle}}" aria-pressed="{{local.pressed}}" aria-label="Keep a local copy" style="flex-shrink: 0; width: 44px; height: 44px; border: 0; padding: 0; background: transparent; display: flex; align-items: center;"><span class="sw-track" style="position: relative; display: block; width: 44px; height: 26px; border-radius: 13px; background: {{local.track}};"><span class="sw-knob" style="position: absolute; top: 2px; left: {{local.knob}}px; width: 22px; height: 22px; border-radius: 50%; background: #FFFFFF;"></span></span></button>
+</div>
+</div>
+</section>
+
+<!-- ABOUT -->
+<section aria-labelledby="h-about" style="margin-top: 32px;">
+<div id="h-about" class="label" style="color: {{t.muted}};">About</div>
+<div style="margin-top: 12px; padding: 0 16px; border-radius: 12px; background: {{t.panel}}; border: 1px solid {{t.line}};">
+<a href="#" class="row" style="height: 48px; text-decoration: none; color: inherit;">
+<span class="t" style="flex: 1;">What is new</span>
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="{{t.muted}}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg>
+</a>
+<a href="#" class="row" style="height: 48px; border-top: 1px solid {{t.line}}; text-decoration: none; color: inherit;">
+<span class="t" style="flex: 1;">Privacy</span>
+<span style="font-size: 13px; color: {{t.muted}};">One person, one server</span>
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="{{t.muted}}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg>
+</a>
+<div class="row" style="height: 48px; border-top: 1px solid {{t.line}};">
+<span class="t" style="flex: 1;">Version</span>
+<span class="mono" style="font-size: 13px; color: {{t.muted}};">0.1 · design preview</span>
+</div>
+</div>
+<p style="margin: 32px 0 0; text-align: center; font-family: 'Gambetta', Georgia, serif; font-style: italic; font-size: 15px; line-height: 22px; color: {{t.muted}};">Time is fixed. Work flows.<br>Made for one person.</p>
+</section>
+
+</div>
+</div>
+</template></x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"$preview":{"width":390,"height":1690}}'>
+var THEMES = {
+  dark:  { bg:'#0D0D0E', panel:'#151516', panel2:'#1C1C1E', line:'#262628', lineHi:'#38383B',
+           ink:'#F4F4F2', ink2:'#C9C9C6', muted:'#8C8C90', faint:'#5C5C60',
+           btnBg:'#F4F4F2', btnInk:'#0D0D0E', accent:'#3DD27A', accentInk:'#0D0D0E',
+           gold:'#D8AE62', track:'#232325' },
+  light: { bg:'#F6F5F2', panel:'#FFFFFF', panel2:'#F0EFEB', line:'#E5E3DE', lineHi:'#D2D0CA',
+           ink:'#111112', ink2:'#3A3A3C', muted:'#6B6B6F', faint:'#A3A3A7',
+           btnBg:'#111112', btnInk:'#FFFFFF', accent:'#1F9D55', accentInk:'#FFFFFF',
+           gold:'#A87B2E', track:'#E9E7E2' }
+};
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { wake: 390, sleep: 1410, rem: 1275, pro: true, weather: true, motion: false, r2: true, local: true, loc: 'auto', backup: 'idle', mode: null };
+  }
+  componentWillUnmount() { clearTimeout(this.tm); }
+  renderVals() {
+    var self = this, st = this.state;
+    var t = THEMES[(st.mode || this.props.theme) === 'light' ? 'light' : 'dark'];
+    var isDark = t === THEMES.dark;
+    function fmt(m) {
+      m = m % 1440;
+      var h = Math.floor(m / 60), mm = m % 60;
+      return (h % 12 || 12) + ':' + (mm < 10 ? '0' : '') + mm + (h >= 12 ? 'p' : 'a');
+    }
+    function X(m) { return 12 + m / 1440 * 292; }
+    function sw(key) {
+      var on = st[key];
+      return {
+        pressed: on ? 'true' : 'false', track: on ? t.accent : t.lineHi, knob: on ? 20 : 2,
+        toggle: function () { var o = {}; o[key] = !on; self.setState(o); }
+      };
+    }
+    function seg(on) { return { bg: on ? t.panel2 : 'transparent', border: on ? t.ink : t.lineHi }; }
+    var x0 = X(st.wake), x1 = X(st.sleep), d = '';
+    for (var i = 0; i <= 60; i++) {
+      var u = i / 60;
+      d += (i ? 'L' : 'M') + (x0 + u * (x1 - x0)).toFixed(1) + ' ' + (70 - 54 * Math.sin(Math.PI * u)).toFixed(1);
+    }
+    var ts = Math.min(1, Math.max(0, (760 - st.wake) / (st.sleep - st.wake)));
+    var sunX = x0 + ts * (x1 - x0), sunY = 70 - 54 * Math.sin(Math.PI * ts);
+    var backupLabel = st.backup === 'running' ? 'Backing up…' : (st.backup === 'done' ? 'Done' : 'Run');
+    var sd = seg(isDark), sl = seg(!isDark), sa = seg(st.loc === 'auto'), sp = seg(st.loc === 'pin');
+    return {
+      t: t,
+      setDark: function () { self.setState({ mode: 'dark' }); },
+      setLight: function () { self.setState({ mode: 'light' }); },
+      darkPressed: isDark ? 'true' : 'false', lightPressed: isDark ? 'false' : 'true',
+      darkBg: sd.bg, darkBorder: sd.border, lightBg: sl.bg, lightBorder: sl.border,
+      memCount: 12,
+      pro: sw('pro'), weather: sw('weather'), motion: sw('motion'), r2: sw('r2'), local: sw('local'),
+      wake: st.wake, sleep: st.sleep, wakeText: fmt(st.wake), sleepText: fmt(st.sleep),
+      onWake: function (e) { self.setState({ wake: Number(e.target.value) }); },
+      onSleep: function (e) { self.setState({ sleep: Number(e.target.value) }); },
+      arcPath: d, wakeX: x0.toFixed(1), sleepX: x1.toFixed(1), sunX: sunX.toFixed(1), sunY: sunY.toFixed(1),
+      remText: fmt(st.rem),
+      remLess: function () { self.setState({ rem: Math.max(1140, st.rem - 15) }); },
+      remMore: function () { self.setState({ rem: Math.min(1380, st.rem + 15) }); },
+      locAuto: function () { self.setState({ loc: 'auto' }); },
+      locPin: function () { self.setState({ loc: 'pin' }); },
+      autoPressed: st.loc === 'auto' ? 'true' : 'false', pinPressed: st.loc === 'pin' ? 'true' : 'false',
+      autoBg: sa.bg, autoBorder: sa.border, pinBg: sp.bg, pinBorder: sp.border,
+      lastBackup: st.backup === 'done' ? 'just now' : 'today, 3:12a',
+      backupLabel: backupLabel, backupColor: st.backup === 'done' ? t.accent : t.muted,
+      backupNow: function () {
+        if (st.backup === 'running') return;
+        self.setState({ backup: 'running' });
+        clearTimeout(self.tm);
+        self.tm = setTimeout(function () { self.setState({ backup: 'done' }); }, 1400);
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Edit roadmap · DSA</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap">
+<style>
+body{margin:0}
+@font-face{font-family:'Gambetta';src:url(/_blob/a6883a5034719ae82f2f285179f50f39) format('woff2');font-weight:400;font-style:normal}
+@font-face{font-family:'Gambetta';src:url(/_blob/08c05b01a915c7d1f7397e18488c5148) format('woff2');font-weight:500;font-style:normal}
+@font-face{font-family:'Gambetta';src:url(/_blob/86ae41a1342008b224a535f770ad8485) format('woff2');font-weight:400;font-style:italic}
+@font-face{font-family:'General Sans';src:url(/_blob/1a46aafb7ede16108365e0befa20a97f) format('woff2');font-weight:400}
+@font-face{font-family:'General Sans';src:url(/_blob/0f4e7a920b84824314877b5784a4f13f) format('woff2');font-weight:500}
+@font-face{font-family:'General Sans';src:url(/_blob/6481d3bb899243fd19d02979d8c45ae0) format('woff2');font-weight:600}
+.row{transition:transform .25s cubic-bezier(.2,.8,.2,1.2),box-shadow .25s,background .25s}
+.mascot{animation:mbob 3.2s ease-in-out infinite}
+@keyframes mbob{50%{transform:translateY(-3px) rotate(-6deg)}}
+.pop{animation:pop .4s cubic-bezier(.2,.8,.2,1.2) both}
+@keyframes pop{from{opacity:0;transform:translateY(-6px)}}
+button,a,textarea,input{font-family:inherit}
+button:active{opacity:.8}
+input::placeholder{color:currentColor;opacity:.72}
+@media (prefers-reduced-motion:reduce){.mascot,.pop,.row{animation:none;transition:none}}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 1416px; overflow: hidden; background: {{t.bg}}; font-family: 'General Sans', system-ui, sans-serif; color: {{t.ink}};">
+<div aria-hidden="true" style="position: absolute; left: -65px; top: -210px; width: 520px; height: 420px; background: radial-gradient(closest-side, {{t.topGlow}}, transparent);"></div>
+<div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 390px; height: 220px; opacity: {{t.starO}};"><span style="position: absolute; left: 130px; top: 135px; width: 1px; height: 1px; border-radius: 50%; background: #fff; opacity: 0.7;"></span><span style="position: absolute; left: 255px; top: 97px; width: 1px; height: 1px; border-radius: 50%; background: #fff; opacity: 0.3;"></span><span style="position: absolute; left: 20px; top: 160px; width: 1.5px; height: 1.5px; border-radius: 50%; background: #fff; opacity: 0.5;"></span><span style="position: absolute; left: 40px; top: 114px; width: 1.5px; height: 1.5px; border-radius: 50%; background: #fff; opacity: 0.5;"></span><span style="position: absolute; left: 151px; top: 102px; width: 1px; height: 1px; border-radius: 50%; background: #fff; opacity: 0.5;"></span><span style="position: absolute; left: 119px; top: 64px; width: 1.5px; height: 1.5px; border-radius: 50%; background: #fff; opacity: 0.5;"></span><span style="position: absolute; left: 149px; top: 107px; width: 1px; height: 1px; border-radius: 50%; background: #fff; opacity: 0.5;"></span><span style="position: absolute; left: 158px; top: 153px; width: 1px; height: 1px; border-radius: 50%; background: #fff; opacity: 0.5;"></span><span style="position: absolute; left: 353px; top: 157px; width: 1.5px; height: 1.5px; border-radius: 50%; background: #fff; opacity: 0.4;"></span><span style="position: absolute; left: 101px; top: 121px; width: 1px; height: 1px; border-radius: 50%; background: #fff; opacity: 0.5;"></span><span style="position: absolute; left: 55px; top: 198px; width: 1px; height: 1px; border-radius: 50%; background: #fff; opacity: 0.3;"></span><span style="position: absolute; left: 159px; top: 204px; width: 1.5px; height: 1.5px; border-radius: 50%; background: #fff; opacity: 0.5;"></span><span style="position: absolute; left: 270px; top: 107px; width: 1px; height: 1px; border-radius: 50%; background: #fff; opacity: 0.7;"></span><span style="position: absolute; left: 316px; top: 131px; width: 1px; height: 1px; border-radius: 50%; background: #fff; opacity: 0.7;"></span></div>
+<div aria-hidden="true" style="position: absolute; left: 200px; top: 340px; width: 260px; height: 200px; border-radius: 50%; background: radial-gradient(closest-side, {{t.dsaG}}, transparent); filter: blur(30px);"></div>
+<div style="position: absolute; inset: 0; box-sizing: border-box; padding: 52px 16px 0;">
+
+<div style="display: flex; align-items: center; justify-content: space-between; height: 44px;">
+<button type="button" style="height: 44px; margin-left: -8px; padding: 0 8px; border: 0; background: transparent; color: {{t.muted}}; font-size: 15px; font-weight: 500; cursor: pointer;">Cancel</button>
+<button type="button" style="height: 44px; padding: 0 22px; border: 0; border-radius: 999px; background: {{t.btnBg}}; color: {{t.btnInk}}; font-size: 14.5px; font-weight: 600; cursor: pointer;">Save</button>
+</div>
+<div style="margin-top: 2px; height: 54px;">
+<div style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11px; line-height: 14px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: {{t.dsa}};">Editing</div>
+<h1 style="margin: 4px 0 0; font-family: 'Gambetta', Georgia, serif; font-weight: 400; font-size: 34px; line-height: 36px; letter-spacing: -0.015em;">DSA roadmap</h1>
+</div>
+
+<div style="margin-top: 10px; display: flex; align-items: flex-start; gap: 10px; height: 40px;">
+<span class="mascot" aria-hidden="true" style="flex-shrink: 0; display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; margin-top: 2px; border-radius: 50%; background: {{t.mcBg}};"><svg width="17" height="12" viewBox="0 0 26 18" aria-hidden="true"><path d="M25 8.5 1 1l5 7.5z" fill="#FFFFFF"/><path d="M25 8.5 1 16l5-7.5z" fill="#DCE3F2"/><path d="M25 8.5H6l-2 3.5z" fill="#AEBBDA"/></svg></span>
+<p style="margin: 0; font-family: 'Gambetta', Georgia, serif; font-style: italic; font-size: 14px; line-height: 20px; color: {{t.muted}};">Order is what I pull your days from. Finished work stays put.</p>
+</div>
+
+<div style="background: {{t.glass}}; border: 1px solid {{t.edge}}; -webkit-backdrop-filter: blur(20px) saturate(1.2); backdrop-filter: blur(20px) saturate(1.2); margin-top: 12px; height: 48px; box-sizing: border-box; padding: 0 16px; border-radius: 18px; display: flex; align-items: center; gap: 10px;">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="{{t.muted}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.5"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>
+<span style="flex: 1; font-size: 14px; font-weight: 500;">10 sections done</span>
+<span style="font-size: 12.5px; color: {{t.muted}};">Locked in place</span>
+</div>
+
+<div style="margin-top: 12px; display: flex; align-items: center; justify-content: space-between; height: 44px;">
+<span style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11px; line-height: 14px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: {{t.muted}};">In order</span>
+<button type="button" style="height: 44px; margin-right: -6px; padding: 0 6px; border: 0; background: transparent; cursor: pointer; display: flex; align-items: center; gap: 6px; color: {{t.dsa}}; font-size: 13.5px; font-weight: 600;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Add section</button>
+</div>
+
+<!-- current section, expanded -->
+<section aria-label="Graphs, current section" style="background: {{t.glass}}; border: 1px solid {{t.edge}}; -webkit-backdrop-filter: blur(20px) saturate(1.2); backdrop-filter: blur(20px) saturate(1.2); margin-top: 4px; padding: 8px; border-radius: 24px; border-color: {{t.dsaE}};">
+<div style="display: flex; align-items: center; gap: 4px; height: 56px; padding: 0 0 0 6px;">
+<span aria-hidden="true" style="flex-shrink: 0; width: 44px; display: flex; align-items: center; justify-content: center; color: {{t.muted}};"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2.5"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg></span>
+<span style="flex: 1; min-width: 0;"><span style="display: flex; align-items: center; gap: 8px; font-family: 'Gambetta', Georgia, serif; font-size: 21px; line-height: 24px;">Graphs <span style="font-family: 'General Sans', sans-serif; display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border-radius: 999px; background: {{t.dsaT}}; color: {{t.dsa}}; font-size: 11px; font-weight: 600;">Current</span></span><span style="display: block; font-size: 12px; line-height: 16px; color: {{t.muted}};">problems a week</span></span>
+<button type="button" onClick="{{gMinus}}" aria-label="Fewer Graphs problems per week" style="width: 44px; height: 44px; padding: 0; border: 0; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center;"><span style="width: 30px; height: 30px; box-sizing: border-box; border-radius: 50%; border: 1px solid {{t.line2}}; background: {{t.glass2}}; display: flex; align-items: center; justify-content: center; color: {{t.ink}};"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"></path></svg></span></button>
+<span style="width: 28px; text-align: center; font-family: 'Gambetta', Georgia, serif; font-size: 22px; line-height: 24px; font-variant-numeric: tabular-nums;">{{gTarget}}</span>
+<button type="button" onClick="{{gPlus}}" aria-label="More Graphs problems per week" style="width: 44px; height: 44px; padding: 0; border: 0; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center;"><span style="width: 30px; height: 30px; box-sizing: border-box; border-radius: 50%; border: 1px solid {{t.line2}}; background: {{t.glass2}}; display: flex; align-items: center; justify-content: center; color: {{t.ink}};"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 6v12M6 12h12"></path></svg></span></button>
+</div>
+<div style="margin: 4px 8px 0; height: 14px; display: flex; justify-content: space-between; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11px; line-height: 14px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: {{t.muted}};"><span>Up next</span><span style="letter-spacing: 0; text-transform: none; font-weight: 400; font-size: 12px;">{{topicCount}} to go · 14 done</span></div>
+<ul style="list-style: none; margin: 0; padding: 0;">
+<sc-for list="{{topics}}" as="it" hint-placeholder-count="4">
+<li class="{{it.cls}}" style="display: flex; align-items: center; gap: 4px; height: 44px; padding: 0 0 0 8px;">
+<span aria-hidden="true" style="flex-shrink: 0; width: 28px; display: flex; align-items: center; justify-content: center; color: {{it.t_muted}};"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="6" r="1.5"></circle><circle cx="15" cy="6" r="1.5"></circle><circle cx="9" cy="12" r="1.5"></circle><circle cx="15" cy="12" r="1.5"></circle><circle cx="9" cy="18" r="1.5"></circle><circle cx="15" cy="18" r="1.5"></circle></svg></span>
+<span style="flex: 1; min-width: 0; font-size: 14.5px; font-weight: 500;">{{it.name}}</span>
+<span style="font-size: 12.5px; color: {{it.t_muted}}; font-family: 'Geist Mono', ui-monospace, monospace; font-weight: 500; font-variant-numeric: tabular-nums;">{{it.count}} problems</span>
+<button type="button" onClick="{{it.remove}}" aria-label="Remove {{it.name}}" style="width: 44px; height: 44px; padding: 0; border: 0; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center; color: {{it.t_muted}};"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</li>
+</sc-for>
+<li style="display: flex; align-items: center; height: 32px; padding: 0 0 0 40px; font-size: 13px; color: {{t.muted}};">+ 4 more topics, after these</li>
+</ul>
+<div style="margin-top: 8px; display: flex; gap: 8px;">
+<label for="new-topic" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);">New topic name</label>
+<input id="new-topic" type="text" value="{{newTopic}}" onChange="{{onTopicInput}}" placeholder="Add a topic, like Floyd-Warshall" style="flex: 1; min-width: 0; height: 44px; box-sizing: border-box; padding: 0 14px; border: 1px solid {{t.edge}}; border-radius: 14px; outline: 0; background: {{t.glass2}}; color: {{t.ink}}; font-size: 14.5px;">
+<button type="button" onClick="{{addTopic}}" style="flex-shrink: 0; height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: {{t.btnBg}}; color: {{t.btnInk}}; font-size: 14px; font-weight: 600; cursor: pointer;">Add</button>
+</div>
+</section>
+
+<!-- upcoming sections, reorderable -->
+<ul aria-label="Upcoming sections" style="list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px;">
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="4">
+<li class="row" style="position: relative; z-index: {{r.z}}; display: flex; align-items: center; gap: 4px; height: 56px; box-sizing: border-box; padding: 0 2px 0 4px; border-radius: 18px; background: {{r.bg}}; border: 1px solid {{r.border}}; transform: {{r.transform}};">
+<button type="button" onClick="{{r.up}}" aria-label="{{r.aria}}" style="flex-shrink: 0; width: 44px; height: 44px; padding: 0; border: 0; background: transparent; cursor: grab; display: flex; align-items: center; justify-content: center; color: {{r.t_muted}};"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.6"></circle><circle cx="15" cy="6" r="1.6"></circle><circle cx="9" cy="12" r="1.6"></circle><circle cx="15" cy="12" r="1.6"></circle><circle cx="9" cy="18" r="1.6"></circle><circle cx="15" cy="18" r="1.6"></circle></svg></button>
+<span style="flex: 1; min-width: 0;"><span style="display: block; font-size: 14.5px; line-height: 18px; font-weight: 500;">{{r.name}}</span><span style="display: block; font-size: 12px; line-height: 16px; color: {{r.t_muted}};">problems a week</span></span>
+<button type="button" onClick="{{r.minus}}" aria-label="Fewer {{r.name}} problems per week" style="width: 44px; height: 44px; padding: 0; border: 0; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center;"><span style="width: 30px; height: 30px; box-sizing: border-box; border-radius: 50%; border: 1px solid {{r.t_line2}}; background: {{r.t_glass2}}; display: flex; align-items: center; justify-content: center; color: {{r.t_ink}};"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"></path></svg></span></button>
+<span style="width: 28px; text-align: center; font-family: 'Gambetta', Georgia, serif; font-size: 22px; line-height: 24px; font-variant-numeric: tabular-nums;">{{r.target}}</span>
+<button type="button" onClick="{{r.plus}}" aria-label="More {{r.name}} problems per week" style="width: 44px; height: 44px; padding: 0; border: 0; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center;"><span style="width: 30px; height: 30px; box-sizing: border-box; border-radius: 50%; border: 1px solid {{r.t_line2}}; background: {{r.t_glass2}}; display: flex; align-items: center; justify-content: center; color: {{r.t_ink}};"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 6v12M6 12h12"></path></svg></span></button>
+</li>
+</sc-for>
+</ul>
+<div style="margin-top: 8px; height: 36px; display: flex; align-items: center; padding: 0 6px; font-size: 13px; color: {{t.muted}};">+ {{restCount}} more: {{restNames}}</div>
+
+<!-- import -->
+<section aria-label="Import a list" style="background: {{t.glass}}; border: 1px solid {{t.edge}}; -webkit-backdrop-filter: blur(20px) saturate(1.2); backdrop-filter: blur(20px) saturate(1.2); margin-top: 16px; padding: 18px; border-radius: 24px;">
+<div style="height: 14px; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11px; line-height: 14px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: {{t.muted}};">Import</div>
+<div style="margin-top: 4px; font-family: 'Gambetta', Georgia, serif; font-size: 22px; line-height: 26px;">Paste a list</div>
+<p style="margin: 4px 0 0; font-size: 13px; line-height: 18px; color: {{t.muted}};">A NeetCode-style list works. Section names on their own line, problems under them.</p>
+<label for="import-text" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);">List to import</label>
+<textarea id="import-text" rows="6" style="display: block; margin-top: 12px; width: 100%; box-sizing: border-box; height: 144px; padding: 12px 14px; border: 1px solid {{t.edge}}; border-radius: 16px; outline: 0; resize: none; background: {{t.glass2}}; color: {{t.ink}}; font-size: 13.5px; line-height: 20px;">Graphs
+Number of Islands
+Clone Graph
+Course Schedule
+Advanced Graphs
+Network Delay Time</textarea>
+<div style="margin-top: 12px; box-sizing: border-box; min-height: 56px; padding: 9px 12px; border-radius: 16px; background: {{t.glass2}}; border: 1px solid {{t.track}}; display: flex; align-items: center; gap: 10px;">
+<span class="mascot" aria-hidden="true" style="flex-shrink: 0; display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: {{t.mcBg}};"><svg width="17" height="12" viewBox="0 0 26 18" aria-hidden="true"><path d="M25 8.5 1 1l5 7.5z" fill="#FFFFFF"/><path d="M25 8.5 1 16l5-7.5z" fill="#DCE3F2"/><path d="M25 8.5H6l-2 3.5z" fill="#AEBBDA"/></svg></span>
+<p style="margin: 0; font-family: 'Gambetta', Georgia, serif; font-style: italic; font-size: 14px; line-height: 19px;">Found 4 problems in 2 sections. 3 join Graphs, 1 starts Advanced Graphs.</p>
+</div>
+<button type="button" onClick="{{doImport}}" style="margin-top: 12px; width: 100%; height: 52px; border: 0; border-radius: 999px; background: {{t.btnBg}}; color: {{t.btnInk}}; font-size: 15px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; ">
+<sc-if value="{{imported}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="{{t.btnInk}}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if>
+{{importLabel}}</button>
+</section>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"$preview":{"width":390,"height":1416}}'>
+var THEMES = {
+  dark:  { bg:'#090C1A', bg2:'#0E1226', ink:'#EEF0F7', muted:'#A3AAC2', faint:'rgba(238,240,247,.08)',
+           glass:'rgba(255,255,255,.045)', glass2:'rgba(255,255,255,.075)', edge:'rgba(255,255,255,.10)',
+           edgeHi:'rgba(255,255,255,.16)', btnBg:'#EEF0F7', btnInk:'#090C1A', accent:'#FF9A8B',
+           dsa:'#8B7CFF', fit:'#FF7A55', life:'#3CC79A', glowA:.34, track:'rgba(255,255,255,.08)',
+           p1:'#EEF0F7', p2:'#A3AAC2', p3:'#6E7599', b1:'#090C1A', b2:'#3A4163', b3:'#6E7599',
+           mcBg:'rgba(255,255,255,.12)', line2:'rgba(255,255,255,.18)', scrim:'rgba(3,5,14,.6)',
+           sheet:'rgba(18,22,46,.86)', topGlow:'rgba(70,86,200,.28)', starO:1, tintA:.16, edgeA:.4 },
+  light: { bg:'#F4F2EE', bg2:'#ECE9E3', ink:'#1E2A3B', muted:'#5C6677', faint:'rgba(30,42,59,.07)',
+           glass:'rgba(255,255,255,.55)', glass2:'rgba(255,255,255,.75)', edge:'rgba(30,42,59,.08)',
+           edgeHi:'rgba(255,255,255,.95)', btnBg:'#1E2A3B', btnInk:'#F6F1E9', accent:'#C4574C',
+           dsa:'#6C5CE7', fit:'#E8552F', life:'#168A61', glowA:.22, track:'rgba(30,42,59,.08)',
+           p1:'#1E2A3B', p2:'#5C6677', p3:'#8A93A6', b1:'#F6F1E9', b2:'#C9CFDB', b3:'#9AA3B8',
+           mcBg:'#1E2A3B', line2:'rgba(30,42,59,.18)', scrim:'rgba(30,42,59,.42)',
+           sheet:'rgba(250,248,244,.9)', topGlow:'rgba(140,160,250,.22)', starO:0, tintA:.12, edgeA:.4 }
+};
+function rgba(h, a) {
+  var n = parseInt(h.slice(1), 16);
+  return 'rgba(' + (n >> 16 & 255) + ',' + (n >> 8 & 255) + ',' + (n & 255) + ',' + a + ')';
+}
+function withT(arr, t) {
+  return arr.map(function (o) {
+    var r = Object.assign({}, o);
+    Object.keys(t).forEach(function (k) { r['t_' + k] = t[k]; });
+    return r;
+  });
+}
+function makeTheme(name) {
+  var t = Object.assign({}, THEMES[name === 'light' ? 'light' : 'dark']);
+  ['dsa', 'fit', 'life', 'accent'].forEach(function (k) {
+    var key = k === 'accent' ? 'acc' : k;
+    t[key + 'T'] = rgba(t[k], t.tintA);
+    t[key + 'E'] = rgba(t[k], t.edgeA);
+    t[key + 'G'] = rgba(t[k], t.glowA);
+  });
+  return t;
+}
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      order: ['1-D DP', '2-D DP', 'Greedy', 'Intervals', 'Math & Geometry', 'Bit Manipulation'],
+      targets: { '1-D DP': 8, '2-D DP': 8, 'Greedy': 6, 'Intervals': 6, 'Math & Geometry': 5, 'Bit Manipulation': 5 },
+      lift: '2-D DP',
+      gTarget: 10,
+      topics: [{ name: 'Dijkstra', count: 2 }, { name: 'Bellman-Ford', count: 2 }, { name: 'Prim', count: 2 }, { name: 'Kruskal', count: 2 }],
+      newTopic: '', justAdded: '', imported: false
+    };
+  }
+  bump(name, d) {
+    var t = Object.assign({}, this.state.targets);
+    t[name] = Math.max(1, Math.min(20, t[name] + d));
+    this.setState({ targets: t });
+  }
+  up(i) {
+    if (i < 1) return;
+    var o = this.state.order.slice(), tmp = o[i - 1];
+    o[i - 1] = o[i]; o[i] = tmp;
+    this.setState({ order: o, lift: o[i - 1] });
+  }
+  addTopic() {
+    var n = this.state.newTopic.trim();
+    if (!n) return;
+    this.setState({ topics: this.state.topics.concat([{ name: n, count: 2 }]), newTopic: '', justAdded: n });
+  }
+  removeTopic(i) {
+    var t = this.state.topics.slice(); t.splice(i, 1);
+    this.setState({ topics: t, justAdded: '' });
+  }
+  renderVals() {
+    var self = this, s = this.state, t = makeTheme(this.props.theme);
+    var rows = s.order.slice(0, 4).map(function (n, i) {
+      var lifted = s.lift === n;
+      return {
+        name: n, target: s.targets[n],
+        z: lifted ? 2 : 1,
+        bg: lifted ? t.glass2 : t.glass,
+        border: lifted ? t.dsaE : t.edge,
+        shadow: lifted ? 'inset 0 1px 0 ' + t.edgeHi : 'none',
+        transform: lifted ? 'translateY(-2px) scale(1.02) rotate(-0.5deg)' : 'none',
+        aria: i === 0 ? n + ' is first. Drag to reorder' : 'Move ' + n + ' up. Drag to reorder',
+        up: function () { self.up(i); },
+        minus: function () { self.bump(n, -1); },
+        plus: function () { self.bump(n, 1); }
+      };
+    });
+    var rest = s.order.slice(4);
+    var topics = s.topics.map(function (t, i) {
+      return { name: t.name, count: t.count, cls: t.name === s.justAdded ? 'pop' : '', remove: function () { self.removeTopic(i); } };
+    });
+    var out = {
+      t: t, rows: rows, restCount: rest.length, restNames: rest.join(', '),
+      topics: topics, topicCount: s.topics.length + 4,
+      gTarget: s.gTarget,
+      gMinus: function () { self.setState({ gTarget: Math.max(1, s.gTarget - 1) }); },
+      gPlus: function () { self.setState({ gTarget: Math.min(20, s.gTarget + 1) }); },
+      newTopic: s.newTopic,
+      onTopicInput: function (e) { self.setState({ newTopic: e && e.target ? e.target.value : '' }); },
+      addTopic: function () { self.addTopic(); },
+      imported: s.imported,
+      importLabel: s.imported ? 'Imported. Check Graphs' : 'Import 4 problems',
+      doImport: function () { self.setState({ imported: !self.state.imported }); }
+    };
+    out.rows = withT(out.rows, t);
+    out.topics = withT(out.topics, t);
+    return out;
+  }
+}
+</script>
+</body>
+</html>

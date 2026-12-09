@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Chat with Companion</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300..600,0..100&amp;family=Geist:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0;font-family:'Geist',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}a:hover{color:inherit}
+.serif{font-family:'Fraunces',Georgia,serif;font-variation-settings:'SOFT' 100,'opsz' 144}
+.lbl{font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+.gd{position:relative;isolation:isolate;background:linear-gradient(155deg,rgba(255,255,255,.2),rgba(255,255,255,.07) 55%,rgba(255,255,255,.12));backdrop-filter:blur(30px) saturate(1.7);-webkit-backdrop-filter:blur(30px) saturate(1.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.38),inset 0 -1px 0 rgba(255,255,255,.08),inset 0 0 0 .5px rgba(255,255,255,.22),0 20px 40px -24px rgba(10,5,30,.7)}
+.gd::before{content:'';position:absolute;inset:0;border-radius:inherit;z-index:-1;pointer-events:none;background:radial-gradient(90% 55% at 15% 0%,rgba(255,255,255,.18),rgba(255,255,255,0) 60%)}
+.press{transition:transform 500ms cubic-bezier(.32,.72,0,1)}.press:active{transform:scale(.95)}
+.scroll{scrollbar-width:none}.scroll::-webkit-scrollbar{display:none}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+@keyframes pop{from{transform:translateY(12px) scale(.96);opacity:0}to{transform:none;opacity:1}}
+@keyframes dot{0%,80%,100%{transform:translateY(0);opacity:.4}40%{transform:translateY(-4px);opacity:1}}
+.orb{background:radial-gradient(circle at 32% 26%,#fff 0 7%,#CFE2FF 18%,#86AEFF 42%,#7B6CF6 72%,#3E2F9A);box-shadow:0 0 18px rgba(123,108,246,.6),inset 0 -3px 6px rgba(40,20,120,.35);animation:breathe 4s cubic-bezier(.45,0,.55,1) infinite}
+.pop{animation:pop 520ms cubic-bezier(.32,.72,0,1) both}
+.td{width:6px;height:6px;border-radius:50%;background:#F0F3FA;animation:dot 1.2s cubic-bezier(.45,0,.55,1) infinite}
+input::placeholder{color:rgba(240,243,250,.55)}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; color: #F0F3FA; background: linear-gradient(180deg, #161C4A 0%, #2E2F6E 32%, #64508A 64%, #C9837F 100%);">
+<div aria-hidden="true" style="position: absolute; left: -120px; top: 180px; width: 380px; height: 380px; border-radius: 50%; background: radial-gradient(circle, rgba(123,108,246,.5), rgba(123,108,246,0) 70%);"></div>
+<div aria-hidden="true" style="position: absolute; left: 180px; top: 520px; width: 340px; height: 340px; border-radius: 50%; background: radial-gradient(circle, rgba(255,160,120,.45), rgba(255,160,120,0) 70%);"></div>
+
+<!-- Messages (anchored to bottom) -->
+<div class="scroll" style="position: absolute; left: 0; right: 0; top: 0; bottom: 156px; overflow-y: auto; display: flex; flex-direction: column-reverse; padding: 0 14px;">
+<div style="display: flex; flex-direction: column; gap: 10px; padding: 126px 0 12px;">
+<sc-for list="{{messages}}" as="m" hint-placeholder-count="5">
+<div class="pop" style="display: flex; flex-direction: column;">
+
+<sc-if value="{{m.isDay}}" hint-placeholder-val="{{ false }}">
+<span style="align-self: center; margin: 4px 0; font-size: 11px; font-weight: 500; color: rgba(240,243,250,.6);">{{m.text}}</span>
+</sc-if>
+
+<sc-if value="{{m.isUser}}" hint-placeholder-val="{{ false }}">
+<div style="align-self: flex-end; max-width: 78%; padding: 11px 15px; border-radius: 22px 22px 6px 22px; font-size: 15px; line-height: 1.45; color: #FFFFFF; background: linear-gradient(160deg, #5872F2, #5E4BDA); box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 10px 22px -12px rgba(80,70,220,.9);">{{m.text}}</div>
+</sc-if>
+
+<sc-if value="{{m.isBot}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; gap: 8px; align-items: flex-end; max-width: 88%;">
+<span class="orb" style="flex-shrink: 0; width: 24px; height: 24px; border-radius: 50%;" aria-hidden="true"></span>
+<div class="gd" style="padding: 11px 15px; border-radius: 22px 22px 22px 6px; font-size: 15px; line-height: 1.45;">{{m.text}}</div>
+</div>
+</sc-if>
+
+<sc-if value="{{m.isTyping}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; gap: 8px; align-items: flex-end;">
+<span class="orb" style="flex-shrink: 0; width: 24px; height: 24px; border-radius: 50%;" aria-hidden="true"></span>
+<div class="gd" style="padding: 14px 16px; border-radius: 22px 22px 22px 6px; display: flex; gap: 5px;"><span class="td"></span><span class="td" style="animation-delay: .15s;"></span><span class="td" style="animation-delay: .3s;"></span></div>
+</div>
+</sc-if>
+
+<sc-if value="{{m.isPlan}}" hint-placeholder-val="{{ false }}">
+<div class="gd" style="margin-left: 32px; border-radius: 24px; padding: 16px; display: flex; flex-direction: column; gap: 12px;">
+<div style="display: flex; justify-content: space-between; align-items: center;"><span class="lbl" style="color: rgba(240,243,250,.72);">Proposed reschedule</span><span style="font-size: 11px; color: rgba(240,243,250,.72);">this week</span></div>
+<div style="display: flex; align-items: center; gap: 10px;"><span style="width: 8px; height: 8px; border-radius: 50%; background: #FF8C6E;"></span><span style="flex: 1; font-size: 14px; font-weight: 500;">Push day</span><span style="font-size: 12px; color: rgba(240,243,250,.55); text-decoration: line-through;">Today</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span style="font-size: 12px; font-weight: 600;">Wed 7:15p</span></div>
+<div style="display: flex; align-items: center; gap: 10px;"><span style="width: 8px; height: 8px; border-radius: 50%; background: #9A8CFF;"></span><span style="flex: 1; font-size: 14px; font-weight: 500;">2 graph problems</span><span style="font-size: 12px; color: rgba(240,243,250,.55); text-decoration: line-through;">Today</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span style="font-size: 12px; font-weight: 600;">Thu + Fri</span></div>
+<div style="display: flex; align-items: center; gap: 8px; padding: 9px 12px; border-radius: 14px; background: rgba(255,255,255,.07); font-size: 12px; color: rgba(240,243,250,.8);">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>
+December goal unchanged · Thursday stays under 2 h
+</div>
+<sc-if value="{{m.planOpen}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; gap: 8px;">
+<button class="press" onClick="{{m.applyPlan}}" style="flex: 1; min-height: 44px; border: 0; border-radius: 999px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; color: #1A1408; background: linear-gradient(180deg, #FFE0A3, #F2B65A); box-shadow: inset 0 1px 0 rgba(255,255,255,.7);">Apply</button>
+<button class="press" onClick="{{m.tweakPlan}}" style="flex: 1; min-height: 44px; border: 0; border-radius: 999px; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; color: #F0F3FA; background: rgba(255,255,255,.12); box-shadow: inset 0 0 0 .5px rgba(255,255,255,.25);">Tweak</button>
+</div>
+</sc-if>
+<sc-if value="{{m.planApplied}}" hint-placeholder-val="{{ false }}">
+<div class="pop" style="display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; color: #FFD58A;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Applied · your week is updated</div>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{m.isLog}}" hint-placeholder-val="{{ false }}">
+<div class="gd" style="margin-left: 32px; border-radius: 20px; padding: 12px 14px; display: flex; align-items: center; gap: 12px; max-width: 260px;">
+<span style="width: 36px; height: 36px; border-radius: 12px; background: linear-gradient(160deg, #7FE3B8, #1E9E70); display: flex; align-items: center; justify-content: center; color: #fff; box-shadow: inset 0 1px 0 rgba(255,255,255,.5);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13" cy="4.5" r="1.8"/><path d="M10 21l2-6-3-3 2-5 3 3h3M7 12l-2 3"/></svg></span>
+<span style="flex: 1;"><span class="lbl" style="color: rgba(240,243,250,.72);">Logged</span><span style="display: block; font-size: 14px; font-weight: 600; margin-top: 2px;">Walk · 20 min</span></span>
+<span style="font-size: 11px; color: rgba(240,243,250,.72);">Life</span>
+</div>
+</sc-if>
+
+<sc-if value="{{m.isPace}}" hint-placeholder-val="{{ false }}">
+<div class="gd" style="margin-left: 32px; border-radius: 24px; padding: 16px; display: flex; flex-direction: column; gap: 10px;">
+<span class="lbl" style="color: rgba(240,243,250,.72);">Week pace</span>
+<div style="display: flex; flex-direction: column; gap: 4px;"><div style="display: flex; justify-content: space-between; font-size: 12px;"><span>DSA</span><span style="color: rgba(240,243,250,.72);">6 / 10</span></div><div style="height: 6px; border-radius: 6px; background: rgba(255,255,255,.1);"><div style="width: 60%; height: 100%; border-radius: 6px; background: linear-gradient(90deg, #7B6CF6, #A99CFF);"></div></div></div>
+<div style="display: flex; flex-direction: column; gap: 4px;"><div style="display: flex; justify-content: space-between; font-size: 12px;"><span>Gym</span><span style="color: rgba(240,243,250,.72);">2 / 4</span></div><div style="height: 6px; border-radius: 6px; background: rgba(255,255,255,.1);"><div style="width: 50%; height: 100%; border-radius: 6px; background: linear-gradient(90deg, #F2643F, #FFA587);"></div></div></div>
+<span style="font-size: 13px; color: rgba(240,243,250,.85);">On pace for <span style="font-weight: 600; color: #FFD58A;">86%</span> of December's goal.</span>
+</div>
+</sc-if>
+
+</div>
+</sc-for>
+</div>
+</div>
+
+<!-- Header -->
+<div style="position: absolute; left: 14px; right: 14px; top: 54px; display: flex; align-items: center; gap: 10px;">
+<a class="gd press" href="Midday.dc.html" aria-label="Back to Today" style="flex-shrink: 0; width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+<div class="gd" style="flex: 1; height: 48px; border-radius: 999px; display: flex; align-items: center; gap: 10px; padding: 0 16px 0 9px; box-sizing: border-box;">
+<span class="orb" style="width: 30px; height: 30px; border-radius: 50%;" aria-hidden="true"></span>
+<span style="display: flex; flex-direction: column; line-height: 1.2;"><span class="serif" style="font-size: 16px; font-weight: 500;">Companion</span><span style="font-size: 11px; color: rgba(240,243,250,.72);">knows your week</span></span>
+</div>
+<button class="gd press" aria-label="More" style="flex-shrink: 0; width: 48px; height: 48px; border: 0; border-radius: 50%; color: inherit; cursor: pointer; display: flex; align-items: center; justify-content: center;"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5.5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18.5" cy="12" r="1.6"/></svg></button>
+</div>
+
+<!-- Composer -->
+<div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 0 14px 28px; display: flex; flex-direction: column; gap: 10px;">
+<div class="scroll" style="display: flex; gap: 8px; overflow-x: auto; margin: 0 -14px; padding: 2px 14px;">
+<sc-for list="{{chips}}" as="c" hint-placeholder-count="4">
+<button class="gd press" onClick="{{c.send}}" style="flex-shrink: 0; min-height: 40px; padding: 0 15px; border: 0; border-radius: 999px; font: inherit; font-size: 13px; font-weight: 500; color: #F0F3FA; cursor: pointer;">{{c.label}}</button>
+</sc-for>
+</div>
+<div class="gd" style="display: flex; align-items: center; gap: 8px; padding: 6px; border-radius: 30px;">
+<button class="press" aria-label="Attach a photo" style="flex-shrink: 0; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(255,255,255,.1); color: inherit; cursor: pointer; display: flex; align-items: center; justify-content: center;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+<label style="flex: 1; min-width: 0; display: flex;">
+<span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);">Message Companion</span>
+<input type="text" value="{{draft}}" onChange="{{onDraft}}" onKeyDown="{{onKey}}" placeholder="Log, plan, or just talk…" style="width: 100%; min-height: 44px; border: 0; background: transparent; font: inherit; font-size: 15px; color: #F0F3FA; outline: none;">
+</label>
+<button class="press" onClick="{{send}}" aria-label="{{sendLabel}}" style="flex-shrink: 0; width: 44px; height: 44px; border: 0; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; color: #1A1408; background: linear-gradient(180deg, #FFE0A3, #F2B65A); box-shadow: inset 0 1px 0 rgba(255,255,255,.7), 0 8px 18px -8px rgba(242,182,90,.9);">
+<sc-if value="{{hasDraft}}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></sc-if>
+<sc-if value="{{noDraft}}" hint-placeholder-val="{{ true }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0013 0M12 17.5V21"/></svg></sc-if>
+</button>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      draft: '', plan: 'open', typing: false,
+      msgs: [
+        { k: 'day', text: 'Today · 6:58 pm' },
+        { k: 'user', text: 'skipped gym and only did 1 graph problem, work ate the whole day' },
+        { k: 'bot', text: "Heavy day. No stress. Here's how I'd fold it into the week without touching December:" },
+        { k: 'plan' },
+        { k: 'user', text: 'apply it. also walked 20 min after dinner' },
+        { k: 'log' },
+        { k: 'bot', text: "Done and logged. Here's where the week stands:" },
+        { k: 'pace' }
+      ]
+    };
+  }
+  componentWillUnmount() { clearTimeout(this.t); }
+  reply(text) {
+    var t = text.toLowerCase();
+    if (t.indexOf('tomorrow') >= 0) return "Tomorrow: Dijkstra at 7:30, topo-sort revision at 1, pull day at 7. Want the evening kept free?";
+    if (t.indexOf('phase') >= 0) return "Day 34 of 90. You're at 41% of the roadmap against 38% of the time, slightly ahead. Graphs is the current stretch.";
+    if (t.indexOf('workout') >= 0 || t.indexOf('gym') >= 0) return "What did you do? Tell me like you'd text a friend, e.g. 'legs, 45 min', and I'll log it.";
+    if (t.indexOf('low') >= 0) return "Thanks for saying it. Want me to lighten tomorrow to one small win, or just talk for a bit?";
+    return "Got it. I've noted that against today.";
+  }
+  send(text) {
+    var self = this, v = (text || '').trim();
+    if (!v) return;
+    clearTimeout(this.t);
+    this.setState({ draft: '', typing: true, msgs: this.state.msgs.concat([{ k: 'user', text: v }]) });
+    this.t = setTimeout(function () {
+      self.setState({ typing: false, msgs: self.state.msgs.concat([{ k: 'bot', text: self.reply(v) }]) });
+    }, 1300);
+  }
+  renderVals() {
+    var self = this, s = this.state;
+    var applyPlan = function () { self.setState({ plan: 'applied' }); };
+    var tweakPlan = function () { self.send('can we move push day to the morning instead?'); };
+    var list = s.msgs.concat(s.typing ? [{ k: 'typing' }] : []);
+    return {
+      messages: list.map(function (m) {
+        return { text: m.text || '', isDay: m.k === 'day', isUser: m.k === 'user', isBot: m.k === 'bot', isTyping: m.k === 'typing', isPlan: m.k === 'plan', isLog: m.k === 'log', isPace: m.k === 'pace', planOpen: s.plan === 'open', planApplied: s.plan === 'applied', applyPlan: applyPlan, tweakPlan: tweakPlan };
+      }),
+      planOpen: s.plan === 'open', planApplied: s.plan === 'applied',
+      applyPlan: function () { self.setState({ plan: 'applied' }); },
+      tweakPlan: function () { self.send('can we move push day to the morning instead?'); },
+      chips: ['Plan tomorrow', "How's my phase?", 'Log a workout', "I'm feeling low"].map(function (c) { return { label: c, send: function () { self.send(c); } }; }),
+      draft: s.draft, hasDraft: s.draft.trim().length > 0, noDraft: s.draft.trim().length === 0,
+      sendLabel: s.draft.trim() ? 'Send' : 'Voice message',
+      onDraft: function (e) { self.setState({ draft: e.target.value }); },
+      onKey: function (e) { if (e.key === 'Enter') self.send(self.state.draft); },
+      send: function () { self.send(self.state.draft); }
+    };
+  }
+}
+</script>
+</body>
+</html>

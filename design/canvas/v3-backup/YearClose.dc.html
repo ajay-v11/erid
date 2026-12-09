@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Year in review · 05 Close</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap">
+<style>
+@font-face{font-family:'Gambetta';src:url(/_blob/a6883a5034719ae82f2f285179f50f39) format('woff2');font-weight:400;font-style:normal}
+@font-face{font-family:'Gambetta';src:url(/_blob/08c05b01a915c7d1f7397e18488c5148) format('woff2');font-weight:500;font-style:normal}
+@font-face{font-family:'Gambetta';src:url(/_blob/86ae41a1342008b224a535f770ad8485) format('woff2');font-weight:400;font-style:italic}
+@font-face{font-family:'General Sans';src:url(/_blob/1a46aafb7ede16108365e0befa20a97f) format('woff2');font-weight:400}
+@font-face{font-family:'General Sans';src:url(/_blob/0f4e7a920b84824314877b5784a4f13f) format('woff2');font-weight:500}
+@font-face{font-family:'General Sans';src:url(/_blob/6481d3bb899243fd19d02979d8c45ae0) format('woff2');font-weight:600}
+body{margin:0}
+.mono{font-family:'Geist Mono',ui-monospace,Menlo,monospace;font-weight:500}
+.eb{font-family:'Geist Mono',ui-monospace,Menlo,monospace;font-weight:500;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.gl{-webkit-backdrop-filter:blur(20px) saturate(1.2);backdrop-filter:blur(20px) saturate(1.2);position:relative}
+.btn:active{transform:scale(.98)}
+.btn:focus-visible,.pin:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.rise{animation:rise 1.2s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.mascot{animation:mbob 3.2s ease-in-out infinite}
+@keyframes mbob{50%{transform:translateY(-3px) rotate(-6deg)}}
+.bar{transform-origin:left center;animation:grow 1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.sky{position:absolute;inset:-20px;background:url(/_blob/d7e724c8e13eac3d9ecfc7cf08128206) center/cover no-repeat;animation:settle 40s ease-out both}
+@keyframes settle{from{transform:scale(1.06)}to{transform:scale(1)}}
+.cl{position:absolute;background-position:center;background-size:contain;background-repeat:no-repeat;animation:drift var(--d) ease-in-out infinite alternate}
+.cl-cum{background-image:url(/_blob/d54833e50aa3461ccdce32c023da30d6)}
+.cl-wisp{background-image:url(/_blob/c32440ea50443227da9c02d03f883d8f)}
+@keyframes drift{from{transform:translateX(-24px)}to{transform:translateX(30px)}}
+.plane{position:absolute;left:0;top:0;width:44px;height:31px;filter:drop-shadow(0 4px 6px rgba(40,20,60,.35));animation:loop 16s cubic-bezier(.4,0,.6,1) infinite;animation-delay:-3s}
+@keyframes loop{
+0%{transform:translate(-70px,250px) rotate(-8deg)}
+35%{transform:translate(120px,190px) rotate(-14deg)}
+50%{transform:translate(210px,150px) rotate(-30deg)}
+60%{transform:translate(262px,112px) rotate(-170deg)}
+70%{transform:translate(290px,104px) rotate(-320deg)}
+80%{transform:translate(332px,124px) rotate(-366deg)}
+100%{transform:translate(470px,80px) rotate(-372deg)}}
+@media (prefers-reduced-motion:reduce){.sky,.cl,.plane,.rise{animation:none}.plane{transform:translate(200px,150px) rotate(-14deg)}}
+
+</style>
+</helmet>
+
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: {{t.bg}}; font-family: 'General Sans', system-ui, sans-serif; color: {{t.ink}};">
+<div class="sky" aria-hidden="true"></div>
+<div class="cl cl-wisp" aria-hidden="true" style="left: -50px; top: 120px; width: 300px; height: 120px; opacity: .8; --d: 70s"></div>
+<div class="cl cl-cum" aria-hidden="true" style="left: 150px; top: 170px; width: 300px; height: 200px; opacity: .92; --d: 55s"></div>
+<div class="plane" aria-hidden="true"><svg width="44" height="31" viewBox="0 0 26 18" aria-hidden="true"><path d="M25 8.5 1 1l5 7.5z" fill="#FFFFFF"/><path d="M25 8.5 1 16l5-7.5z" fill="#DCE3F2"/><path d="M25 8.5H6l-2 3.5z" fill="#AEBBDA"/></svg></div>
+
+<div style="position: absolute; left: 16px; right: 16px; top: 56px; display: flex; justify-content: space-between; align-items: center; height: 32px;">
+<span class="eb gl" style="display: inline-block; padding: 8px 14px; border-radius: 999px; background: {{c.bg}}; border: 1px solid {{c.edge}}; color: {{c.ink}}; line-height: 14px;">Year in review</span>
+<span class="mono gl" style="display: inline-block; padding: 8px 14px; border-radius: 999px; background: {{c.bg}}; border: 1px solid {{c.edge}}; color: {{c.ink}}; font-size: 12px; line-height: 14px;">05 / 05</span>
+</div>
+<div style="position: absolute; left: 16px; right: 16px; top: 100px; display: flex; gap: 4px;">
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="5"><span style="flex: 1; height: 3px; border-radius: 2px; background: {{s.bg}};"></span></sc-for>
+</div>
+
+<section aria-label="A letter from your agent" class="gl" style="position: absolute; left: 16px; right: 16px; bottom: 24px; box-sizing: border-box; padding: 20px; border-radius: 28px; background: {{c.bg}}; border: 1px solid {{c.edge}}; color: {{c.ink}};">
+<div class="rise" style="display: flex; justify-content: center; color: {{c.muted}};"><svg width="72" height="18" viewBox="0 0 72 18" aria-hidden="true" fill="none"><path d="M2 14c12-10 24-10 34-5s20 4 26-3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="1 4"/><path d="M70 3.5 60 1.5l2.6 3.2z" fill="currentColor"/><path d="M70 3.5 61 8l1.6-3.3z" fill="currentColor" opacity=".6"/></svg></div>
+<div class="rise" style="margin-top: 8px; font-family: 'Gambetta', Georgia, serif; font-style: italic; font-size: 20px; line-height: 26px; animation-delay: .1s;">Dear you,</div>
+<p class="rise" style="margin: 6px 0 0; font-family: 'Gambetta', Georgia, serif; font-style: italic; font-size: 17px; line-height: 24px; animation-delay: .25s;">this year had two chapters: a spring that reset things, and a sprint you are still inside. 286 problems, 118 gym sessions, 9 books, one sunrise at Matanga Hill. October shone; the quieter months counted too. I was glad to come along.</p>
+<div class="rise" style="margin-top: 6px; font-family: 'Gambetta', Georgia, serif; font-style: italic; font-size: 17px; line-height: 22px; color: {{c.muted}}; animation-delay: .4s;">Your paper plane</div>
+<div class="rise" style="margin-top: 14px; display: flex; border-top: 1px solid {{c.line}}; border-bottom: 1px solid {{c.line}}; animation-delay: .5s;">
+<sc-for list="{{stats}}" as="k" hint-placeholder-count="3">
+<div style="flex: 1; padding: 10px 0; text-align: center;"><div class="mono" style="font-size: 15px; line-height: 18px;">{{k.v}}</div><div class="mono" style="margin-top: 2px; font-size: 10px; line-height: 12px; letter-spacing: .06em; text-transform: uppercase; color: {{c.muted}};">{{k.l}}</div></div>
+</sc-for>
+</div>
+<div style="margin-top: 16px; display: flex; gap: 8px;">
+<button class="btn" type="button" onClick="{{save}}" style="flex: 3; height: 52px; border: 0; border-radius: 999px; background: {{t.btnBg}}; color: {{t.btnInk}}; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer;">{{saveLabel}}</button>
+<button class="btn" type="button" style="flex: 2; height: 52px; border-radius: 999px; background: transparent; border: 1px solid {{c.btnEdge}}; color: {{c.ink}}; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer;">Plan 2027</button>
+</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"$preview":{"width":390,"height":844}}'>
+var THEMES = {
+  dark:  { bg:'#090C1A', bg2:'#0E1226', ink:'#EEF0F7', muted:'#A3AAC2', faint:'rgba(238,240,247,.08)',
+           glass:'rgba(255,255,255,.045)', glass2:'rgba(255,255,255,.075)', edge:'rgba(255,255,255,.10)',
+           edgeHi:'rgba(255,255,255,.16)', btnBg:'#EEF0F7', btnInk:'#090C1A', accent:'#FF9A8B',
+           dsa:'#8B7CFF', fit:'#FF7A55', life:'#3CC79A', glowA:.34, track:'rgba(255,255,255,.08)',
+           glow:'rgba(70,86,200,.28)', mascBg:'rgba(255,255,255,.10)', sun:'#FFCF7D', starDisp:'block' },
+  light: { bg:'#F4F2EE', bg2:'#ECE9E3', ink:'#1E2A3B', muted:'#5C6677', faint:'rgba(30,42,59,.07)',
+           glass:'rgba(255,255,255,.55)', glass2:'rgba(255,255,255,.75)', edge:'rgba(30,42,59,.08)',
+           edgeHi:'rgba(255,255,255,.95)', btnBg:'#1E2A3B', btnInk:'#F6F1E9', accent:'#C4574C',
+           dsa:'#6C5CE7', fit:'#E8552F', life:'#168A61', glowA:.22, track:'rgba(30,42,59,.08)',
+           glow:'rgba(140,160,250,.22)', mascBg:'#1E2A3B', sun:'#C77D0A', starDisp:'none' }
+};
+function rgba(hex, a) { var n = parseInt(hex.slice(1), 16); return 'rgba(' + (n >> 16) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')'; }
+function stepBars(t, n) { return [0, 1, 2, 3, 4].map(function (i) { return { bg: i < n ? t.ink : t.track }; }); }
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { saved: false }; }
+  renderVals() {
+    var self = this;
+    var t = THEMES[this.props.theme === 'light' ? 'light' : 'dark'];
+    var dark = this.props.theme !== 'light';
+    var c = dark
+      ? { bg: 'rgba(9,12,26,.78)', edge: 'rgba(255,255,255,.16)', ink: t.ink, muted: t.muted, line: 'rgba(255,255,255,.12)', btnEdge: 'rgba(255,255,255,.28)' }
+      : { bg: 'rgba(244,242,238,.88)', edge: 'rgba(255,255,255,.95)', ink: t.ink, muted: t.muted, line: 'rgba(30,42,59,.12)', btnEdge: 'rgba(30,42,59,.28)' };
+    var steps = [0, 1, 2, 3, 4].map(function (i) { return { bg: dark ? 'rgba(9,12,26,.72)' : 'rgba(30,42,59,.6)' }; });
+    return {
+      t: t, c: c, steps: steps,
+      stats: [{ v: '5', l: 'Big memories' }, { v: '38', l: 'Small moments' }, { v: '212', l: 'Photos' }],
+      saveLabel: this.state.saved ? 'Saved to keepsakes' : 'Save as a keepsake',
+      save: function () { self.setState({ saved: !self.state.saved }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

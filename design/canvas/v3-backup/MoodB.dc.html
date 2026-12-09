@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mood B · Dial and a line</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap">
+<style>
+body{margin:0}
+@font-face{font-family:'Gambetta';src:url(/_blob/a6883a5034719ae82f2f285179f50f39) format('woff2');font-weight:400;font-style:normal}
+@font-face{font-family:'Gambetta';src:url(/_blob/08c05b01a915c7d1f7397e18488c5148) format('woff2');font-weight:500;font-style:normal}
+@font-face{font-family:'Gambetta';src:url(/_blob/86ae41a1342008b224a535f770ad8485) format('woff2');font-weight:400;font-style:italic}
+@font-face{font-family:'General Sans';src:url(/_blob/1a46aafb7ede16108365e0befa20a97f) format('woff2');font-weight:400}
+@font-face{font-family:'General Sans';src:url(/_blob/0f4e7a920b84824314877b5784a4f13f) format('woff2');font-weight:500}
+@font-face{font-family:'General Sans';src:url(/_blob/6481d3bb899243fd19d02979d8c45ae0) format('woff2');font-weight:600}
+.mono{font-family:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:500}
+.eyebrow{font-family:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:500;font-size:11px;line-height:14px;letter-spacing:.08em;text-transform:uppercase}
+.stars{position:absolute;left:0;top:0;width:1px;height:1px;border-radius:50%;background:transparent;box-shadow:52px 96px 0 0 rgba(255,255,255,.55),131px 70px 0 0 rgba(255,255,255,.4),204px 112px 0 .5px rgba(255,255,255,.6),287px 78px 0 0 rgba(255,255,255,.5),343px 132px 0 0 rgba(255,255,255,.35),24px 168px 0 0 rgba(255,255,255,.4),97px 148px 0 .5px rgba(255,255,255,.55),176px 190px 0 0 rgba(255,255,255,.3),248px 164px 0 0 rgba(255,255,255,.45),318px 206px 0 0 rgba(255,255,255,.4),366px 74px 0 .5px rgba(255,255,255,.6),156px 40px 0 0 rgba(255,255,255,.5),262px 36px 0 0 rgba(255,255,255,.35),72px 204px 0 0 rgba(255,255,255,.3);animation:tw 4s ease-in-out infinite alternate}
+@keyframes tw{from{opacity:.9}to{opacity:.4}}
+.press{transition:transform .2s cubic-bezier(.2,.8,.2,1.3),background .25s,color .25s,border-color .25s}
+.press:active{transform:scale(.97)}
+.glass{-webkit-backdrop-filter:blur(20px) saturate(1.2);backdrop-filter:blur(20px) saturate(1.2)}
+.halo{position:absolute;left:35px;top:215px;width:320px;height:300px;border-radius:50%;filter:blur(70px);transition:background-color .7s ease}
+.core{position:absolute;left:105px;top:290px;width:180px;height:130px;border-radius:50%;filter:blur(46px);transition:background-color .7s ease}
+.prog{transition:stroke-dasharray .6s cubic-bezier(.3,.9,.3,1),stroke .6s}
+.orb{position:absolute;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;pointer-events:none;transition:left .6s cubic-bezier(.3,.9,.3,1.15),top .6s cubic-bezier(.3,.9,.3,1.15),background .5s,box-shadow .5s}
+.tick{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border:0;padding:0;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.tick:focus-visible{outline:2px solid var(--ink);outline-offset:-6px;border-radius:50%}
+.note::placeholder{color:var(--muted);opacity:1}
+.note:focus{outline:2px solid var(--muted);outline-offset:0}
+.word{transition:opacity .3s}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: {{t.bg}}; color: {{t.ink}}; font-family: 'General Sans', system-ui, sans-serif; --faint: {{t.faint}}; --muted: {{t.muted}}; --ink: {{t.ink}};">
+<div aria-hidden="true" style="position: absolute; left: -65px; top: -210px; width: 520px; height: 420px; background: radial-gradient(closest-side, {{t.topGlow}}, transparent); pointer-events: none;"></div>
+<div aria-hidden="true" style="position: absolute; inset: 0; opacity: {{t.starOp}}; pointer-events: none;"><div class="stars"></div></div>
+<div class="halo" aria-hidden="true" style="background-color: {{haloC}};"></div>
+<div class="core" aria-hidden="true" style="background-color: {{coreC}};"></div>
+
+<div style="position: absolute; inset: 0; box-sizing: border-box; padding: 52px 16px 0;">
+<header style="display: flex; align-items: center; justify-content: space-between; height: 44px;">
+<button type="button" aria-label="Back" style="width: 44px; height: 44px; margin-left: -10px; border: 0; background: transparent; color: {{t.ink}}; display: flex; align-items: center; justify-content: center; cursor: pointer;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
+<span class="mono" style="font-size: 12px; letter-spacing: .08em; color: {{t.muted}};">02 / 03</span>
+</header>
+<div aria-hidden="true" style="display: flex; gap: 6px; height: 3px; margin-top: 8px;"><span style="flex: 1; border-radius: 2px; background: {{t.muted}};"></span><span style="flex: 1; border-radius: 2px; background: {{t.ink}};"></span><span style="flex: 1; border-radius: 2px; background: {{t.track}};"></span></div>
+
+<span class="eyebrow" style="display: block; margin-top: 24px; color: {{t.muted}};">How are you</span>
+<h1 style="margin: 10px 0 0; font-family: 'Gambetta', Georgia, serif; font-weight: 400; font-size: 34px; line-height: 36px; letter-spacing: -0.015em;">How are you, really?</h1>
+<p style="margin: 6px 0 0; font-size: 15px; line-height: 22px; color: {{t.muted}};">Tap a mark on the dial.</p>
+
+<div role="group" aria-label="Mood dial, five marks from heavy to bright" style="position: relative; width: 358px; height: 230px; margin-top: 16px;">
+<svg width="358" height="230" viewBox="0 0 358 230" aria-hidden="true" style="position: absolute; left: 0; top: 0; overflow: visible;">
+<path d="M29 180A150 150 0 0 1 329 180" fill="none" stroke="{{t.track}}" stroke-width="6" stroke-linecap="round"></path>
+<path d="M45 180A134 134 0 0 1 313 180" fill="none" stroke="{{t.faint}}" stroke-width="1" stroke-dasharray="1 5" stroke-linecap="round"></path>
+<path class="prog" d="M29 180A150 150 0 0 1 329 180" pathLength="100" fill="none" stroke="{{orb}}" stroke-width="6" stroke-linecap="round" stroke-dasharray="{{dash}} 100" style="filter: drop-shadow(0 0 7px {{orbGlow}});"></path>
+</svg>
+<div class="orb" aria-hidden="true" style="left: {{ox}}px; top: {{oy}}px; background: radial-gradient(circle at 36% 30%, #FFFFFF 0%, {{orbHi}} 30%, {{orb}} 70%); box-shadow: 0 0 0 7px {{orbRing}}, 0 0 26px 6px {{orbGlow}}, 0 0 64px 16px {{orbHalo}};"></div>
+<sc-for list="{{marks}}" as="m" hint-placeholder-count="5">
+<button class="tick" type="button" aria-label="{{m.aria}}" aria-pressed="{{m.on}}" onClick="{{m.pick}}" style="left: {{m.x}}px; top: {{m.y}}px;"><span style="width: 6px; height: 6px; border-radius: 50%; background: {{m.dot}};"></span></button>
+</sc-for>
+<div aria-live="polite" style="position: absolute; left: 0; right: 0; top: 72px; text-align: center;">
+<div class="mono" style="font-size: 11px; line-height: 14px; letter-spacing: .08em; color: {{t.muted}};">{{idx}} / 05</div>
+<div style="font-family: 'Gambetta', Georgia, serif; font-size: 52px; line-height: 56px; letter-spacing: -0.015em; margin-top: 4px;">{{word}}</div>
+<div style="font-family: 'Gambetta', Georgia, serif; font-style: italic; font-size: 15px; line-height: 22px; color: {{t.muted}}; margin-top: 2px;">{{caption}}</div>
+</div>
+<span class="eyebrow" style="position: absolute; left: 0; top: 204px; width: 58px; text-align: center; color: {{t.muted}};">Heavy</span>
+<span class="eyebrow" style="position: absolute; left: 300px; top: 204px; width: 58px; text-align: center; color: {{t.muted}};">Bright</span>
+</div>
+
+<section class="glass" style="margin-top: 20px; padding: 14px 16px; border-radius: 24px; background: {{t.glass}}; border: 1px solid {{t.edge}}; -webkit-backdrop-filter: blur(20px) saturate(1.2); backdrop-filter: blur(20px) saturate(1.2);">
+<div style="display: flex; align-items: center; justify-content: space-between; height: 20px;">
+<label for="note" style="font-size: 14.5px; font-weight: 500;">Anything on your mind?</label>
+<span class="eyebrow" style="color: {{t.muted}};">optional</span>
+</div>
+<textarea id="note" class="note" rows="2" value="{{note}}" onChange="{{onNote}}" placeholder="A line is plenty. I'll read it." style="display: block; width: 100%; box-sizing: border-box; height: 64px; margin-top: 10px; padding: 10px 12px; resize: none; border: 1px solid {{t.edge}}; border-radius: 16px; background: {{t.faint}}; color: {{t.ink}}; font-family: inherit; font-size: 15px; line-height: 22px;"></textarea>
+<div role="group" aria-label="Quick words" style="display: flex; gap: 8px; margin-top: 12px;">
+<sc-for list="{{tags}}" as="g" hint-placeholder-count="4">
+<button class="press" type="button" aria-pressed="{{g.on}}" onClick="{{g.pick}}" style="height: 44px; padding: 0 16px; border-radius: 999px; font-family: inherit; font-size: 13.5px; font-weight: 500; cursor: pointer; background: {{g.bg}}; color: {{t.ink}}; border: {{g.bd}};">{{g.label}}</button>
+</sc-for>
+</div>
+<div style="display: flex; align-items: center; gap: 8px; margin-top: 12px; height: 18px;">
+<svg width="18" height="12" viewBox="0 0 26 18" aria-hidden="true"><path d="M25 8.5 1 1l5 7.5z" fill="{{t.pl1}}"/><path d="M25 8.5 1 16l5-7.5z" fill="{{t.pl2}}"/><path d="M25 8.5H6l-2 3.5z" fill="{{t.pl3}}"/></svg>
+<span style="font-size: 12.5px; color: {{t.muted}};">I read this, and it stays between us.</span>
+</div>
+</section>
+</div>
+
+<div style="position: absolute; left: 16px; right: 16px; bottom: 28px;">
+<button class="press" type="button" style="width: 100%; height: 52px; border: 0; border-radius: 999px; background: {{t.btnBg}}; color: {{t.btnInk}}; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer;">Continue</button>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { sel: 3, note: '', tags: { Tired: false, Proud: true, Restless: false, Calm: false } }; }
+  renderVals() {
+    var self = this, sel = this.state.sel, tg = this.state.tags;
+var THEMES = {
+  dark:  { bg:'#090C1A', bg2:'#0E1226', ink:'#EEF0F7', muted:'#A3AAC2', faint:'rgba(238,240,247,.08)',
+           glass:'rgba(255,255,255,.045)', glass2:'rgba(255,255,255,.075)', edge:'rgba(255,255,255,.10)',
+           edgeHi:'rgba(255,255,255,.16)', btnBg:'#EEF0F7', btnInk:'#090C1A', accent:'#FF9A8B',
+           dsa:'#8B7CFF', fit:'#FF7A55', life:'#3CC79A', glowA:.34, track:'rgba(255,255,255,.08)',
+           topGlow:'rgba(70,86,200,.28)', starOp:1, pl1:'#FFFFFF', pl2:'#DCE3F2', pl3:'#AEBBDA' },
+  light: { bg:'#F4F2EE', bg2:'#ECE9E3', ink:'#1E2A3B', muted:'#5C6677', faint:'rgba(30,42,59,.07)',
+           glass:'rgba(255,255,255,.55)', glass2:'rgba(255,255,255,.75)', edge:'rgba(30,42,59,.08)',
+           edgeHi:'rgba(255,255,255,.95)', btnBg:'#1E2A3B', btnInk:'#F6F1E9', accent:'#C4574C',
+           dsa:'#6C5CE7', fit:'#E8552F', life:'#168A61', glowA:.22, track:'rgba(30,42,59,.08)',
+           topGlow:'rgba(140,160,250,.22)', starOp:0, pl1:'#1E2A3B', pl2:'#5C6677', pl3:'#8A93A6' }
+};
+function rgba(hex, a) { var n = parseInt(hex.slice(1), 16); return 'rgba(' + (n >> 16 & 255) + ',' + (n >> 8 & 255) + ',' + (n & 255) + ',' + a + ')'; }
+    var dark = this.props.theme !== 'light';
+    var t = THEMES[dark ? 'dark' : 'light'];
+    var C = dark ? ['#8E96DB', '#7FAEE0', '#C8CFE6', '#F4C874', '#FFE08A'] : ['#5560C2', '#3A7DBF', '#6F7BA3', '#D08A12', '#C99A00'];
+    var HI = dark ? ['#C9CEF5', '#BCD6F2', '#EEF1FA', '#FBE3AE', '#FFF1C2'] : ['#8C95E0', '#7FB0E0', '#A5AEC9', '#F0BC5A', '#E6C54D'];
+    var P = [
+      { x: 29, y: 180, word: 'Heavy', cap: 'A lot to carry today.' },
+      { x: 72.9, y: 73.9, word: 'Low', cap: 'Quiet and a bit flat.' },
+      { x: 179, y: 30, word: 'Okay', cap: 'Steady. Nothing to fix.' },
+      { x: 285.1, y: 73.9, word: 'Good', cap: 'Warm, mostly.' },
+      { x: 329, y: 180, word: 'Bright', cap: 'Lit up from inside.' } ];
+    var marks = P.map(function (p, i) {
+      return { x: p.x, y: p.y, on: i === sel, dot: i === sel ? 'transparent' : rgba(C[i], 0.85), aria: p.word, pick: function () { self.setState({ sel: i }); } };
+    });
+    var tags = ['Tired', 'Proud', 'Restless', 'Calm'].map(function (k) {
+      var on = !!tg[k];
+      return { label: k, on: on, bg: on ? rgba(C[sel], 0.18) : t.glass,
+        bd: on ? '1px solid ' + C[sel] : '1px solid ' + t.edgeHi,
+        pick: function () { var n = Object.assign({}, self.state.tags); n[k] = !n[k]; self.setState({ tags: n }); } };
+    });
+    var p = P[sel], c = C[sel];
+    return { t: t, marks: marks, tags: tags, orb: c, orbHi: HI[sel], ox: p.x, oy: p.y, dash: sel === 0 ? 0.01 : sel * 25,
+      orbRing: rgba(c, 0.2), orbGlow: rgba(c, 0.7), orbHalo: rgba(c, 0.32),
+      haloC: rgba(c, dark ? 0.32 : 0.26), coreC: rgba(c, dark ? 0.3 : 0.2),
+      idx: '0' + (sel + 1), word: p.word, caption: p.cap, note: this.state.note,
+      onNote: function (e) { self.setState({ note: e.target.value }); } };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>$TITLE</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap">
+<style>
+$CSS
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #0B1026; font-family: 'General Sans', system-ui, sans-serif; color: #FFFFFF;">
+<div class="sky" aria-hidden="true"></div>
+$SKYEXTRA
+$CLOUDS
+$FLYERS
+
+<div style="position: absolute; inset: 0; box-sizing: border-box; padding: 52px 16px 0; display: flex; flex-direction: column;">
+<header style="display: flex; align-items: center; justify-content: space-between; height: 30px;">
+<span style="font-size: 12px; font-family: 'Geist Mono', ui-monospace, monospace; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; text-shadow: 0 1px 10px rgba(0,0,0,.25);">$DATE</span>
+<span class="glass" style="padding: 6px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 500; color: $INK; font-family: 'Geist Mono', ui-monospace, monospace;">$WX</span>
+</header>
+
+<section aria-label="Today's arc" style="position: relative; height: 156px; margin: 6px 0 0;">
+<svg width="358" height="156" viewBox="0 0 358 156" aria-hidden="true" style="position: absolute; inset: 0; overflow: visible;">
+<path d="$FUTURE" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2" stroke-linecap="round" stroke-dasharray="0.5 8"></path>
+<path d="$PAST" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="2" stroke-linecap="round"></path>
+</svg>
+$TICKS
+$ORB
+<sc-for list="{{arcDots}}" as="d" hint-placeholder-count="4">
+<div aria-hidden="true" style="position: absolute; left: {{d.x}}px; top: {{d.y}}px; width: 14px; height: 14px; margin: -7px 0 0 -7px; box-sizing: border-box; border-radius: 50%; border: 2px solid {{d.border}}; background: {{d.bg}}; box-shadow: 0 0 12px {{d.glow}}; transition: background .5s, border-color .5s;"></div>
+</sc-for>
+<sc-if value="{{hasNext}}" hint-placeholder-val="{{ true }}">
+<div class="glass" style="position: absolute; left: {{labelX}}px; top: {{labelY}}px; transform: translateX(-50%); white-space: nowrap; padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 500; color: $INK;">{{nextShort}} · <span class="mono">{{nextTime}}</span></div>
+</sc-if>
+<span style="position: absolute; left: 4px; bottom: 2px; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 10.5px; font-weight: 500; opacity: .9; text-shadow: 0 1px 8px rgba(0,0,0,.3);">6:30a</span>
+<span style="position: absolute; left: 50%; transform: translateX(-50%); bottom: 2px; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 10.5px; font-weight: 500; opacity: .9; white-space: nowrap; text-shadow: 0 1px 8px rgba(0,0,0,.3);">sun 6:37a – 5:33p</span>
+<span style="position: absolute; right: 4px; bottom: 2px; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 10.5px; font-weight: 500; opacity: .9; text-shadow: 0 1px 8px rgba(0,0,0,.3);">11:30p</span>
+</section>
+
+<section style="padding: 0 2px;">
+<h1 style="margin: 0; font-family: 'Gambetta', Georgia, serif; font-weight: 400; font-size: 46px; line-height: 1; letter-spacing: -0.015em; text-shadow: 0 2px 18px rgba(0,0,0,.22);">$GREET</h1>
+<p style="margin: 6px 0 0; font-size: 15px; line-height: 1.4; opacity: .92; text-shadow: 0 1px 10px rgba(0,0,0,.25);">$SUB</p>
+</section>
+
+<section class="glass" style="margin-top: 16px; padding: 14px 16px; border-radius: 24px; color: $INK; display: flex; flex-direction: column; gap: 8px;">
+<span style="font-size: 11px; line-height: 14px; font-family: 'Geist Mono', ui-monospace, monospace; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: $MUTED;">Up next · {{nextTime}}</span>
+<div style="display: flex; align-items: center; gap: 12px;">
+<div style="flex-shrink: 0; width: 44px; height: 44px; border-radius: 14px; display: flex; align-items: center; justify-content: center; color: #FFFFFF; background: linear-gradient(160deg, {{nextColor}}, {{nextColor2}}); box-shadow: inset 0 1px 0 rgba(255,255,255,.4);">
+<sc-if value="{{isDsa}}" hint-placeholder-val="{{ true }}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="6" r="2.2"></circle><circle cx="18" cy="7" r="2.2"></circle><circle cx="8" cy="18" r="2.2"></circle><circle cx="18" cy="17" r="2.2"></circle><path d="M8 7h8M7 8l1 8M10 17.6l6-.4M18 9.2v5.6"></path></svg></sc-if>
+<sc-if value="{{isGym}}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6.5 7v10M17.5 7v10M3.5 9.5v5M20.5 9.5v5M6.5 12h11"></path></svg></sc-if>
+<sc-if value="{{isRead}}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 5 7 4.6 4 5v13c3-.4 6 0 8 1.5 2-1.5 5-1.9 8-1.5V5c-3-.4-6 0-8 1.5zM12 6.5v13"></path></svg></sc-if>
+</div>
+<div style="min-width: 0;"><div style="font-family: 'Gambetta', Georgia, serif; font-size: 21px; line-height: 1.15;">{{nextTitle}}</div><div style="font-size: 12.5px; color: $MUTED; margin-top: 2px;">{{nextMeta}}</div></div>
+</div>
+</section>
+
+<section class="glass" style="margin-top: 12px; padding: 14px 16px 8px; border-radius: 24px; color: $INK;">
+<div style="display: flex; justify-content: space-between; align-items: baseline; height: 16px;"><span style="font-size: 11px; font-family: 'Geist Mono', ui-monospace, monospace; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: $MUTED;">Today</span><span class="mono" style="font-size: 12px; color: $MUTED;">{{doneCount}} / 4</span></div>
+<ul style="list-style: none; margin: 4px 0 0; padding: 0;">
+<sc-for list="{{rows}}" as="t" hint-placeholder-count="4">
+<li style="display: flex; align-items: center; gap: 12px; height: 48px; border-top: {{t.line}};">
+<button class="check" type="button" onClick="{{t.toggle}}" aria-label="{{t.aria}}" style="flex-shrink: 0; width: 44px; height: 44px; margin: 0 -9px; border: 0; padding: 0; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center;">
+<sc-if value="{{t.done}}" hint-placeholder-val="{{ false }}"><span style="width: 24px; height: 24px; border-radius: 50%; background: linear-gradient(160deg, #8F82FF, #6A5AE8); box-shadow: 0 2px 8px rgba(106,90,232,.45); display: flex; align-items: center; justify-content: center;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span></sc-if>
+<sc-if value="{{t.open}}" hint-placeholder-val="{{ true }}"><span style="width: 24px; height: 24px; box-sizing: border-box; border-radius: 50%; border: 1.6px solid $RING;"></span></sc-if>
+</button>
+<div style="flex: 1; min-width: 0; opacity: {{t.opacity}};"><div style="font-size: 14.5px; font-weight: 500; line-height: 1.25; text-decoration: {{t.deco}};">{{t.title}}</div><div style="font-size: 12px; color: $MUTED; margin-top: 1px;">{{t.meta}}</div></div>
+<span style="font-size: 12px; color: $MUTED; font-family: 'Geist Mono', ui-monospace, monospace;">{{t.time}}</span>
+</li>
+</sc-for>
+</ul>
+</section>
+
+<section class="glass" style="margin-top: 12px; padding: 12px 16px; border-radius: 22px; color: $INK; display: flex; align-items: center; gap: 12px;">
+<span class="mascot" aria-hidden="true" style="flex-shrink: 0; display: flex;">$PLANE_BIG</span>
+<p style="margin: 0; font-size: 13.5px; line-height: 1.4;">$NOTE</p>
+</section>
+</div>
+
+<nav aria-label="Main" style="position: absolute; left: 16px; right: 16px; bottom: 22px; display: flex; gap: 10px; align-items: center;">
+<div class="glass" style="flex: 1; height: 58px; box-sizing: border-box; padding: 5px; border-radius: 999px; display: flex; color: $INK;">
+<a href="#" aria-current="page" style="flex: 1; display: flex; align-items: center; justify-content: center; border-radius: 999px; background: $ACTIVE_BG; color: inherit; text-decoration: none; font-size: 13.5px; font-weight: 600; ">Today</a>
+<a href="#" style="flex: 1; display: flex; align-items: center; justify-content: center; color: inherit; text-decoration: none; font-size: 13.5px; font-weight: 500; opacity: .8;">Plans</a>
+<a href="#" style="flex: 1; display: flex; align-items: center; justify-content: center; color: inherit; text-decoration: none; font-size: 13.5px; font-weight: 500; opacity: .8;">Memories</a>
+</div>
+<button class="glass" type="button" aria-label="Open chat" style="flex-shrink: 0; width: 58px; height: 58px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0;"><span class="mascot" style="display: flex;">$PLANE_BIG</span></button>
+</nav>
+
+<sc-if value="{{flying}}" hint-placeholder-val="{{ false }}">
+<div class="launch" aria-hidden="true" style="left: 30px; top: {{flyTop}}px; filter: drop-shadow(0 4px 6px rgba(20,30,60,.3));">$PLANE_FLY</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { tasks: $TASKS, flying: false, flyTop: 0 };
+  }
+  componentWillUnmount() { clearTimeout(this.t); }
+  toggle(i) {
+    var self = this;
+    var tasks = this.state.tasks.map(function (t, j) { return j === i ? Object.assign({}, t, { done: !t.done }) : t; });
+    var nowDone = tasks[i].done;
+    clearTimeout(this.t);
+    this.setState({ tasks: tasks, flying: false });
+    if (nowDone) {
+      setTimeout(function () { self.setState({ flying: true, flyTop: 486 + i * 48 }); }, 20);
+      this.t = setTimeout(function () { self.setState({ flying: false }); }, 1500);
+    }
+  }
+  renderVals() {
+    var self = this, now = $NOW, tasks = this.state.tasks;
+    var next = null;
+    tasks.forEach(function (t) { if (!next && !t.done && t.at >= now) next = t; });
+    if (!next) tasks.forEach(function (t) { if (!next && !t.done) next = t; });
+    var done = tasks.filter(function (t) { return t.done; }).length;
+    var rows = tasks.map(function (t, i) {
+      return {
+        title: t.title, meta: t.meta, time: t.time, done: t.done, open: !t.done,
+        deco: t.done ? 'line-through' : 'none', opacity: t.done ? 0.55 : 1,
+        line: i ? '1px solid $DIV' : '0',
+        aria: (t.done ? 'Mark not done: ' : 'Mark done: ') + t.title,
+        toggle: function () { self.toggle(i); }
+      };
+    });
+    var arcDots = tasks.map(function (t) {
+      return { x: t.x, y: t.y, border: t.done ? 'rgba(255,255,255,.9)' : t.c, bg: t.done ? t.c : 'rgba(255,255,255,.92)', glow: t.c + '99' };
+    });
+    var c2 = { '#7B6CF6': '#5B4BD6', '#F2643F': '#D9472A', '#1E9E70': '#137A55' };
+    return {
+      rows: rows, arcDots: arcDots, doneCount: done, hasNext: !!next,
+      nextTitle: next ? next.title : 'All done for today',
+      nextMeta: next ? next.meta : 'Enjoy the evening',
+      nextShort: next ? next.short : '', nextTime: next ? next.time : 'done',
+      nextColor: next ? next.c : '#7B6CF6', nextColor2: next ? c2[next.c] : '#5B4BD6',
+      isDsa: !next || next.kind === 'dsa', isGym: !!next && next.kind === 'gym', isRead: !!next && next.kind === 'read',
+      labelX: next ? Math.min(300, Math.max(58, next.x)) : 0, labelY: next ? (next.y < 60 ? next.y + 12 : next.y - 34) : 0,
+      flying: this.state.flying, flyTop: this.state.flyTop
+    };
+  }
+}
+</script>
+</body>
+</html>
