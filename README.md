@@ -6,8 +6,8 @@ Personal use only. Never published.
 
 ## Status
 - **Design: locked** (9 Dec 2026). 46 screens in the v4.1 system with the Erid / Rocky brand.
-- **Architecture: draft**, under review.
-- **Code:** not started. Build begins with step 1 (Core + Auth) once the architecture is approved.
+- **Architecture: approved** (9 Dec 2026). Hosting on Oracle Cloud Always Free, Hyderabad.
+- **Code:** not started. Next is step 1 (Core + Auth), starting with the login screen design.
 
 ## Read first
 | Doc | For |

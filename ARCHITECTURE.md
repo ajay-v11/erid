@@ -1,6 +1,6 @@
-# Erid — architecture (DRAFT for review)
+# Erid — architecture
 
-Status: draft, 2026-12-09. Nothing is built from this until the owner approves it.
+Status: approved by the owner, 2026-12-09.
 Personal app, one user, never published. Design is locked in `design/locked/v1-2026-12-09/`.
 Per-module detail lives in [`docs/modules/`](docs/modules/); the docs index is [`docs/README.md`](docs/README.md).
 
@@ -91,8 +91,10 @@ Per-module detail lives in [`docs/modules/`](docs/modules/); the docs index is [
 
 ## 6. Hosting
 **Decision (2026-12-09):** Oracle Cloud Always Free. AWS was checked first: the account's 12-month free tier ended in March 2026, so a t3.micro would cost about ₹1,000 a month.
-- **Region:** Mumbai (`ap-mumbai-1`) or Hyderabad (`ap-hyderabad-1`). The home region is chosen at signup and can't be changed later.
+- **Region:** Hyderabad (`ap-hyderabad-1`), the account's home region (one availability domain). Chosen at signup; can't be changed.
+- **Account:** Free Tier, not upgraded. Create only resources marked "Always Free-eligible"; the trial credit would let paid ones through.
 - **Server:** an Ampere A1 VM (ARM), running Ubuntu. Free allowance per Oracle's page (checked 2026-12-09): 1,500 OCPU-hours and 9,000 GB-hours a month, i.e. 2 OCPUs and 12 GB RAM running all month, as 1 or 2 VMs. Go cross-compiles to `linux/arm64`.
+  - Erid's VM: **1 OCPU, 6 GB RAM, 50 GB boot disk** (half the free compute; free block storage is 200 GB). The other half stays spare.
   - Fallback if A1 capacity is unavailable: the free AMD micro VM (1 GB).
 - **Oracle caveats:**
   - Free A1 capacity is often "out of capacity" in popular regions. Retrying, or upgrading the account to Pay As You Go (always-free resources stay free), usually solves it.

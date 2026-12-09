@@ -32,3 +32,4 @@ The base every other module stands on: configuration, the database, encryption h
 ## Changelog
 - 2026-12-09 · Doc created from the architecture plan.
 - 2026-12-09 · Hosting decided: Oracle Cloud Always Free (A1 ARM, Mumbai or Hyderabad); backups to Oracle Object Storage; domain erid.ajay-v11.tech.
+- 2026-12-09 · Oracle account created: home region Hyderabad; VM sized 1 OCPU / 6 GB / 50 GB.
