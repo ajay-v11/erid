@@ -1,6 +1,6 @@
 import {spawn} from 'node:child_process';
 import fs from 'node:fs';
-const cwd='/Users/ajay/code/companion/design';
+const cwd='/Users/ajay/code/erid/design';
 const bg='Centred on a pure solid black background (#000000), generous empty space around the whole creature, entire creature visible including all feet, no text, no watermark. ';
 const body='An ORIGINAL friendly alien creature made of rough brown-grey stone with deep cracks, flaky layered rock surface and faint teal-green mineral flecks. Anatomy (important): a MEDIUM rounded-pentagon carapace, slightly domed, like a big rough river stone; FIVE THICK, CHUNKY legs attached around its edge, each leg made of two heavy slab-like stone segments almost as wide as a third of the carapace, with a knobbly joint; each leg rises a little above the carapace then bends down steeply to the ground, hugging the body closely, so the creature looks sturdy and compact, not spidery; leg length only about one and a half times the carapace width; each leg ends in a small blunt three-fingered stone hand. No head, no eyes, no mouth, no tail. Not a turtle, not a spider. Pose: standing, one leg lifted with its hand raised in a friendly wave. ';
 const S=[

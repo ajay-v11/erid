@@ -1,6 +1,6 @@
 import {spawn} from 'node:child_process';
 import fs from 'node:fs';
-const cwd='/Users/ajay/code/companion/design';
+const cwd='/Users/ajay/code/erid/design';
 const base='Cinematic tribute to the Astrophage spacewalk scene from Project Hail Mary, matching the mood of the first reference image: an astronaut in a white EVA suit seen from behind, standing on the curved, ribbed metal hull of the Hail Mary spacecraft in the lower part of the frame, looking up into a vast glowing cloud of Astrophage: thousands of tiny glowing magenta-red specks and soft out-of-focus bokeh orbs of different sizes, deep crimson and wine-dark space, the whole scene bathed in infrared magenta-pink light, filmic grain, shallow depth of field, awe and quiet. Vertical composition, upper 55% mostly glowing particles and darkness (room for text), lower part the hull. No text, no logos. ';
 const S=[
  ['tribute-a', base, ['brand/ref/21-astrophage.png']],

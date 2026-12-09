@@ -2,7 +2,7 @@
 
 You are drawing screens for **Companion**, a personal app used by ONE person (the owner):
 habit tracker + self-motivation + digital diary + a personal AI agent. Read
-`/Users/ajay/code/companion/PRODUCT.md` first: it holds the principles, the time model
+`/Users/ajay/code/erid/PRODUCT.md` first: it holds the principles, the time model
 (phase/month fixed, week/day flow), rituals and the agent's job. Design to it.
 
 **Feeling:** "getting across the stream like a gentle breeze". Playful, light, premium

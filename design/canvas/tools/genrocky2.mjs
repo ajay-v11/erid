@@ -1,6 +1,6 @@
 import {spawn} from 'node:child_process';
 import fs from 'node:fs';
-const cwd='/Users/ajay/code/companion/design';
+const cwd='/Users/ajay/code/erid/design';
 const bg='Centred on a pure solid black background (#000000), generous empty space around the whole creature, entire creature visible including all feet, no text, no watermark. ';
 const body='An ORIGINAL friendly alien creature made of rough brown-grey stone with fine cracks and faint teal-green mineral flecks. Anatomy (important): a SMALL rounded-pentagon carapace, slightly domed, flat underneath, about the size of a fist relative to the legs, held HIGH in the middle; FIVE LONG jointed legs radiating evenly from the carapace edge, each leg first arching UP above the carapace and then bending DOWN steeply to the ground, like a harvestman spider; each leg is two long thick stone segments with a knobbly joint, and ends in a small three-fingered stone hand touching the ground; legs are roughly three times as long as the carapace is wide. No head, no eyes, no mouth, no tail. Looks nothing like a turtle or tortoise. Pose: standing, one leg lifted with the hand raised as if waving hello. ';
 const S=[

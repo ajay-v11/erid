@@ -1,6 +1,6 @@
 import {spawn} from 'node:child_process';
 import fs from 'node:fs';
-const cwd='/Users/ajay/code/companion/design';
+const cwd='/Users/ajay/code/erid/design';
 const bg='Centred on a pure solid black background (#000000), generous empty space around the whole creature, entire creature visible including all feet, no text, no watermark. ';
 const body='A friendly alien creature made of brown sandstone-like rock with fine cracks. Anatomy (important, follow exactly): the body is a TALL carapace shaped like a heraldic shield or inverted trapezoid, wider at the top and narrowing to a blunt point at the bottom, taller than it is wide, built from a few large flat rock plates; on the front plates there are two small clusters of round dark vent holes; FIVE legs attach high on the sides of the carapace; each leg is made of two LONG, FLAT, PLANK-LIKE rock segments (thick slabs, not round tubes), the upper segment going out and slightly up from the shoulder, the lower segment dropping straight down to the ground; leg length about twice the height of the carapace, so the body hangs suspended between the legs; small glossy teal-green glassy mineral patches at the joints and on the plates; each leg ends in a small claw of three short pointed rock fingers. No head, no eyes, no mouth, no tail. Pose: standing on four legs, the fifth leg raised high with its claw up in a cheerful greeting. ';
 const S=[

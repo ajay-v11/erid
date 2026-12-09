@@ -1,6 +1,6 @@
 import {spawn} from 'node:child_process';
 import fs from 'node:fs';
-const cwd='/Users/ajay/code/companion/design';
+const cwd='/Users/ajay/code/erid/design';
 const bg='Centred on a pure solid black background (#000000), generous empty space around it, no text, no letters, no watermark. ';
 const rocky='An ORIGINAL friendly mascot character: a small creature whose body is a single faceted grey-brown stone (like a carved pebble with flat facets and fine cracks) with five stubby jointed stone legs spreading out radially from under the body, no eyes, no mouth, expressive only through posture, one leg raised in a cheerful wave. Cute, compact, lovable, premium. ';
 const S=[

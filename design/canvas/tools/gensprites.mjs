@@ -1,6 +1,6 @@
 import {spawn} from 'node:child_process';
 import fs from 'node:fs';
-const cwd='/Users/ajay/code/companion/design';
+const cwd='/Users/ajay/code/erid/design';
 fs.mkdirSync(cwd+'/sky/sprites',{recursive:true});
 const ref=['explorations/night-painterly.png'];
 const style='Style: hand-painted gouache illustration like a cel-animated feature film background, soft brush texture, matching the painting style of the reference image. ';

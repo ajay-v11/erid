@@ -1,6 +1,6 @@
 import {spawn} from 'node:child_process';
 import fs from 'node:fs';
-const cwd='/Users/ajay/code/companion/design';
+const cwd='/Users/ajay/code/erid/design';
 const ref=['brand/ref/13.png','brand/ref/11.png'];
 const base='Draw Rocky, the five-legged rock-skinned alien from Project Hail Mary, matching the reference images exactly in anatomy: tall shield-shaped carapace narrowing at the bottom, built from flat rock plates, clusters of round vent holes on the front, five long flat plank-like jointed legs attached high on the sides, body suspended between them, teal-green glassy mineral patches, small three-pronged claws, no head, no eyes. One leg raised in a happy wave. Full body visible, centred on a pure solid black background (#000000), plenty of empty space, no text. ';
 const S=[

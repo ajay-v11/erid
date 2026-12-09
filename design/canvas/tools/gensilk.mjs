@@ -1,6 +1,6 @@
 import {spawn} from 'node:child_process';
 import fs from 'node:fs';
-const cwd='/Users/ajay/code/companion/design';
+const cwd='/Users/ajay/code/erid/design';
 const base='Abstract premium background texture for a fintech app card: smooth flowing folded silk / liquid satin waves with soft light and deep shadow, very subtle fine grain, elegant, minimal, photographic quality, no objects, no text, no logos, no people. Large calm forms, one big sweeping curve. ';
 const S=[
  ['gold', base+'Colour: warm burnished gold, amber and deep bronze-brown, shadows nearly black on the left side.'],

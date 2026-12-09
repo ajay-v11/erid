@@ -26,7 +26,7 @@ def tex(name, ramp, seed, ang):
     cols=np.array(ramp,dtype=np.float32)
     out=np.stack([np.interp(shade,stops,cols[:,i]) for i in range(3)],-1)
     out+=r.normal(0,2.2,out.shape)  # fine grain
-    Image.fromarray(np.clip(out,0,255).astype(np.uint8)).save(f'/Users/ajay/code/companion/design/v4/tex/{name}.jpg',quality=86)
+    Image.fromarray(np.clip(out,0,255).astype(np.uint8)).save(f'/Users/ajay/code/erid/design/v4/tex/{name}.jpg',quality=86)
 T={
  'gold':  [(6,4,2),(48,28,10),(140,88,34),(212,150,72),(255,226,170)],
  'violet':[(5,4,12),(30,22,70),(78,62,170),(150,132,240),(226,218,255)],
