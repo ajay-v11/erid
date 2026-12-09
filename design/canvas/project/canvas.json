@@ -1,5 +1,4 @@
 {
- "v": 3,
  "attachments": {},
  "boards": {
   "AddMemory.dc.html": {
@@ -77,6 +76,16 @@
    "w": 1440,
    "x": 0,
    "y": 1264
+  },
+  "Devices.dc.html": {
+   "h": 1100,
+   "is_interactive": true,
+   "page": "signin",
+   "radius": 48,
+   "title": "Settings · devices and sign-in",
+   "w": 390,
+   "x": 1410,
+   "y": 0
   },
   "Evening.dc.html": {
    "h": 844,
@@ -394,6 +403,16 @@
    "x": 920,
    "y": 0
   },
+  "NewDevice.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "signin",
+   "radius": 48,
+   "title": "Sign in · new device",
+   "w": 390,
+   "x": 940,
+   "y": 0
+  },
   "OnThisDay.dc.html": {
    "h": 844,
    "is_interactive": true,
@@ -510,6 +529,35 @@
    "title": "Settings · Erid",
    "w": 390,
    "x": 1410,
+   "y": 0
+  },
+  "SignIn.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "signin",
+   "radius": 48,
+   "title": "Sign in · passkey",
+   "w": 390,
+   "x": 0,
+   "y": 0
+  },
+  "SignInDesktop.dc.html": {
+   "h": 900,
+   "is_interactive": true,
+   "page": "signin",
+   "title": "Sign in · desktop web",
+   "w": 1440,
+   "x": 0,
+   "y": 1600
+  },
+  "SignInPassword.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "signin",
+   "radius": 48,
+   "title": "Sign in · password and code (states in Tweaks)",
+   "w": 390,
+   "x": 470,
    "y": 0
   },
   "SpaceAiry.dc.html": {
@@ -794,6 +842,24 @@
    "x": 0,
    "y": 964
   },
+  "s1": {
+   "kind": "title1",
+   "maxW": 1800,
+   "page": "signin",
+   "text": "Sign in · passkey first, password + code as fallback",
+   "w": 240,
+   "x": 0,
+   "y": -300
+  },
+  "s2": {
+   "kind": "title1",
+   "maxW": 1440,
+   "page": "signin",
+   "text": "Sign in · desktop",
+   "w": 240,
+   "x": 0,
+   "y": 1300
+  },
   "x1": {
    "kind": "title1",
    "maxW": 2250,
@@ -903,7 +969,12 @@
   "Components.dc.html",
   "Identity.dc.html",
   "Brand.dc.html",
-  "RockyIcons.dc.html"
+  "RockyIcons.dc.html",
+  "SignIn.dc.html",
+  "SignInPassword.dc.html",
+  "NewDevice.dc.html",
+  "Devices.dc.html",
+  "SignInDesktop.dc.html"
  ],
  "pages": [
   {
@@ -931,6 +1002,10 @@
    "name": "First run & states"
   },
   {
+   "id": "signin",
+   "name": "Sign in"
+  },
+  {
    "id": "foundations",
    "name": "Foundations"
   },
@@ -943,5 +1018,6 @@
    "name": "Archive"
   }
  ],
- "title": "Erid — product design"
+ "title": "Erid — product design",
+ "v": 3
 }

@@ -458,5 +458,55 @@
   "w": 1456,
   "h": 1368,
   "themed": false
+ },
+ {
+  "page": "Sign in",
+  "pageSlug": "sign-in",
+  "title": "Sign in · passkey",
+  "file": "SignIn.html",
+  "name": "SignIn",
+  "w": 390,
+  "h": 844,
+  "themed": true
+ },
+ {
+  "page": "Sign in",
+  "pageSlug": "sign-in",
+  "title": "Sign in · password and code (states in Tweaks)",
+  "file": "SignInPassword.html",
+  "name": "SignInPassword",
+  "w": 390,
+  "h": 844,
+  "themed": true
+ },
+ {
+  "page": "Sign in",
+  "pageSlug": "sign-in",
+  "title": "Sign in · new device",
+  "file": "NewDevice.html",
+  "name": "NewDevice",
+  "w": 390,
+  "h": 844,
+  "themed": true
+ },
+ {
+  "page": "Sign in",
+  "pageSlug": "sign-in",
+  "title": "Settings · devices and sign-in",
+  "file": "Devices.html",
+  "name": "Devices",
+  "w": 390,
+  "h": 1100,
+  "themed": true
+ },
+ {
+  "page": "Sign in",
+  "pageSlug": "sign-in",
+  "title": "Sign in · desktop web",
+  "file": "SignInDesktop.html",
+  "name": "SignInDesktop",
+  "w": 1440,
+  "h": 900,
+  "themed": true
  }
 ]

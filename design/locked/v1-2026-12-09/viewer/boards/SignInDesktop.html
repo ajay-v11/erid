@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sign in · desktop</title>
+<script src="../runtime.js"></script>
+</head>
+<body>
+<x-dc><template>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap">
+<style>
+body{margin:0}
+@font-face{font-family:'Gambetta';src:url(../../assets/a6883a5034719ae82f2f285179f50f39.woff2) format('woff2');font-weight:400;font-style:normal}
+@font-face{font-family:'Gambetta';src:url(../../assets/08c05b01a915c7d1f7397e18488c5148.woff2) format('woff2');font-weight:500;font-style:normal}
+@font-face{font-family:'Gambetta';src:url(../../assets/86ae41a1342008b224a535f770ad8485.woff2) format('woff2');font-weight:400;font-style:italic}
+@font-face{font-family:'General Sans';src:url(../../assets/1a46aafb7ede16108365e0befa20a97f.woff2) format('woff2');font-weight:400}
+@font-face{font-family:'General Sans';src:url(../../assets/0f4e7a920b84824314877b5784a4f13f.woff2) format('woff2');font-weight:500}
+@font-face{font-family:'General Sans';src:url(../../assets/6481d3bb899243fd19d02979d8c45ae0.woff2) format('woff2');font-weight:600}
+button,input{font-family:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+input::placeholder{color:inherit;opacity:.55}
+.mono{font-family:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:500}
+.label{font-size:12px;line-height:16px;font-weight:500;letter-spacing:.08em;text-transform:uppercase}
+.press{transition:transform .18s ease,background .2s,border-color .2s,color .2s}
+.press:active{transform:scale(.98)}
+.fade{animation:fade .3s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@keyframes drift{from{transform:translateX(-14px)}to{transform:translateX(18px)}}
+.cl{position:absolute;background-position:center;background-size:contain;background-repeat:no-repeat;animation:drift var(--d) ease-in-out infinite alternate}
+.cl-cum{background-image:url(../../assets/d54833e50aa3461ccdce32c023da30d6.webp)}
+.cl-wisp{background-image:url(../../assets/c32440ea50443227da9c02d03f883d8f.webp)}
+.sky{position:absolute;inset:0;background:url(../../assets/3a81e6acdfde6309f15667b15ca715f1.webp) center 30%/cover no-repeat}
+.plane{position:absolute;width:64px;height:28px;background:url(../../assets/d10f805aa9e1c6007d77ab76cb219dd7.webp) center/contain no-repeat;animation:fly var(--f) linear infinite}
+@keyframes fly{from{transform:translate(-90px,14px)}to{transform:translate(var(--w),-36px)}}
+.pulse{animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}
+.ring{animation:ring 1.6s ease-out infinite}
+@keyframes ring{from{box-shadow:0 0 0 0 rgba(244,244,242,.35)}to{box-shadow:0 0 0 14px rgba(244,244,242,0)}}
+.dot3 span{display:inline-block;width:4px;height:4px;border-radius:2px;background:currentColor;margin-left:3px;animation:pulse 1.2s infinite}
+.dot3 span:nth-child(2){animation-delay:.2s}.dot3 span:nth-child(3){animation-delay:.4s}
+@media (prefers-reduced-motion:reduce){.cl,.plane,.fade,.pulse,.ring,.dot3 span{animation:none}}
+</style>
+</helmet>
+<div style="position: relative; width: 1440px; height: 900px; overflow: hidden; background: {{t.bg}}; color: {{t.ink}}; font-family: 'General Sans', system-ui, sans-serif; -webkit-font-smoothing: antialiased;">
+<div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 760px; height: 900px; overflow: hidden; background: #0F1A33; -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 60%, transparent 100%); mask-image: linear-gradient(90deg, #000 0%, #000 60%, transparent 100%);">
+<div class="sky"></div>
+<div class="cl cl-wisp" style="left: 40px; top: 160px; width: 360px; height: 140px; opacity: .45; --d: 80s"></div>
+<div class="cl cl-cum" style="left: 300px; top: 560px; width: 380px; height: 230px; opacity: .55; --d: 64s"></div>
+<div class="plane" style="top: 330px; --f: 46s; --w: 820px"></div>
+</div>
+<div style="position: absolute; left: 64px; top: 48px; display: flex; align-items: center; gap: 8px; color: #FFFFFF; filter: drop-shadow(0 1px 6px rgba(0,0,0,.35));"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12.0 9.4 16.4 11.5 17.5 16.2 14.4 20.0 9.6 20.0 6.5 16.2 7.6 11.5z"/><path d="M8.2 11.6 12 15.4l4.6-2.2M12 15.4l-1.6 5"/><path d="M3 13.5a9 9 0 0 1 18 0"/><circle cx="12" cy="4.5" r="1.4" fill="currentColor" stroke="none"/></svg><span style="font-family: 'Gambetta', Georgia, serif; font-size: 22px; line-height: 28px;">Erid</span></div>
+<div style="position: absolute; left: 64px; bottom: 64px; color: #FFFFFF; text-shadow: 0 1px 12px rgba(0,0,0,.35);">
+<div style="font-family: 'Gambetta', Georgia, serif; font-size: 22px; line-height: 28px; font-style: italic; color: rgba(255,255,255,.86);">Tuesday, 9 December</div>
+</div>
+<div style="position: absolute; left: 880px; top: 0; width: 400px; height: 900px; display: flex; flex-direction: column; justify-content: center;">
+<h1 style="margin: 0; font-family: 'Gambetta', Georgia, serif; font-size: 40px; line-height: 44px; letter-spacing: -0.022em;"><span style="font-weight: 500;">Welcome</span> <span style="font-weight: 400; color: {{t.ink2}};">back.</span></h1>
+<p style="margin: 12px 0 0; font-size: 15px; line-height: 22px; color: {{t.muted}};">{{line}}</p>
+<div style="margin-top: 32px;">
+<sc-if value="{{waiting}}" hint-placeholder-val="{{ false }}">
+<button class="press" type="button" style="width: 100%; height: 52px; border: 0; border-radius: 10px; background: {{t.btnBg}}; color: {{t.btnInk}}; font-size: 16px; font-weight: 500; letter-spacing: .005em; padding: 0 20px; display: flex; align-items: center; gap: 12px; justify-content: center;" onClick="{{cancel}}" aria-label="Waiting for Touch ID. Click to cancel."><span class="ring" style="width: 32px; height: 32px; border-radius: 16px; display: flex; align-items: center; justify-content: center;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 9A8.5 8.5 0 0 1 18.8 5.8"/><path d="M6.2 18.4c.5-1.4.8-3 .8-4.9v-1A5 5 0 0 1 15.6 9"/><path d="M12 12.5v1a14 14 0 0 1-1.6 6.6"/><path d="M9.3 12.4a2.7 2.7 0 0 1 5.4.1v1c0 2.2-.3 4.3-1 6.2"/><path d="M17.4 11.2c.1.4.1.8.1 1.3v1c0 1.6-.2 3.1-.5 4.5"/><path d="M20 9.5c.3.9.5 1.9.5 3"/></svg></span><span>Touch ID on your Mac</span><span class="dot3" aria-hidden="true"><span></span><span></span><span></span></span></button>
+</sc-if>
+<sc-if value="{{idle}}" hint-placeholder-val="{{ true }}">
+<button class="press" type="button" style="width: 100%; height: 52px; border: 0; border-radius: 10px; background: {{t.btnBg}}; color: {{t.btnInk}}; font-size: 16px; font-weight: 500; letter-spacing: .005em; padding: 0 20px; display: flex; align-items: center; gap: 12px;" onClick="{{start}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 9A8.5 8.5 0 0 1 18.8 5.8"/><path d="M6.2 18.4c.5-1.4.8-3 .8-4.9v-1A5 5 0 0 1 15.6 9"/><path d="M12 12.5v1a14 14 0 0 1-1.6 6.6"/><path d="M9.3 12.4a2.7 2.7 0 0 1 5.4.1v1c0 2.2-.3 4.3-1 6.2"/><path d="M17.4 11.2c.1.4.1.8.1 1.3v1c0 1.6-.2 3.1-.5 4.5"/><path d="M20 9.5c.3.9.5 1.9.5 3"/></svg><span style="flex: 1; text-align: left;">Sign in with passkey</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+</sc-if>
+<button class="press" type="button" style="margin-top: 12px; width: 100%; height: 52px; border: 1px solid {{t.lineHi}}; border-radius: 10px; background: transparent; color: {{t.ink}}; font-size: 16px; font-weight: 500; letter-spacing: .005em; padding: 0 20px; display: flex; align-items: center; gap: 12px;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l2 2M14 9l2 2"/></svg><span style="flex: 1; text-align: left;">Use password and code</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
+<div style="margin-top: 32px; padding-top: 20px; border-top: 1px solid {{t.line}}; font-size: 13px; line-height: 18px; color: {{t.muted}};">First time on this computer? Erid shows a code to add it from the server.</div>
+</div>
+</div>
+</template></x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"$preview":{"width":1440,"height":900}}'>
+var THEMES = {
+  dark:  { bg:'#0D0D0E', panel:'#151516', panel2:'#1C1C1E', line:'#262628', lineHi:'#38383B',
+           ink:'#F4F4F2', ink2:'#C9C9C6', muted:'#8C8C90', faint:'#5C5C60',
+           btnBg:'#F4F4F2', btnInk:'#0D0D0E', accent:'#3DD27A', accentInk:'#0D0D0E',
+           accentSoft:'rgba(61,210,122,.12)', gold:'#D8AE62', track:'#232325',
+           infoBg:'#1B2A55', infoInk:'#E6ECFF' },
+  light: { bg:'#F6F5F2', panel:'#FFFFFF', panel2:'#F0EFEB', line:'#E5E3DE', lineHi:'#D2D0CA',
+           ink:'#111112', ink2:'#3A3A3C', muted:'#6B6B6F', faint:'#A3A3A7',
+           btnBg:'#111112', btnInk:'#FFFFFF', accent:'#1F9D55', accentInk:'#FFFFFF',
+           accentSoft:'rgba(31,157,85,.10)', gold:'#A87B2E', track:'#E9E7E2',
+           infoBg:'#E6ECFA', infoInk:'#1B2A55' }
+};
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { waiting: false }; }
+  renderVals() {
+    var self = this, w = this.state.waiting;
+    return {
+      t: THEMES[this.props.theme === 'light' ? 'light' : 'dark'],
+      waiting: w, idle: !w,
+      line: w ? 'Erid opens as soon as your Mac confirms it is you.' : 'Use Touch ID or your phone. Nothing else to remember.',
+      start: function () { self.setState({ waiting: true }); },
+      cancel: function () { self.setState({ waiting: false }); },
+      noop: function () {}
+    };
+  }
+}
+</script>
+</body>
+</html>

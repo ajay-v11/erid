@@ -20,3 +20,4 @@ The Archive page (v3 and study boards) is not part of the lock.
 
 ## Changes after lock
 - 2026-12-09 · Phase end became a tribute to the Astrophage spacewalk scene from Project Hail Mary: full-bleed scene (`brand/tribute-a.png`; alt with Rocky on the hull `brand/tribute-b.png`), drifting glowing Astrophage motes, slow breathing zoom, result over the scene, Rocky's note opens with "Amaze, amaze, amaze." Shown only when a phase ends.
+- 2026-12-09 · Sign in page added (5 boards: SignIn, SignInPassword, NewDevice, Devices, SignInDesktop). Passkey first, password + authenticator code as fallback (wrong-code and 15-minute pause states). Every new device shows a pairing code and is added only on the server (`erid auth add-device <code>`), never from another device. Settings › Devices lists devices, ways in, recent sign-ins and Sign out everywhere. Canvas version `1796839395-e8c1`.
