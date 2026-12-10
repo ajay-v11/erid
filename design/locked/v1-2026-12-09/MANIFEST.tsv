@@ -48,8 +48,13 @@ Brand	Rocky · nav icon options	RockyIcons.dc.html	c0066fa7900c
 Sign in	Sign in · passkey	SignIn.dc.html	cab207275cc9
 Sign in	Sign in · password and code (states in Tweaks)	SignInPassword.dc.html	d19e225511b5
 Sign in	Sign in · new device	NewDevice.dc.html	8e8f3901de43
-Sign in	Settings · devices and sign-in	Devices.dc.html	1a53b21868dc
+Sign in	Settings · devices and sign-in	Devices.dc.html	1ffeba6eccc4
 Sign in	Sign in · desktop web	SignInDesktop.dc.html	9d2a3a83ca97
+Sign in	Setup · 1 · setup code from the server	SetupCode.dc.html	d187aa47f166
+Sign in	Setup · 2 · create a passkey	SetupPasskey.dc.html	c0d9bd7e763d
+Sign in	Setup · 3 · set a password	SetupPassword.dc.html	9e7e3dfcb6e5
+Sign in	Setup · 4 · authenticator app	SetupAuthenticator.dc.html	ce11ca95267f
+Sign in	Setup · 5 · done, ways in	SetupDone.dc.html	029c4357362c
 Wind & motion	Launch · splash into Home	MotionSplash.dc.html	a8ecec698fba
 Wind & motion	Loading · placeholders and a gliding plane	MotionLoading.dc.html	f2390d876dfe
 Wind & motion	Pull to refresh · glider	MotionRefresh.dc.html	f8fc7eb270b8

@@ -827,6 +827,56 @@
    "w": 390,
    "x": 2350,
    "y": 0
+  },
+  "SetupCode.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "signin",
+   "radius": 48,
+   "title": "Setup \u00b7 1 \u00b7 setup code from the server",
+   "w": 390,
+   "x": 0,
+   "y": 2760
+  },
+  "SetupPasskey.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "signin",
+   "radius": 48,
+   "title": "Setup \u00b7 2 \u00b7 create a passkey",
+   "w": 390,
+   "x": 470,
+   "y": 2760
+  },
+  "SetupPassword.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "signin",
+   "radius": 48,
+   "title": "Setup \u00b7 3 \u00b7 set a password",
+   "w": 390,
+   "x": 940,
+   "y": 2760
+  },
+  "SetupAuthenticator.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "signin",
+   "radius": 48,
+   "title": "Setup \u00b7 4 \u00b7 authenticator app",
+   "w": 390,
+   "x": 1410,
+   "y": 2760
+  },
+  "SetupDone.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "signin",
+   "radius": 48,
+   "title": "Setup \u00b7 5 \u00b7 done, ways in",
+   "w": 390,
+   "x": 1880,
+   "y": 2760
   }
  },
  "createdOnFiles": {
@@ -1062,6 +1112,11 @@
   "NewDevice.dc.html",
   "Devices.dc.html",
   "SignInDesktop.dc.html",
+  "SetupCode.dc.html",
+  "SetupPasskey.dc.html",
+  "SetupPassword.dc.html",
+  "SetupAuthenticator.dc.html",
+  "SetupDone.dc.html",
   "MotionSplash.dc.html",
   "MotionLoading.dc.html",
   "MotionRefresh.dc.html",

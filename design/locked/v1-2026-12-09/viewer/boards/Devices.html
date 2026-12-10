@@ -112,7 +112,8 @@ class Component extends DCLogic {
     var methods = [
       { name: 'Passkeys', meta: '2 · this phone and Mac' },
       { name: 'Password', meta: 'Changed 9 Dec' },
-      { name: 'Authenticator app', meta: 'On · 8 backup codes left' }
+      { name: 'Authenticator app', meta: 'On · set up 9 Dec' },
+      { name: 'Lost phone', meta: 'Reset from the server · erid auth reset-signin' }
     ].map(function (m, i) { m.line = i === 0 ? 'transparent' : t.line; return m; });
     var recent = [
       { what: 'Passkey · this phone', when: 'today 7:12a' },

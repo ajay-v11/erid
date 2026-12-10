@@ -510,6 +510,56 @@
   "themed": true
  },
  {
+  "page": "Sign in",
+  "pageSlug": "sign-in",
+  "title": "Setup · 1 · setup code from the server",
+  "file": "SetupCode.html",
+  "name": "SetupCode",
+  "w": 390,
+  "h": 844,
+  "themed": true
+ },
+ {
+  "page": "Sign in",
+  "pageSlug": "sign-in",
+  "title": "Setup · 2 · create a passkey",
+  "file": "SetupPasskey.html",
+  "name": "SetupPasskey",
+  "w": 390,
+  "h": 844,
+  "themed": true
+ },
+ {
+  "page": "Sign in",
+  "pageSlug": "sign-in",
+  "title": "Setup · 3 · set a password",
+  "file": "SetupPassword.html",
+  "name": "SetupPassword",
+  "w": 390,
+  "h": 844,
+  "themed": true
+ },
+ {
+  "page": "Sign in",
+  "pageSlug": "sign-in",
+  "title": "Setup · 4 · authenticator app",
+  "file": "SetupAuthenticator.html",
+  "name": "SetupAuthenticator",
+  "w": 390,
+  "h": 844,
+  "themed": true
+ },
+ {
+  "page": "Sign in",
+  "pageSlug": "sign-in",
+  "title": "Setup · 5 · done, ways in",
+  "file": "SetupDone.html",
+  "name": "SetupDone",
+  "w": 390,
+  "h": 844,
+  "themed": true
+ },
+ {
   "page": "Wind & motion",
   "pageSlug": "wind-and-motion",
   "title": "Launch · splash into Home",

@@ -18,7 +18,7 @@ Per-module detail lives in [`docs/modules/`](docs/modules/); the docs index is [
   - `android/`: the Capacitor Android project, with native Kotlin widgets.
   - `docs/`: product and module docs.
   - `design/`: the locked designs.
-- **Backend:** Go, one binary with background jobs in the same process. SQLite (WAL mode), continuously backed up to S3 (Litestream).
+- **Backend:** Go, one binary with background jobs in the same process. SQLite (WAL mode), with hourly encrypted snapshots to object storage.
 - **Shared types:** the API is described once (OpenAPI) and the TypeScript client is generated from it.
 - **Models:** cloud models only. Nothing runs on local hardware.
 
@@ -87,7 +87,11 @@ Per-module detail lives in [`docs/modules/`](docs/modules/); the docs index is [
 - **Login:** single user. Passkeys, plus a password and TOTP as fallback. Devices are registered once. Secure httpOnly session cookies.
 - **Secrets:** API keys are encrypted with a server master key and never returned to the browser.
 - **Private space:** its own passphrase-derived key, auto-lock, never in the vault or in main Rocky's context.
-- **Backups:** encrypted.
+- **Devices:** every device is paired first, approved only on the server (`erid auth add-device`). This is the main wall: the internet can't reach sign-in without an approved device.
+- **Server:** SSH only over Tailscale (port 22 closed to the internet); firewall open for 80/443 only; Go listens on 127.0.0.1 behind Caddy; automatic OS updates with reboots; the Go binary is rebuilt about monthly with `govulncheck`.
+- **Accounts above the server:** two-step login on the Oracle account and the domain registrar.
+- **Backups:** encrypted on the server to an `age` public key; the private key never sits on the server.
+- **Break-glass kit** (offline, in the owner's password manager): a second SSH key, the backup key, the master key, and how to reach the VM through Oracle's serial console. Lost phone: `erid auth reset-signin --keep <device>` on the server.
 
 ## 6. Hosting
 **Decision (2026-12-09):** Oracle Cloud Always Free. AWS was checked first: the account's 12-month free tier ended in March 2026, so a t3.micro would cost about ₹1,000 a month.
@@ -98,12 +102,12 @@ Per-module detail lives in [`docs/modules/`](docs/modules/); the docs index is [
   - Fallback if A1 capacity is unavailable: the free AMD micro VM (1 GB).
 - **Oracle caveats:**
   - Free A1 capacity is often "out of capacity" in popular regions. Retrying, or upgrading the account to Pay As You Go (always-free resources stay free), usually solves it.
-  - Oracle can reclaim always-free VMs that sit idle, and its page says accounts idle for 30+ days may be treated as abandoned. Erid runs all the time, so that's unlikely; Pay As You Go removes the risk.
+  - Oracle reclaims always-free VMs that are idle by its measure (roughly under 20% CPU over 7 days), not only ones that are switched off. Erid will sit at low CPU almost all the time, so this is a real risk. Upgrading to Pay As You Go (always-free resources stay free) removes it; still open, see §7.
   - Signup needs a credit card, or a debit card that works like one. PIN-only, prepaid and virtual cards are refused. One free account per person. Set a budget alert of ₹0–100 if upgrading.
-- **Backups:** Litestream to Oracle Object Storage (S3-compatible, 20 GB always free). Optionally a second copy to Cloudflare R2 (10 GB free).
+- **Backups:** an hourly `VACUUM INTO` snapshot, encrypted with `age`, uploaded to a private Oracle Object Storage bucket (20 GB always free) and a second copy to Cloudflare R2 (10 GB free), so one Oracle decision can't wipe everything. Up to an hour of loss is accepted. A healthchecks.io ping alerts if backups stop. Litestream was dropped: v0.5 has no encryption. Restores are drilled.
 - **Photos:** Oracle Object Storage (or R2).
 - **Domain:** `erid.ajay-v11.tech`, an A record pointing at the VM.
-- **In front:** Caddy (automatic HTTPS), or a Cloudflare Tunnel if the domain's DNS is on Cloudflare.
+- **In front:** Caddy (automatic HTTPS, security headers). SSH over Tailscale only.
 - **Deploy:** build for arm64, copy, restart under systemd. GitHub Actions later.
 - **Portability:** the whole app is one binary plus one SQLite file, so moving hosts later is copy and restart.
 
@@ -113,6 +117,8 @@ Per-module detail lives in [`docs/modules/`](docs/modules/); the docs index is [
 3. Vault sync: Obsidian Sync, Syncthing or git.
 4. First providers, the default model for main Rocky, and a monthly budget.
 5. Keep tin as a CLI against Erid's API, or retire it?
-6. Screens not yet designed: login, AI models and keys, usage, private space, private chat. Design each before its module is built.
+6. Screens not yet designed: first-time sign-in setup (next), AI models and keys, usage, private space, private chat. Design each before its module is built.
+7. Oracle idle reclaim: upgrade to Pay As You Go, or keep usage up some other way. Owner deciding.
+8. ~~Android app sign-in~~ → decided 2026-12-10: the Capacitor app loads `https://erid.ajay-v11.tech` directly, so cookies and passkeys work exactly as in the browser.
 
 Module-level questions are in each module's doc.

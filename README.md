@@ -5,9 +5,9 @@ A personal growth app for one person. It holds what I'm working on (DSA, fitness
 Personal use only. Never published.
 
 ## Status
-- **Design: locked** (9 Dec 2026). 46 screens in the v4.1 system with the Erid / Rocky brand.
+- **Design: locked** (9 Dec 2026), extended 10 Dec with sign-in, setup and the Wind & motion pass: 63 boards.
 - **Architecture: approved** (9 Dec 2026). Hosting on Oracle Cloud Always Free, Hyderabad.
-- **Code:** not started. Next is step 1 (Core + Auth), starting with the login screen design.
+- **Code:** not started. Step 1 (Core + Auth) is planned, reviewed and designed; next is the repo skeleton and a hello-world deploy.
 
 ## Read first
 | Doc | For |
@@ -33,7 +33,7 @@ android/          Capacitor Android app + native Kotlin widgets (not created yet
 ```
 
 ## Stack (planned)
-- **Backend:** Go, one binary, SQLite with Litestream backups.
+- **Backend:** Go, one binary, SQLite with hourly encrypted backups (Oracle Object Storage + Cloudflare R2).
 - **Frontend:** React + Vite.
   - On the phone it runs as a real Android app through Capacitor, with native Kotlin widgets.
   - On desktop it runs in the browser, with web-only areas for API keys, models and usage.
