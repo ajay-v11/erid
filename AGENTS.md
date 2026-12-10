@@ -49,7 +49,7 @@ Erid is a personal growth app for one user (the owner): journal, planning (phase
 - **Commands** (from the repo root):
   - `make test` and `make vet`: Go tests and vet for `server/`.
   - `make run`: the server on `127.0.0.1:8080` (config from `ERID_*` env vars, see `deploy/erid.env.example`).
-  - `make deploy HOST=<vm>`: build for linux/arm64 and install on the VM. One-time VM setup is `deploy/setup.sh`.
+  - `make deploy HOST=erid.tailf67c00.ts.net`: build for linux/arm64 and install on the VM. One-time VM setup is `deploy/setup.sh`.
   - Web commands will be added here once `web/` exists.
 
 ## Working style the owner expects
