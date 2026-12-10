@@ -34,4 +34,5 @@ The base every other module stands on: configuration, the database, encryption h
 - 2026-12-09 · Hosting decided: Oracle Cloud Always Free (A1 ARM, Mumbai or Hyderabad); backups to Oracle Object Storage; domain erid.ajay-v11.tech.
 - 2026-12-09 · Oracle account created: home region Hyderabad; VM sized 1 OCPU / 6 GB / 50 GB.
 - 2026-12-10 · Step 1 plan reviewed twice (Claude and GPT): Litestream replaced by hourly age-encrypted snapshots to Oracle + R2; SSH over Tailscale; event bus, job runner and master-key crypto deferred until a module needs them.
-- 2026-12-10 · Building: Go module `server/` with config, `/healthz` and clean shutdown; deploy files in `deploy/` (systemd unit, Caddyfile, VM setup and deploy scripts). Oracle network created; A1 VM launch waiting on capacity.
+- 2026-12-10 · Building: Go module `server/` with config, `/healthz` and clean shutdown; deploy files in `deploy/` (systemd unit, Caddyfile, VM setup and deploy scripts). Oracle network created.
+- 2026-12-10 · A1 had no capacity in Hyderabad, so Erid runs on the Always Free AMD micro VM for now (1 OCPU burst, 1 GB RAM + 2 GB swap, 50 GB, Ubuntu 24.04 Minimal). Set up with `deploy/setup.sh`, joined to Tailscale as `erid`, hello-world deployed behind Caddy.

@@ -99,7 +99,7 @@ Per-module detail lives in [`docs/modules/`](docs/modules/); the docs index is [
 - **Account:** Free Tier, not upgraded. Create only resources marked "Always Free-eligible"; the trial credit would let paid ones through.
 - **Server:** an Ampere A1 VM (ARM), running Ubuntu. Free allowance per Oracle's page (checked 2026-12-09): 1,500 OCPU-hours and 9,000 GB-hours a month, i.e. 2 OCPUs and 12 GB RAM running all month, as 1 or 2 VMs. Go cross-compiles to `linux/arm64`.
   - Erid's VM: **1 OCPU, 6 GB RAM, 50 GB boot disk** (half the free compute; free block storage is 200 GB). The other half stays spare.
-  - Fallback if A1 capacity is unavailable: the free AMD micro VM (1 GB).
+  - Fallback if A1 capacity is unavailable: the free AMD micro VM (1 GB). **In use since 2026-12-10:** A1 had no capacity at launch; move to A1 later (one binary plus one SQLite file, so it's copy and restart).
 - **Oracle caveats:**
   - Free A1 capacity is often "out of capacity" in popular regions. Retrying, or upgrading the account to Pay As You Go (always-free resources stay free), usually solves it.
   - Oracle reclaims always-free VMs that are idle by its measure (roughly under 20% CPU over 7 days), not only ones that are switched off. Erid will sit at low CPU almost all the time, so this is a real risk. Upgrading to Pay As You Go (always-free resources stay free) removes it; still open, see §7.
