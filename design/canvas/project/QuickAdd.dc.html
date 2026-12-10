@@ -23,11 +23,25 @@ body{margin:0}
 @keyframes chipin{from{opacity:0;transform:translateY(4px)}}
 .sheetin{animation:sheetin .45s cubic-bezier(.2,.8,.2,1) both}
 @keyframes sheetin{from{transform:translateY(40px);opacity:.6}}
-.launch{position:absolute;z-index:60;pointer-events:none;animation:launch 1.3s cubic-bezier(.45,.05,.35,1) forwards}
-@keyframes launch{0%{transform:translate(0,0) rotate(-10deg) scale(1.1);opacity:1}35%{transform:translate(120px,-90px) rotate(-38deg)}100%{transform:translate(330px,-520px) rotate(-30deg) scale(.5);opacity:.8}}
+.tw{position:absolute;z-index:60;width:0;height:0;pointer-events:none;animation:tdLift 1.9s cubic-bezier(.2,.7,.3,1) both}
+@keyframes tdLift{0%{transform:translateY(0)}8%,100%{transform:translateY(-6px)}}
+.tf{position:absolute;left:0;top:0;width:350px;height:56px;offset-path:path('M 0 0 C 36 0, 64 12, 96 10 C 160 5, 205 -160, 300 -470');offset-anchor:95px 28px;offset-rotate:auto;animation:tdFly 1.9s linear both}
+@keyframes tdFly{0%,36%{offset-distance:0%;transform:scale(1);opacity:1;animation-timing-function:cubic-bezier(.3,0,.7,.85)}90%{opacity:1}100%{offset-distance:100%;transform:scale(.6);opacity:0}}
+.tt{position:absolute;inset:0;transform-origin:95px 28px;animation:tdTilt 1.9s both}
+@keyframes tdTilt{0%,21%{transform:rotate(0) scale(1);animation-timing-function:cubic-bezier(.45,0,.55,1)}36%{transform:rotate(-10deg) scale(1.25);animation-timing-function:cubic-bezier(.4,0,.6,1)}50%,100%{transform:rotate(0) scale(1.25)}}
+.pa,.pb{position:absolute;inset:0;clip-path:polygon(0px 4px,350px 4px,350px 52px,0px 52px,0px 28px)}
+.pa{animation:tdA 1.9s both,tdPa 1.9s both}
+.pb{animation:tdB 1.9s both,tdPb 1.9s both}
+@keyframes tdPa{0%,6%{background-color:var(--p0)}20%,100%{background-color:var(--p1)}}
+@keyframes tdPb{0%,21%{background-color:var(--p0)}36%,100%{background-color:var(--p2)}}
+@keyframes tdA{0%,6%{clip-path:polygon(0px 4px,350px 4px,350px 52px,0px 52px,0px 28px);animation-timing-function:cubic-bezier(.6,0,.4,1)}20%,21%{clip-path:polygon(73px 6px,117px 6px,117px 50px,73px 50px,73px 28px);animation-timing-function:cubic-bezier(.55,0,.35,1)}36%,100%{clip-path:polygon(59px 4px,133px 23px,133px 23px,73px 31px,66px 17.5px)}}
+@keyframes tdB{0%,6%{clip-path:polygon(0px 4px,350px 4px,350px 52px,0px 52px,0px 28px);animation-timing-function:cubic-bezier(.6,0,.4,1)}20%,21%{clip-path:polygon(73px 6px,117px 6px,117px 50px,73px 50px,73px 28px);animation-timing-function:cubic-bezier(.55,0,.35,1)}36%,100%{clip-path:polygon(73px 31px,133px 23px,133px 23px,65px 44px,69px 37.5px)}}
+.tx{animation:tdText 1.9s linear both}
+@keyframes tdText{0%{opacity:1}6%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.tw{display:none}}
 button,a,textarea,input{font-family:inherit}
 button:active{opacity:.85}
-@media (prefers-reduced-motion:reduce){.chip,.sheetin,.launch{animation:none}}
+@media (prefers-reduced-motion:reduce){.chip,.sheetin{animation:none}}
 </style>
 </helmet>
 <div style="position: relative; width: 390px; height: 844px; overflow: hidden; -webkit-font-smoothing: antialiased; background: {{t.bg}}; font-family: 'General Sans', system-ui, sans-serif; color: {{t.ink}};">
@@ -93,7 +107,18 @@ button:active{opacity:.85}
 </section>
 
 <sc-if value="{{flying}}" hint-placeholder-val="{{ false }}">
-<div class="launch" aria-hidden="true" style="left: 170px; top: 770px; color: {{t.ink}};"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12.0 9.4 16.4 11.5 17.5 16.2 14.4 20.0 9.6 20.0 6.5 16.2 7.6 11.5z"/><path d="M8.2 11.6 12 15.4l4.6-2.2M12 15.4l-1.6 5"/><path d="M3 13.5a9 9 0 0 1 18 0"/><circle cx="12" cy="4.5" r="1.4" fill="currentColor" stroke="none"/></svg></div>
+<div class="tw" aria-hidden="true" style="left: 115px; top: 508px;">
+<div class="tf" style="filter: drop-shadow(.7px 0 0 {{edge}}) drop-shadow(-.7px 0 0 {{edge}}) drop-shadow(0 .7px 0 {{edge}}) drop-shadow(0 -.7px 0 {{edge}}) drop-shadow(0 6px 10px {{lift}});">
+<div class="tt">
+<div class="pb" style="--p0: {{paper0}}; --p2: {{shade}};"></div>
+<div class="pa" style="--p0: {{paper0}}; --p1: {{paper}};">
+<div class="tx" style="position: absolute; inset: 0; box-sizing: border-box; padding: 0 14px; display: flex; align-items: center;">
+<span style="flex: 1; min-width: 0; font-size: 16px; line-height: 24px; color: {{t.ink}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ghostText}}</span>
+</div>
+</div>
+</div>
+</div>
+</div>
 </sc-if>
 </div>
 </x-dc>
@@ -122,7 +147,7 @@ class Component extends DCLogic {
     super(props);
     this.state = { text: 'dijkstra tomorrow morning, 2 problems', ov: {}, added: false, flying: false };
   }
-  componentWillUnmount() { clearTimeout(this.t); }
+  componentWillUnmount() { clearTimeout(this.t); clearTimeout(this.s); }
   parse(text) {
     var t = text.toLowerCase(), m;
     var when = 'Today';
@@ -163,10 +188,10 @@ class Component extends DCLogic {
   next(list, cur) { var i = list.indexOf(cur); return list[(i + 1) % list.length]; }
   add() {
     var self = this;
-    clearTimeout(this.t);
+    clearTimeout(this.t); clearTimeout(this.s);
     this.setState({ added: true, flying: false });
-    setTimeout(function () { self.setState({ flying: true }); }, 20);
-    this.t = setTimeout(function () { self.setState({ added: false, flying: false }); }, 1800);
+    this.s = setTimeout(function () { self.setState({ flying: true }); }, 20);
+    this.t = setTimeout(function () { self.setState({ added: false, flying: false }); }, 2000);
   }
   renderVals() {
     var self = this, ov = this.state.ov, t = makeTheme(this.props.theme);
@@ -200,7 +225,8 @@ class Component extends DCLogic {
       ],
       onInput: function (e) { var v = e && e.target ? e.target.value : ''; self.setState({ text: v, ov: {} }); },
       add: function () { self.add(); },
-      added: this.state.added, flying: this.state.flying,
+      added: this.state.added, flying: this.state.flying, ghostText: this.state.text,
+      paper0: t.panel2, paper: this.props.theme !== 'light' ? '#2C2C31' : '#FFFFFF', shade: this.props.theme !== 'light' ? '#4B4B52' : '#D8D5CC', edge: this.props.theme !== 'light' ? '#55555C' : '#C4C0B6', lift: this.props.theme !== 'light' ? 'rgba(0,0,0,.45)' : 'rgba(30,40,60,.20)',
       addLabel: this.state.added ? 'Added to ' + when : 'Add to ' + when
     };
     return out;

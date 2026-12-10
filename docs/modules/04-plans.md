@@ -25,6 +25,7 @@ Goals, roadmaps and the time model: phase → month → week → day, with the r
 **Later**
 - Rescheduling suggestions (missed a day, weekend pile-up). Needs Rocky.
 - Weather-aware sky (Open-Meteo) and location sun times.
+- Real wind on Home: wind speed from the same Open-Meteo call sets how fast clouds, grass, specks and flyers move (calm / breeze / windy / strong; no flyers in strong wind). Rules on the canvas board "Motion & wind · notes".
 
 ## Screens (locked design)
 Home (×6), Plans, GoalDSA, GoalFitness, RoadmapEdit, QuickAdd, TaskSheet, the evening ritual screens, WeekCheckin, WeekReview, WeekPlan, MonthReview, MonthSet, PhaseCreate, PhaseEnd.
@@ -41,3 +42,4 @@ Home (×6), Plans, GoalDSA, GoalFitness, RoadmapEdit, QuickAdd, TaskSheet, the e
 
 ## Changelog
 - 2026-12-09 · Doc created; build step 3.
+- 2026-12-10 · Summer-wind pass: a distant Caproni added to dawn, midday (replacing the jet and balloon) and desktop Home; one plane per sky, real wind drives Home motion, and a done task folds into a paper plane and flies off.

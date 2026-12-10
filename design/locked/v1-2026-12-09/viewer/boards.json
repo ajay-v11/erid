@@ -508,5 +508,75 @@
   "w": 1440,
   "h": 900,
   "themed": true
+ },
+ {
+  "page": "Wind & motion",
+  "pageSlug": "wind-and-motion",
+  "title": "Launch · splash into Home",
+  "file": "MotionSplash.html",
+  "name": "MotionSplash",
+  "w": 390,
+  "h": 844,
+  "themed": true
+ },
+ {
+  "page": "Wind & motion",
+  "pageSlug": "wind-and-motion",
+  "title": "Loading · placeholders and a gliding plane",
+  "file": "MotionLoading.html",
+  "name": "MotionLoading",
+  "w": 390,
+  "h": 844,
+  "themed": true
+ },
+ {
+  "page": "Wind & motion",
+  "pageSlug": "wind-and-motion",
+  "title": "Pull to refresh · glider",
+  "file": "MotionRefresh.html",
+  "name": "MotionRefresh",
+  "w": 390,
+  "h": 844,
+  "themed": true
+ },
+ {
+  "page": "Wind & motion",
+  "pageSlug": "wind-and-motion",
+  "title": "Sign in → Home",
+  "file": "MotionSignInHome.html",
+  "name": "MotionSignInHome",
+  "w": 390,
+  "h": 844,
+  "themed": true
+ },
+ {
+  "page": "Wind & motion",
+  "pageSlug": "wind-and-motion",
+  "title": "Home → evening ritual",
+  "file": "MotionRitual.html",
+  "name": "MotionRitual",
+  "w": 390,
+  "h": 844,
+  "themed": true
+ },
+ {
+  "page": "Wind & motion",
+  "pageSlug": "wind-and-motion",
+  "title": "Task done · row folds into a paper plane",
+  "file": "MotionTaskDone.html",
+  "name": "MotionTaskDone",
+  "w": 390,
+  "h": 844,
+  "themed": true
+ },
+ {
+  "page": "Wind & motion",
+  "pageSlug": "wind-and-motion",
+  "title": "Motion & wind · notes",
+  "file": "MotionNotes.html",
+  "name": "MotionNotes",
+  "w": 1440,
+  "h": 1100,
+  "themed": true
  }
 ]

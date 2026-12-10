@@ -36,16 +36,18 @@ button,a,input{font-family:inherit}
 <span style="margin-left: 4px; font-family: 'Gambetta', Georgia, serif; font-size: 22px; line-height: 28px; font-weight: 400; color: {{t.ink2}};">New phase</span>
 </header>
 
-<h1 style="margin: 16px 0 0; font-family: 'Gambetta', Georgia, serif; font-size: 28px; line-height: 34px; letter-spacing: -0.022em;"><span style="font-weight: 500;">Shape a</span> <span style="font-weight: 400; color: {{t.ink2}};">season</span></h1>
+<h1 style="margin: 8px 0 0; font-family: 'Gambetta', Georgia, serif; font-size: 28px; line-height: 34px; letter-spacing: -0.022em;"><span style="font-weight: 500;">Shape a</span> <span style="font-weight: 400; color: {{t.ink2}};">season</span></h1>
+<p lang="fr" style="margin: 8px 0 0; font-family: 'Gambetta', Georgia, serif; font-style: italic; font-size: 16px; line-height: 20px; color: {{t.ink2}};">Le vent se lève, il faut tenter de vivre.</p>
+<p style="margin: 2px 0 0; font-size: 12px; line-height: 16px; color: {{t.muted}};">The wind is rising. We must try to live. · Paul Valéry</p>
 
-<div style="margin-top: 24px;">
+<div style="margin-top: 20px;">
 <label for="phname" class="label" style="display: block; color: {{t.muted}};">Name</label>
-<input id="phname" class="fld" type="text" value="{{name}}" onChange="{{onName}}" maxlength="28" style="margin-top: 12px; width: 100%; height: 52px; box-sizing: border-box; padding: 0 16px; border-radius: 12px; border: 1px solid {{t.lineHi}}; background: {{t.panel}}; font-family: 'Gambetta', Georgia, serif; font-size: 20px; color: {{t.ink}};">
+<input id="phname" class="fld" type="text" value="{{name}}" onChange="{{onName}}" maxlength="28" style="margin-top: 8px; width: 100%; height: 52px; box-sizing: border-box; padding: 0 16px; border-radius: 12px; border: 1px solid {{t.lineHi}}; background: {{t.panel}}; font-family: 'Gambetta', Georgia, serif; font-size: 20px; color: {{t.ink}};">
 </div>
 
-<div style="margin-top: 32px;">
+<div style="margin-top: 24px;">
 <div id="durlabel" class="label" style="color: {{t.muted}};">Length</div>
-<div role="group" aria-labelledby="durlabel" style="margin-top: 12px; display: flex; gap: 8px;">
+<div role="group" aria-labelledby="durlabel" style="margin-top: 8px; display: flex; gap: 8px;">
 <sc-for list="{{chips}}" as="c" hint-placeholder-count="4">
 <button class="press" type="button" aria-pressed="{{c.pressed}}" onClick="{{c.tap}}" style="flex: 1; min-width: 0; height: 44px; padding: 0; border-radius: 8px; font-size: 14px; font-weight: 500; cursor: pointer; background: {{c.bg}}; color: {{c.fg}}; border: 1px solid {{c.bd}};">{{c.label}}</button>
 </sc-for>
@@ -58,14 +60,14 @@ button,a,input{font-family:inherit}
 </sc-if>
 </div>
 
-<section aria-label="Dates" style="margin-top: 24px; box-sizing: border-box; padding: 12px 16px; border-radius: 12px; background: {{t.panel}}; border: 1px solid {{t.line}}; display: flex;">
+<section aria-label="Dates" style="margin-top: 16px; box-sizing: border-box; padding: 12px 16px; border-radius: 12px; background: {{t.panel}}; border: 1px solid {{t.line}}; display: flex;">
 <div style="flex: 1;"><div class="label" style="color: {{t.muted}};">Starts</div><div class="mono" style="margin-top: 4px; font-size: 14px; line-height: 20px;">{{startText}}</div></div>
 <div style="flex: 1;"><div class="label" style="color: {{t.muted}};">Ends</div><div class="mono" style="margin-top: 4px; font-size: 14px; line-height: 20px;">{{endText}}</div></div>
 <div style="width: 56px;"><div class="label" style="color: {{t.muted}};">Days</div><div class="mono" style="margin-top: 4px; font-size: 14px; line-height: 20px;">{{days}}</div></div>
 </section>
 
-<div style="margin-top: 32px; display: flex; justify-content: space-between; align-items: baseline;"><span id="goalslabel" class="label" style="color: {{t.muted}};">Goals from your roadmaps</span><span style="font-size: 13px; line-height: 16px; color: {{t.muted}};">Optional</span></div>
-<ul aria-labelledby="goalslabel" style="list-style: none; margin: 12px 0 0; padding: 0; border-radius: 12px; overflow: hidden; background: {{t.panel}}; border: 1px solid {{t.line}};">
+<div style="margin-top: 20px; display: flex; justify-content: space-between; align-items: baseline;"><span id="goalslabel" class="label" style="color: {{t.muted}};">Goals from your roadmaps</span><span style="font-size: 13px; line-height: 16px; color: {{t.muted}};">Optional</span></div>
+<ul aria-labelledby="goalslabel" style="list-style: none; margin: 8px 0 0; padding: 0; border-radius: 12px; overflow: hidden; background: {{t.panel}}; border: 1px solid {{t.line}};">
 <sc-for list="{{goals}}" as="g" hint-placeholder-count="3">
 <li style="height: 56px;">
 <button type="button" role="checkbox" aria-checked="{{g.checked}}" onClick="{{g.tap}}" style="width: 100%; height: 56px; padding: 0 0 0 16px; border: 0; background: transparent; color: inherit; text-align: left; cursor: pointer; display: flex; align-items: center;">
@@ -76,7 +78,7 @@ button,a,input{font-family:inherit}
 </sc-for>
 </ul>
 
-<p style="margin: 16px 0 0; font-size: 15px; line-height: 22px; color: {{t.ink2}};">Phases are optional. Skip it, and weeks and months still work on their own.</p>
+<p style="margin: 12px 0 0; font-size: 15px; line-height: 22px; color: {{t.ink2}};">Phases are optional. Skip it, and weeks and months still work on their own.</p>
 </div>
 
 <div style="position: absolute; left: 0; right: 0; bottom: 0; box-sizing: border-box; height: 92px; padding: 14px 20px 0; background: {{t.nav}}; -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); border-top: 1px solid {{t.line}};">

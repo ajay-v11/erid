@@ -32,8 +32,9 @@ input::placeholder{color:inherit;opacity:.55}
 .cl-cum{background-image:url(../../assets/d54833e50aa3461ccdce32c023da30d6.webp)}
 .cl-wisp{background-image:url(../../assets/c32440ea50443227da9c02d03f883d8f.webp)}
 .sky{position:absolute;inset:0;background:url(../../assets/3a81e6acdfde6309f15667b15ca715f1.webp) center 30%/cover no-repeat}
-.plane{position:absolute;width:64px;height:28px;background:url(../../assets/d10f805aa9e1c6007d77ab76cb219dd7.webp) center/contain no-repeat;animation:fly var(--f) linear infinite}
-@keyframes fly{from{transform:translate(-90px,14px)}to{transform:translate(var(--w),-36px)}}
+.plane{position:absolute;width:64px;height:28px;background:url(../../assets/d10f805aa9e1c6007d77ab76cb219dd7.webp) center/contain no-repeat;animation:var(--k) var(--f) linear infinite}
+@keyframes flyp{0%{offset-distance:0.0%}4%{offset-distance:3.1%}8%{offset-distance:6.5%}12%{offset-distance:9.8%}17%{offset-distance:13.3%}21%{offset-distance:16.8%}25%{offset-distance:20.8%}29%{offset-distance:24.7%}33%{offset-distance:29.0%}38%{offset-distance:33.4%}42%{offset-distance:37.9%}46%{offset-distance:42.6%}50%{offset-distance:47.8%}54%{offset-distance:52.8%}58%{offset-distance:58.0%}62%{offset-distance:63.1%}67%{offset-distance:68.1%}71%{offset-distance:72.7%}75%{offset-distance:77.1%}79%{offset-distance:81.2%}83%{offset-distance:85.1%}88%{offset-distance:88.8%}92%{offset-distance:92.5%}96%{offset-distance:96.1%}100%{offset-distance:100.0%}}
+@keyframes flyd{0%{offset-distance:0.0%}4%{offset-distance:3.2%}8%{offset-distance:6.4%}12%{offset-distance:9.6%}17%{offset-distance:13.1%}21%{offset-distance:16.8%}25%{offset-distance:20.5%}29%{offset-distance:24.4%}33%{offset-distance:28.6%}38%{offset-distance:33.1%}42%{offset-distance:37.4%}46%{offset-distance:42.2%}50%{offset-distance:46.9%}54%{offset-distance:52.1%}58%{offset-distance:57.2%}62%{offset-distance:62.2%}67%{offset-distance:67.1%}71%{offset-distance:71.8%}75%{offset-distance:76.2%}79%{offset-distance:80.4%}83%{offset-distance:84.4%}88%{offset-distance:88.4%}92%{offset-distance:92.2%}96%{offset-distance:96.1%}100%{offset-distance:100.0%}}
 .pulse{animation:pulse 1.6s ease-in-out infinite}
 @keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}
 .ring{animation:ring 1.6s ease-out infinite}
@@ -41,31 +42,52 @@ input::placeholder{color:inherit;opacity:.55}
 .dot3 span{display:inline-block;width:4px;height:4px;border-radius:2px;background:currentColor;margin-left:3px;animation:pulse 1.2s infinite}
 .dot3 span:nth-child(2){animation-delay:.2s}.dot3 span:nth-child(3){animation-delay:.4s}
 @media (prefers-reduced-motion:reduce){.cl,.plane,.fade,.pulse,.ring,.dot3 span{animation:none}}
+.sky2{position:absolute;inset:0;background:url(../../assets/98841f08e4749cf665ad714b2e2290c1.jpg) center 0/cover no-repeat}
+.grass{position:absolute;background:url(../../assets/f4430c536953e9b859eb8b3c6f86538c.webp) center top/100% auto no-repeat;transform-origin:50% 100%;animation:sway 4.5s ease-in-out infinite alternate}
+@keyframes sway{from{transform:skewX(-1.5deg)}to{transform:skewX(3deg)}}
+.glider{position:absolute;left:0;background:url(../../assets/0ce59d9b54aa3c9204c3de24e1de5a42.webp) center/contain no-repeat;animation:glide var(--f) linear infinite;animation-delay:var(--dl,0s)}
+.capro{position:absolute;left:0;background:url(../../assets/25261a68eb3cc7cc0e1218f8b7248ef2.webp) center/contain no-repeat;animation:glide var(--f) linear infinite;animation-delay:var(--dl,0s)}
+@keyframes glide{0%{transform:translate(-200px,24px) rotate(-1deg)}50%{transform:translate(calc(var(--w) * .5),-8px) rotate(-4deg)}100%{transform:translate(var(--w),8px) rotate(-1deg)}}
+.mote{position:absolute;width:3px;height:3px;border-radius:50%;background:rgba(255,255,255,.9);opacity:0;animation:gust var(--g) linear infinite;animation-delay:var(--dl)}
+@keyframes gust{0%{transform:translate(0,0);opacity:0}12%{opacity:.9}50%{transform:translate(220px,-22px)}88%{opacity:.9}100%{transform:translate(460px,4px);opacity:0}}
+.far{position:absolute;left:0;background:url(../../assets/25261a68eb3cc7cc0e1218f8b7248ef2.webp) center/contain no-repeat;opacity:.82;filter:saturate(.7) brightness(1.06) blur(.3px);animation:cruise var(--f) linear infinite;animation-delay:var(--dl,0s)}
+.far::before{content:'';position:absolute;right:92%;top:38%;width:120px;height:5px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.6)) 0 0/100% 1px no-repeat,linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.45)) 0 100%/100% 1px no-repeat}
+@keyframes cruise{from{transform:translate(-80px,10px)}to{transform:translate(var(--w),-14px)}}
+.fly{position:absolute;left:0;top:0;offset-rotate:auto;background:url(../../assets/5be45ee73728ab0ed16bac0b85db3cee.webp) center/contain no-repeat;animation:var(--k) var(--f) linear infinite;animation-delay:var(--dl,0s)}
+@keyframes fly{0%{offset-distance:0%}20%{offset-distance:23%}38%{offset-distance:43%}46%{offset-distance:50%}64%{offset-distance:63%}82%{offset-distance:81%}100%{offset-distance:100%}}
+@media (prefers-reduced-motion:reduce){.grass,.glider,.capro,.far,.fly,.mote{animation:none}.mote{display:none}.fly{offset-distance:40%}}
 </style>
 </helmet>
 <div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: {{t.bg}}; color: {{t.ink}}; font-family: 'General Sans', system-ui, sans-serif; -webkit-font-smoothing: antialiased;">
-<div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 390px; height: 600px; overflow: hidden; background: #0F1A33; -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 55%, transparent 100%); mask-image: linear-gradient(180deg, #000 0%, #000 55%, transparent 100%);">
-<div class="sky"></div>
-<div class="cl cl-wisp" style="left: -40px; top: 150px; width: 260px; height: 100px; opacity: .45; --d: 80s"></div>
-<div class="cl cl-cum" style="left: 190px; top: 340px; width: 280px; height: 170px; opacity: .55; --d: 64s"></div>
-<div class="plane" style="top: 250px; --f: 34s; --w: 480px"></div>
+<div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 390px; height: 470px; overflow: hidden; background: #2E64C8; -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 84%, transparent 100%); mask-image: linear-gradient(180deg, #000 0%, #000 84%, transparent 100%);">
+<div class="sky2"></div>
+<div class="fly" style="width: 80px; height: 15px; offset-path: path('M -60 128 C 30 136, 110 158, 190 170 C 250 179, 290 162, 330 150 C 370 138, 400 136, 450 142'); --k: flyp; --f: 30s; --dl: -8s;"></div>
+<div class="mote" style="left: -10px; top: 250px; --g: 7s; --dl: -0s;"></div>
+<div class="mote" style="left: 27px; top: 303px; --g: 8s; --dl: -2s;"></div>
+<div class="mote" style="left: 64px; top: 356px; --g: 9s; --dl: -4s;"></div>
+<div class="mote" style="left: 11px; top: 289px; --g: 10s; --dl: -6s;"></div>
+<div class="mote" style="left: 48px; top: 342px; --g: 7s; --dl: -8s;"></div>
+<div class="mote" style="left: -5px; top: 275px; --g: 8s; --dl: -10s;"></div>
+<div class="mote" style="left: 32px; top: 328px; --g: 9s; --dl: -12s;"></div>
+<div class="grass" style="left: -70px; right: -70px; top: 318px; height: 160px;"></div>
 </div>
 <div style="position: absolute; left: 0; right: 0; top: 0; box-sizing: border-box; padding: 52px 20px 0;">
 <div style="display: flex; align-items: center; gap: 8px; height: 56px; color: #FFFFFF; filter: drop-shadow(0 1px 6px rgba(0,0,0,.35));"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12.0 9.4 16.4 11.5 17.5 16.2 14.4 20.0 9.6 20.0 6.5 16.2 7.6 11.5z"/><path d="M8.2 11.6 12 15.4l4.6-2.2M12 15.4l-1.6 5"/><path d="M3 13.5a9 9 0 0 1 18 0"/><circle cx="12" cy="4.5" r="1.4" fill="currentColor" stroke="none"/></svg><span style="font-family: 'Gambetta', Georgia, serif; font-size: 22px; line-height: 28px;">Erid</span></div>
 </div>
 <div style="position: absolute; left: 20px; right: 20px; bottom: 34px;">
 <h1 style="margin: 0; font-family: 'Gambetta', Georgia, serif; font-size: 40px; line-height: 44px; letter-spacing: -0.022em;"><span style="display: block; font-weight: 500;">Welcome</span><span style="display: block; font-weight: 400; color: {{t.ink2}};">back.</span></h1>
-<p style="margin: 12px 0 0; font-size: 15px; line-height: 22px; color: {{t.muted}};">{{line}}</p>
-<div style="margin-top: 32px;">
+<p lang="fr" style="margin: 12px 0 0; font-family: 'Gambetta', Georgia, serif; font-style: italic; font-size: 19px; line-height: 24px; color: {{t.ink2}};">Le vent se lève, il faut tenter de vivre.</p>
+<p style="margin: 4px 0 0; font-size: 13px; line-height: 18px; color: {{t.muted}};">The wind is rising. We must try to live. · Paul Valéry</p>
+<div style="margin-top: 28px;">
 <sc-if value="{{waiting}}" hint-placeholder-val="{{ false }}">
 <button class="press" type="button" style="width: 100%; height: 52px; border: 0; border-radius: 10px; background: {{t.btnBg}}; color: {{t.btnInk}}; font-size: 16px; font-weight: 500; letter-spacing: .005em; padding: 0 20px; display: flex; align-items: center; gap: 12px; justify-content: center;" onClick="{{cancel}}" aria-label="Waiting for your fingerprint. Tap to cancel."><span class="ring" style="width: 32px; height: 32px; border-radius: 16px; display: flex; align-items: center; justify-content: center;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 9A8.5 8.5 0 0 1 18.8 5.8"/><path d="M6.2 18.4c.5-1.4.8-3 .8-4.9v-1A5 5 0 0 1 15.6 9"/><path d="M12 12.5v1a14 14 0 0 1-1.6 6.6"/><path d="M9.3 12.4a2.7 2.7 0 0 1 5.4.1v1c0 2.2-.3 4.3-1 6.2"/><path d="M17.4 11.2c.1.4.1.8.1 1.3v1c0 1.6-.2 3.1-.5 4.5"/><path d="M20 9.5c.3.9.5 1.9.5 3"/></svg></span><span>Touch the sensor</span><span class="dot3" aria-hidden="true"><span></span><span></span><span></span></span></button>
 </sc-if>
 <sc-if value="{{idle}}" hint-placeholder-val="{{ true }}">
 <button class="press" type="button" style="width: 100%; height: 52px; border: 0; border-radius: 10px; background: {{t.btnBg}}; color: {{t.btnInk}}; font-size: 16px; font-weight: 500; letter-spacing: .005em; padding: 0 20px; display: flex; align-items: center; gap: 12px;" onClick="{{start}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 9A8.5 8.5 0 0 1 18.8 5.8"/><path d="M6.2 18.4c.5-1.4.8-3 .8-4.9v-1A5 5 0 0 1 15.6 9"/><path d="M12 12.5v1a14 14 0 0 1-1.6 6.6"/><path d="M9.3 12.4a2.7 2.7 0 0 1 5.4.1v1c0 2.2-.3 4.3-1 6.2"/><path d="M17.4 11.2c.1.4.1.8.1 1.3v1c0 1.6-.2 3.1-.5 4.5"/><path d="M20 9.5c.3.9.5 1.9.5 3"/></svg><span style="flex: 1; text-align: left;">Sign in with passkey</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
 </sc-if>
-<button class="press" type="button" style="margin-top: 12px; width: 100%; height: 52px; border: 1px solid {{t.lineHi}}; border-radius: 10px; background: transparent; color: {{t.ink}}; font-size: 16px; font-weight: 500; letter-spacing: .005em; padding: 0 20px; display: flex; align-items: center; gap: 12px;" onClick="{{noop}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l2 2M14 9l2 2"/></svg><span style="flex: 1; text-align: left;">Use password and code</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+<button class="press" type="button" style="margin-top: 12px; width: 100%; height: 52px; border: 1px solid {{t.lineHi}}; border-radius: 10px; background: transparent; color: {{t.ink}}; font-size: 16px; font-weight: 500; letter-spacing: .005em; padding: 0 20px; display: flex; align-items: center; gap: 12px;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l2 2M14 9l2 2"/></svg><span style="flex: 1; text-align: left;">Use password and code</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
 </div>
-<p class="mono" style="margin: 20px 0 0; font-size: 12px; line-height: 16px; color: {{t.muted}}; text-align: center;">This phone · added 9 Dec</p>
+<p class="mono" style="margin: 16px 0 0; font-size: 12px; line-height: 16px; color: {{t.muted}}; text-align: center;">This phone · added 9 Dec</p>
 </div>
 </div>
 </template></x-dc>
@@ -89,10 +111,8 @@ class Component extends DCLogic {
     return {
       t: THEMES[this.props.theme === 'light' ? 'light' : 'dark'],
       waiting: w, idle: !w,
-      line: w ? 'Erid opens as soon as your phone confirms it is you.' : 'Your fingerprint opens Erid. Nothing else to remember.',
       start: function () { self.setState({ waiting: true }); },
-      cancel: function () { self.setState({ waiting: false }); },
-      noop: function () {}
+      cancel: function () { self.setState({ waiting: false }); }
     };
   }
 }

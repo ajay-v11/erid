@@ -1,6 +1,6 @@
 # Erid — design, locked 9 Dec 2026
 
-An offline copy of the 51 live design boards (46 at lock, plus the 5 sign-in boards added the same day). It needs no Claude and no network (Google Fonts links stay as they are; boards fall back to system fonts without them).
+An offline copy of the 58 live design boards (46 at lock, plus the 5 sign-in boards added the same day and the 7 Wind & motion boards added on 2026-12-10). It needs no Claude and no network (Google Fonts links stay as they are; boards fall back to system fonts without them).
 
 ## Open it
 

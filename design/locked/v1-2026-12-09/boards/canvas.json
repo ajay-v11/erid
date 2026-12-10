@@ -16,7 +16,7 @@
    "is_interactive": true,
    "page": "agent",
    "radius": 48,
-   "title": "Chat · Erid (v4)",
+   "title": "Chat \u00b7 Erid (v4)",
    "w": 390,
    "x": 0,
    "y": 0
@@ -26,7 +26,7 @@
    "is_interactive": true,
    "page": "archive",
    "radius": 48,
-   "title": "Chat · night · Companion",
+   "title": "Chat \u00b7 night \u00b7 Companion",
    "w": 390,
    "x": 940,
    "y": 4240
@@ -36,7 +36,7 @@
    "is_interactive": true,
    "page": "agent",
    "radius": 48,
-   "title": "What I know about you · Erid",
+   "title": "What I know about you \u00b7 Erid",
    "w": 390,
    "x": 470,
    "y": 0
@@ -44,7 +44,7 @@
   "Brand.dc.html": {
    "h": 1060,
    "page": "brand",
-   "title": "Brand · Erid + Rocky concepts",
+   "title": "Brand \u00b7 Erid + Rocky concepts",
    "w": 1440,
    "x": 0,
    "y": 0
@@ -63,7 +63,7 @@
    "h": 5256,
    "is_interactive": true,
    "page": "foundations",
-   "title": "Components · Erid",
+   "title": "Components \u00b7 Erid",
    "w": 1440,
    "x": 0,
    "y": 0
@@ -72,7 +72,7 @@
    "h": 900,
    "is_interactive": true,
    "page": "home",
-   "title": "Home · desktop · midday",
+   "title": "Home \u00b7 desktop \u00b7 midday",
    "w": 1440,
    "x": 0,
    "y": 1264
@@ -82,7 +82,7 @@
    "is_interactive": true,
    "page": "signin",
    "radius": 48,
-   "title": "Settings · devices and sign-in",
+   "title": "Settings \u00b7 devices and sign-in",
    "w": 390,
    "x": 1410,
    "y": 0
@@ -92,7 +92,7 @@
    "is_interactive": true,
    "page": "archive",
    "radius": 48,
-   "title": "Evening · 9:30 pm",
+   "title": "Evening \u00b7 9:30 pm",
    "w": 390,
    "x": 1860,
    "y": 0
@@ -102,7 +102,7 @@
    "is_interactive": true,
    "page": "archive",
    "radius": 48,
-   "title": "Evening · look back on today (v4)",
+   "title": "Evening \u00b7 look back on today (v4)",
    "w": 390,
    "x": 470,
    "y": 5384
@@ -112,7 +112,7 @@
    "is_interactive": true,
    "page": "home",
    "radius": 48,
-   "title": "Home · evening (8:50p)",
+   "title": "Home \u00b7 evening (8:50p)",
    "w": 390,
    "x": 1880,
    "y": 0
@@ -122,7 +122,7 @@
    "is_interactive": true,
    "page": "rituals",
    "radius": 48,
-   "title": "Evening plan · Tomorrow",
+   "title": "Evening plan \u00b7 Tomorrow",
    "w": 390,
    "x": 940,
    "y": 0
@@ -170,7 +170,7 @@
    "is_interactive": true,
    "page": "plans",
    "radius": 48,
-   "title": "Goal · DSA prep",
+   "title": "Goal \u00b7 DSA prep",
    "w": 390,
    "x": 470,
    "y": 0
@@ -180,7 +180,7 @@
    "is_interactive": true,
    "page": "archive",
    "radius": 48,
-   "title": "Goal · DSA prep (v4)",
+   "title": "Goal \u00b7 DSA prep (v4)",
    "w": 390,
    "x": 1410,
    "y": 5384
@@ -190,7 +190,7 @@
    "is_interactive": true,
    "page": "plans",
    "radius": 48,
-   "title": "Goal · Fitness",
+   "title": "Goal \u00b7 Fitness",
    "w": 390,
    "x": 940,
    "y": 0
@@ -200,7 +200,7 @@
    "is_interactive": true,
    "page": "archive",
    "radius": 48,
-   "title": "Home · midday 12:40 pm (v4)",
+   "title": "Home \u00b7 midday 12:40 pm (v4)",
    "w": 390,
    "x": 0,
    "y": 5384
@@ -210,7 +210,7 @@
    "is_interactive": true,
    "page": "home",
    "radius": 48,
-   "title": "Home · dawn",
+   "title": "Home \u00b7 dawn",
    "w": 390,
    "x": 0,
    "y": 0
@@ -220,7 +220,7 @@
    "is_interactive": true,
    "page": "firstrun",
    "radius": 48,
-   "title": "Home · day 1",
+   "title": "Home \u00b7 day 1",
    "w": 390,
    "x": 1410,
    "y": 0
@@ -230,7 +230,7 @@
    "is_interactive": true,
    "page": "archive",
    "radius": 48,
-   "title": "Home · fade A (window)",
+   "title": "Home \u00b7 fade A (window)",
    "w": 390,
    "x": 1880,
    "y": 5384
@@ -240,7 +240,7 @@
    "is_interactive": true,
    "page": "archive",
    "radius": 48,
-   "title": "Home · fade B (horizon)",
+   "title": "Home \u00b7 fade B (horizon)",
    "w": 390,
    "x": 2350,
    "y": 5384
@@ -250,7 +250,7 @@
    "is_interactive": true,
    "page": "archive",
    "radius": 48,
-   "title": "Home · fade C (atmosphere)",
+   "title": "Home \u00b7 fade C (atmosphere)",
    "w": 390,
    "x": 2820,
    "y": 5384
@@ -260,7 +260,7 @@
    "is_interactive": true,
    "page": "home",
    "radius": 48,
-   "title": "Home · golden hour",
+   "title": "Home \u00b7 golden hour",
    "w": 390,
    "x": 940,
    "y": 0
@@ -270,7 +270,7 @@
    "is_interactive": true,
    "page": "home",
    "radius": 48,
-   "title": "Home · midday",
+   "title": "Home \u00b7 midday",
    "w": 390,
    "x": 470,
    "y": 0
@@ -280,7 +280,7 @@
    "is_interactive": true,
    "page": "home",
    "radius": 48,
-   "title": "Home · night",
+   "title": "Home \u00b7 night",
    "w": 390,
    "x": 1410,
    "y": 0
@@ -289,7 +289,7 @@
    "h": 900,
    "is_interactive": true,
    "page": "foundations",
-   "title": "Identity · Erid",
+   "title": "Identity \u00b7 Erid",
    "w": 1440,
    "x": 1600,
    "y": 0
@@ -298,7 +298,7 @@
    "h": 940,
    "is_interactive": true,
    "page": "archive",
-   "title": "Today — living sky",
+   "title": "Today \u2014 living sky",
    "w": 840,
    "x": 0,
    "y": 0
@@ -328,7 +328,7 @@
    "is_interactive": true,
    "page": "archive",
    "radius": 48,
-   "title": "Midday · 1:15 pm",
+   "title": "Midday \u00b7 1:15 pm",
    "w": 390,
    "x": 1390,
    "y": 0
@@ -348,7 +348,7 @@
    "is_interactive": true,
    "page": "rituals",
    "radius": 48,
-   "title": "Month review · November",
+   "title": "Month review \u00b7 November",
    "w": 390,
    "x": 1410,
    "y": 1264
@@ -368,7 +368,7 @@
    "is_interactive": true,
    "page": "archive",
    "radius": 48,
-   "title": "Mood A · Pick the sky",
+   "title": "Mood A \u00b7 Pick the sky",
    "w": 390,
    "x": 0,
    "y": 4240
@@ -378,7 +378,7 @@
    "is_interactive": true,
    "page": "rituals",
    "radius": 48,
-   "title": "Mood · Dial and a line",
+   "title": "Mood \u00b7 Dial and a line",
    "w": 390,
    "x": 470,
    "y": 0
@@ -388,7 +388,7 @@
    "is_interactive": true,
    "page": "archive",
    "radius": 48,
-   "title": "Mood C · Just say it",
+   "title": "Mood C \u00b7 Just say it",
    "w": 390,
    "x": 470,
    "y": 4240
@@ -398,9 +398,68 @@
    "is_interactive": true,
    "page": "archive",
    "radius": 48,
-   "title": "Morning · 6:40 am",
+   "title": "Morning \u00b7 6:40 am",
    "w": 390,
    "x": 920,
+   "y": 0
+  },
+  "MotionLoading.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "motion",
+   "radius": 48,
+   "title": "Loading \u00b7 placeholders and a gliding plane",
+   "w": 390,
+   "x": 470,
+   "y": 0
+  },
+  "MotionNotes.dc.html": {
+   "h": 1100,
+   "is_interactive": false,
+   "page": "motion",
+   "title": "Motion & wind \u00b7 notes",
+   "w": 1440,
+   "x": 0,
+   "y": 1264
+  },
+  "MotionRefresh.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "motion",
+   "radius": 48,
+   "title": "Pull to refresh \u00b7 glider",
+   "w": 390,
+   "x": 940,
+   "y": 0
+  },
+  "MotionRitual.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "motion",
+   "radius": 48,
+   "title": "Home \u2192 evening ritual",
+   "w": 390,
+   "x": 1880,
+   "y": 0
+  },
+  "MotionSignInHome.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "motion",
+   "radius": 48,
+   "title": "Sign in \u2192 Home",
+   "w": 390,
+   "x": 1410,
+   "y": 0
+  },
+  "MotionSplash.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "motion",
+   "radius": 48,
+   "title": "Launch \u00b7 splash into Home",
+   "w": 390,
+   "x": 0,
    "y": 0
   },
   "NewDevice.dc.html": {
@@ -408,7 +467,7 @@
    "is_interactive": true,
    "page": "signin",
    "radius": 48,
-   "title": "Sign in · new device",
+   "title": "Sign in \u00b7 new device",
    "w": 390,
    "x": 940,
    "y": 0
@@ -418,7 +477,7 @@
    "is_interactive": true,
    "page": "memories",
    "radius": 48,
-   "title": "On this day · Erid",
+   "title": "On this day \u00b7 Erid",
    "w": 390,
    "x": 2350,
    "y": 2860
@@ -428,7 +487,7 @@
    "is_interactive": true,
    "page": "agent",
    "radius": 48,
-   "title": "Persona · Erid",
+   "title": "Persona \u00b7 Erid",
    "w": 390,
    "x": 940,
    "y": 0
@@ -488,7 +547,7 @@
    "is_interactive": true,
    "page": "rituals",
    "radius": 48,
-   "title": "Reminder · 9:15 pm lock screen",
+   "title": "Reminder \u00b7 9:15 pm lock screen",
    "w": 390,
    "x": 1410,
    "y": 0
@@ -498,7 +557,7 @@
    "is_interactive": true,
    "page": "archive",
    "radius": 48,
-   "title": "Plans · DSA roadmap",
+   "title": "Plans \u00b7 DSA roadmap",
    "w": 390,
    "x": 940,
    "y": 1360
@@ -508,7 +567,7 @@
    "is_interactive": true,
    "page": "plans",
    "radius": 48,
-   "title": "Roadmap edit · DSA (v4)",
+   "title": "Roadmap edit \u00b7 DSA (v4)",
    "w": 390,
    "x": 1410,
    "y": 0
@@ -516,7 +575,7 @@
   "RockyIcons.dc.html": {
    "h": 1368,
    "page": "brand",
-   "title": "Rocky · nav icon options",
+   "title": "Rocky \u00b7 nav icon options",
    "w": 1456,
    "x": 0,
    "y": 1160
@@ -526,7 +585,7 @@
    "is_interactive": true,
    "page": "agent",
    "radius": 48,
-   "title": "Settings · Erid",
+   "title": "Settings \u00b7 Erid",
    "w": 390,
    "x": 1410,
    "y": 0
@@ -536,7 +595,7 @@
    "is_interactive": true,
    "page": "signin",
    "radius": 48,
-   "title": "Sign in · passkey",
+   "title": "Sign in \u00b7 passkey",
    "w": 390,
    "x": 0,
    "y": 0
@@ -545,7 +604,7 @@
    "h": 900,
    "is_interactive": true,
    "page": "signin",
-   "title": "Sign in · desktop web",
+   "title": "Sign in \u00b7 desktop web",
    "w": 1440,
    "x": 0,
    "y": 1600
@@ -555,7 +614,7 @@
    "is_interactive": true,
    "page": "signin",
    "radius": 48,
-   "title": "Sign in · password and code (states in Tweaks)",
+   "title": "Sign in \u00b7 password and code (states in Tweaks)",
    "w": 390,
    "x": 470,
    "y": 0
@@ -565,7 +624,7 @@
    "is_interactive": true,
    "page": "archive",
    "radius": 48,
-   "title": "Spacing · airy",
+   "title": "Spacing \u00b7 airy",
    "w": 390,
    "x": 2350,
    "y": 7384
@@ -575,7 +634,7 @@
    "is_interactive": true,
    "page": "archive",
    "radius": 48,
-   "title": "Spacing · compact",
+   "title": "Spacing \u00b7 compact",
    "w": 390,
    "x": 2820,
    "y": 7384
@@ -585,7 +644,7 @@
    "is_interactive": true,
    "page": "archive",
    "radius": 48,
-   "title": "Spacing · tuned",
+   "title": "Spacing \u00b7 tuned",
    "w": 390,
    "x": 1880,
    "y": 7384
@@ -604,7 +663,7 @@
    "is_interactive": true,
    "page": "plans",
    "radius": 48,
-   "title": "Task sheet · Push day (v4)",
+   "title": "Task sheet \u00b7 Push day (v4)",
    "w": 390,
    "x": 2350,
    "y": 0
@@ -624,7 +683,7 @@
    "is_interactive": true,
    "page": "archive",
    "radius": 48,
-   "title": "Type · Gambetta + General Sans",
+   "title": "Type \u00b7 Gambetta + General Sans",
    "w": 390,
    "x": 0,
    "y": 7384
@@ -634,7 +693,7 @@
    "is_interactive": true,
    "page": "archive",
    "radius": 48,
-   "title": "Type · Instrument Serif + Geist",
+   "title": "Type \u00b7 Instrument Serif + Geist",
    "w": 390,
    "x": 1410,
    "y": 7384
@@ -644,7 +703,7 @@
    "is_interactive": true,
    "page": "archive",
    "radius": 48,
-   "title": "Type · Newsreader + Inter",
+   "title": "Type \u00b7 Newsreader + Inter",
    "w": 390,
    "x": 940,
    "y": 7384
@@ -654,7 +713,7 @@
    "is_interactive": true,
    "page": "archive",
    "radius": 48,
-   "title": "Type · Zodiak + Satoshi",
+   "title": "Type \u00b7 Zodiak + Satoshi",
    "w": 390,
    "x": 470,
    "y": 7384
@@ -664,7 +723,7 @@
    "is_interactive": true,
    "page": "archive",
    "radius": 48,
-   "title": "Week check-in · Friday",
+   "title": "Week check-in \u00b7 Friday",
    "w": 390,
    "x": 470,
    "y": 1360
@@ -674,7 +733,7 @@
    "is_interactive": true,
    "page": "rituals",
    "radius": 48,
-   "title": "Week check-in · Friday evening",
+   "title": "Week check-in \u00b7 Friday evening",
    "w": 390,
    "x": 0,
    "y": 1264
@@ -684,7 +743,7 @@
    "is_interactive": true,
    "page": "rituals",
    "radius": 48,
-   "title": "Week 51 · Set the week",
+   "title": "Week 51 \u00b7 Set the week",
    "w": 390,
    "x": 940,
    "y": 1264
@@ -694,7 +753,7 @@
    "is_interactive": true,
    "page": "rituals",
    "radius": 48,
-   "title": "Week 50 review · Sunday",
+   "title": "Week 50 review \u00b7 Sunday",
    "w": 390,
    "x": 470,
    "y": 1264
@@ -714,7 +773,7 @@
    "is_interactive": true,
    "page": "memories",
    "radius": 48,
-   "title": "Year in review · 05 Close",
+   "title": "Year in review \u00b7 05 Close",
    "w": 390,
    "x": 1880,
    "y": 2860
@@ -724,7 +783,7 @@
    "is_interactive": true,
    "page": "memories",
    "radius": 48,
-   "title": "Year in review · 03 Memories",
+   "title": "Year in review \u00b7 03 Memories",
    "w": 390,
    "x": 940,
    "y": 2860
@@ -734,7 +793,7 @@
    "is_interactive": true,
    "page": "memories",
    "radius": 48,
-   "title": "Year in review · 04 Mood",
+   "title": "Year in review \u00b7 04 Mood",
    "w": 390,
    "x": 1410,
    "y": 2860
@@ -744,7 +803,7 @@
    "is_interactive": true,
    "page": "memories",
    "radius": 48,
-   "title": "Year in review · 01 Open",
+   "title": "Year in review \u00b7 01 Open",
    "w": 390,
    "x": 0,
    "y": 2860
@@ -754,10 +813,20 @@
    "is_interactive": true,
    "page": "memories",
    "radius": 48,
-   "title": "Year in review · 02 Phases",
+   "title": "Year in review \u00b7 02 Phases",
    "w": 390,
    "x": 470,
    "y": 2860
+  },
+  "MotionTaskDone.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "motion",
+   "radius": 48,
+   "title": "Task done \u00b7 row folds into a paper plane",
+   "w": 390,
+   "x": 2350,
+   "y": 0
   }
  },
  "createdOnFiles": {
@@ -774,7 +843,7 @@
    "kind": "title1",
    "maxW": 1800,
    "page": "agent",
-   "text": "The agent & settings · switch light/dark in Tweaks",
+   "text": "The agent & settings \u00b7 switch light/dark in Tweaks",
    "w": 240,
    "x": 0,
    "y": -300
@@ -783,7 +852,7 @@
    "kind": "title1",
    "maxW": 2270,
    "page": "home",
-   "text": "Home · the living sky, fading into the page",
+   "text": "Home \u00b7 the living sky, fading into the page",
    "w": 240,
    "x": 0,
    "y": -300
@@ -792,7 +861,7 @@
    "kind": "title1",
    "maxW": 1440,
    "page": "home",
-   "text": "Home · desktop",
+   "text": "Home \u00b7 desktop",
    "w": 240,
    "x": 0,
    "y": 964
@@ -801,7 +870,7 @@
    "kind": "title1",
    "maxW": 1800,
    "page": "memories",
-   "text": "Memories · big trips in the tab, small moments woven into the day",
+   "text": "Memories \u00b7 big trips in the tab, small moments woven into the day",
    "w": 240,
    "x": 0,
    "y": -300
@@ -810,7 +879,7 @@
    "kind": "title1",
    "maxW": 2740,
    "page": "memories",
-   "text": "Year in review · and resurfacing",
+   "text": "Year in review \u00b7 and resurfacing",
    "w": 240,
    "x": 0,
    "y": 2560
@@ -819,7 +888,7 @@
    "kind": "title1",
    "maxW": 2740,
    "page": "plans",
-   "text": "Plans & goals · switch light/dark in Tweaks",
+   "text": "Plans & goals \u00b7 switch light/dark in Tweaks",
    "w": 240,
    "x": 0,
    "y": -300
@@ -828,7 +897,7 @@
    "kind": "title1",
    "maxW": 1800,
    "page": "rituals",
-   "text": "Evening ritual · look back, mood, plan tomorrow",
+   "text": "Evening ritual \u00b7 look back, mood, plan tomorrow",
    "w": 240,
    "x": 0,
    "y": -300
@@ -837,7 +906,7 @@
    "kind": "title1",
    "maxW": 3210,
    "page": "rituals",
-   "text": "Week · month · phase",
+   "text": "Week \u00b7 month \u00b7 phase",
    "w": 240,
    "x": 0,
    "y": 964
@@ -846,7 +915,7 @@
    "kind": "title1",
    "maxW": 1800,
    "page": "signin",
-   "text": "Sign in · passkey first, password + code as fallback",
+   "text": "Sign in \u00b7 passkey first, password + code as fallback",
    "w": 240,
    "x": 0,
    "y": -300
@@ -855,16 +924,34 @@
    "kind": "title1",
    "maxW": 1440,
    "page": "signin",
-   "text": "Sign in · desktop",
+   "text": "Sign in \u00b7 desktop",
    "w": 240,
    "x": 0,
    "y": 1300
+  },
+  "w1": {
+   "kind": "title1",
+   "maxW": 2740,
+   "page": "motion",
+   "text": "Wind & motion \u00b7 loading and transitions",
+   "w": 240,
+   "x": 0,
+   "y": -300
+  },
+  "w2": {
+   "kind": "title1",
+   "maxW": 1440,
+   "page": "motion",
+   "text": "Rules \u00b7 timing, real wind",
+   "w": 240,
+   "x": 0,
+   "y": 964
   },
   "x1": {
    "kind": "title1",
    "maxW": 2250,
    "page": "archive",
-   "text": "Archive · first explorations",
+   "text": "Archive \u00b7 first explorations",
    "w": 240,
    "x": 0,
    "y": -300
@@ -873,7 +960,7 @@
    "kind": "title1",
    "maxW": 1800,
    "page": "archive",
-   "text": "Archive · v1 core screens",
+   "text": "Archive \u00b7 v1 core screens",
    "w": 240,
    "x": 0,
    "y": 1060
@@ -882,7 +969,7 @@
    "kind": "title1",
    "maxW": 1800,
    "page": "archive",
-   "text": "Archive · type pairings (chosen: Gambetta + General Sans)",
+   "text": "Archive \u00b7 type pairings (chosen: Gambetta + General Sans)",
    "w": 240,
    "x": 0,
    "y": 2300
@@ -891,7 +978,7 @@
    "kind": "title1",
    "maxW": 1800,
    "page": "archive",
-   "text": "Archive · round 2 alternatives",
+   "text": "Archive \u00b7 round 2 alternatives",
    "w": 240,
    "x": 0,
    "y": 3940
@@ -974,7 +1061,14 @@
   "SignInPassword.dc.html",
   "NewDevice.dc.html",
   "Devices.dc.html",
-  "SignInDesktop.dc.html"
+  "SignInDesktop.dc.html",
+  "MotionSplash.dc.html",
+  "MotionLoading.dc.html",
+  "MotionRefresh.dc.html",
+  "MotionSignInHome.dc.html",
+  "MotionRitual.dc.html",
+  "MotionTaskDone.dc.html",
+  "MotionNotes.dc.html"
  ],
  "pages": [
   {
@@ -1006,6 +1100,10 @@
    "name": "Sign in"
   },
   {
+   "id": "motion",
+   "name": "Wind & motion"
+  },
+  {
    "id": "foundations",
    "name": "Foundations"
   },
@@ -1018,6 +1116,6 @@
    "name": "Archive"
   }
  ],
- "title": "Erid — product design",
+ "title": "Erid \u2014 product design",
  "v": 3
 }

@@ -33,8 +33,22 @@ button{cursor:pointer}
 .sun{position:absolute;width:32px;height:32px;margin:-16px 0 0 -16px;border-radius:50%;background:radial-gradient(circle,#FFFDF4 0 45%,rgba(255,236,190,.9) 60%,rgba(255,220,160,0) 72%);box-shadow:0 0 30px 12px rgba(255,226,170,.42)}
 .check{transition:transform .25s cubic-bezier(.2,.8,.2,1.4)}
 .check:active{transform:scale(.88)}
-.launch{position:absolute;z-index:60;pointer-events:none;animation:launch 1.6s cubic-bezier(.45,.05,.35,1) forwards}
-@keyframes launch{0%{transform:translate(0,0) rotate(-10deg) scale(1.2);opacity:1}35%{transform:translate(200px,-170px) rotate(-40deg) scale(1.05)}100%{transform:translate(640px,-420px) rotate(-30deg) scale(.55);opacity:.9}}
+.tw{position:absolute;z-index:60;width:0;height:0;pointer-events:none;animation:tdLift 1.9s cubic-bezier(.2,.7,.3,1) both}
+@keyframes tdLift{0%{transform:translateY(0)}8%,100%{transform:translateY(-6px)}}
+.tf{position:absolute;left:0;top:0;width:790px;height:56px;offset-path:path('M 0 0 C 48 0, 86 14, 130 12 C 240 6, 330 -200, 640 -540');offset-anchor:95px 28px;offset-rotate:auto;animation:tdFly 1.9s linear both}
+@keyframes tdFly{0%,36%{offset-distance:0%;transform:scale(1);opacity:1;animation-timing-function:cubic-bezier(.3,0,.7,.85)}90%{opacity:1}100%{offset-distance:100%;transform:scale(.6);opacity:0}}
+.tt{position:absolute;inset:0;transform-origin:95px 28px;animation:tdTilt 1.9s both}
+@keyframes tdTilt{0%,21%{transform:rotate(0) scale(1);animation-timing-function:cubic-bezier(.45,0,.55,1)}36%{transform:rotate(-10deg) scale(1.5);animation-timing-function:cubic-bezier(.4,0,.6,1)}50%,100%{transform:rotate(0) scale(1.5)}}
+.pa,.pb{position:absolute;inset:0;clip-path:polygon(0px 0px,790px 0px,790px 56px,0px 56px,0px 28px)}
+.pa{animation:tdA 1.9s both,tdPa 1.9s both}
+.pb{animation:tdB 1.9s both,tdPb 1.9s both}
+@keyframes tdPa{0%,6%{background-color:var(--p0)}20%,100%{background-color:var(--p1)}}
+@keyframes tdPb{0%,21%{background-color:var(--p0)}36%,100%{background-color:var(--p2)}}
+@keyframes tdA{0%,6%{clip-path:polygon(0px 0px,790px 0px,790px 56px,0px 56px,0px 28px);animation-timing-function:cubic-bezier(.6,0,.4,1)}20%,21%{clip-path:polygon(73px 6px,117px 6px,117px 50px,73px 50px,73px 28px);animation-timing-function:cubic-bezier(.55,0,.35,1)}36%,100%{clip-path:polygon(59px 4px,133px 23px,133px 23px,73px 31px,66px 17.5px)}}
+@keyframes tdB{0%,6%{clip-path:polygon(0px 0px,790px 0px,790px 56px,0px 56px,0px 28px);animation-timing-function:cubic-bezier(.6,0,.4,1)}20%,21%{clip-path:polygon(73px 6px,117px 6px,117px 50px,73px 50px,73px 28px);animation-timing-function:cubic-bezier(.55,0,.35,1)}36%,100%{clip-path:polygon(73px 31px,133px 23px,133px 23px,65px 44px,69px 37.5px)}}
+.tx{animation:tdText 1.9s linear both}
+@keyframes tdText{0%{opacity:1}6%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.tw{display:none}}
 .rise{animation:rise .35s cubic-bezier(.2,.8,.2,1) both}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .dotty{display:inline-block;width:6px;height:6px;border-radius:50%;background:#8C8C90;animation:dotty 1.1s ease-in-out infinite}
@@ -45,6 +59,10 @@ button{cursor:pointer}
 .scroll::-webkit-scrollbar{display:none}
 @media (prefers-reduced-motion:reduce){.cl{animation:none}}
 .rocky-idle{animation:rbob 3.6s ease-in-out infinite;transform-origin:50% 100%}@keyframes rbob{50%{transform:translateY(-2px) rotate(-1.5deg)}}@media (prefers-reduced-motion:reduce){.rocky-idle{animation:none}}
+.far{position:absolute;left:0;background:url(../../assets/25261a68eb3cc7cc0e1218f8b7248ef2.webp) center/contain no-repeat;opacity:.82;filter:saturate(.7) brightness(1.06) blur(.3px);animation:cruise var(--f) linear infinite;animation-delay:var(--dl,0s)}
+.far::before{content:'';position:absolute;right:92%;top:38%;width:120px;height:5px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.6)) 0 0/100% 1px no-repeat,linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.45)) 0 100%/100% 1px no-repeat}
+@keyframes cruise{from{transform:translate(-80px,10px)}to{transform:translate(var(--w),-14px)}}
+@media (prefers-reduced-motion:reduce){.far{animation:none}}
 </style>
 </helmet>
 <div style="position: relative; width: 1440px; height: 900px; overflow: hidden; background: {{t.bg}}; color: {{t.ink}}; font-family: 'General Sans', system-ui, sans-serif; -webkit-font-smoothing: antialiased;">
@@ -55,6 +73,7 @@ button{cursor:pointer}
 <div class="cl cl-wisp" style="left: 80px; top: 70px; width: 700px; height: 220px; opacity: .7; --d: 90s"></div>
 <div class="cl cl-cum" style="left: 760px; top: 120px; width: 620px; height: 320px; opacity: .92; --d: 70s"></div>
 <div class="cl cl-cum" style="left: -120px; top: 190px; width: 520px; height: 330px; opacity: .8; --d: 85s"></div>
+<div class="far" style="top: 16px; width: 46px; height: 15px; --f: 30s; --w: 1400px; --dl: -7s;"></div>
 <div style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.38), rgba(0,0,0,0) 60%);"></div>
 <svg width="1368" height="440" viewBox="0 0 1368 440" style="position: absolute; inset: 0; overflow: visible;">
 <path d="{{futurePath}}" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2" stroke-linecap="round" stroke-dasharray="0.5 8"></path>
@@ -188,7 +207,20 @@ button{cursor:pointer}
 </nav>
 
 <sc-if value="{{flying}}" hint-placeholder-val="{{ false }}">
-<div class="launch" aria-hidden="true" style="left: 132px; top: {{flyTop}}px; color: {{t.ink}};"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12.0 9.4 16.4 11.5 17.5 16.2 14.4 20.0 9.6 20.0 6.5 16.2 7.6 11.5z"/><path d="M8.2 11.6 12 15.4l4.6-2.2M12 15.4l-1.6 5"/><path d="M3 13.5a9 9 0 0 1 18 0"/><circle cx="12" cy="4.5" r="1.4" fill="currentColor" stroke="none"/></svg></div>
+<div class="tw" aria-hidden="true" style="left: 200px; top: {{flyTop}}px;">
+<div class="tf" style="filter: drop-shadow(.7px 0 0 {{edge}}) drop-shadow(-.7px 0 0 {{edge}}) drop-shadow(0 .7px 0 {{edge}}) drop-shadow(0 -.7px 0 {{edge}}) drop-shadow(0 6px 10px {{lift}});">
+<div class="tt">
+<div class="pb" style="--p0: {{paper0}}; --p2: {{shade}};"></div>
+<div class="pa" style="--p0: {{paper0}}; --p1: {{paper}};">
+<div class="tx" style="position: absolute; inset: 0; box-sizing: border-box; padding: 0 20px; display: flex; align-items: center; gap: 12px;">
+<span style="flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%; background: {{t.accent}}; display: flex; align-items: center; justify-content: center;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="{{t.accentInk}}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+<div style="flex: 1; min-width: 0;"><div style="font-size: 15px; font-weight: 500; line-height: 20px; color: {{t.muted}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ghostTitle}}</div><div style="font-size: 13px; line-height: 18px; color: {{t.muted}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ghostMeta}}</div></div>
+<span class="mono" style="flex-shrink: 0; font-size: 12px; color: {{t.muted}};">{{ghostTime}}</span>
+</div>
+</div>
+</div>
+</div>
+</div>
 </sc-if>
 </div>
 </template></x-dc>
@@ -203,20 +235,20 @@ class Component extends DCLogic {
         { title: 'Push day', short: 'Push day', meta: 'Gym · moved from yesterday', time: '7:15p', at: 1155, kind: 'gym', done: false },
         { title: 'Read 20 pages', short: 'Read', meta: 'Life · before bed', time: '9:30p', at: 1290, kind: 'read', done: false }
       ],
-      flying: false, flyTop: 0,
+      flying: false, flyTop: 0, flyI: 1,
       msgs: [], typing: false, draft: '', listening: false
     };
   }
-  componentWillUnmount() { clearTimeout(this.t); clearTimeout(this.t2); }
+  componentWillUnmount() { clearTimeout(this.t); clearTimeout(this.t2); clearTimeout(this.s2); }
   toggle(i) {
     var self = this;
     var tasks = this.state.tasks.map(function (t, j) { return j === i ? Object.assign({}, t, { done: !t.done }) : t; });
     var nowDone = tasks[i].done;
-    clearTimeout(this.t2);
+    clearTimeout(this.t2); clearTimeout(this.s2);
     this.setState({ tasks: tasks, flying: false });
     if (nowDone) {
-      setTimeout(function () { self.setState({ flying: true, flyTop: 524 + i * 56 }); }, 20);
-      this.t2 = setTimeout(function () { self.setState({ flying: false }); }, 1700);
+      this.s2 = setTimeout(function () { self.setState({ flying: true, flyTop: 539 + i * 56, flyI: i }); }, 20);
+      this.t2 = setTimeout(function () { self.setState({ flying: false }); }, 2000);
     }
   }
   send(text) {
@@ -311,6 +343,8 @@ class Component extends DCLogic {
       tileColor: next ? TILE[next.kind] : TILE.dsa,
       isDsa: !next || next.kind === 'dsa', isGym: !!next && next.kind === 'gym', isRead: !!next && next.kind === 'read',
       flying: st.flying, flyTop: st.flyTop,
+      ghostTitle: tasks[st.flyI].title, ghostMeta: tasks[st.flyI].meta, ghostTime: tasks[st.flyI].time,
+      paper0: t.panel2, paper: this.props.theme !== 'light' ? '#2C2C31' : '#FFFFFF', shade: this.props.theme !== 'light' ? '#4B4B52' : '#D8D5CC', edge: this.props.theme !== 'light' ? '#55555C' : '#C4C0B6', lift: this.props.theme !== 'light' ? 'rgba(0,0,0,.45)' : 'rgba(30,40,60,.20)',
       chips: chips, msgs: msgs, pace: pace, typing: st.typing,
       draft: st.draft,
       onInput: function (e) { self.setState({ draft: e.target.value }); },

@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pull to refresh · glider</title>
+<script src="../runtime.js"></script>
+</head>
+<body>
+<x-dc><template>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap">
+<style>
+body{margin:0}
+@font-face{font-family:'Gambetta';src:url(../../assets/a6883a5034719ae82f2f285179f50f39.woff2) format('woff2');font-weight:400;font-style:normal}
+@font-face{font-family:'Gambetta';src:url(../../assets/08c05b01a915c7d1f7397e18488c5148.woff2) format('woff2');font-weight:500;font-style:normal}
+@font-face{font-family:'Gambetta';src:url(../../assets/86ae41a1342008b224a535f770ad8485.woff2) format('woff2');font-weight:400;font-style:italic}
+@font-face{font-family:'General Sans';src:url(../../assets/1a46aafb7ede16108365e0befa20a97f.woff2) format('woff2');font-weight:400}
+@font-face{font-family:'General Sans';src:url(../../assets/0f4e7a920b84824314877b5784a4f13f.woff2) format('woff2');font-weight:500}
+@font-face{font-family:'General Sans';src:url(../../assets/6481d3bb899243fd19d02979d8c45ae0.woff2) format('woff2');font-weight:600}
+button,input{font-family:inherit}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.mono{font-family:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:500}
+.label{font-size:12px;line-height:16px;font-weight:500;letter-spacing:.08em;text-transform:uppercase}
+.hero{background:linear-gradient(180deg,#FFFFFF 0%,#E9E6E0 55%,#BDB8AE 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.press{transition:transform .18s ease,background .2s,border-color .2s,color .2s}
+.press:active{transform:scale(.98)}
+.sh{text-shadow:0 1px 12px rgba(0,0,0,.35)}
+.check{transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.check:active{transform:scale(.9)}
+.strip{position:absolute;left:0;top:0;width:390px;height:96px;overflow:hidden;background:#3D78D8 url(../../assets/98841f08e4749cf665ad714b2e2290c1.jpg) center 34%/cover no-repeat}
+.sgrass{position:absolute;left:-60px;right:-60px;bottom:-4px;height:36px;background:url(../../assets/f4430c536953e9b859eb8b3c6f86538c.webp) center top/520px auto no-repeat;transform-origin:50% 100%;animation:sway 4.5s ease-in-out infinite alternate}
+@keyframes sway{from{transform:skewX(-1.5deg)}to{transform:skewX(3deg)}}
+.rg{position:absolute;left:0;top:0;width:72px;height:14px;offset-path:path('M -40 38 C 60 40, 140 42, 210 38 C 280 34, 340 28, 470 20');offset-rotate:auto;background:url(../../assets/5be45ee73728ab0ed16bac0b85db3cee.webp) center/contain no-repeat}
+@keyframes rgA{0.00%{offset-distance:26%}6.67%{offset-distance:27%}24.17%{offset-distance:36%;animation-timing-function:cubic-bezier(.5,0,.75,.4)}34.17%{offset-distance:100%}100.00%{offset-distance:100%}}
+.ra .rg{animation:rgA 6s linear infinite both}
+@keyframes rgB{0.00%{offset-distance:26%}6.67%{offset-distance:27%}24.17%{offset-distance:36%;animation-timing-function:cubic-bezier(.5,0,.75,.4)}34.17%{offset-distance:100%}100.00%{offset-distance:100%}}
+.rb .rg{animation:rgB 6s linear infinite both}
+@keyframes rcA{0.00%{transform:none}5.83%{transform:none;animation-timing-function:cubic-bezier(.2,.8,.2,1)}16.67%{transform:translateY(96px)}30.00%{transform:translateY(96px);animation-timing-function:cubic-bezier(.2,.8,.2,1)}40.00%{transform:none}100.00%{transform:none}}
+.ra .rc{animation:rcA 6s linear infinite both}
+@keyframes rcB{0.00%{transform:none}5.83%{transform:none;animation-timing-function:cubic-bezier(.2,.8,.2,1)}16.67%{transform:translateY(96px)}30.00%{transform:translateY(96px);animation-timing-function:cubic-bezier(.2,.8,.2,1)}40.00%{transform:none}100.00%{transform:none}}
+.rb .rc{animation:rcB 6s linear infinite both}
+@keyframes rnA{0.00%{height:0;opacity:0}37.50%{height:0;opacity:0;animation-timing-function:cubic-bezier(.45,0,.25,1)}44.17%{height:56px;opacity:0;animation-timing-function:cubic-bezier(.45,0,.25,1)}50.83%{height:56px;opacity:1}89.17%{height:56px;opacity:1;animation-timing-function:cubic-bezier(.45,0,.25,1)}93.33%{height:56px;opacity:0;animation-timing-function:cubic-bezier(.45,0,.25,1)}98.33%{height:0;opacity:0}100.00%{height:0;opacity:0}}
+.ra .rn{animation:rnA 6s linear infinite both}
+@keyframes rnB{0.00%{height:0;opacity:0}37.50%{height:0;opacity:0;animation-timing-function:cubic-bezier(.45,0,.25,1)}44.17%{height:56px;opacity:0;animation-timing-function:cubic-bezier(.45,0,.25,1)}50.83%{height:56px;opacity:1}89.17%{height:56px;opacity:1;animation-timing-function:cubic-bezier(.45,0,.25,1)}93.33%{height:56px;opacity:0;animation-timing-function:cubic-bezier(.45,0,.25,1)}98.33%{height:0;opacity:0}100.00%{height:0;opacity:0}}
+.rb .rn{animation:rnB 6s linear infinite both}
+@media (prefers-reduced-motion:reduce){.sgrass,.stage .rg,.stage .rc,.stage .rn{animation:none}}
+</style>
+</helmet>
+<div class="stage {{run}}" style="position: relative; width: 390px; height: 844px; overflow: hidden; background: {{t.bg}}; color: {{t.ink}}; font-family: 'General Sans', system-ui, sans-serif; -webkit-font-smoothing: antialiased;">
+<header style="position: absolute; left: 20px; right: 20px; top: 52px; height: 56px; display: flex; align-items: center; gap: 8px;">
+<span aria-hidden="true" style="display: flex; color: {{t.ink}};"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12.0 9.4 16.4 11.5 17.5 16.2 14.4 20.0 9.6 20.0 6.5 16.2 7.6 11.5z"/><path d="M8.2 11.6 12 15.4l4.6-2.2M12 15.4l-1.6 5"/><path d="M3 13.5a9 9 0 0 1 18 0"/><circle cx="12" cy="4.5" r="1.4" fill="currentColor" stroke="none"/></svg></span>
+<h1 style="margin: 0; flex: 1; font-family: 'Gambetta', Georgia, serif; font-size: 22px; line-height: 28px; font-weight: 400; color: {{t.ink2}};">Today</h1>
+<button type="button" aria-label="Profile and settings" style="width: 44px; height: 44px; margin-right: -10px; border: 0; background: transparent; color: {{t.ink}}; display: flex; align-items: center; justify-content: center;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6"></circle><path d="M4.8 20c.6-3.6 3.6-5.6 7.2-5.6s6.6 2 7.2 5.6"></path></svg></button>
+</header>
+<div style="position: absolute; left: 0; right: 0; top: 108px; height: 616px; overflow: hidden;">
+<div class="strip" aria-hidden="true"><div class="rg"></div><div class="sgrass"></div></div>
+<div class="rc" style="position: absolute; left: 0; right: 0; top: 0; bottom: -100px; box-sizing: border-box; padding: 8px 20px 0; background: {{t.bg}};">
+<div style="display: flex; justify-content: space-between; align-items: baseline; height: 16px;"><span class="label" style="color: {{t.muted}};">Tuesday 8 Dec</span><span class="mono" style="font-size: 13px; color: {{t.muted}};">1 / 4</span></div>
+<section aria-label="Today's tasks" style="margin-top: 8px; padding: 0 16px; border-radius: 12px; background: {{t.panel}}; border: 1px solid {{t.line}};">
+<ul style="list-style: none; margin: 0; padding: 0;">
+<li style="position: relative; display: flex; align-items: center; gap: 12px; height: 56px;">
+<div aria-hidden="true" style="position: absolute; top: 0; left: 34px; right: 0; height: 1px; background: transparent;"></div>
+<span aria-hidden="true" style="flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%; background: {{t.accent}}; display: flex; align-items: center; justify-content: center;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="{{t.accentInk}}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><div style="flex: 1; min-width: 0;"><div style="font-size: 15px; font-weight: 500; line-height: 20px; color: {{t.muted}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">BFS &amp; DFS, 3 problems</div><div style="font-size: 13px; line-height: 18px; color: {{t.muted}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"><span style="display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: {{t.dsa}}; margin-right: 6px; vertical-align: 1px;"></span>DSA · Graphs</div></div>
+<span class="mono" style="flex-shrink: 0; width: 44px; text-align: right; font-size: 12px; color: {{t.muted}};">7:30a</span>
+</li>
+<li style="position: relative; display: flex; align-items: center; gap: 12px; height: 56px;">
+<div aria-hidden="true" style="position: absolute; top: 0; left: 34px; right: 0; height: 1px; background: {{t.line}};"></div>
+<span aria-hidden="true" style="flex-shrink: 0; width: 22px; height: 22px; box-sizing: border-box; border-radius: 50%; border: 1.5px solid {{t.lineHi}};"></span><div style="flex: 1; min-width: 0;"><div style="font-size: 15px; font-weight: 500; line-height: 20px; color: {{t.ink}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Revise topological sort</div><div style="font-size: 13px; line-height: 18px; color: {{t.muted}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"><span style="display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: {{t.dsa}}; margin-right: 6px; vertical-align: 1px;"></span>DSA · 15 min</div></div>
+<span class="mono" style="flex-shrink: 0; width: 44px; text-align: right; font-size: 12px; color: {{t.muted}};">4:00p</span>
+</li>
+<li class="rn" style="position: relative; overflow: hidden; display: flex; align-items: center; gap: 12px; height: 56px;">
+<div aria-hidden="true" style="position: absolute; top: 0; left: 34px; right: 0; height: 1px; background: {{t.line}};"></div>
+<span aria-hidden="true" style="flex-shrink: 0; width: 22px; height: 22px; box-sizing: border-box; border-radius: 50%; border: 1.5px solid {{t.lineHi}};"></span><div style="flex: 1; min-width: 0;"><div style="font-size: 15px; font-weight: 500; line-height: 20px; color: {{t.ink}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Call Mom</div><div style="font-size: 13px; line-height: 18px; color: {{t.muted}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Added on your laptop</div></div>
+<span class="mono" style="flex-shrink: 0; width: 44px; text-align: right; font-size: 12px; color: {{t.muted}};">6:00p</span>
+</li>
+<li style="position: relative; display: flex; align-items: center; gap: 12px; height: 56px;">
+<div aria-hidden="true" style="position: absolute; top: 0; left: 34px; right: 0; height: 1px; background: {{t.line}};"></div>
+<span aria-hidden="true" style="flex-shrink: 0; width: 22px; height: 22px; box-sizing: border-box; border-radius: 50%; border: 1.5px solid {{t.lineHi}};"></span><div style="flex: 1; min-width: 0;"><div style="font-size: 15px; font-weight: 500; line-height: 20px; color: {{t.ink}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Push day</div><div style="font-size: 13px; line-height: 18px; color: {{t.muted}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"><span style="display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: {{t.fit}}; margin-right: 6px; vertical-align: 1px;"></span>Gym · moved from yesterday</div></div>
+<span class="mono" style="flex-shrink: 0; width: 44px; text-align: right; font-size: 12px; color: {{t.muted}};">7:15p</span>
+</li>
+<li style="position: relative; display: flex; align-items: center; gap: 12px; height: 56px;">
+<div aria-hidden="true" style="position: absolute; top: 0; left: 34px; right: 0; height: 1px; background: {{t.line}};"></div>
+<span aria-hidden="true" style="flex-shrink: 0; width: 22px; height: 22px; box-sizing: border-box; border-radius: 50%; border: 1.5px solid {{t.lineHi}};"></span><div style="flex: 1; min-width: 0;"><div style="font-size: 15px; font-weight: 500; line-height: 20px; color: {{t.ink}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Read 20 pages</div><div style="font-size: 13px; line-height: 18px; color: {{t.muted}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"><span style="display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: {{t.life}}; margin-right: 6px; vertical-align: 1px;"></span>Life · before bed</div></div>
+<span class="mono" style="flex-shrink: 0; width: 44px; text-align: right; font-size: 12px; color: {{t.muted}};">9:30p</span>
+</li>
+</ul>
+</section>
+<div style="margin-top: 32px; height: 16px;"><span class="label" style="color: {{t.muted}};">This week</span></div>
+<section aria-label="This week" style="margin-top: 12px; padding: 0 16px; border-radius: 12px; background: {{t.panel}}; border: 1px solid {{t.line}};">
+<ul style="list-style: none; margin: 0; padding: 0;">
+<li style="position: relative; display: flex; align-items: center; gap: 12px; height: 48px;">
+<div aria-hidden="true" style="position: absolute; top: 0; left: 18px; right: 0; height: 1px; background: transparent;"></div>
+<span aria-hidden="true" style="flex-shrink: 0; width: 6px; height: 6px; border-radius: 50%; background: {{t.dsa}};"></span>
+<span style="flex: 1; min-width: 0; font-size: 15px; font-weight: 500; line-height: 20px;">Graph problems</span>
+<span class="mono" style="flex-shrink: 0; font-size: 13px; color: {{t.ink2}};">3 / 10</span>
+</li>
+<li style="position: relative; display: flex; align-items: center; gap: 12px; height: 48px;">
+<div aria-hidden="true" style="position: absolute; top: 0; left: 18px; right: 0; height: 1px; background: {{t.line}};"></div>
+<span aria-hidden="true" style="flex-shrink: 0; width: 6px; height: 6px; border-radius: 50%; background: {{t.fit}};"></span>
+<span style="flex: 1; min-width: 0; font-size: 15px; font-weight: 500; line-height: 20px;">Gym sessions</span>
+<span class="mono" style="flex-shrink: 0; font-size: 13px; color: {{t.ink2}};">1 / 3</span>
+</li>
+<li style="position: relative; display: flex; align-items: center; gap: 12px; height: 48px;">
+<div aria-hidden="true" style="position: absolute; top: 0; left: 18px; right: 0; height: 1px; background: {{t.line}};"></div>
+<span aria-hidden="true" style="flex-shrink: 0; width: 6px; height: 6px; border-radius: 50%; background: {{t.life}};"></span>
+<span style="flex: 1; min-width: 0; font-size: 15px; font-weight: 500; line-height: 20px;">Read</span>
+<span class="mono" style="flex-shrink: 0; font-size: 13px; color: {{t.ink2}};">2 / 5</span>
+</li>
+<li style="position: relative; display: flex; align-items: center; gap: 12px; height: 48px;">
+<div aria-hidden="true" style="position: absolute; top: 0; left: 18px; right: 0; height: 1px; background: {{t.line}};"></div>
+<span aria-hidden="true" style="flex-shrink: 0; width: 6px; height: 6px; border-radius: 50%; background: {{t.gold}};"></span>
+<span style="flex: 1; min-width: 0; font-size: 15px; font-weight: 500; line-height: 20px;">Outing with friends</span>
+<span class="mono" style="flex-shrink: 0; font-size: 13px; color: {{t.ink2}};">0 / 1</span>
+</li>
+</ul>
+</section>
+</div>
+</div>
+<p style="position: absolute; z-index: 80; left: 20px; right: 20px; top: 732px; margin: 0; text-align: center; font-size: 13px; line-height: 18px; color: {{t.muted}};">Pull to refresh · glider · loops every 6s</p>
+<nav aria-label="Main" class="" style="position: absolute; left: 0; right: 0; bottom: 0; height: 84px; box-sizing: border-box; padding: 8px 8px 22px; display: flex; background: {{t.nav}}; -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); border-top: 1px solid {{t.line}};"><a href="#" aria-current="page" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: {{t.ink}}; text-decoration: none; font-size: 12px; line-height: 16px; font-weight: 500;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M8.2 12.4l2.6 2.6 5-5.4"></path></svg>Today</a><a href="#" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: {{t.muted}}; text-decoration: none; font-size: 12px; line-height: 16px; font-weight: 500;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h10"></path></svg>Plans</a><a href="#" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: {{t.muted}}; text-decoration: none; font-size: 12px; line-height: 16px; font-weight: 500;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 5h12l3 4.5-2.5 6.5H11l-4 3.5v-3.5H5.5L3 9.5z"/><circle cx="9" cy="10.5" r=".6" fill="currentColor" stroke="none"/><circle cx="12" cy="10.5" r=".6" fill="currentColor" stroke="none"/><circle cx="15" cy="10.5" r=".6" fill="currentColor" stroke="none"/></svg>Rocky</a><a href="#" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: {{t.muted}}; text-decoration: none; font-size: 12px; line-height: 16px; font-weight: 500;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 5 7 4.6 4 5v13c3-.4 6 0 8 1.5 2-1.5 5-1.9 8-1.5V5c-3-.4-6 0-8 1.5zM12 6.5v13"></path></svg>Memories</a></nav>
+<button type="button" class="press" onClick="{{replay}}" aria-label="Pull to refresh" style="position: absolute; z-index: 90; top: 6px; right: 12px; height: 44px; padding: 0 2px; border: 0; background: transparent; display: flex; align-items: center;"><span style="display: inline-flex; align-items: center; height: 30px; padding: 0 12px; border-radius: 8px; background: {{chipBg}}; color: {{chipInk}}; font-size: 14px; line-height: 18px; font-weight: 500;">Pull</span></button>
+</div>
+</template></x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"$preview":{"width":390,"height":844}}'>
+var THEMES = {
+  dark:  { bg:'#0D0D0E', panel:'#151516', panelA:'#151516D9', panel2:'#1C1C1E', line:'#262628', lineHi:'#38383B',
+           ink:'#F4F4F2', ink2:'#C9C9C6', muted:'#8C8C90', faint:'#5C5C60',
+           btnBg:'#F4F4F2', btnInk:'#0D0D0E', accent:'#3DD27A', accentInk:'#0D0D0E', nextInk:'#3DD27A',
+           gold:'#D8AE62', dsa:'#A096FF', fit:'#FF8F66', life:'#6FA8FF', track:'#232325',
+           nav:'rgba(13,13,14,.86)' },
+  light: { bg:'#F6F5F2', panel:'#FFFFFF', panelA:'#FFFFFFD9', panel2:'#F0EFEB', line:'#E5E3DE', lineHi:'#D2D0CA',
+           ink:'#111112', ink2:'#3A3A3C', muted:'#6B6B6F', faint:'#A3A3A7',
+           btnBg:'#111112', btnInk:'#FFFFFF', accent:'#1F9D55', accentInk:'#FFFFFF', nextInk:'#14753F',
+           gold:'#A87B2E', dsa:'#6C5CE7', fit:'#E0603A', life:'#2F6FD6', track:'#E9E7E2',
+           nav:'rgba(246,245,242,.88)' }
+};
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { run: 'ra' }; }
+  replay() { this.setState({ run: this.state.run === 'ra' ? 'rb' : 'ra' }); }
+  renderVals() {
+    var self = this, t = THEMES[this.props.theme === 'light' ? 'light' : 'dark'];
+    return { t: t, run: this.state.run, replay: function () { self.replay(); }, chipBg: t.panel2, chipInk: t.nextInk };
+  }
+}
+</script>
+</body>
+</html>

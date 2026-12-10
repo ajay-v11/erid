@@ -1,10 +1,10 @@
 page	title	file	sha256
-Home	Home · dawn	HomeDawn.dc.html	e38594592386
-Home	Home · midday	HomeMidday.dc.html	d455845f328a
-Home	Home · golden hour	HomeGolden.dc.html	817d7fcbcacb
-Home	Home · night	HomeNight.dc.html	485f0ec87fc3
-Home	Home · evening (8:50p)	EveningHome.dc.html	4e45ff270eb4
-Home	Home · desktop · midday	DesktopHome.dc.html	3daae184ad8a
+Home	Home · dawn	HomeDawn.dc.html	1a77de748f8f
+Home	Home · midday	HomeMidday.dc.html	dc4455079fe2
+Home	Home · golden hour	HomeGolden.dc.html	eab546db4a97
+Home	Home · night	HomeNight.dc.html	2f88039397e5
+Home	Home · evening (8:50p)	EveningHome.dc.html	c0d706d52aa9
+Home	Home · desktop · midday	DesktopHome.dc.html	344145815337
 Rituals	Evening review	EveningReview.dc.html	6a7dbbfefc2e
 Rituals	Mood · Dial and a line	MoodB.dc.html	c350a2be3977
 Rituals	Evening plan · Tomorrow	EveningPlan.dc.html	59ef8652a870
@@ -14,14 +14,14 @@ Rituals	Week 50 review · Sunday	WeekReview.dc.html	38778ac993f4
 Rituals	Week 51 · Set the week	WeekPlan.dc.html	04fc94db0b95
 Rituals	Month review · November	MonthReview.dc.html	1516841ff496
 Rituals	Set January	MonthSet.dc.html	90cdd89861e7
-Rituals	New phase	PhaseCreate.dc.html	ec57f67beaf3
+Rituals	New phase	PhaseCreate.dc.html	5196a6f4734a
 Rituals	Phase end · Astrophage tribute	PhaseEnd.dc.html	0bfd3aeb082f
 Plans & goals	Plans	Plans.dc.html	f43126251959
 Plans & goals	Goal · DSA prep	GoalDSA.dc.html	144c06c69146
 Plans & goals	Goal · Fitness	GoalFitness.dc.html	90f1feab92f6
 Plans & goals	Roadmap edit · DSA (v4)	RoadmapEdit.dc.html	f28003ba01f3
-Plans & goals	Quick add (v4)	QuickAdd.dc.html	9ac8bd6e45d3
-Plans & goals	Task sheet · Push day (v4)	TaskSheet.dc.html	3b93b0f5b29e
+Plans & goals	Quick add (v4)	QuickAdd.dc.html	be7781eeebfa
+Plans & goals	Task sheet · Push day (v4)	TaskSheet.dc.html	5d48f8316937
 Agent & settings	Chat · Erid (v4)	AgentChat.dc.html	c07c06df758f
 Agent & settings	What I know about you · Erid	AgentMemory.dc.html	a08cf5a58eb9
 Agent & settings	Persona · Erid	Persona.dc.html	eaec76af9e70
@@ -36,7 +36,7 @@ Memories	Year in review · 03 Memories	YearMemories.dc.html	a6a709744893
 Memories	Year in review · 04 Mood	YearMood.dc.html	1db7d3a491a7
 Memories	Year in review · 05 Close	YearClose.dc.html	64592c2fcb78
 Memories	On this day · Erid	OnThisDay.dc.html	1f605d026185
-First run & states	Welcome to Erid	Welcome.dc.html	760abe7256c4
+First run & states	Welcome to Erid	Welcome.dc.html	f02e1c9ae724
 First run & states	First goals	FirstGoals.dc.html	33877618b64e
 First run & states	First companion	FirstCompanion.dc.html	a74667eac9bc
 First run & states	Home · day 1	HomeDay1.dc.html	0b4dc850d266
@@ -45,8 +45,15 @@ Foundations	Components · Erid	Components.dc.html	e1cb79e72b17
 Foundations	Identity · Erid	Identity.dc.html	601911b65bbc
 Brand	Brand · Erid + Rocky concepts	Brand.dc.html	d8c4b66015eb
 Brand	Rocky · nav icon options	RockyIcons.dc.html	c0066fa7900c
-Sign in	Sign in · passkey	SignIn.dc.html	f3abb93539f7
+Sign in	Sign in · passkey	SignIn.dc.html	cab207275cc9
 Sign in	Sign in · password and code (states in Tweaks)	SignInPassword.dc.html	d19e225511b5
 Sign in	Sign in · new device	NewDevice.dc.html	8e8f3901de43
 Sign in	Settings · devices and sign-in	Devices.dc.html	1a53b21868dc
-Sign in	Sign in · desktop web	SignInDesktop.dc.html	9e18b3df4e24
+Sign in	Sign in · desktop web	SignInDesktop.dc.html	9d2a3a83ca97
+Wind & motion	Launch · splash into Home	MotionSplash.dc.html	a8ecec698fba
+Wind & motion	Loading · placeholders and a gliding plane	MotionLoading.dc.html	f2390d876dfe
+Wind & motion	Pull to refresh · glider	MotionRefresh.dc.html	f8fc7eb270b8
+Wind & motion	Sign in → Home	MotionSignInHome.dc.html	c41f6189c8f3
+Wind & motion	Home → evening ritual	MotionRitual.dc.html	1127b4d089fe
+Wind & motion	Task done · row folds into a paper plane	MotionTaskDone.dc.html	9f2c55d56f3a
+Wind & motion	Motion & wind · notes	MotionNotes.dc.html	c35ba5b21762

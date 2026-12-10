@@ -44,16 +44,37 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid curre
 .sky{position:absolute;inset:0;background:url(/_blob/d7e724c8e13eac3d9ecfc7cf08128206) center 30%/cover no-repeat}
 .flock{top:300px;animation-delay:-9s}
 @media (prefers-reduced-motion:reduce){.cl,.bird,.flock,.fade,.pop,.sk,.dot3 span,.shimmer{animation:none}}
+.sky2{position:absolute;inset:0;background:url(/_blob/98841f08e4749cf665ad714b2e2290c1) center 0/cover no-repeat}
+.grass{position:absolute;background:url(/_blob/f4430c536953e9b859eb8b3c6f86538c) center top/100% auto no-repeat;transform-origin:50% 100%;animation:sway 4.5s ease-in-out infinite alternate}
+@keyframes sway{from{transform:skewX(-1.5deg)}to{transform:skewX(3deg)}}
+.mote{position:absolute;width:3px;height:3px;border-radius:50%;background:rgba(255,255,255,.9);opacity:0;animation:gust var(--g) linear infinite;animation-delay:var(--dl)}
+@keyframes gust{0%{transform:translate(0,0);opacity:0}12%{opacity:.9}50%{transform:translate(220px,-22px)}88%{opacity:.9}100%{transform:translate(460px,4px);opacity:0}}
+.fly{position:absolute;left:0;top:0;offset-rotate:auto;background:url(/_blob/5be45ee73728ab0ed16bac0b85db3cee) center/contain no-repeat;animation:var(--k) var(--f) linear infinite;animation-delay:var(--dl,0s)}
+@keyframes flyw{0%{offset-distance:0.0%}4%{offset-distance:3.2%}8%{offset-distance:6.3%}12%{offset-distance:9.8%}17%{offset-distance:13.5%}21%{offset-distance:17.2%}25%{offset-distance:20.8%}29%{offset-distance:25.0%}33%{offset-distance:29.1%}38%{offset-distance:33.7%}42%{offset-distance:38.2%}46%{offset-distance:43.1%}50%{offset-distance:48.1%}54%{offset-distance:53.3%}58%{offset-distance:58.6%}62%{offset-distance:63.8%}67%{offset-distance:68.9%}71%{offset-distance:73.7%}75%{offset-distance:78.1%}79%{offset-distance:82.2%}83%{offset-distance:85.9%}88%{offset-distance:89.5%}92%{offset-distance:93.0%}96%{offset-distance:96.4%}100%{offset-distance:100.0%}}
+@media (prefers-reduced-motion:reduce){.grass,.fly,.mote{animation:none}.mote{display:none}.fly{offset-distance:40%}}
+.rk-lean,.rk-breath{position:absolute;inset:0}
+.rk-lean{transform-origin:50% 100%;animation:rklean 9s ease-in-out infinite}
+.rk-breath{transform-origin:50% 100%;animation:rkbreath 4.2s ease-in-out infinite}
+.rk-arm{transform-origin:75.3% 92.9%;animation:rkwave 7s ease-in-out infinite}
+@keyframes rklean{0%,100%{transform:rotate(0deg)}30%{transform:rotate(-1.2deg)}70%{transform:rotate(.8deg)}}
+@keyframes rkbreath{0%,100%{transform:translateY(0) scaleY(1)}50%{transform:translateY(-1.5px) scaleY(1.012)}}
+@keyframes rkwave{0%,46%,100%{transform:rotate(0deg)}54%{transform:rotate(-9deg)}62%{transform:rotate(5deg)}70%{transform:rotate(-9deg)}78%{transform:rotate(4deg)}86%{transform:rotate(0deg)}}
+@media (prefers-reduced-motion:reduce){.rk-lean,.rk-breath,.rk-arm{animation:none}}
 </style>
 </helmet>
 <div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: {{t.bg}}; color: {{t.ink}}; font-family: 'General Sans', system-ui, sans-serif; -webkit-font-smoothing: antialiased;">
-<div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 390px; height: 600px; overflow: hidden; background: #3A5A8C; -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 55%, transparent 100%); mask-image: linear-gradient(180deg, #000 0%, #000 55%, transparent 100%);">
-<div class="sky"></div>
-<div class="cl cl-wisp" style="left: -40px; top: 110px; width: 260px; height: 100px; opacity: .7; --d: 80s"></div>
-<div class="cl cl-cum" style="left: 190px; top: 340px; width: 270px; height: 170px; opacity: .95; --d: 60s"></div>
-<div class="cl cl-cum" style="left: -120px; top: 400px; width: 250px; height: 160px; opacity: .8; --d: 75s"></div>
-<div class="flock"><div class="bird"></div></div>
-<img src="/_blob/7202af0cd4633dcfb41fabc1f121ecfd" alt="Rocky, a five-legged rock alien, waving" style="position: absolute; left: 95px; top: 170px; width: 200px; height: auto; filter: drop-shadow(0 10px 18px rgba(0,0,0,.35));">
+<div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 390px; height: 520px; overflow: hidden; background: #2E64C8; -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 78%, transparent 100%); mask-image: linear-gradient(180deg, #000 0%, #000 78%, transparent 100%);">
+<div class="sky2"></div>
+<div class="fly" style="width: 80px; height: 15px; offset-path: path('M -60 120 C 40 124, 140 138, 220 142 C 280 145, 320 134, 360 128 C 400 122, 430 122, 460 124'); --k: flyw; --f: 30s; --dl: -8s;"></div>
+<div class="mote" style="left: -10px; top: 390px; --g: 7s; --dl: -0s;"></div>
+<div class="mote" style="left: 27px; top: 440px; --g: 8s; --dl: -2s;"></div>
+<div class="mote" style="left: 64px; top: 470px; --g: 9s; --dl: -4s;"></div>
+<div class="mote" style="left: 11px; top: 420px; --g: 10s; --dl: -6s;"></div>
+<div class="mote" style="left: 48px; top: 455px; --g: 7s; --dl: -8s;"></div>
+<div class="mote" style="left: -5px; top: 405px; --g: 8s; --dl: -10s;"></div>
+<div class="mote" style="left: 32px; top: 430px; --g: 9s; --dl: -12s;"></div>
+<div class="grass" style="left: -70px; right: -70px; top: 352px; height: 170px;"></div>
+<div class="rk" role="img" aria-label="Rocky, a five-legged rock alien, waving" style="position: absolute; left: 95px; top: 170px; width: 200px; height: 196px; filter: drop-shadow(0 10px 18px rgba(0,0,0,.35));"><div class="rk-lean"><div class="rk-breath"><img src="/_blob/dabd5185278cf192d8bd9c9356e5677f" alt="" style="position: absolute; left: 0; top: 0; width: 200px; height: 196px;"><img class="rk-arm" src="/_blob/4ee5fc0ba2f1269882e397b7679bbc90" alt="" style="position: absolute; left: 0; top: 0; width: 36.5px; height: 67.25px;"></div></div></div>
 </div>
 <div style="position: absolute; left: 0; right: 0; top: 0; box-sizing: border-box; padding: 52px 20px 0;">
 <div style="display: flex; align-items: center; gap: 8px; height: 56px; color: #FFFFFF; filter: drop-shadow(0 1px 6px rgba(0,0,0,.35));"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12.0 9.4 16.4 11.5 17.5 16.2 14.4 20.0 9.6 20.0 6.5 16.2 7.6 11.5z"/><path d="M8.2 11.6 12 15.4l4.6-2.2M12 15.4l-1.6 5"/><path d="M3 13.5a9 9 0 0 1 18 0"/><circle cx="12" cy="4.5" r="1.4" fill="currentColor" stroke="none"/></svg><span style="font-family: 'Gambetta', Georgia, serif; font-size: 22px; line-height: 28px;">Erid</span></div>

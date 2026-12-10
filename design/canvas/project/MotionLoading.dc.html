@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Loading · placeholders and a gliding plane</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap">
+<style>
+body{margin:0}
+@font-face{font-family:'Gambetta';src:url(/_blob/a6883a5034719ae82f2f285179f50f39) format('woff2');font-weight:400;font-style:normal}
+@font-face{font-family:'Gambetta';src:url(/_blob/08c05b01a915c7d1f7397e18488c5148) format('woff2');font-weight:500;font-style:normal}
+@font-face{font-family:'Gambetta';src:url(/_blob/86ae41a1342008b224a535f770ad8485) format('woff2');font-weight:400;font-style:italic}
+@font-face{font-family:'General Sans';src:url(/_blob/1a46aafb7ede16108365e0befa20a97f) format('woff2');font-weight:400}
+@font-face{font-family:'General Sans';src:url(/_blob/0f4e7a920b84824314877b5784a4f13f) format('woff2');font-weight:500}
+@font-face{font-family:'General Sans';src:url(/_blob/6481d3bb899243fd19d02979d8c45ae0) format('woff2');font-weight:600}
+button,input{font-family:inherit}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.mono{font-family:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:500}
+.label{font-size:12px;line-height:16px;font-weight:500;letter-spacing:.08em;text-transform:uppercase}
+.hero{background:linear-gradient(180deg,#FFFFFF 0%,#E9E6E0 55%,#BDB8AE 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.press{transition:transform .18s ease,background .2s,border-color .2s,color .2s}
+.press:active{transform:scale(.98)}
+.sh{text-shadow:0 1px 12px rgba(0,0,0,.35)}
+.check{transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.check:active{transform:scale(.9)}
+.sky{position:absolute;inset:0;background:url(/_blob/1875d8490e70c488815d72c660c20137) center 30%/cover no-repeat}
+.cl{position:absolute;background-position:center;background-size:contain;background-repeat:no-repeat;animation:drift var(--d) ease-in-out infinite alternate}
+.cl-cum{background-image:url(/_blob/d54833e50aa3461ccdce32c023da30d6)}
+.cl-wisp{background-image:url(/_blob/c32440ea50443227da9c02d03f883d8f)}
+@keyframes drift{from{transform:translateX(-14px)}to{transform:translateX(18px)}}
+.jetpath{position:absolute;left:0;top:66px;width:240px;height:26px;animation:jet 46s linear infinite;animation-delay:-24s}
+.trail{position:absolute;right:24px;height:2px;width:210px;border-radius:2px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.75))}
+@keyframes jet{from{transform:translate(-260px,10px) rotate(-4deg)}to{transform:translate(420px,-26px) rotate(-4deg)}}
+.sun{position:absolute;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;background:radial-gradient(circle,#FFFDF4 0 45%,rgba(255,236,190,.9) 60%,rgba(255,220,160,0) 72%);box-shadow:0 0 26px 10px rgba(255,226,170,.42)}
+.ph{background:linear-gradient(90deg,var(--a) 0%,var(--a) 35%,var(--b) 50%,var(--a) 65%,var(--a) 100%) 0 0/300% 100% no-repeat;animation:shim 2.2s ease-in-out infinite}
+@keyframes shim{from{background-position:100% 0}to{background-position:0 0}}
+.hold{position:absolute;left:0;top:0;width:20px;height:20px;color:#FFFFFF;filter:drop-shadow(0 1px 4px rgba(0,0,0,.3));offset-path:path('M 165 300 A 30 11 0 1 1 225 300 A 30 11 0 1 1 165 300');offset-rotate:auto 44deg;animation:hold 5s linear infinite}
+@keyframes hold{from{offset-distance:0%}to{offset-distance:100%}}
+@media (prefers-reduced-motion:reduce){.cl,.jetpath,.ph,.hold{animation:none}.hold{offset-distance:25%}}
+</style>
+</helmet>
+<div class="" style="position: relative; width: 390px; height: 844px; overflow: hidden; background: {{t.bg}}; color: {{t.ink}}; font-family: 'General Sans', system-ui, sans-serif; -webkit-font-smoothing: antialiased;">
+<div class="" aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 390px; height: 470px; overflow: hidden; background: #2A4C86; -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 57%, transparent 100%); mask-image: linear-gradient(180deg, #000 0%, #000 57%, transparent 100%);">
+<div class="sky"></div>
+<div class="cl cl-wisp" style="left: -40px; top: 80px; width: 260px; height: 100px; opacity: .7; --d: 80s"></div>
+<div class="cl cl-cum" style="left: 170px; top: 250px; width: 270px; height: 170px; opacity: .95; --d: 60s"></div>
+<div class="cl cl-cum" style="left: -110px; top: 310px; width: 250px; height: 160px; opacity: .8; --d: 75s"></div>
+<div class="jetpath"><div class="trail" style="top: 9px"></div><div class="trail" style="top: 17px"></div><img src="/_blob/b7251e982e90158c32264487e142f3c3" alt="" style="position: absolute; right: 0; top: 0; width: 30px"></div>
+<div style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.38), rgba(0,0,0,0) 65%);"></div>
+
+</div>
+<div class="hold" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M21.5 3 2.5 10.2l7 2.6L21.5 3z"/><path d="M21.5 3 9.5 12.8V20l3.6-4.4"/><path d="M21.5 3l-4.2 16.2-7.8-6.4"/></svg></div>
+<div style="position: absolute; inset: 0; box-sizing: border-box; padding: 52px 24px 0;">
+<header style="display: flex; align-items: center; justify-content: space-between; height: 56px;">
+<span aria-hidden="true" style="display: flex; color: #FFFFFF; filter: drop-shadow(0 1px 6px rgba(0,0,0,.35));"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12.0 9.4 16.4 11.5 17.5 16.2 14.4 20.0 9.6 20.0 6.5 16.2 7.6 11.5z"/><path d="M8.2 11.6 12 15.4l4.6-2.2M12 15.4l-1.6 5"/><path d="M3 13.5a9 9 0 0 1 18 0"/><circle cx="12" cy="4.5" r="1.4" fill="currentColor" stroke="none"/></svg></span>
+<button type="button" aria-label="Profile and settings" style="width: 44px; height: 44px; margin-right: -10px; border: 0; background: transparent; filter: drop-shadow(0 1px 6px rgba(0,0,0,.35)); color: #FFFFFF; display: flex; align-items: center; justify-content: center;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6"></circle><path d="M4.8 20c.6-3.6 3.6-5.6 7.2-5.6s6.6 2 7.2 5.6"></path></svg></button>
+</header>
+<h1 class="sh" style="margin: 0; font-family: 'Gambetta', Georgia, serif; font-size: 32px; line-height: 38px; letter-spacing: -0.01em;"><span style="font-weight: 500; color: #FFFFFF;">Good</span> <span style="font-weight: 400; color: rgba(255,255,255,.84);">afternoon</span></h1>
+<p class="sh" style="margin: 4px 0 0; font-size: 15px; line-height: 22px; color: rgba(255,255,255,.9);">Tuesday 8 Dec</p>
+<div aria-hidden="true" style="margin-top: 20px; display: flex; align-items: flex-end; gap: 8px; height: 58px;"><span class="ph" style="display: block; width: 64px; height: 46px; border-radius: 8px; --a: rgba(255,255,255,.20); --b: rgba(255,255,255,.34);"></span><span class="ph" style="display: block; width: 92px; height: 14px; border-radius: 4px; --a: rgba(255,255,255,.20); --b: rgba(255,255,255,.34); margin-bottom: 4px;"></span><span style="margin-left: auto; margin-bottom: 4px;"><span class="ph" style="display: block; width: 96px; height: 12px; border-radius: 4px; --a: rgba(255,255,255,.20); --b: rgba(255,255,255,.34);"></span></span></div>
+<section aria-label="Up next, loading" aria-busy="true" style="margin-top: 122px; border-radius: 12px; overflow: hidden; border: 1px solid {{t.line}}; background: {{t.panel}};">
+<div style="height: 72px; box-sizing: border-box; padding: 16px 20px; display: flex; align-items: center; gap: 12px;"><span class="ph" style="display: block; width: 40px; height: 40px; border-radius: 8px; --a: {{t.panel2}}; --b: {{t.shine}};"></span><div style="flex: 1; display: flex; flex-direction: column; gap: 8px;"><span class="ph" style="display: block; width: 168px; height: 12px; border-radius: 4px; --a: {{t.panel2}}; --b: {{t.shine}};"></span><span class="ph" style="display: block; width: 116px; height: 10px; border-radius: 4px; --a: {{t.panel2}}; --b: {{t.shine}};"></span></div><span class="ph" style="display: block; width: 36px; height: 10px; border-radius: 4px; --a: {{t.panel2}}; --b: {{t.shine}};"></span></div>
+</section>
+<div style="display: flex; justify-content: space-between; align-items: center; margin-top: 24px; height: 16px;"><span class="label" style="color: {{t.muted}};">Today</span><span class="ph" style="display: block; width: 30px; height: 10px; border-radius: 4px; --a: {{t.panel2}}; --b: {{t.shine}};"></span></div>
+<section aria-label="Today's tasks, loading" aria-busy="true" style="margin-top: 8px; padding: 0 20px; border-radius: 12px; background: {{t.panel}}; border: 1px solid {{t.line}};">
+<ul aria-hidden="true" style="list-style: none; margin: 0; padding: 0;">
+<li style="position: relative; display: flex; align-items: center; gap: 12px; height: 56px;">
+<div aria-hidden="true" style="position: absolute; top: 0; left: 34px; right: 0; height: 1px; background: transparent;"></div>
+<span class="ph" style="display: block; width: 22px; height: 22px; border-radius: 11px; --a: {{t.panel2}}; --b: {{t.shine}};"></span>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px;"><span class="ph" style="display: block; width: 176px; height: 12px; border-radius: 4px; --a: {{t.panel2}}; --b: {{t.shine}};"></span><span class="ph" style="display: block; width: 112px; height: 10px; border-radius: 4px; --a: {{t.panel2}}; --b: {{t.shine}};"></span></div>
+<span class="ph" style="display: block; width: 32px; height: 10px; border-radius: 4px; --a: {{t.panel2}}; --b: {{t.shine}};"></span>
+</li>
+<li style="position: relative; display: flex; align-items: center; gap: 12px; height: 56px;">
+<div aria-hidden="true" style="position: absolute; top: 0; left: 34px; right: 0; height: 1px; background: {{t.line}};"></div>
+<span class="ph" style="display: block; width: 22px; height: 22px; border-radius: 11px; --a: {{t.panel2}}; --b: {{t.shine}};"></span>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px;"><span class="ph" style="display: block; width: 150px; height: 12px; border-radius: 4px; --a: {{t.panel2}}; --b: {{t.shine}};"></span><span class="ph" style="display: block; width: 84px; height: 10px; border-radius: 4px; --a: {{t.panel2}}; --b: {{t.shine}};"></span></div>
+<span class="ph" style="display: block; width: 32px; height: 10px; border-radius: 4px; --a: {{t.panel2}}; --b: {{t.shine}};"></span>
+</li>
+<li style="position: relative; display: flex; align-items: center; gap: 12px; height: 56px;">
+<div aria-hidden="true" style="position: absolute; top: 0; left: 34px; right: 0; height: 1px; background: {{t.line}};"></div>
+<span class="ph" style="display: block; width: 22px; height: 22px; border-radius: 11px; --a: {{t.panel2}}; --b: {{t.shine}};"></span>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px;"><span class="ph" style="display: block; width: 128px; height: 12px; border-radius: 4px; --a: {{t.panel2}}; --b: {{t.shine}};"></span><span class="ph" style="display: block; width: 150px; height: 10px; border-radius: 4px; --a: {{t.panel2}}; --b: {{t.shine}};"></span></div>
+<span class="ph" style="display: block; width: 32px; height: 10px; border-radius: 4px; --a: {{t.panel2}}; --b: {{t.shine}};"></span>
+</li>
+<li style="position: relative; display: flex; align-items: center; gap: 12px; height: 56px;">
+<div aria-hidden="true" style="position: absolute; top: 0; left: 34px; right: 0; height: 1px; background: {{t.line}};"></div>
+<span class="ph" style="display: block; width: 22px; height: 22px; border-radius: 11px; --a: {{t.panel2}}; --b: {{t.shine}};"></span>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px;"><span class="ph" style="display: block; width: 140px; height: 12px; border-radius: 4px; --a: {{t.panel2}}; --b: {{t.shine}};"></span><span class="ph" style="display: block; width: 96px; height: 10px; border-radius: 4px; --a: {{t.panel2}}; --b: {{t.shine}};"></span></div>
+<span class="ph" style="display: block; width: 32px; height: 10px; border-radius: 4px; --a: {{t.panel2}}; --b: {{t.shine}};"></span>
+</li>
+</ul>
+</section>
+</div>
+<p style="position: absolute; z-index: 80; left: 20px; right: 20px; top: 730px; margin: 0; text-align: center; font-size: 13px; line-height: 18px; color: {{t.muted}};">Loading · shown only for waits over 400ms</p>
+<nav aria-label="Main" class="" style="position: absolute; left: 0; right: 0; bottom: 0; height: 84px; box-sizing: border-box; padding: 8px 8px 22px; display: flex; background: {{t.nav}}; -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); border-top: 1px solid {{t.line}};"><a href="#" aria-current="page" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: {{t.ink}}; text-decoration: none; font-size: 12px; line-height: 16px; font-weight: 500;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M8.2 12.4l2.6 2.6 5-5.4"></path></svg>Today</a><a href="#" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: {{t.muted}}; text-decoration: none; font-size: 12px; line-height: 16px; font-weight: 500;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h10"></path></svg>Plans</a><a href="#" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: {{t.muted}}; text-decoration: none; font-size: 12px; line-height: 16px; font-weight: 500;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 5h12l3 4.5-2.5 6.5H11l-4 3.5v-3.5H5.5L3 9.5z"/><circle cx="9" cy="10.5" r=".6" fill="currentColor" stroke="none"/><circle cx="12" cy="10.5" r=".6" fill="currentColor" stroke="none"/><circle cx="15" cy="10.5" r=".6" fill="currentColor" stroke="none"/></svg>Rocky</a><a href="#" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: {{t.muted}}; text-decoration: none; font-size: 12px; line-height: 16px; font-weight: 500;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 5 7 4.6 4 5v13c3-.4 6 0 8 1.5 2-1.5 5-1.9 8-1.5V5c-3-.4-6 0-8 1.5zM12 6.5v13"></path></svg>Memories</a></nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"$preview":{"width":390,"height":844}}'>
+var THEMES = {
+  dark:  { bg:'#0D0D0E', panel:'#151516', panelA:'#151516D9', panel2:'#1C1C1E', line:'#262628', lineHi:'#38383B',
+           ink:'#F4F4F2', ink2:'#C9C9C6', muted:'#8C8C90', faint:'#5C5C60',
+           btnBg:'#F4F4F2', btnInk:'#0D0D0E', accent:'#3DD27A', accentInk:'#0D0D0E', nextInk:'#3DD27A',
+           gold:'#D8AE62', dsa:'#A096FF', fit:'#FF8F66', life:'#6FA8FF', track:'#232325',
+           nav:'rgba(13,13,14,.86)' },
+  light: { bg:'#F6F5F2', panel:'#FFFFFF', panelA:'#FFFFFFD9', panel2:'#F0EFEB', line:'#E5E3DE', lineHi:'#D2D0CA',
+           ink:'#111112', ink2:'#3A3A3C', muted:'#6B6B6F', faint:'#A3A3A7',
+           btnBg:'#111112', btnInk:'#FFFFFF', accent:'#1F9D55', accentInk:'#FFFFFF', nextInk:'#14753F',
+           gold:'#A87B2E', dsa:'#6C5CE7', fit:'#E0603A', life:'#2F6FD6', track:'#E9E7E2',
+           nav:'rgba(246,245,242,.88)' }
+};
+class Component extends DCLogic {
+  renderVals() {
+    var dark = this.props.theme !== 'light', t = Object.assign({}, THEMES[dark ? 'dark' : 'light']);
+    t.shine = dark ? '#26262A' : '#F8F7F4';
+    return { t: t };
+  }
+}
+</script>
+</body>
+</html>

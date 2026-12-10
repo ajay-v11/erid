@@ -39,8 +39,22 @@ body{margin:0}
 .sun{position:absolute;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;background:radial-gradient(circle,#FFFDF4 0 45%,rgba(255,236,190,.9) 60%,rgba(255,220,160,0) 72%);box-shadow:0 0 26px 10px rgba(255,226,170,.42)}
 .check{transition:transform .25s cubic-bezier(.2,.8,.2,1.4)}
 .check:active{transform:scale(.88)}
-.launch{position:absolute;z-index:60;pointer-events:none;animation:launch 1.4s cubic-bezier(.45,.05,.35,1) forwards}
-@keyframes launch{0%{transform:translate(0,0) rotate(-10deg) scale(1.2);opacity:1}35%{transform:translate(140px,-120px) rotate(-40deg) scale(1.05)}100%{transform:translate(300px,-440px) rotate(-30deg) scale(.55);opacity:.9}}
+.tw{position:absolute;z-index:60;width:0;height:0;pointer-events:none;animation:tdLift 1.9s cubic-bezier(.2,.7,.3,1) both}
+@keyframes tdLift{0%{transform:translateY(0)}8%,100%{transform:translateY(-6px)}}
+.tf{position:absolute;left:0;top:0;width:340px;height:56px;offset-path:path('M 0 0 C 36 0, 64 12, 96 10 C 160 5, 205 -160, 300 -470');offset-anchor:95px 28px;offset-rotate:auto;animation:tdFly 1.9s linear both}
+@keyframes tdFly{0%,36%{offset-distance:0%;transform:scale(1);opacity:1;animation-timing-function:cubic-bezier(.3,0,.7,.85)}90%{opacity:1}100%{offset-distance:100%;transform:scale(.6);opacity:0}}
+.tt{position:absolute;inset:0;transform-origin:95px 28px;animation:tdTilt 1.9s both}
+@keyframes tdTilt{0%,21%{transform:rotate(0) scale(1);animation-timing-function:cubic-bezier(.45,0,.55,1)}36%{transform:rotate(-10deg) scale(1.25);animation-timing-function:cubic-bezier(.4,0,.6,1)}50%,100%{transform:rotate(0) scale(1.25)}}
+.pa,.pb{position:absolute;inset:0;clip-path:polygon(0px 10px,340px 10px,340px 46px,0px 46px,0px 28px)}
+.pa{animation:tdA 1.9s both,tdPa 1.9s both}
+.pb{animation:tdB 1.9s both,tdPb 1.9s both}
+@keyframes tdPa{0%,6%{background-color:var(--p0)}20%,100%{background-color:var(--p1)}}
+@keyframes tdPb{0%,21%{background-color:var(--p0)}36%,100%{background-color:var(--p2)}}
+@keyframes tdA{0%,6%{clip-path:polygon(0px 10px,340px 10px,340px 46px,0px 46px,0px 28px);animation-timing-function:cubic-bezier(.6,0,.4,1)}20%,21%{clip-path:polygon(73px 6px,117px 6px,117px 50px,73px 50px,73px 28px);animation-timing-function:cubic-bezier(.55,0,.35,1)}36%,100%{clip-path:polygon(59px 4px,133px 23px,133px 23px,73px 31px,66px 17.5px)}}
+@keyframes tdB{0%,6%{clip-path:polygon(0px 10px,340px 10px,340px 46px,0px 46px,0px 28px);animation-timing-function:cubic-bezier(.6,0,.4,1)}20%,21%{clip-path:polygon(73px 6px,117px 6px,117px 50px,73px 50px,73px 28px);animation-timing-function:cubic-bezier(.55,0,.35,1)}36%,100%{clip-path:polygon(73px 31px,133px 23px,133px 23px,65px 44px,69px 37.5px)}}
+.tx{animation:tdText 1.9s linear both}
+@keyframes tdText{0%{opacity:1}6%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.tw{display:none}}
 .sh{text-shadow:0 1px 12px rgba(0,0,0,.35)}
 @keyframes tw{from{opacity:1}to{opacity:.45}}
 .meteor{position:absolute;left:250px;top:40px;width:110px;height:1.5px;background:linear-gradient(90deg,rgba(255,250,235,.95),rgba(255,250,235,0));transform-origin:left center;opacity:0;animation:meteor 9s ease-out infinite;animation-delay:-3s}
@@ -126,7 +140,20 @@ body{margin:0}
 </nav>
 
 <sc-if value="{{flying}}" hint-placeholder-val="{{ false }}">
-<div class="launch" aria-hidden="true" style="left: 30px; top: {{flyTop}}px; color: {{t.ink}};"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12.0 9.4 16.4 11.5 17.5 16.2 14.4 20.0 9.6 20.0 6.5 16.2 7.6 11.5z"/><path d="M8.2 11.6 12 15.4l4.6-2.2M12 15.4l-1.6 5"/><path d="M3 13.5a9 9 0 0 1 18 0"/><circle cx="12" cy="4.5" r="1.4" fill="currentColor" stroke="none"/></svg></div>
+<div class="tw" aria-hidden="true" style="left: 120px; top: {{flyTop}}px;">
+<div class="tf" style="filter: drop-shadow(.7px 0 0 {{edge}}) drop-shadow(-.7px 0 0 {{edge}}) drop-shadow(0 .7px 0 {{edge}}) drop-shadow(0 -.7px 0 {{edge}}) drop-shadow(0 6px 10px {{lift}});">
+<div class="tt">
+<div class="pb" style="--p0: {{paper0}}; --p2: {{shade}};"></div>
+<div class="pa" style="--p0: {{paper0}}; --p1: {{paper}};">
+<div class="tx" style="position: absolute; inset: 0; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; gap: 12px;">
+<span style="flex-shrink: 0; width: 20px; height: 20px; border-radius: 50%; background: {{t.accent}}; display: flex; align-items: center; justify-content: center;"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="{{t.accentInk}}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+<span style="flex: 1; min-width: 0; font-size: 15px; font-weight: 500; line-height: 20px; color: {{t.muted}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ghostTitle}}</span>
+<span class="mono" style="flex-shrink: 0; font-size: 12px; color: {{t.muted}};">{{ghostTime}}</span>
+</div>
+</div>
+</div>
+</div>
+</div>
 </sc-if>
 </div>
 </x-dc>
@@ -139,18 +166,18 @@ class Component extends DCLogic {
       { title: 'Revise topological sort', short: 'Topo sort', meta: 'DSA · 15 min', time: '4:00p', at: 960, kind: 'dsa', done: true },
       { title: 'Push day', short: 'Push day', meta: 'Gym · moved from yesterday', time: '7:15p', at: 1155, kind: 'gym', done: true },
       { title: 'Read 20 pages', short: 'Read', meta: 'Life · before bed', time: '9:30p', at: 1290, kind: 'read', done: false } ],
-      flying: false, flyTop: 0, later: false };
+      flying: false, flyTop: 0, flyI: 1, later: false };
   }
-  componentWillUnmount() { clearTimeout(this.t); }
+  componentWillUnmount() { clearTimeout(this.t); clearTimeout(this.s); }
   toggle(i, d) {
     var self = this;
     var tasks = this.state.tasks.map(function (t, j) { return j === i ? Object.assign({}, t, { done: !t.done }) : t; });
     var nowDone = tasks[i].done;
-    clearTimeout(this.t);
+    clearTimeout(this.t); clearTimeout(this.s);
     this.setState({ tasks: tasks, flying: false });
     if (nowDone) {
-      setTimeout(function () { self.setState({ flying: true, flyTop: 508 + d * 56 }); }, 20);
-      this.t = setTimeout(function () { self.setState({ flying: false }); }, 1500);
+      this.s = setTimeout(function () { self.setState({ flying: true, flyTop: 603 + d * 36, flyI: i }); }, 20);
+      this.t = setTimeout(function () { self.setState({ flying: false }); }, 2000);
     }
   }
   renderVals() {
@@ -224,7 +251,9 @@ class Component extends DCLogic {
       notLater: !this.state.later, isLater: this.state.later,
       snooze: function () { self.setState({ later: true }); },
       undo: function () { self.setState({ later: false }); },
-      flying: this.state.flying, flyTop: this.state.flyTop
+      flying: this.state.flying, flyTop: this.state.flyTop,
+      ghostTitle: tasks[this.state.flyI].title, ghostMeta: tasks[this.state.flyI].meta, ghostTime: tasks[this.state.flyI].time,
+      paper0: t.panel2, paper: this.props.theme !== 'light' ? '#2C2C31' : '#FFFFFF', shade: this.props.theme !== 'light' ? '#4B4B52' : '#D8D5CC', edge: this.props.theme !== 'light' ? '#55555C' : '#C4C0B6', lift: this.props.theme !== 'light' ? 'rgba(0,0,0,.45)' : 'rgba(30,40,60,.20)'
     };
   }
 }
