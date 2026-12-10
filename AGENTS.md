@@ -36,7 +36,7 @@ Erid is a personal growth app for one user (the owner): journal, planning (phase
 - **Reuse tin.** The agent engine is adapted from the owner's Go CLI `tin` (`/Volumes/tests/gandu/prompt-studio`): packages `llm`, `chat`, `imagegen` (xAI backend only), `attach`. Port and adapt them rather than rewriting from scratch. Leave tin's `server` package (llama-server) and terminal UI behind.
 - **`prototype/` is frozen.** Read it for the sky engine; don't edit or extend it.
 
-## Stack and conventions (to be filled in at step 1)
+## Stack and conventions
 - **Backend:** Go, one binary, SQLite (WAL mode), Litestream. Standard library first; add a dependency only when it clearly earns its place.
 - **Frontend:** React + Vite in `web/`. On the phone it runs through Capacitor (`android/`), with native Kotlin widgets (Jetpack Glance). Web-only routes for API keys, models, usage, vault settings and export.
 - **Keep React Native possible:**
@@ -46,7 +46,11 @@ Erid is a personal growth app for one user (the owner): journal, planning (phase
   - Don't put business logic in components; a React Native rewrite of the phone UI must stay cheap.
 - **API:** OpenAPI is the source of truth, and the TypeScript client is generated from it.
 - **Tests:** every module ships with tests for its interface. Run them before saying a change is done, and report failures honestly.
-- **Commands:** to be added here once `server/` and `web/` exist.
+- **Commands** (from the repo root):
+  - `make test` and `make vet`: Go tests and vet for `server/`.
+  - `make run`: the server on `127.0.0.1:8080` (config from `ERID_*` env vars, see `deploy/erid.env.example`).
+  - `make deploy HOST=<vm>`: build for linux/arm64 and install on the VM. One-time VM setup is `deploy/setup.sh`.
+  - Web commands will be added here once `web/` exists.
 
 ## Working style the owner expects
 - Plan first, briefly. Ask when a decision is genuinely the owner's; otherwise pick the sensible default and say so.
