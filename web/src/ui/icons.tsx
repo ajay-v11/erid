@@ -107,3 +107,40 @@ export const Shield = ({ size = 20 }: P) => (
     <path d="M9.5 12l2 2 3.5-4" />
   </svg>
 );
+
+export const TodayIcon = ({ size = 24 }: P) => (
+  <svg {...base(size)}><circle cx="12" cy="12" r="8.5" /><path d="M8.2 12.4l2.6 2.6 5-5.4" /></svg>
+);
+export const PlansIcon = ({ size = 24 }: P) => (
+  <svg {...base(size)}><path d="M4 6.5h16M4 12h16M4 17.5h10" /></svg>
+);
+export const RockyIcon = ({ size = 24 }: P) => (
+  <svg {...base(size)}><path d="M6 5h12l3 4.5-2.5 6.5H11l-4 3.5v-3.5H5.5L3 9.5zM9 10.5h.01m3 0h.01m3 0h.01" /></svg>
+);
+export const Book = ({ size = 24 }: P) => (
+  <svg {...base(size)}><path d="M12 6.5C10 5 7 4.6 4 5v13c3-.4 6 0 8 1.5 2-1.5 5-1.9 8-1.5V5c-3-.4-6 0-8 1.5zM12 6.5v13" /></svg>
+);
+export const Profile = ({ size = 24 }: P) => (
+  <svg {...base(size)}><circle cx="12" cy="8.5" r="3.6" /><path d="M4.8 20c.6-3.6 3.6-5.6 7.2-5.6s6.6 2 7.2 5.6" /></svg>
+);
+export const Pen = ({ size = 20 }: P) => (
+  <svg {...base(size)}><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19z" /></svg>
+);
+export const Plus = ({ size = 18 }: P) => (
+  <svg {...base(size, 1.8)}><path d="M12 5v14M5 12h14" /></svg>
+);
+export const Close = ({ size = 20 }: P) => (
+  <svg {...base(size)}><path d="M6 6l12 12M18 6L6 18" /></svg>
+);
+export const Search = ({ size = 18 }: P) => (
+  <svg {...base(size, 1.7)}><circle cx="11" cy="11" r="6" /><path d="m16 16 4 4" /></svg>
+);
+export const Camera = ({ size = 22 }: P) => (
+  <svg {...base(size)}><path d="M4 7h4l2-3h4l2 3h4a1 1 0 0 1 1 1v11H3V8a1 1 0 0 1 1-1z" /><circle cx="12" cy="13" r="3" /></svg>
+);
+export const BulletList = ({ size = 22 }: P) => (
+  <svg {...base(size)}><path d="M5 7h.01m0 5h.01m0 5h.01M10 7h10m-10 5h10m-10 5h10" /></svg>
+);
+export const Clock = ({ size = 18 }: P) => (
+  <svg {...base(size)}><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5v5l3 2" /></svg>
+);

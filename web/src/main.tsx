@@ -7,6 +7,7 @@ import { browserPlatform } from './platform';
 import { installTheme } from './theme';
 import { router } from './routes';
 import './styles.css';
+import './screens/journal/journal.css';
 
 installTheme();
 

@@ -1,6 +1,6 @@
 // Small building blocks shared by the auth screens. They only render.
 
-import type { ReactNode } from 'react';
+import type { ReactNode, Ref } from 'react';
 import { Link } from 'react-router';
 import { ChevronLeft, ChevronRight, Fingerprint, Info, Mark, Terminal } from './icons';
 
@@ -13,9 +13,11 @@ export function Brand({ onSky = false, dim = false }: { onSky?: boolean; dim?: b
   );
 }
 
-export function Title({ lead, rest, className = '' }: { lead: string; rest: string; className?: string }) {
+export function Title({ lead, rest, className = '', headingRef }: {
+  lead: string; rest: string; className?: string; headingRef?: Ref<HTMLHeadingElement>;
+}) {
   return (
-    <h1 className={`title ${className}`}>
+    <h1 ref={headingRef} tabIndex={headingRef ? -1 : undefined} className={`title ${className}`}>
       <span className="lead">{lead}</span> <span className="rest">{rest}</span>
     </h1>
   );
@@ -115,10 +117,13 @@ export function PasskeyButton(props: {
 }
 
 /** A full-width primary button with the label left and a chevron right. */
-export function NextButton(props: { label: string; disabled?: boolean; busy?: boolean; onClick?: () => void; type?: 'button' | 'submit' }) {
+export function NextButton(props: {
+  label: string; disabled?: boolean; busy?: boolean; onClick?: () => void; type?: 'button' | 'submit'; buttonRef?: Ref<HTMLButtonElement>;
+}) {
   const off = props.disabled || props.busy;
   return (
     <button
+      ref={props.buttonRef}
       type={props.type ?? 'button'}
       className="btn btn-primary split press"
       aria-disabled={off ? 'true' : 'false'}

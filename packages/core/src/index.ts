@@ -11,3 +11,5 @@ export * from './auth/hooks';
 export * from './journal/helpers';
 export * from './journal/autosave';
 export * from './journal/hooks';
+export * from './journal/markdown';
+export * from './journal/presentation';

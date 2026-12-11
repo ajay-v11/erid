@@ -51,12 +51,13 @@ Erid is a personal growth app for one user (the owner): journal, planning (phase
   - `make run`: the server on `127.0.0.1:8080` (config from `ERID_*` env vars, see `deploy/erid.env.example`).
   - `make gen`: regenerate Go types (`server/api/api.gen.go`) from `api/openapi.yaml` with oapi-codegen; commit the result.
   - `erid auth add-device <code> | devices | remove-device <id> | setup | reset-signin --keep <id>`: auth admin, run on the server with the same `ERID_*` env as the service (`erid help` lists them).
+  - `erid backup now | status`: take an encrypted backup now; show the last runs and each destination's last success. Restore runs on the Mac: `deploy/restore.md`, `deploy/restore-latest.sh`.
   - `make deploy HOST=erid.tailf67c00.ts.net`: build for linux/arm64 and install on the VM. One-time VM setup is `deploy/setup.sh`.
   - `pnpm install`, then `pnpm dev`: Vite on `http://localhost:5173`, proxying `/api` to `127.0.0.1:8080`. Run the server alongside with `ERID_ORIGIN=http://localhost:5173 make run`, so cookies and passkeys work on localhost.
   - `pnpm gen`: regenerate the TypeScript API types (`packages/core/src/api/schema.d.ts`) from `api/openapi.yaml`; commit the result.
   - `pnpm build` (web app into `web/dist`), `pnpm typecheck`, `pnpm test` (Vitest in `packages/core`). `make web-test` runs typecheck and tests.
   - `make web`: build the web app and copy it into `server/webui/dist`, which `go build` embeds (only `.keep` is committed). `deploy/deploy.sh` runs it first.
-  - `pnpm e2e`: builds everything, runs a throwaway server and drives pairing, setup and every sign-in path in Chromium with a virtual authenticator. `pnpm screens <dir>` screenshots every auth screen in dark and light (`BOARDS=<board PNG dir>` adds side-by-side comparisons). Set `ERID_BIN` to reuse a built binary.
+  - `pnpm e2e`: runs a throwaway server and drives pairing, setup, every sign-in path, and the Journal in Chromium with a virtual authenticator. `pnpm screens <dir>` screenshots auth and Journal in dark and light; `JOURNAL_ONLY=1` captures just Journal and Devices, and `BOARDS=<board PNG dir>` adds side-by-side comparisons. Set `ERID_BIN` to reuse a built binary.
 
 ## Working style the owner expects
 - Plan first, briefly. Ask when a decision is genuinely the owner's; otherwise pick the sensible default and say so.

@@ -5,7 +5,9 @@ import { NewDevice } from './screens/NewDevice';
 import { SignIn } from './screens/SignIn';
 import { SignInPassword } from './screens/SignInPassword';
 import { Setup } from './screens/Setup';
-import { Home } from './screens/Home';
+import { JournalToday } from './screens/journal/Today';
+import { JournalDay } from './screens/journal/Day';
+import { JournalDays, JournalSearch } from './screens/journal/Archive';
 import { Devices } from './screens/Devices';
 import { Brand } from './ui/parts';
 
@@ -38,7 +40,10 @@ export const router = createBrowserRouter([
   { path: '/setup', element: <Gate allow={['setup', 'signedIn']}><Setup /></Gate> },
   { path: '/signin', element: <Gate allow={['signedOut']}><SignIn /></Gate> },
   { path: '/signin/password', element: <Gate allow={['signedOut']}><SignInPassword /></Gate> },
-  { path: '/', element: <Gate allow={['signedIn']}><Home /></Gate> },
+  { path: '/', element: <Gate allow={['signedIn']}><JournalToday /></Gate> },
+  { path: '/day/:date', element: <Gate allow={['signedIn']}><JournalDay /></Gate> },
+  { path: '/days', element: <Gate allow={['signedIn']}><JournalDays /></Gate> },
+  { path: '/search', element: <Gate allow={['signedIn']}><JournalSearch /></Gate> },
   { path: '/settings/devices', element: <Gate allow={['signedIn']}><Devices /></Gate> },
   { path: '*', element: <Navigate to="/" replace /> },
 ]);

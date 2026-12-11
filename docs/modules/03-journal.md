@@ -1,6 +1,6 @@
 # 03 · Journal
 
-**Status:** building · **Build step:** 2 (first thing to use daily) · **Package:** `server/journal` · **Depends on:** core, auth (session middleware)
+**Status:** done · **Build step:** 2 (first thing to use daily) · **Package:** `server/journal` · **Depends on:** core, auth (session middleware)
 
 ## Purpose
 The daily diary: how the day went, mood, small moments. Usable on its own before planning or Rocky exist.
@@ -14,23 +14,21 @@ The daily diary: how the day went, mood, small moments. Usable on its own before
 - ZIP export with one Markdown file per populated day, including mood and moments, plus attached photos. Exports have a ten-minute write deadline.
 - All Journal endpoints require a signed-in session. The global CSRF check validates Origin before session lookup, including for multipart photo uploads. Unmatched Journal paths return a JSON 404. The API is in [`api/openapi.yaml`](../../api/openapi.yaml).
 
-**Remaining v1**
-- Build the screens and the evening ritual, in journal-only form:
-  1. how was today
-  2. mood
-  3. note
-  
-  The task review and plan-tomorrow steps arrive with Planning.
-- Calendar or list view of past days, with search.
-- Publish `journal.entry_saved`, `journal.mood_logged` and `journal.moment_added` when subscribers arrive.
+**Web**
+- Today is the signed-in Home, with the living sky, a page preview, the mood dial, and quick moments. Device settings are behind the profile icon.
+- Open any day to read or edit its entry. The editor autosaves, keeps unsaved drafts on this device, and waits for pending saves before leaving. It supports bold, italic, and lists; read mode also renders headings.
+- Add a moment with text, a photo, or both. Camera and library photos are limited to 2560px on the longest side before upload. Resized photos, photos over 2 MiB, and non-JPEGs are re-encoded as JPEG with orientation applied and metadata removed.
+- Memories opens past days in a list or a calendar. Search finds literal word prefixes in entries and moments.
+- The evening ritual looks back on the day, then saves a mood and an optional line together as that day's mood check. Task review and planning tomorrow arrive with Planning.
 
 **Later**
+- Publish `journal.entry_saved`, `journal.mood_logged` and `journal.moment_added` when subscribers arrive.
 - Prompts or questions that rotate (from Rocky, once the agent exists).
 - Mood trends chart (feeds the year in review).
 - Voice note to text.
 
 ## Screens (locked design)
-- Evening review, mood (`MoodB`), moment sheet, on this day (later).
+- Today (`/`), day (`/day/:date`), days (`/days`), search (`/search`), mood dial, moment sheet, and evening review. On this day comes later.
 
 ## Data
 - `journal_entries` (day, text, created_at, updated_at), `moods` (day, value, word, updated_at), `moments` (id, day, at, text, optional photo_id, created_at, updated_at).
@@ -43,9 +41,11 @@ The daily diary: how the day went, mood, small moments. Usable on its own before
 - `journal.read(date|range)`, `journal.append(date, text)`, `journal.mood(range)`.
 
 ## Open questions
-- ~~Photo storage from day one?~~ On the server disk under `ERID_DATA_DIR/photos/`, in backups alongside SQLite. Automated encrypted backups are still pending; the Journal ZIP includes attached photos now.
+- ~~Photo storage from day one?~~ On the server disk under `ERID_DATA_DIR/photos/`, in backups alongside SQLite. Encrypted hourly backups include them (2026-12-11, see 01-core); the Journal ZIP includes attached photos too.
 
 ## Changelog
 - 2026-12-09 · Doc created; moved to build step 2 at the owner's request.
 - 2026-12-11 · Added the signed-in Journal API, SQLite and photo storage, FTS5, ZIP export, and shared client and autosave hooks.
 - 2026-12-11 · review fixes: transfer deadlines, upload formats and expiry, entry deletion and limits, prefix search, autosave cache updates, global CSRF, JSON 404s, server timezone and `createApi`.
+- 2026-12-11 · web screens for Today, day reading and writing, past days, search, mood, photo moments, and the journal-only evening ritual.
+- 2026-12-11 · web review fixes: navigation-safe autosave and draft recovery, stale refetch cancellation, shared editor labels, scaled and oriented JPEG uploads with object URL previews, focus restoration, and Markdown emphasis.
