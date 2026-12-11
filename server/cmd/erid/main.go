@@ -1,18 +1,32 @@
-// Command erid is the whole Erid backend: `erid serve` runs the server.
-// Admin subcommands (`erid auth ...`) are added with the auth module.
+// Command erid is the whole Erid backend: `erid serve` runs the server and
+// `erid auth ...` holds the admin commands (see `erid help`).
 package main
 
 import (
 	"context"
+	"database/sql"
 	"fmt"
 	"log/slog"
-	"net/http"
 	"os"
 	"os/signal"
 	"syscall"
+	"time"
 
+	"github.com/ajay-v11/erid/server/auth"
 	"github.com/ajay-v11/erid/server/core"
+	"github.com/ajay-v11/erid/server/webui"
 )
+
+const usage = `usage:
+  erid serve                              run the server
+  erid version
+  erid auth add-device <code>             approve a device showing this pairing code
+  erid auth devices                       list devices
+  erid auth remove-device <id>            unpair a device and end its session
+  erid auth setup                         print a one-time setup code (10 minutes)
+  erid auth reset-signin --keep <id>      lost phone: clear every way in and session,
+                                          unpair every device but <id>
+`
 
 func main() {
 	log := slog.New(slog.NewJSONHandler(os.Stderr, nil))
@@ -26,29 +40,61 @@ func main() {
 		err = serve(log)
 	case "version":
 		fmt.Println(core.Version)
+	case "auth":
+		err = authCommand(os.Args[2:])
+	case "help", "-h", "--help":
+		fmt.Print(usage)
 	default:
-		fmt.Fprintf(os.Stderr, "usage: erid [serve|version]\n")
+		fmt.Fprint(os.Stderr, usage)
 		os.Exit(2)
 	}
 	if err != nil {
-		log.Error("exit", "err", err)
+		if cmd == "auth" {
+			fmt.Fprintln(os.Stderr, "erid:", err)
+		} else {
+			log.Error("exit", "err", err)
+		}
 		os.Exit(1)
 	}
 }
 
-func serve(log *slog.Logger) error {
+// open loads the config, opens and migrates the database and builds the
+// auth service. The CLI and the server open the same SQLite file this way.
+func open(log *slog.Logger) (core.Config, *sql.DB, *auth.Service, error) {
 	cfg, err := core.LoadConfig()
+	if err != nil {
+		return cfg, nil, nil, err
+	}
+	db, err := core.OpenDB(cfg.DataDir)
+	if err != nil {
+		return cfg, nil, nil, err
+	}
+	if err := core.Migrate(context.Background(), db, auth.Migrations()); err != nil {
+		db.Close()
+		return cfg, nil, nil, err
+	}
+	svc, err := auth.New(db, auth.Options{Origin: cfg.Origin, Log: log})
+	if err != nil {
+		db.Close()
+		return cfg, nil, nil, err
+	}
+	return cfg, db, svc, nil
+}
+
+func serve(log *slog.Logger) error {
+	cfg, db, authSvc, err := open(log)
 	if err != nil {
 		return err
 	}
+	defer db.Close()
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
 
+	go authSvc.RunPruner(ctx, 10*time.Minute)
+
 	mux := core.NewMux()
-	// Placeholder until the web app is embedded.
-	mux.HandleFunc("GET /{$}", func(w http.ResponseWriter, r *http.Request) {
-		w.Header().Set("Content-Type", "text/plain; charset=utf-8")
-		_, _ = w.Write([]byte("Erid\n"))
-	})
-	return core.Serve(ctx, cfg.Addr, mux, log)
+	authSvc.Routes(mux)
+	// The web app, for every path the API and /healthz don't claim.
+	mux.Handle("/", webui.Handler())
+	return core.Serve(ctx, cfg.Addr, auth.CSRF(authSvc.Origin())(mux), log)
 }

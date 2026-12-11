@@ -7,7 +7,7 @@ Wants=network-online.target
 User=erid
 Group=erid
 EnvironmentFile=/etc/erid/erid.env
-ExecStart=/usr/local/bin/erid serve
+ExecStart=/usr/local/lib/erid/erid serve
 Restart=on-failure
 RestartSec=3
 

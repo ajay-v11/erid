@@ -1,0 +1,32 @@
+{
+  "name": "@erid/core",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "Erid's shared logic: API client, auth flows, hooks and design tokens. No UI, no browser-only APIs.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "gen": "openapi-typescript ../../api/openapi.yaml -o src/api/schema.d.ts",
+    "build": "tsc --noEmit -p tsconfig.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.test.json",
+    "test": "vitest run"
+  },
+  "peerDependencies": {
+    "@tanstack/react-query": "^5",
+    "react": "^19"
+  },
+  "dependencies": {
+    "openapi-fetch": "0.17.0"
+  },
+  "devDependencies": {
+    "@tanstack/react-query": "5.108.7",
+    "@types/node": "24.19.4",
+    "@types/react": "19.3.3",
+    "openapi-typescript": "7.13.0",
+    "react": "19.3.1",
+    "typescript": "5.9.3",
+    "vitest": "5.1.2"
+  }
+}

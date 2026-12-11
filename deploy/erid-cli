@@ -1,0 +1,10 @@
+#!/bin/sh
+# /usr/local/bin/erid: run Erid commands as the erid user with the server's config,
+# so `erid auth add-device <code>` works exactly as the screens say.
+if [ "$(id -un)" != "erid" ]; then
+  exec sudo -u erid "$0" "$@"
+fi
+set -a
+. /etc/erid/erid.env
+set +a
+exec /usr/local/lib/erid/erid "$@"

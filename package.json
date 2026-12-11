@@ -1,0 +1,15 @@
+{
+  "name": "erid",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.5.1",
+  "scripts": {
+    "gen": "pnpm --filter @erid/core gen",
+    "dev": "pnpm --filter @erid/web dev",
+    "build": "pnpm --filter @erid/web build",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "e2e": "pnpm --filter @erid/web e2e",
+    "screens": "pnpm --filter @erid/web screens"
+  }
+}

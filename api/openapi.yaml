@@ -1,0 +1,589 @@
+openapi: 3.1.0
+info:
+  title: Erid API
+  version: 0.1.0
+  description: |
+    Erid's HTTP API. This file is the source of truth: Go types are generated
+    from it (`make gen`), and so will the TypeScript client be.
+
+    Conventions:
+    - Everything is same-origin. Every POST/PUT/PATCH/DELETE must carry an
+      `Origin` header exactly equal to the server's origin and a JSON body
+      (`Content-Type: application/json`; send `{}` when there is nothing to
+      say). Anything else gets 403 `forbidden_origin` or 415
+      `unsupported_media_type`.
+    - Two cookies, both set and read only by the server:
+      `__Host-erid_device` (the paired device, SameSite=Lax, up to 400 days,
+      refreshed on use) and `__Host-erid_session` (signed in, SameSite=Strict,
+      90 days from last use).
+    - Errors always use the `Error` shape.
+
+servers:
+  - url: https://erid.ajay-v11.tech
+
+tags:
+  - name: device
+    description: Pairing this browser or app with the server.
+  - name: signin
+    description: Passkey, or password plus authenticator code.
+  - name: setup
+    description: First-time setup, unlocked by `erid auth setup` on the server.
+  - name: account
+    description: Devices, sessions and ways in, for a signed-in owner.
+
+paths:
+  /api/auth/device:
+    get:
+      tags: [device]
+      operationId: getDevice
+      summary: State of this device (needs the device cookie)
+      description: |
+        What the sign-in page polls. 401 `no_device` means there is no valid
+        device cookie: POST to this path to start pairing. Read-only: it
+        never refreshes the device cookie or its expiry.
+      responses:
+        "200":
+          description: This device's state.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/DeviceState" }
+        "401": { $ref: "#/components/responses/Error" }
+    post:
+      tags: [device]
+      operationId: createDevice
+      summary: Create this device, or get a fresh pairing code
+      description: |
+        Without a valid device cookie, creates a device, sets the cookie and
+        returns a pairing code. With one, returns the current state, issuing
+        a new code if the old one expired. At most 10 codes wait at once
+        across all devices, and 2 per client IP (an IPv6 /64 counts as one):
+        429 `too_many_pending`. Each client IP may POST here 5 times in a
+        burst, refilling 5 per 10 minutes; past that, 429 `rate_limited`
+        with `retryAfterSeconds`. Call GET first and POST only on
+        `no_device` or `expired`.
+      requestBody: { $ref: "#/components/requestBodies/Empty" }
+      responses:
+        "200":
+          description: This device's state.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/DeviceState" }
+        "429": { $ref: "#/components/responses/Error" }
+
+  /api/auth/passkey/begin:
+    post:
+      tags: [signin]
+      operationId: beginPasskeySignIn
+      summary: Start a passkey sign-in (paired device)
+      requestBody: { $ref: "#/components/requestBodies/Empty" }
+      responses:
+        "200":
+          description: Options for navigator.credentials.get().
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/WebAuthnOptions" }
+        "401": { $ref: "#/components/responses/Error" }
+        "403": { $ref: "#/components/responses/Error" }
+        "409": { $ref: "#/components/responses/Error" }
+  /api/auth/passkey/finish:
+    post:
+      tags: [signin]
+      operationId: finishPasskeySignIn
+      summary: Finish a passkey sign-in and get a session
+      requestBody: { $ref: "#/components/requestBodies/PublicKeyCredential" }
+      responses:
+        "200":
+          description: Signed in; the session cookie is set.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/SignedIn" }
+        "401": { $ref: "#/components/responses/Error" }
+        "403": { $ref: "#/components/responses/Error" }
+
+  /api/auth/password:
+    post:
+      tags: [signin]
+      operationId: passwordSignIn
+      summary: Sign in with password and authenticator code (paired device)
+      description: |
+        Both are checked and a failure says only `wrong`, with `triesLeft`.
+        Five failures in a row pause password sign-in for 15 minutes (429
+        `paused` with `retryAfterSeconds`); passkeys keep working. 429 `busy`
+        when too many password checks are already queued. If sign-in was
+        reset or changed while the check ran, 409 `setup_needed` or 401
+        `wrong` (not counted).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/PasswordSignInRequest" }
+      responses:
+        "200":
+          description: Signed in; the session cookie is set.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/SignedIn" }
+        "400": { $ref: "#/components/responses/Error" }
+        "401": { $ref: "#/components/responses/Error" }
+        "403": { $ref: "#/components/responses/Error" }
+        "409": { $ref: "#/components/responses/Error" }
+        "429": { $ref: "#/components/responses/Error" }
+
+  /api/auth/setup/redeem:
+    post:
+      tags: [setup]
+      operationId: redeemSetupCode
+      summary: Redeem the one-time setup code on this (paired) device
+      description: |
+        The code from `erid auth setup` is valid for 10 minutes and works
+        once. Redeeming binds it to this device and opens a 15-minute window
+        to finish setup. Refused (409 `already_set_up`) once any way in exists.
+        Five wrong codes invalidate every outstanding setup code; run
+        `erid auth setup` again.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/CodeRequest" }
+      responses:
+        "200":
+          description: Setup is open on this device.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/SetupState" }
+        "400": { $ref: "#/components/responses/Error" }
+        "401": { $ref: "#/components/responses/Error" }
+        "403": { $ref: "#/components/responses/Error" }
+        "409": { $ref: "#/components/responses/Error" }
+  /api/auth/setup/passkey/begin:
+    post:
+      tags: [setup]
+      operationId: beginSetupPasskey
+      summary: "Setup step 1 (optional): start creating a passkey"
+      requestBody: { $ref: "#/components/requestBodies/Empty" }
+      responses:
+        "200":
+          description: Options for navigator.credentials.create().
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/WebAuthnOptions" }
+        "403": { $ref: "#/components/responses/Error" }
+        "409": { $ref: "#/components/responses/Error" }
+  /api/auth/setup/passkey/finish:
+    post:
+      tags: [setup]
+      operationId: finishSetupPasskey
+      summary: Finish creating the passkey (kept until setup is confirmed)
+      requestBody: { $ref: "#/components/requestBodies/PublicKeyCredential" }
+      responses:
+        "200":
+          description: Passkey accepted.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/SetupState" }
+        "400": { $ref: "#/components/responses/Error" }
+        "403": { $ref: "#/components/responses/Error" }
+        "409": { $ref: "#/components/responses/Error" }
+  /api/auth/setup/password:
+    post:
+      tags: [setup]
+      operationId: setSetupPassword
+      summary: "Setup step 2: set the password"
+      description: |
+        10 to 256 characters (400 `weak_password` otherwise). 429 `busy`
+        when too many password hashes are already queued.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/SetPasswordRequest" }
+      responses:
+        "200":
+          description: Password accepted.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/SetupState" }
+        "400": { $ref: "#/components/responses/Error" }
+        "403": { $ref: "#/components/responses/Error" }
+        "409": { $ref: "#/components/responses/Error" }
+        "429": { $ref: "#/components/responses/Error" }
+  /api/auth/setup/totp:
+    post:
+      tags: [setup]
+      operationId: startSetupTotp
+      summary: "Setup step 3: get a new authenticator secret"
+      description: Calling again replaces the secret.
+      requestBody: { $ref: "#/components/requestBodies/Empty" }
+      responses:
+        "200":
+          description: The secret, for the QR code and for typing in.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/TotpEnrollment" }
+        "403": { $ref: "#/components/responses/Error" }
+        "409": { $ref: "#/components/responses/Error" }
+  /api/auth/setup/confirm:
+    post:
+      tags: [setup]
+      operationId: confirmSetup
+      summary: Confirm an authenticator code; saves everything and signs in
+      description: |
+        Needs the password and authenticator steps done. In one transaction
+        it re-checks that no way in exists, saves the passkey (if any),
+        password and authenticator, uses up the code and issues a session.
+        A wrong code is 401 `wrong` and can be retried.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/CodeRequest" }
+      responses:
+        "200":
+          description: Set up and signed in; the session cookie is set.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/SignedIn" }
+        "400": { $ref: "#/components/responses/Error" }
+        "401": { $ref: "#/components/responses/Error" }
+        "403": { $ref: "#/components/responses/Error" }
+        "409": { $ref: "#/components/responses/Error" }
+
+  /api/auth/devices:
+    get:
+      tags: [account]
+      operationId: listDevices
+      summary: Paired devices and whether each is signed in
+      responses:
+        "200":
+          description: Devices, this one first.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/DeviceList" }
+        "401": { $ref: "#/components/responses/Error" }
+  /api/auth/devices/{id}/signout:
+    post:
+      tags: [account]
+      operationId: signOutDevice
+      summary: Sign out one device (it stays paired)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer, format: int64 }
+      requestBody: { $ref: "#/components/requestBodies/Empty" }
+      responses:
+        "204": { description: Signed out. }
+        "401": { $ref: "#/components/responses/Error" }
+        "404": { $ref: "#/components/responses/Error" }
+  /api/auth/signout:
+    post:
+      tags: [account]
+      operationId: signOut
+      summary: Sign out this device
+      requestBody: { $ref: "#/components/requestBodies/Empty" }
+      responses:
+        "204": { description: Signed out; the session cookie is cleared. }
+        "401": { $ref: "#/components/responses/Error" }
+  /api/auth/signout-all:
+    post:
+      tags: [account]
+      operationId: signOutEverywhere
+      summary: End every session, this device included. Passkeys stay.
+      requestBody: { $ref: "#/components/requestBodies/Empty" }
+      responses:
+        "204": { description: Every session ended. }
+        "401": { $ref: "#/components/responses/Error" }
+  /api/auth/methods:
+    get:
+      tags: [account]
+      operationId: listMethods
+      summary: Ways in (passkeys, password, authenticator)
+      responses:
+        "200":
+          description: The ways in.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Methods" }
+        "401": { $ref: "#/components/responses/Error" }
+  /api/auth/passkeys/begin:
+    post:
+      tags: [account]
+      operationId: beginAddPasskey
+      summary: Start adding a passkey (signed in)
+      requestBody: { $ref: "#/components/requestBodies/Empty" }
+      responses:
+        "200":
+          description: Options for navigator.credentials.create().
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/WebAuthnOptions" }
+        "401": { $ref: "#/components/responses/Error" }
+  /api/auth/passkeys/finish:
+    post:
+      tags: [account]
+      operationId: finishAddPasskey
+      summary: Finish adding a passkey
+      description: |
+        Must come from the same session that called begin (else 400
+        `passkey_failed`: start again), and that session must still be
+        valid when the passkey is saved (else 401 `unauthorized`).
+      requestBody: { $ref: "#/components/requestBodies/PublicKeyCredential" }
+      responses:
+        "200":
+          description: The ways in, with the new passkey.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Methods" }
+        "400": { $ref: "#/components/responses/Error" }
+        "401": { $ref: "#/components/responses/Error" }
+
+components:
+  requestBodies:
+    Empty:
+      required: true
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Empty" }
+    PublicKeyCredential:
+      required: true
+      description: The PublicKeyCredential from the browser, as JSON (toJSON()).
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/PublicKeyCredentialJSON" }
+
+  responses:
+    Error:
+      description: An error.
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+
+  schemas:
+    Empty:
+      type: object
+      description: Send `{}`.
+
+    Error:
+      type: object
+      required: [error, message]
+      properties:
+        error:
+          $ref: "#/components/schemas/ErrorCode"
+        message:
+          type: string
+          description: Plain English, for logs; the UI shows its own copy.
+        triesLeft:
+          type: integer
+          description: With `wrong` on password sign-in, tries before the pause.
+        retryAfterSeconds:
+          type: integer
+          description: |
+            With `paused`, seconds until password sign-in works again. With
+            `rate_limited`, seconds until pairing can be asked for again.
+
+    ErrorCode:
+      type: string
+      enum:
+        - bad_request            # malformed body
+        - forbidden_origin       # Origin missing or not Erid's
+        - unsupported_media_type # not JSON
+        - no_device              # no valid device cookie
+        - not_paired             # device exists but isn't approved yet
+        - too_many_pending       # 10 pairing codes already waiting, or 2 from this IP
+        - rate_limited           # too many pairing requests from this IP; see retryAfterSeconds
+        - unauthorized           # no valid session
+        - setup_needed           # paired, but no way in exists yet
+        - already_set_up         # setup refused: a way in exists
+        - no_setup               # no redeemed setup code for this device
+        - invalid_code           # setup code wrong, used or expired
+        - weak_password          # password outside 10..256 characters
+        - step_missing           # setup confirm before password/authenticator
+        - wrong                  # password sign-in or setup confirm failed
+        - paused                 # password sign-in paused after 5 failures
+        - passkey_failed         # WebAuthn ceremony failed or expired
+        - busy                   # too many password hashes queued; try again shortly
+        - not_found
+        - internal
+
+    DeviceStatus:
+      type: string
+      enum: [pending, expired, paired]
+      description: |
+        pending: waiting for `erid auth add-device`, `pairing` holds the code.
+        expired: the code ran out; POST /api/auth/device for a new one.
+        paired: approved.
+
+    DeviceState:
+      type: object
+      required: [id, status, signedIn]
+      properties:
+        id:
+          type: integer
+          format: int64
+        status: { $ref: "#/components/schemas/DeviceStatus" }
+        pairing: { $ref: "#/components/schemas/PairingCode" }
+        setupNeeded:
+          type: boolean
+          description: Paired devices only. True when no way in exists yet.
+        signedIn:
+          type: boolean
+        passwordPause: { $ref: "#/components/schemas/PasswordPause" }
+
+    PairingCode:
+      type: object
+      required: [code, expiresAt]
+      properties:
+        code:
+          type: string
+          description: Six characters shown as `K7Q-4M2`.
+          examples: [K7Q-4M2]
+        expiresAt:
+          type: string
+          format: date-time
+
+    PasswordPause:
+      type: object
+      required: [until, retryAfterSeconds]
+      properties:
+        until:
+          type: string
+          format: date-time
+        retryAfterSeconds:
+          type: integer
+
+    WebAuthnOptions:
+      type: object
+      description: |
+        CredentialCreationOptions or CredentialRequestOptions as JSON, ready
+        for PublicKeyCredential.parseCreationOptionsFromJSON /
+        parseRequestOptionsFromJSON (`publicKey` member).
+      required: [publicKey]
+      properties:
+        publicKey:
+          type: object
+          additionalProperties: true
+
+    PublicKeyCredentialJSON:
+      type: object
+      description: Other members (authenticatorAttachment, clientExtensionResults) may be present.
+      required: [id, rawId, type, response]
+      properties:
+        id: { type: string }
+        rawId: { type: string }
+        type: { type: string }
+        response:
+          type: object
+          additionalProperties: true
+
+    PasswordSignInRequest:
+      type: object
+      required: [password, code]
+      properties:
+        password: { type: string }
+        code:
+          type: string
+          description: Six digits from the authenticator app.
+
+    SetPasswordRequest:
+      type: object
+      required: [password]
+      properties:
+        password:
+          type: string
+          minLength: 10
+          maxLength: 256
+
+    CodeRequest:
+      type: object
+      required: [code]
+      properties:
+        code:
+          type: string
+          description: A setup code (`R4T-9WX`, dash optional) or a 6-digit authenticator code.
+
+    SetupState:
+      type: object
+      required: [expiresAt, passkey, password, totp]
+      properties:
+        expiresAt:
+          type: string
+          format: date-time
+          description: When this setup window closes.
+        passkey:
+          type: boolean
+          description: A passkey is waiting to be saved.
+        password:
+          type: boolean
+        totp:
+          type: boolean
+          description: An authenticator secret has been issued.
+
+    TotpEnrollment:
+      type: object
+      required: [uri, secret]
+      properties:
+        uri:
+          type: string
+          description: otpauth:// URI for the QR code.
+        secret:
+          type: string
+          description: Base32 secret for typing in by hand.
+
+    SignedIn:
+      type: object
+      required: [deviceId]
+      properties:
+        deviceId:
+          type: integer
+          format: int64
+
+    Device:
+      type: object
+      required: [id, userAgent, createdAt, lastSeenAt, current, signedIn]
+      properties:
+        id:
+          type: integer
+          format: int64
+        userAgent:
+          type: string
+          description: As seen at pairing; the client turns it into "Mac · Safari".
+        createdAt: { type: string, format: date-time }
+        pairedAt: { type: string, format: date-time }
+        lastSeenAt: { type: string, format: date-time }
+        current:
+          type: boolean
+          description: This is the device making the request.
+        signedIn: { type: boolean }
+        sessionLastUsedAt: { type: string, format: date-time }
+
+    DeviceList:
+      type: object
+      required: [devices]
+      properties:
+        devices:
+          type: array
+          items: { $ref: "#/components/schemas/Device" }
+
+    Passkey:
+      type: object
+      required: [id, createdAt]
+      properties:
+        id:
+          type: integer
+          format: int64
+        createdAt: { type: string, format: date-time }
+        lastUsedAt: { type: string, format: date-time }
+        deviceId:
+          type: integer
+          format: int64
+          description: The device it was created on, while that device is paired.
+
+    Methods:
+      type: object
+      required: [passkeys]
+      properties:
+        passkeys:
+          type: array
+          items: { $ref: "#/components/schemas/Passkey" }
+        passwordSetAt: { type: string, format: date-time }
+        totpSetAt: { type: string, format: date-time }

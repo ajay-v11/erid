@@ -1,0 +1,7 @@
+# Generates Go types from ../api/openapi.yaml. Run `make gen` from the repo root.
+package: api
+generate:
+  models: true
+output: api/api.gen.go
+output-options:
+  skip-prune: true

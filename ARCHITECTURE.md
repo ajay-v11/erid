@@ -108,7 +108,8 @@ Per-module detail lives in [`docs/modules/`](docs/modules/); the docs index is [
 - **Photos:** Oracle Object Storage (or R2).
 - **Domain:** `erid.ajay-v11.tech`, an A record pointing at the VM.
 - **In front:** Caddy (automatic HTTPS, security headers). SSH over Tailscale only.
-- **Deploy:** build for arm64, copy, restart under systemd. GitHub Actions later.
+- **Deploy:** build the web app (`make web`), then build for arm64 with it embedded, copy, restart under systemd. GitHub Actions later.
+- **Web app (2026-12-10):** `server/webui` embeds `web/dist` in the binary and serves it as an SPA fallback; it never answers for `/api/` or `/healthz`. Hashed `/assets/` are cached for a year, `index.html` is `no-cache`, other files revalidate by ETag. No inline scripts, no external hosts (Caddy's CSP).
 - **Portability:** the whole app is one binary plus one SQLite file, so moving hosts later is copy and restart.
 
 ## 7. Open questions

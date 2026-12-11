@@ -1,0 +1,44 @@
+import type { ReactNode } from 'react';
+import { Navigate, Outlet, createBrowserRouter } from 'react-router';
+import { placeFor, useStage, type StageKind } from '@erid/core';
+import { NewDevice } from './screens/NewDevice';
+import { SignIn } from './screens/SignIn';
+import { SignInPassword } from './screens/SignInPassword';
+import { Setup } from './screens/Setup';
+import { Home } from './screens/Home';
+import { Devices } from './screens/Devices';
+import { Brand } from './ui/parts';
+
+const paths = { pair: '/pair', setup: '/setup', signin: '/signin', home: '/' } as const;
+
+/** Shows the route only in the allowed stages; otherwise sends to where the device belongs. */
+function Gate({ allow, children }: { allow: StageKind[]; children?: ReactNode }) {
+  const stage = useStage();
+  if (stage.kind === 'loading') return <Waiting failed={'error' in stage && stage.error !== undefined} />;
+  if (!allow.includes(stage.kind)) {
+    const place = placeFor(stage);
+    return <Navigate to={place ? paths[place] : '/'} replace />;
+  }
+  return <>{children ?? <Outlet />}</>;
+}
+
+function Waiting({ failed }: { failed: boolean }) {
+  return (
+    <main className="screen">
+      <div className="screen-top">
+        <Brand dim />
+        {failed && <p className="sub">Can't reach Erid right now. Retrying…</p>}
+      </div>
+    </main>
+  );
+}
+
+export const router = createBrowserRouter([
+  { path: '/pair', element: <Gate allow={['unpaired']}><NewDevice /></Gate> },
+  { path: '/setup', element: <Gate allow={['setup', 'signedIn']}><Setup /></Gate> },
+  { path: '/signin', element: <Gate allow={['signedOut']}><SignIn /></Gate> },
+  { path: '/signin/password', element: <Gate allow={['signedOut']}><SignInPassword /></Gate> },
+  { path: '/', element: <Gate allow={['signedIn']}><Home /></Gate> },
+  { path: '/settings/devices', element: <Gate allow={['signedIn']}><Devices /></Gate> },
+  { path: '*', element: <Navigate to="/" replace /> },
+]);
