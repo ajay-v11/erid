@@ -21,6 +21,11 @@ type Config struct {
 	DataDir string
 	// Timezone defines the owner's calendar day.
 	Timezone *time.Location
+	// BackupRecipientsFile holds the age public key(s) backups are
+	// encrypted to. BackupSecretsFile holds the destinations' URLs and keys.
+	// Either may be missing (dev): backups are then skipped with a warning.
+	BackupRecipientsFile string
+	BackupSecretsFile    string
 }
 
 // LoadConfig reads the config from the environment, with defaults for
@@ -30,6 +35,9 @@ func LoadConfig() (Config, error) {
 		Addr:    env("ERID_ADDR", "127.0.0.1:8080"),
 		Origin:  env("ERID_ORIGIN", "http://localhost:8080"),
 		DataDir: env("ERID_DATA_DIR", "./data"),
+
+		BackupRecipientsFile: env("ERID_BACKUP_RECIPIENTS_FILE", "/etc/erid/backup.agepub"),
+		BackupSecretsFile:    env("ERID_BACKUP_SECRETS_FILE", "/etc/erid/backup.env"),
 	}
 	if c.Addr == "" || c.Origin == "" || c.DataDir == "" {
 		return c, fmt.Errorf("config: ERID_ADDR, ERID_ORIGIN and ERID_DATA_DIR must not be empty")

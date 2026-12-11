@@ -30,6 +30,9 @@ func TestLoadConfigDefaults(t *testing.T) {
 	if c.Addr != "127.0.0.1:9999" {
 		t.Fatalf("Addr = %q", c.Addr)
 	}
+	if c.BackupRecipientsFile != "/etc/erid/backup.agepub" || c.BackupSecretsFile != "/etc/erid/backup.env" {
+		t.Fatalf("backup files %q %q", c.BackupRecipientsFile, c.BackupSecretsFile)
+	}
 }
 
 func TestLoadConfigRejectsEmpty(t *testing.T) {

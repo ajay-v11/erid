@@ -14,6 +14,7 @@ import (
 	"time"
 
 	"github.com/ajay-v11/erid/server/auth"
+	"github.com/ajay-v11/erid/server/backup"
 	"github.com/ajay-v11/erid/server/core"
 	"github.com/ajay-v11/erid/server/journal"
 	"github.com/ajay-v11/erid/server/webui"
@@ -28,6 +29,8 @@ const usage = `usage:
   erid auth setup                         print a one-time setup code (10 minutes)
   erid auth reset-signin --keep <id>      lost phone: clear every way in and session,
                                           unpair every device but <id>
+  erid backup now                         take an encrypted backup now
+  erid backup status                      last runs and each destination's last success
 `
 
 func main() {
@@ -44,6 +47,8 @@ func main() {
 		fmt.Println(core.Version)
 	case "auth":
 		err = authCommand(os.Args[2:])
+	case "backup":
+		err = backupCommand(os.Args[2:])
 	case "help", "-h", "--help":
 		fmt.Print(usage)
 	default:
@@ -51,7 +56,7 @@ func main() {
 		os.Exit(2)
 	}
 	if err != nil {
-		if cmd == "auth" {
+		if cmd == "auth" || cmd == "backup" {
 			fmt.Fprintln(os.Stderr, "erid:", err)
 		} else {
 			log.Error("exit", "err", err)
@@ -92,7 +97,7 @@ func serve(log *slog.Logger) error {
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
 
-	if err := core.Migrate(ctx, db, journal.Migrations()); err != nil {
+	if err := core.Migrate(ctx, db, journal.Migrations(), backup.Migrations()); err != nil {
 		return err
 	}
 	journalSvc, err := journal.New(db, journal.Options{DataDir: cfg.DataDir, Timezone: cfg.Timezone, Log: log})
@@ -101,6 +106,7 @@ func serve(log *slog.Logger) error {
 	}
 	go authSvc.RunPruner(ctx, 10*time.Minute)
 	go journalSvc.RunPhotoPruner(ctx, 10*time.Minute)
+	go newBackup(cfg, db, log).RunLoop(ctx, 3*time.Minute, time.Hour)
 
 	return core.Serve(ctx, cfg.Addr, newHandler(authSvc, journalSvc), log)
 }
