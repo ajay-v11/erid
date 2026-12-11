@@ -516,10 +516,661 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/plans/today": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Home data for the owner's current day */
+        get: operations["plansToday"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/plans/goals": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List goals in order, including archived goals and their roadmaps */
+        get: operations["plansListGoals"];
+        put?: never;
+        /** Create a goal */
+        post: operations["plansCreateGoal"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/plans/goals/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["PlansID"];
+            };
+            cookie?: never;
+        };
+        /** Read a goal with its roadmap */
+        get: operations["plansGetGoal"];
+        /** Update a goal (including unarchiving) */
+        put: operations["plansUpdateGoal"];
+        post?: never;
+        /** Archive a goal, preserving its history */
+        delete: operations["plansArchiveGoal"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/plans/goals/{id}/roadmap": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["PlansID"];
+            };
+            cookie?: never;
+        };
+        get?: never;
+        /** Replace a roadmap while retaining matching titles' identities and completion */
+        put: operations["plansReplaceRoadmap"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/plans/goals/{id}/activity": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["PlansID"];
+            };
+            cookie?: never;
+        };
+        /** Read a goal's sessions and weekly totals for a local date range */
+        get: operations["plansGoalActivity"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/plans/roadmap-items/{id}/done": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["PlansID"];
+            };
+            cookie?: never;
+        };
+        get?: never;
+        /** Complete or reopen a roadmap item */
+        put: operations["plansSetRoadmapDone"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/plans/tasks": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Add a task to a day */
+        post: operations["plansCreateTask"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/plans/tasks/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["PlansID"];
+            };
+            cookie?: never;
+        };
+        /** Read a task and its move history */
+        get: operations["plansGetTask"];
+        /** Edit a task on its current day */
+        put: operations["plansUpdateTask"];
+        post?: never;
+        /** Delete a task */
+        delete: operations["plansDeleteTask"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/plans/tasks/{id}/done": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["PlansID"];
+            };
+            cookie?: never;
+        };
+        get?: never;
+        /** Complete or reopen a task */
+        put: operations["plansSetTaskDone"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/plans/tasks/{id}/skip": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["PlansID"];
+            };
+            cookie?: never;
+        };
+        get?: never;
+        /** Skip or unskip a task */
+        put: operations["plansSetTaskSkipped"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/plans/tasks/{id}/move": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["PlansID"];
+            };
+            cookie?: never;
+        };
+        get?: never;
+        /** Move a task to another day, possibly in a different week */
+        put: operations["plansMoveTask"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/plans/days/{day}/order": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                day: components["parameters"]["PlansDay"];
+            };
+            cookie?: never;
+        };
+        get?: never;
+        /** Reorder all tasks on a day */
+        put: operations["plansReorderTasks"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/plans/days/{day}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                day: components["parameters"]["PlansDay"];
+            };
+            cookie?: never;
+        };
+        /** Read a day's tasks, score and same-weekday comparison */
+        get: operations["plansGetDay"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/plans/weeks/{week}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                week: components["parameters"]["PlansWeek"];
+            };
+            cookie?: never;
+        };
+        /** Read a Monday–Sunday week, targets and days */
+        get: operations["plansGetWeek"];
+        /** Set flexible week targets and atomically place existing tasks */
+        put: operations["plansSetWeek"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/plans/months/{month}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                month: components["parameters"]["PlansMonth"];
+            };
+            cookie?: never;
+        };
+        /** Read a month, targets, progress and its review */
+        get: operations["plansGetMonth"];
+        /** Set a month once; repeating identical targets is safe */
+        put: operations["plansSetMonth"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/plans/phases": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Set a fixed phase */
+        post: operations["plansCreatePhase"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/plans/phases/current": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read the unfinished phase, if any */
+        get: operations["plansCurrentPhase"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/plans/phases/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["PlansID"];
+            };
+            cookie?: never;
+        };
+        /** Read a phase, including a closed phase */
+        get: operations["plansGetPhase"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/plans/phases/{id}/close": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["PlansID"];
+            };
+            cookie?: never;
+        };
+        get?: never;
+        /** Close a phase from its last day, with an optional end note */
+        put: operations["plansClosePhase"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/plans/rituals/{kind}/{period}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                kind: components["schemas"]["PlansRitualKind"];
+                /** @description Day for evening, ISO week for week rituals, YYYY-MM for month review, phase ID for phase end. */
+                period: string;
+            };
+            cookie?: never;
+        };
+        /** Read a saved ritual */
+        get: operations["plansGetRitual"];
+        put?: never;
+        /** Save or update a ritual's answers */
+        post: operations["plansSaveRitual"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/plans/history": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Scores for a local date window, with full scores for overlapping periods */
+        get: operations["plansHistory"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** Format: int64 */
+        PlansID: number;
+        /** @example 2026-12-08 */
+        PlansDate: string;
+        /** @example 2026-W50 */
+        PlansWeekKey: string;
+        /** @example 2026-12 */
+        PlansMonthKey: string;
+        PlansGoalInput: {
+            name: string;
+            /** @description Colour token or CSS hex colour. */
+            colour: string;
+            icon: string;
+            order?: number;
+            /** @default false */
+            archived: boolean;
+        };
+        PlansGoal: {
+            id: components["schemas"]["PlansID"];
+            name: string;
+            colour: string;
+            icon: string;
+            order: number;
+            archived: boolean;
+            roadmap: components["schemas"]["PlansRoadmapItem"][];
+            progress: components["schemas"]["PlansScore"];
+        };
+        PlansRoadmapInput: {
+            /** @description One item per line. Blank lines ignored; `kind` defaults to topic. Use `kinds` or `parents` to annotate lines after trimming and omitting blanks. */
+            text: string;
+            kinds?: string[];
+            /** @description Aligned with nonblank lines. Zero means no parent; otherwise use the one-based index of an earlier line. */
+            parents?: number[];
+            /** @description Aligned with nonblank lines. Omit to keep notes on matching items. */
+            notes?: string[];
+            /** @description Work units per item, aligned with nonblank lines. Zero clears the value; omission preserves matching items' values. */
+            units?: number[];
+            /** @description Suggested weekly count per roadmap item, aligned with nonblank lines. Zero clears the value; omission preserves it. */
+            weekly_targets?: number[];
+        };
+        PlansRoadmapItem: {
+            id: components["schemas"]["PlansID"];
+            goal_id: components["schemas"]["PlansID"];
+            parent_id?: components["schemas"]["PlansID"];
+            title: string;
+            kind: string;
+            notes?: string;
+            units?: number;
+            weekly_target?: number;
+            order: number;
+            /** Format: int64 */
+            done_at?: number;
+            progress: components["schemas"]["PlansScore"];
+        };
+        PlansTaskInput: {
+            day: components["schemas"]["PlansDate"];
+            title: string;
+            /** @description Optional short caption for the Home arc. */
+            short_label?: string;
+            goal_id?: components["schemas"]["PlansID"];
+            roadmap_item_id?: components["schemas"]["PlansID"];
+            /** @description Owner-local time. */
+            time?: string;
+            /** @description Minutes. */
+            duration?: number;
+            notes?: string;
+            /** @description Target units credited on completion; defaults to one. */
+            units?: number;
+        };
+        PlansTask: {
+            id: components["schemas"]["PlansID"];
+            day: components["schemas"]["PlansDate"];
+            title: string;
+            short_label?: string;
+            goal_id?: components["schemas"]["PlansID"];
+            roadmap_item_id?: components["schemas"]["PlansID"];
+            time?: string;
+            duration?: number;
+            notes: string;
+            units: number;
+            /** Format: int64 */
+            done_at?: number;
+            skipped: boolean;
+            moved_from_day?: components["schemas"]["PlansDate"];
+            order: number;
+            moves?: components["schemas"]["PlansMove"][];
+        };
+        PlansMove: {
+            from: components["schemas"]["PlansDate"];
+            to: components["schemas"]["PlansDate"];
+            /** Format: int64 */
+            at: number;
+        };
+        PlansDoneInput: {
+            done: boolean;
+        };
+        PlansSkipInput: {
+            skipped: boolean;
+        };
+        PlansMoveInput: {
+            day: components["schemas"]["PlansDate"];
+        };
+        PlansOrderInput: {
+            ids: components["schemas"]["PlansID"][];
+        };
+        PlansScore: {
+            committed: number;
+            achieved: number;
+            percent: number;
+        };
+        /** @enum {string} */
+        PlansTargetMetric: "tasks" | "roadmap_items";
+        PlansTargetInput: {
+            goal_id: components["schemas"]["PlansID"];
+            /** @description Limit progress to this item and its descendants. */
+            roadmap_item_id?: components["schemas"]["PlansID"];
+            title: string;
+            unit?: string;
+            count: number;
+            /** @default tasks */
+            metric: components["schemas"]["PlansTargetMetric"];
+            /** @description Optional kind filter for roadmap completion targets. */
+            item_kind?: string;
+            notes?: string;
+        };
+        PlansTarget: {
+            target: components["schemas"]["PlansTargetInput"];
+            score: components["schemas"]["PlansScore"];
+        };
+        PlansTargetsInput: {
+            targets: components["schemas"]["PlansTargetInput"][];
+        };
+        PlansPlacement: {
+            task_id: components["schemas"]["PlansID"];
+            day: components["schemas"]["PlansDate"];
+            /** @description Zero-based index into targets. */
+            target_index: number;
+        };
+        PlansWeekInput: {
+            targets: components["schemas"]["PlansTargetInput"][];
+            /** @description Complete set of explicit assignments. Omit to retain and remap existing assignments. */
+            placements?: components["schemas"]["PlansPlacement"][];
+        };
+        PlansDay: {
+            day: components["schemas"]["PlansDate"];
+            tasks: components["schemas"]["PlansTask"][];
+            score: components["schemas"]["PlansScore"];
+            /** @description True when this scored day beats earlier occurrences of its weekday this month. */
+            best_weekday_this_month: boolean;
+        };
+        PlansWeek: {
+            week: components["schemas"]["PlansWeekKey"];
+            start: components["schemas"]["PlansDate"];
+            end: components["schemas"]["PlansDate"];
+            /** Format: int64 */
+            set_at?: number;
+            targets: components["schemas"]["PlansTarget"][];
+            placements: components["schemas"]["PlansPlacement"][];
+            days: components["schemas"]["PlansDay"][];
+            score: components["schemas"]["PlansScore"];
+        };
+        PlansMonth: {
+            month: components["schemas"]["PlansMonthKey"];
+            start: components["schemas"]["PlansDate"];
+            end: components["schemas"]["PlansDate"];
+            /** Format: int64 */
+            set_at?: number;
+            targets: components["schemas"]["PlansTarget"][];
+            score: components["schemas"]["PlansScore"];
+            review?: components["schemas"]["PlansRitual"];
+        };
+        PlansPhaseInput: {
+            name: string;
+            start: components["schemas"]["PlansDate"];
+            weeks: number;
+            targets?: components["schemas"]["PlansTargetInput"][];
+        };
+        PlansPhase: {
+            id: components["schemas"]["PlansID"];
+            name: string;
+            start: components["schemas"]["PlansDate"];
+            end: components["schemas"]["PlansDate"];
+            weeks: number;
+            /** @description Local day within the phase; zero before start */
+            day: number;
+            total_days: number;
+            targets: components["schemas"]["PlansTarget"][];
+            score: components["schemas"]["PlansScore"];
+            /** Format: int64 */
+            closed_at?: number;
+            end_note?: string;
+        };
+        PlansCurrentPhase: {
+            phase?: components["schemas"]["PlansPhase"];
+        };
+        PlansClosePhaseInput: {
+            note?: string;
+        };
+        /** @enum {string} */
+        PlansRitualKind: "evening" | "week-checkin" | "week-review" | "month-review" | "phase-end";
+        PlansRitualInput: {
+            answers: {
+                [key: string]: unknown;
+            };
+            note?: string;
+            /** @description For example */
+            choice?: string;
+            /** @description Defaults to true; send false to save a draft. */
+            completed?: boolean;
+        };
+        PlansRitual: {
+            kind: components["schemas"]["PlansRitualKind"];
+            period: string;
+            answers: {
+                [key: string]: unknown;
+            };
+            note?: string;
+            choice?: string;
+            /** Format: int64 */
+            updated_at: number;
+            /** Format: int64 */
+            completed_at?: number;
+        };
+        PlansToday: {
+            timezone: string;
+            day: components["schemas"]["PlansDay"];
+            tomorrow: components["schemas"]["PlansDay"];
+            week: components["schemas"]["PlansWeek"];
+            month: components["schemas"]["PlansMonth"];
+            phase?: components["schemas"]["PlansPhase"];
+            goals: components["schemas"]["PlansGoal"][];
+            up_next?: components["schemas"]["PlansTask"];
+            evening?: components["schemas"]["PlansRitual"];
+        };
+        PlansHistoryScore: {
+            /** @enum {string} */
+            kind: "day" | "week" | "month" | "phase";
+            period: string;
+            start: components["schemas"]["PlansDate"];
+            end: components["schemas"]["PlansDate"];
+            score: components["schemas"]["PlansScore"];
+        };
+        PlansGoalActivity: {
+            /** @description Tasks ordered newest day first, then by task order. */
+            tasks: components["schemas"]["PlansTask"][];
+            weeks: components["schemas"]["PlansActivityWeek"][];
+        };
+        PlansActivityWeek: {
+            week: components["schemas"]["PlansWeekKey"];
+            /** @description Number of completed tasks. */
+            achieved: number;
+            /** @description Sum of completed task units. */
+            units: number;
+        };
         /** @description Send `{}`. */
         Empty: Record<string, never>;
         Error: {
@@ -535,7 +1186,7 @@ export interface components {
             retryAfterSeconds?: number;
         };
         /** @enum {string} */
-        ErrorCode: "bad_request" | "forbidden_origin" | "unsupported_media_type" | "unsupported_type" | "payload_too_large" | "photo_in_use" | "no_device" | "not_paired" | "too_many_pending" | "rate_limited" | "unauthorized" | "setup_needed" | "already_set_up" | "no_setup" | "invalid_code" | "weak_password" | "step_missing" | "wrong" | "paused" | "passkey_failed" | "busy" | "not_found" | "internal";
+        ErrorCode: "bad_request" | "forbidden_origin" | "unsupported_media_type" | "unsupported_type" | "payload_too_large" | "photo_in_use" | "no_device" | "not_paired" | "too_many_pending" | "rate_limited" | "unauthorized" | "setup_needed" | "already_set_up" | "no_setup" | "invalid_code" | "weak_password" | "step_missing" | "wrong" | "paused" | "passkey_failed" | "busy" | "not_found" | "conflict" | "internal";
         /**
          * @description pending: waiting for `erid auth add-device`, `pairing` holds the code.
          *     expired: the code ran out; POST /api/auth/device for a new one.
@@ -729,6 +1380,78 @@ export interface components {
         };
     };
     responses: {
+        /** @description Goal and roadmap. */
+        PlansGoal: {
+            headers: {
+                [name: string]: unknown;
+            };
+            content: {
+                "application/json": components["schemas"]["PlansGoal"];
+            };
+        };
+        /** @description Goals and roadmaps. */
+        PlansGoals: {
+            headers: {
+                [name: string]: unknown;
+            };
+            content: {
+                "application/json": components["schemas"]["PlansGoal"][];
+            };
+        };
+        /** @description Task and move history. */
+        PlansTask: {
+            headers: {
+                [name: string]: unknown;
+            };
+            content: {
+                "application/json": components["schemas"]["PlansTask"];
+            };
+        };
+        /** @description Day, tasks and score. */
+        PlansDay: {
+            headers: {
+                [name: string]: unknown;
+            };
+            content: {
+                "application/json": components["schemas"]["PlansDay"];
+            };
+        };
+        /** @description Week, days, targets and score. */
+        PlansWeek: {
+            headers: {
+                [name: string]: unknown;
+            };
+            content: {
+                "application/json": components["schemas"]["PlansWeek"];
+            };
+        };
+        /** @description Month, targets and review. */
+        PlansMonth: {
+            headers: {
+                [name: string]: unknown;
+            };
+            content: {
+                "application/json": components["schemas"]["PlansMonth"];
+            };
+        };
+        /** @description Phase, targets and progress. */
+        PlansPhase: {
+            headers: {
+                [name: string]: unknown;
+            };
+            content: {
+                "application/json": components["schemas"]["PlansPhase"];
+            };
+        };
+        /** @description Saved ritual. */
+        PlansRitual: {
+            headers: {
+                [name: string]: unknown;
+            };
+            content: {
+                "application/json": components["schemas"]["PlansRitual"];
+            };
+        };
         /** @description An error. */
         Error: {
             headers: {
@@ -740,9 +1463,28 @@ export interface components {
         };
     };
     parameters: {
+        PlansID: components["schemas"]["PlansID"];
+        PlansDay: components["schemas"]["PlansDate"];
+        PlansWeek: components["schemas"]["PlansWeekKey"];
+        PlansMonth: components["schemas"]["PlansMonthKey"];
         JournalDayPath: components["schemas"]["JournalDate"];
     };
     requestBodies: {
+        PlansGoal: {
+            content: {
+                "application/json": components["schemas"]["PlansGoalInput"];
+            };
+        };
+        PlansTask: {
+            content: {
+                "application/json": components["schemas"]["PlansTaskInput"];
+            };
+        };
+        PlansDone: {
+            content: {
+                "application/json": components["schemas"]["PlansDoneInput"];
+            };
+        };
         Empty: {
             content: {
                 "application/json": components["schemas"]["Empty"];
@@ -1469,6 +2211,525 @@ export interface operations {
                 };
                 content: {
                     "application/zip": string;
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    plansToday: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Today, tomorrow, the current week and month, and phase progress. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlansToday"];
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    plansListGoals: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: components["responses"]["PlansGoals"];
+            default: components["responses"]["Error"];
+        };
+    };
+    plansCreateGoal: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: components["requestBodies"]["PlansGoal"];
+        responses: {
+            201: components["responses"]["PlansGoal"];
+            default: components["responses"]["Error"];
+        };
+    };
+    plansGetGoal: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["PlansID"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: components["responses"]["PlansGoal"];
+            default: components["responses"]["Error"];
+        };
+    };
+    plansUpdateGoal: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["PlansID"];
+            };
+            cookie?: never;
+        };
+        requestBody: components["requestBodies"]["PlansGoal"];
+        responses: {
+            200: components["responses"]["PlansGoal"];
+            default: components["responses"]["Error"];
+        };
+    };
+    plansArchiveGoal: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["PlansID"];
+            };
+            cookie?: never;
+        };
+        requestBody: components["requestBodies"]["Empty"];
+        responses: {
+            /** @description Archived. */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    plansReplaceRoadmap: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["PlansID"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PlansRoadmapInput"];
+            };
+        };
+        responses: {
+            200: components["responses"]["PlansGoal"];
+            default: components["responses"]["Error"];
+        };
+    };
+    plansGoalActivity: {
+        parameters: {
+            query: {
+                from: components["schemas"]["PlansDate"];
+                to: components["schemas"]["PlansDate"];
+            };
+            header?: never;
+            path: {
+                id: components["parameters"]["PlansID"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Tasks and weekly counts restricted to the requested dates. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlansGoalActivity"];
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    plansSetRoadmapDone: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["PlansID"];
+            };
+            cookie?: never;
+        };
+        requestBody: components["requestBodies"]["PlansDone"];
+        responses: {
+            /** @description Updated item. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlansRoadmapItem"];
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    plansCreateTask: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: components["requestBodies"]["PlansTask"];
+        responses: {
+            201: components["responses"]["PlansTask"];
+            default: components["responses"]["Error"];
+        };
+    };
+    plansGetTask: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["PlansID"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: components["responses"]["PlansTask"];
+            default: components["responses"]["Error"];
+        };
+    };
+    plansUpdateTask: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["PlansID"];
+            };
+            cookie?: never;
+        };
+        requestBody: components["requestBodies"]["PlansTask"];
+        responses: {
+            200: components["responses"]["PlansTask"];
+            default: components["responses"]["Error"];
+        };
+    };
+    plansDeleteTask: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["PlansID"];
+            };
+            cookie?: never;
+        };
+        requestBody: components["requestBodies"]["Empty"];
+        responses: {
+            /** @description Deleted. */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    plansSetTaskDone: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["PlansID"];
+            };
+            cookie?: never;
+        };
+        requestBody: components["requestBodies"]["PlansDone"];
+        responses: {
+            200: components["responses"]["PlansTask"];
+            default: components["responses"]["Error"];
+        };
+    };
+    plansSetTaskSkipped: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["PlansID"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PlansSkipInput"];
+            };
+        };
+        responses: {
+            200: components["responses"]["PlansTask"];
+            default: components["responses"]["Error"];
+        };
+    };
+    plansMoveTask: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["PlansID"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PlansMoveInput"];
+            };
+        };
+        responses: {
+            200: components["responses"]["PlansTask"];
+            default: components["responses"]["Error"];
+        };
+    };
+    plansReorderTasks: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                day: components["parameters"]["PlansDay"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PlansOrderInput"];
+            };
+        };
+        responses: {
+            200: components["responses"]["PlansDay"];
+            default: components["responses"]["Error"];
+        };
+    };
+    plansGetDay: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                day: components["parameters"]["PlansDay"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: components["responses"]["PlansDay"];
+            default: components["responses"]["Error"];
+        };
+    };
+    plansGetWeek: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                week: components["parameters"]["PlansWeek"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: components["responses"]["PlansWeek"];
+            default: components["responses"]["Error"];
+        };
+    };
+    plansSetWeek: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                week: components["parameters"]["PlansWeek"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PlansWeekInput"];
+            };
+        };
+        responses: {
+            200: components["responses"]["PlansWeek"];
+            default: components["responses"]["Error"];
+        };
+    };
+    plansGetMonth: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                month: components["parameters"]["PlansMonth"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: components["responses"]["PlansMonth"];
+            default: components["responses"]["Error"];
+        };
+    };
+    plansSetMonth: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                month: components["parameters"]["PlansMonth"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PlansTargetsInput"];
+            };
+        };
+        responses: {
+            200: components["responses"]["PlansMonth"];
+            default: components["responses"]["Error"];
+        };
+    };
+    plansCreatePhase: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PlansPhaseInput"];
+            };
+        };
+        responses: {
+            201: components["responses"]["PlansPhase"];
+            default: components["responses"]["Error"];
+        };
+    };
+    plansCurrentPhase: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Response without phase when none is open. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlansCurrentPhase"];
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    plansGetPhase: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["PlansID"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: components["responses"]["PlansPhase"];
+            default: components["responses"]["Error"];
+        };
+    };
+    plansClosePhase: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["PlansID"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PlansClosePhaseInput"];
+            };
+        };
+        responses: {
+            200: components["responses"]["PlansPhase"];
+            default: components["responses"]["Error"];
+        };
+    };
+    plansGetRitual: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                kind: components["schemas"]["PlansRitualKind"];
+                /** @description Day for evening, ISO week for week rituals, YYYY-MM for month review, phase ID for phase end. */
+                period: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: components["responses"]["PlansRitual"];
+            default: components["responses"]["Error"];
+        };
+    };
+    plansSaveRitual: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                kind: components["schemas"]["PlansRitualKind"];
+                /** @description Day for evening, ISO week for week rituals, YYYY-MM for month review, phase ID for phase end. */
+                period: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PlansRitualInput"];
+            };
+        };
+        responses: {
+            200: components["responses"]["PlansRitual"];
+            default: components["responses"]["Error"];
+        };
+    };
+    plansHistory: {
+        parameters: {
+            query: {
+                from: components["schemas"]["PlansDate"];
+                to: components["schemas"]["PlansDate"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Day, week, month and phase scores. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlansHistoryScore"][];
                 };
             };
             default: components["responses"]["Error"];

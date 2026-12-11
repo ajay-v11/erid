@@ -10,6 +10,7 @@ import { JournalDay } from './screens/journal/Day';
 import { JournalDays, JournalSearch } from './screens/journal/Archive';
 import { Devices } from './screens/Devices';
 import { Brand } from './ui/parts';
+import { AppShell } from './shell/AppShell';
 
 const paths = { pair: '/pair', setup: '/setup', signin: '/signin', home: '/' } as const;
 
@@ -40,10 +41,15 @@ export const router = createBrowserRouter([
   { path: '/setup', element: <Gate allow={['setup', 'signedIn']}><Setup /></Gate> },
   { path: '/signin', element: <Gate allow={['signedOut']}><SignIn /></Gate> },
   { path: '/signin/password', element: <Gate allow={['signedOut']}><SignInPassword /></Gate> },
-  { path: '/', element: <Gate allow={['signedIn']}><JournalToday /></Gate> },
-  { path: '/day/:date', element: <Gate allow={['signedIn']}><JournalDay /></Gate> },
-  { path: '/days', element: <Gate allow={['signedIn']}><JournalDays /></Gate> },
-  { path: '/search', element: <Gate allow={['signedIn']}><JournalSearch /></Gate> },
-  { path: '/settings/devices', element: <Gate allow={['signedIn']}><Devices /></Gate> },
+  {
+    element: <Gate allow={['signedIn']}><AppShell /></Gate>,
+    children: [
+      { path: '/', element: <JournalToday /> },
+      { path: '/day/:date', element: <JournalDay /> },
+      { path: '/days', element: <JournalDays /> },
+      { path: '/search', element: <JournalSearch /> },
+      { path: '/settings/devices', element: <Devices /> },
+    ],
+  },
   { path: '*', element: <Navigate to="/" replace /> },
 ]);

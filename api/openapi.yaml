@@ -32,6 +32,8 @@ tags:
     description: Devices, sessions and ways in, for a signed-in owner.
   - name: journal
     description: Owner-local journal entries, mood, moments and photos.
+  - name: plans
+    description: Owner-local planning, progress and rituals.
 
 paths:
   /api/auth/device:
@@ -557,19 +559,401 @@ paths:
               schema: { type: string, format: binary }
         default: { $ref: "#/components/responses/Error" }
 
+  /api/plans/today:
+    get:
+      tags: [plans]
+      operationId: plansToday
+      summary: Home data for the owner's current day
+      security: [{ PlansSession: [] }]
+      responses:
+        "200":
+          description: Today, tomorrow, the current week and month, and phase progress.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/PlansToday" }
+        default: { $ref: "#/components/responses/Error" }
+  /api/plans/goals:
+    get:
+      tags: [plans]
+      operationId: plansListGoals
+      summary: List goals in order, including archived goals and their roadmaps
+      security: [{ PlansSession: [] }]
+      responses:
+        "200": { $ref: "#/components/responses/PlansGoals" }
+        default: { $ref: "#/components/responses/Error" }
+    post:
+      tags: [plans]
+      operationId: plansCreateGoal
+      summary: Create a goal
+      security: [{ PlansSession: [] }]
+      requestBody: { $ref: "#/components/requestBodies/PlansGoal" }
+      responses:
+        "201": { $ref: "#/components/responses/PlansGoal" }
+        default: { $ref: "#/components/responses/Error" }
+  /api/plans/goals/{id}:
+    parameters: [{ $ref: "#/components/parameters/PlansID" }]
+    get:
+      tags: [plans]
+      operationId: plansGetGoal
+      summary: Read a goal with its roadmap
+      security: [{ PlansSession: [] }]
+      responses:
+        "200": { $ref: "#/components/responses/PlansGoal" }
+        default: { $ref: "#/components/responses/Error" }
+    put:
+      tags: [plans]
+      operationId: plansUpdateGoal
+      summary: Update a goal (including unarchiving)
+      security: [{ PlansSession: [] }]
+      requestBody: { $ref: "#/components/requestBodies/PlansGoal" }
+      responses:
+        "200": { $ref: "#/components/responses/PlansGoal" }
+        default: { $ref: "#/components/responses/Error" }
+    delete:
+      tags: [plans]
+      operationId: plansArchiveGoal
+      summary: Archive a goal, preserving its history
+      security: [{ PlansSession: [] }]
+      requestBody: { $ref: "#/components/requestBodies/Empty" }
+      responses:
+        "204": { description: Archived. }
+        default: { $ref: "#/components/responses/Error" }
+  /api/plans/goals/{id}/roadmap:
+    parameters: [{ $ref: "#/components/parameters/PlansID" }]
+    put:
+      tags: [plans]
+      operationId: plansReplaceRoadmap
+      summary: Replace a roadmap while retaining matching titles' identities and completion
+      security: [{ PlansSession: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/PlansRoadmapInput" }
+      responses:
+        "200": { $ref: "#/components/responses/PlansGoal" }
+        default: { $ref: "#/components/responses/Error" }
+  /api/plans/goals/{id}/activity:
+    parameters: [{ $ref: "#/components/parameters/PlansID" }]
+    get:
+      tags: [plans]
+      operationId: plansGoalActivity
+      summary: Read a goal's sessions and weekly totals for a local date range
+      security: [{ PlansSession: [] }]
+      parameters:
+        - { name: from, in: query, required: true, schema: { $ref: "#/components/schemas/PlansDate" } }
+        - { name: to, in: query, required: true, schema: { $ref: "#/components/schemas/PlansDate" } }
+      responses:
+        "200":
+          description: Tasks and weekly counts restricted to the requested dates.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/PlansGoalActivity" }
+        default: { $ref: "#/components/responses/Error" }
+  /api/plans/roadmap-items/{id}/done:
+    parameters: [{ $ref: "#/components/parameters/PlansID" }]
+    put:
+      tags: [plans]
+      operationId: plansSetRoadmapDone
+      summary: Complete or reopen a roadmap item
+      security: [{ PlansSession: [] }]
+      requestBody: { $ref: "#/components/requestBodies/PlansDone" }
+      responses:
+        "200":
+          description: Updated item.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/PlansRoadmapItem" }
+        default: { $ref: "#/components/responses/Error" }
+  /api/plans/tasks:
+    post:
+      tags: [plans]
+      operationId: plansCreateTask
+      summary: Add a task to a day
+      security: [{ PlansSession: [] }]
+      requestBody: { $ref: "#/components/requestBodies/PlansTask" }
+      responses:
+        "201": { $ref: "#/components/responses/PlansTask" }
+        default: { $ref: "#/components/responses/Error" }
+  /api/plans/tasks/{id}:
+    parameters: [{ $ref: "#/components/parameters/PlansID" }]
+    get:
+      tags: [plans]
+      operationId: plansGetTask
+      summary: Read a task and its move history
+      security: [{ PlansSession: [] }]
+      responses:
+        "200": { $ref: "#/components/responses/PlansTask" }
+        default: { $ref: "#/components/responses/Error" }
+    put:
+      tags: [plans]
+      operationId: plansUpdateTask
+      summary: Edit a task on its current day
+      security: [{ PlansSession: [] }]
+      requestBody: { $ref: "#/components/requestBodies/PlansTask" }
+      responses:
+        "200": { $ref: "#/components/responses/PlansTask" }
+        default: { $ref: "#/components/responses/Error" }
+    delete:
+      tags: [plans]
+      operationId: plansDeleteTask
+      summary: Delete a task
+      security: [{ PlansSession: [] }]
+      requestBody: { $ref: "#/components/requestBodies/Empty" }
+      responses:
+        "204": { description: Deleted. }
+        default: { $ref: "#/components/responses/Error" }
+  /api/plans/tasks/{id}/done:
+    parameters: [{ $ref: "#/components/parameters/PlansID" }]
+    put:
+      tags: [plans]
+      operationId: plansSetTaskDone
+      summary: Complete or reopen a task
+      security: [{ PlansSession: [] }]
+      requestBody: { $ref: "#/components/requestBodies/PlansDone" }
+      responses:
+        "200": { $ref: "#/components/responses/PlansTask" }
+        default: { $ref: "#/components/responses/Error" }
+  /api/plans/tasks/{id}/skip:
+    parameters: [{ $ref: "#/components/parameters/PlansID" }]
+    put:
+      tags: [plans]
+      operationId: plansSetTaskSkipped
+      summary: Skip or unskip a task
+      security: [{ PlansSession: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/PlansSkipInput" }
+      responses:
+        "200": { $ref: "#/components/responses/PlansTask" }
+        default: { $ref: "#/components/responses/Error" }
+  /api/plans/tasks/{id}/move:
+    parameters: [{ $ref: "#/components/parameters/PlansID" }]
+    put:
+      tags: [plans]
+      operationId: plansMoveTask
+      summary: Move a task to another day, possibly in a different week
+      security: [{ PlansSession: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/PlansMoveInput" }
+      responses:
+        "200": { $ref: "#/components/responses/PlansTask" }
+        default: { $ref: "#/components/responses/Error" }
+  /api/plans/days/{day}/order:
+    parameters: [{ $ref: "#/components/parameters/PlansDay" }]
+    put:
+      tags: [plans]
+      operationId: plansReorderTasks
+      summary: Reorder all tasks on a day
+      security: [{ PlansSession: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/PlansOrderInput" }
+      responses:
+        "200": { $ref: "#/components/responses/PlansDay" }
+        default: { $ref: "#/components/responses/Error" }
+  /api/plans/days/{day}:
+    parameters: [{ $ref: "#/components/parameters/PlansDay" }]
+    get:
+      tags: [plans]
+      operationId: plansGetDay
+      summary: Read a day's tasks, score and same-weekday comparison
+      security: [{ PlansSession: [] }]
+      responses:
+        "200": { $ref: "#/components/responses/PlansDay" }
+        default: { $ref: "#/components/responses/Error" }
+  /api/plans/weeks/{week}:
+    parameters: [{ $ref: "#/components/parameters/PlansWeek" }]
+    get:
+      tags: [plans]
+      operationId: plansGetWeek
+      summary: Read a Monday–Sunday week, targets and days
+      security: [{ PlansSession: [] }]
+      responses:
+        "200": { $ref: "#/components/responses/PlansWeek" }
+        default: { $ref: "#/components/responses/Error" }
+    put:
+      tags: [plans]
+      operationId: plansSetWeek
+      summary: Set flexible week targets and atomically place existing tasks
+      security: [{ PlansSession: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/PlansWeekInput" }
+      responses:
+        "200": { $ref: "#/components/responses/PlansWeek" }
+        default: { $ref: "#/components/responses/Error" }
+  /api/plans/months/{month}:
+    parameters: [{ $ref: "#/components/parameters/PlansMonth" }]
+    get:
+      tags: [plans]
+      operationId: plansGetMonth
+      summary: Read a month, targets, progress and its review
+      security: [{ PlansSession: [] }]
+      responses:
+        "200": { $ref: "#/components/responses/PlansMonth" }
+        default: { $ref: "#/components/responses/Error" }
+    put:
+      tags: [plans]
+      operationId: plansSetMonth
+      summary: Set a month once; repeating identical targets is safe
+      security: [{ PlansSession: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/PlansTargetsInput" }
+      responses:
+        "200": { $ref: "#/components/responses/PlansMonth" }
+        default: { $ref: "#/components/responses/Error" }
+  /api/plans/phases:
+    post:
+      tags: [plans]
+      operationId: plansCreatePhase
+      summary: Set a fixed phase
+      security: [{ PlansSession: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/PlansPhaseInput" }
+      responses:
+        "201": { $ref: "#/components/responses/PlansPhase" }
+        default: { $ref: "#/components/responses/Error" }
+  /api/plans/phases/current:
+    get:
+      tags: [plans]
+      operationId: plansCurrentPhase
+      summary: Read the unfinished phase, if any
+      security: [{ PlansSession: [] }]
+      responses:
+        "200":
+          description: Response without phase when none is open.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/PlansCurrentPhase" }
+        default: { $ref: "#/components/responses/Error" }
+  /api/plans/phases/{id}:
+    parameters: [{ $ref: "#/components/parameters/PlansID" }]
+    get:
+      tags: [plans]
+      operationId: plansGetPhase
+      summary: Read a phase, including a closed phase
+      security: [{ PlansSession: [] }]
+      responses:
+        "200": { $ref: "#/components/responses/PlansPhase" }
+        default: { $ref: "#/components/responses/Error" }
+  /api/plans/phases/{id}/close:
+    parameters: [{ $ref: "#/components/parameters/PlansID" }]
+    put:
+      tags: [plans]
+      operationId: plansClosePhase
+      summary: Close a phase from its last day, with an optional end note
+      security: [{ PlansSession: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/PlansClosePhaseInput" }
+      responses:
+        "200": { $ref: "#/components/responses/PlansPhase" }
+        default: { $ref: "#/components/responses/Error" }
+  /api/plans/rituals/{kind}/{period}:
+    parameters:
+      - name: kind
+        in: path
+        required: true
+        schema: { $ref: "#/components/schemas/PlansRitualKind" }
+      - name: period
+        in: path
+        required: true
+        schema: { type: string }
+        description: Day for evening, ISO week for week rituals, YYYY-MM for month review, phase ID for phase end.
+    get:
+      tags: [plans]
+      operationId: plansGetRitual
+      summary: Read a saved ritual
+      security: [{ PlansSession: [] }]
+      responses:
+        "200": { $ref: "#/components/responses/PlansRitual" }
+        default: { $ref: "#/components/responses/Error" }
+    post:
+      tags: [plans]
+      operationId: plansSaveRitual
+      summary: Save or update a ritual's answers
+      security: [{ PlansSession: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/PlansRitualInput" }
+      responses:
+        "200": { $ref: "#/components/responses/PlansRitual" }
+        default: { $ref: "#/components/responses/Error" }
+  /api/plans/history:
+    get:
+      tags: [plans]
+      operationId: plansHistory
+      summary: Scores for a local date window, with full scores for overlapping periods
+      security: [{ PlansSession: [] }]
+      parameters:
+        - { name: from, in: query, required: true, schema: { $ref: "#/components/schemas/PlansDate" } }
+        - { name: to, in: query, required: true, schema: { $ref: "#/components/schemas/PlansDate" } }
+      responses:
+        "200":
+          description: Day, week, month and phase scores.
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: "#/components/schemas/PlansHistoryScore" } }
+        default: { $ref: "#/components/responses/Error" }
+
 components:
   securitySchemes:
     JournalSession:
       type: apiKey
       in: cookie
       name: __Host-erid_session
+    PlansSession:
+      type: apiKey
+      in: cookie
+      name: __Host-erid_session
   parameters:
+    PlansID: { name: id, in: path, required: true, schema: { $ref: "#/components/schemas/PlansID" } }
+    PlansDay: { x-go-name: PlansDayPath, name: day, in: path, required: true, schema: { $ref: "#/components/schemas/PlansDate" } }
+    PlansWeek: { x-go-name: PlansWeekPath, name: week, in: path, required: true, schema: { $ref: "#/components/schemas/PlansWeekKey" } }
+    PlansMonth: { x-go-name: PlansMonthPath, name: month, in: path, required: true, schema: { $ref: "#/components/schemas/PlansMonthKey" } }
     JournalDayPath:
       name: day
       in: path
       required: true
       schema: { $ref: "#/components/schemas/JournalDate" }
   requestBodies:
+    PlansGoal:
+      x-go-name: PlansGoalBody
+      required: true
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/PlansGoalInput" }
+    PlansTask:
+      x-go-name: PlansTaskBody
+      required: true
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/PlansTaskInput" }
+    PlansDone:
+      required: true
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/PlansDoneInput" }
     Empty:
       required: true
       content:
@@ -583,6 +967,53 @@ components:
           schema: { $ref: "#/components/schemas/PublicKeyCredentialJSON" }
 
   responses:
+    PlansGoal:
+      x-go-name: PlansGoalResponse
+      description: Goal and roadmap.
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/PlansGoal" }
+    PlansGoals:
+      description: Goals and roadmaps.
+      content:
+        application/json:
+          schema: { type: array, items: { $ref: "#/components/schemas/PlansGoal" } }
+    PlansTask:
+      x-go-name: PlansTaskResponse
+      description: Task and move history.
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/PlansTask" }
+    PlansDay:
+      x-go-name: PlansDayResponse
+      description: Day, tasks and score.
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/PlansDay" }
+    PlansWeek:
+      x-go-name: PlansWeekResponse
+      description: Week, days, targets and score.
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/PlansWeek" }
+    PlansMonth:
+      x-go-name: PlansMonthResponse
+      description: Month, targets and review.
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/PlansMonth" }
+    PlansPhase:
+      x-go-name: PlansPhaseResponse
+      description: Phase, targets and progress.
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/PlansPhase" }
+    PlansRitual:
+      x-go-name: PlansRitualResponse
+      description: Saved ritual.
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/PlansRitual" }
     Error:
       description: An error.
       content:
@@ -590,6 +1021,304 @@ components:
           schema: { $ref: "#/components/schemas/Error" }
 
   schemas:
+    PlansID: { type: integer, format: int64, minimum: 1 }
+    PlansDate: { type: string, pattern: '^\d{4}-\d{2}-\d{2}$', example: '2026-12-08' }
+    PlansWeekKey: { type: string, pattern: '^\d{4}-W\d{2}$', example: '2026-W50' }
+    PlansMonthKey: { type: string, pattern: '^\d{4}-\d{2}$', example: '2026-12' }
+    PlansGoalInput:
+      type: object
+      required: [name, colour, icon]
+      properties:
+        name: { type: string, maxLength: 120 }
+        colour: { type: string, maxLength: 32, description: Colour token or CSS hex colour. }
+        icon: { type: string, maxLength: 64 }
+        order: { type: integer, minimum: 0 }
+        archived: { type: boolean, default: false }
+    PlansGoal:
+      type: object
+      required: [id, name, colour, icon, order, archived, roadmap, progress]
+      properties:
+        id: { $ref: "#/components/schemas/PlansID" }
+        name: { type: string }
+        colour: { type: string }
+        icon: { type: string }
+        order: { type: integer }
+        archived: { type: boolean }
+        roadmap: { type: array, items: { $ref: "#/components/schemas/PlansRoadmapItem" } }
+        progress: { $ref: "#/components/schemas/PlansScore" }
+    PlansRoadmapInput:
+      type: object
+      required: [text]
+      properties:
+        text:
+          type: string
+          description: One item per line. Blank lines ignored; `kind` defaults to topic. Use `kinds` or `parents` to annotate lines after trimming and omitting blanks.
+        kinds:
+          type: array
+          items: { type: string }
+        parents:
+          description: Aligned with nonblank lines. Zero means no parent; otherwise use the one-based index of an earlier line.
+          type: array
+          items: { type: integer, minimum: 0 }
+        notes:
+          description: Aligned with nonblank lines. Omit to keep notes on matching items.
+          type: array
+          items: { type: string, maxLength: 1000 }
+        units:
+          description: Work units per item, aligned with nonblank lines. Zero clears the value; omission preserves matching items' values.
+          type: array
+          items: { type: integer, minimum: 0, maximum: 10000 }
+        weekly_targets:
+          description: Suggested weekly count per roadmap item, aligned with nonblank lines. Zero clears the value; omission preserves it.
+          type: array
+          items: { type: integer, minimum: 0, maximum: 10000 }
+    PlansRoadmapItem:
+      type: object
+      required: [id, goal_id, title, kind, order, progress]
+      properties:
+        id: { $ref: "#/components/schemas/PlansID" }
+        goal_id: { $ref: "#/components/schemas/PlansID" }
+        parent_id: { $ref: "#/components/schemas/PlansID" }
+        title: { type: string }
+        kind: { type: string }
+        notes: { type: string }
+        units: { type: integer, minimum: 1 }
+        weekly_target: { type: integer, minimum: 1 }
+        order: { type: integer }
+        done_at: { type: integer, format: int64 }
+        progress: { $ref: "#/components/schemas/PlansScore" }
+    PlansTaskInput:
+      type: object
+      required: [day, title]
+      properties:
+        day: { $ref: "#/components/schemas/PlansDate" }
+        title: { type: string, maxLength: 240 }
+        short_label: { type: string, maxLength: 48, description: Optional short caption for the Home arc. }
+        goal_id: { $ref: "#/components/schemas/PlansID" }
+        roadmap_item_id: { $ref: "#/components/schemas/PlansID" }
+        time: { type: string, pattern: '^\d{2}:\d{2}$', description: Owner-local time. }
+        duration: { type: integer, minimum: 1, maximum: 1440, description: Minutes. }
+        notes: { type: string, maxLength: 8000 }
+        units: { type: integer, minimum: 1, maximum: 10000, description: Target units credited on completion; defaults to one. }
+    PlansTask:
+      type: object
+      required: [id, day, title, notes, units, skipped, order]
+      properties:
+        id: { $ref: "#/components/schemas/PlansID" }
+        day: { $ref: "#/components/schemas/PlansDate" }
+        title: { type: string }
+        short_label: { type: string }
+        goal_id: { $ref: "#/components/schemas/PlansID" }
+        roadmap_item_id: { $ref: "#/components/schemas/PlansID" }
+        time: { type: string }
+        duration: { type: integer }
+        notes: { type: string }
+        units: { type: integer }
+        done_at: { type: integer, format: int64 }
+        skipped: { type: boolean }
+        moved_from_day: { $ref: "#/components/schemas/PlansDate" }
+        order: { type: integer }
+        moves: { type: array, items: { $ref: "#/components/schemas/PlansMove" } }
+    PlansMove:
+      type: object
+      required: [from, to, at]
+      properties:
+        from: { $ref: "#/components/schemas/PlansDate" }
+        to: { $ref: "#/components/schemas/PlansDate" }
+        at: { type: integer, format: int64 }
+    PlansDoneInput:
+      type: object
+      required: [done]
+      properties:
+        done: { type: boolean }
+    PlansSkipInput:
+      type: object
+      required: [skipped]
+      properties:
+        skipped: { type: boolean }
+    PlansMoveInput:
+      type: object
+      required: [day]
+      properties:
+        day: { $ref: "#/components/schemas/PlansDate" }
+    PlansOrderInput:
+      type: object
+      required: [ids]
+      properties:
+        ids: { type: array, items: { $ref: "#/components/schemas/PlansID" } }
+    PlansScore:
+      type: object
+      required: [committed, achieved, percent]
+      properties:
+        committed: { type: integer }
+        achieved: { type: integer }
+        percent: { type: integer, minimum: 0, maximum: 100 }
+    PlansTargetMetric:
+      type: string
+      enum: [tasks, roadmap_items]
+    PlansTargetInput:
+      type: object
+      required: [goal_id, title, count]
+      properties:
+        goal_id: { $ref: "#/components/schemas/PlansID" }
+        roadmap_item_id: { $ref: "#/components/schemas/PlansID", description: Limit progress to this item and its descendants. }
+        title: { type: string, maxLength: 240 }
+        unit: { type: string, maxLength: 40 }
+        count: { type: integer, minimum: 1, maximum: 10000 }
+        metric: { $ref: "#/components/schemas/PlansTargetMetric", default: tasks }
+        item_kind: { type: string, maxLength: 40, description: Optional kind filter for roadmap completion targets. }
+        notes: { type: string, maxLength: 1000 }
+    PlansTarget:
+      type: object
+      required: [target, score]
+      properties:
+        target: { $ref: "#/components/schemas/PlansTargetInput" }
+        score: { $ref: "#/components/schemas/PlansScore" }
+    PlansTargetsInput:
+      type: object
+      required: [targets]
+      properties:
+        targets: { type: array, maxItems: 100, items: { $ref: "#/components/schemas/PlansTargetInput" } }
+    PlansPlacement:
+      type: object
+      required: [task_id, day, target_index]
+      properties:
+        task_id: { $ref: "#/components/schemas/PlansID" }
+        day: { $ref: "#/components/schemas/PlansDate" }
+        target_index: { type: integer, minimum: 0, description: Zero-based index into targets. }
+    PlansWeekInput:
+      type: object
+      required: [targets]
+      properties:
+        targets: { type: array, maxItems: 100, items: { $ref: "#/components/schemas/PlansTargetInput" } }
+        placements:
+          type: array
+          description: Complete set of explicit assignments. Omit to retain and remap existing assignments.
+          items: { $ref: "#/components/schemas/PlansPlacement" }
+    PlansDay:
+      type: object
+      required: [day, tasks, score, best_weekday_this_month]
+      properties:
+        day: { $ref: "#/components/schemas/PlansDate" }
+        tasks: { type: array, items: { $ref: "#/components/schemas/PlansTask" } }
+        score: { $ref: "#/components/schemas/PlansScore" }
+        best_weekday_this_month: { type: boolean, description: True when this scored day beats earlier occurrences of its weekday this month. }
+    PlansWeek:
+      type: object
+      required: [week, start, end, targets, placements, days, score]
+      properties:
+        week: { $ref: "#/components/schemas/PlansWeekKey" }
+        start: { $ref: "#/components/schemas/PlansDate" }
+        end: { $ref: "#/components/schemas/PlansDate" }
+        set_at: { type: integer, format: int64 }
+        targets: { type: array, items: { $ref: "#/components/schemas/PlansTarget" } }
+        placements: { type: array, items: { $ref: "#/components/schemas/PlansPlacement" } }
+        days: { type: array, items: { $ref: "#/components/schemas/PlansDay" } }
+        score: { $ref: "#/components/schemas/PlansScore" }
+    PlansMonth:
+      type: object
+      required: [month, start, end, targets, score]
+      properties:
+        month: { $ref: "#/components/schemas/PlansMonthKey" }
+        start: { $ref: "#/components/schemas/PlansDate" }
+        end: { $ref: "#/components/schemas/PlansDate" }
+        set_at: { type: integer, format: int64 }
+        targets: { type: array, items: { $ref: "#/components/schemas/PlansTarget" } }
+        score: { $ref: "#/components/schemas/PlansScore" }
+        review: { $ref: "#/components/schemas/PlansRitual" }
+    PlansPhaseInput:
+      type: object
+      required: [name, start, weeks]
+      properties:
+        name: { type: string, maxLength: 120 }
+        start: { $ref: "#/components/schemas/PlansDate" }
+        weeks: { type: integer, minimum: 1, maximum: 52 }
+        targets: { type: array, maxItems: 100, items: { $ref: "#/components/schemas/PlansTargetInput" } }
+    PlansPhase:
+      type: object
+      required: [id, name, start, end, weeks, day, total_days, targets, score]
+      properties:
+        id: { $ref: "#/components/schemas/PlansID" }
+        name: { type: string }
+        start: { $ref: "#/components/schemas/PlansDate" }
+        end: { $ref: "#/components/schemas/PlansDate" }
+        weeks: { type: integer }
+        day: { type: integer, description: Local day within the phase; zero before start, capped at total days. }
+        total_days: { type: integer }
+        targets: { type: array, items: { $ref: "#/components/schemas/PlansTarget" } }
+        score: { $ref: "#/components/schemas/PlansScore" }
+        closed_at: { type: integer, format: int64 }
+        end_note: { type: string }
+    PlansCurrentPhase:
+      type: object
+      properties:
+        phase: { $ref: "#/components/schemas/PlansPhase" }
+    PlansClosePhaseInput:
+      type: object
+      properties:
+        note: { type: string, maxLength: 8000 }
+    PlansRitualKind:
+      type: string
+      enum: [evening, week-checkin, week-review, month-review, phase-end]
+    PlansRitualInput:
+      type: object
+      required: [answers]
+      properties:
+        answers: { type: object, additionalProperties: true }
+        note: { type: string, maxLength: 8000 }
+        choice: { type: string, maxLength: 120, description: For example, weekend or spill. }
+        completed: { type: boolean, description: Defaults to true; send false to save a draft. }
+    PlansRitual:
+      type: object
+      required: [kind, period, answers, updated_at]
+      properties:
+        kind: { $ref: "#/components/schemas/PlansRitualKind" }
+        period: { type: string }
+        answers: { type: object, additionalProperties: true }
+        note: { type: string }
+        choice: { type: string }
+        updated_at: { type: integer, format: int64 }
+        completed_at: { type: integer, format: int64 }
+    PlansToday:
+      type: object
+      required: [timezone, day, tomorrow, week, month, goals]
+      properties:
+        timezone: { type: string }
+        day: { $ref: "#/components/schemas/PlansDay" }
+        tomorrow: { $ref: "#/components/schemas/PlansDay" }
+        week: { $ref: "#/components/schemas/PlansWeek" }
+        month: { $ref: "#/components/schemas/PlansMonth" }
+        phase: { $ref: "#/components/schemas/PlansPhase" }
+        goals: { type: array, items: { $ref: "#/components/schemas/PlansGoal" } }
+        up_next: { $ref: "#/components/schemas/PlansTask" }
+        evening: { $ref: "#/components/schemas/PlansRitual" }
+    PlansHistoryScore:
+      type: object
+      required: [kind, period, start, end, score]
+      properties:
+        kind: { type: string, enum: [day, week, month, phase] }
+        period: { type: string }
+        start: { $ref: "#/components/schemas/PlansDate" }
+        end: { $ref: "#/components/schemas/PlansDate" }
+        score: { $ref: "#/components/schemas/PlansScore" }
+    PlansGoalActivity:
+      type: object
+      required: [tasks, weeks]
+      properties:
+        tasks:
+          description: Tasks ordered newest day first, then by task order.
+          type: array
+          items: { $ref: "#/components/schemas/PlansTask" }
+        weeks:
+          type: array
+          items: { $ref: "#/components/schemas/PlansActivityWeek" }
+    PlansActivityWeek:
+      type: object
+      required: [week, achieved, units]
+      properties:
+        week: { $ref: "#/components/schemas/PlansWeekKey" }
+        achieved: { type: integer, description: Number of completed tasks. }
+        units: { type: integer, description: Sum of completed task units. }
     Empty:
       type: object
       description: Send `{}`.
@@ -637,6 +1366,7 @@ components:
         - passkey_failed         # WebAuthn ceremony failed or expired
         - busy                   # too many password hashes queued; try again shortly
         - not_found
+        - conflict               # a planning commitment is locked or a task order is stale
         - internal
 
     DeviceStatus:

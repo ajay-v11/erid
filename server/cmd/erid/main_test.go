@@ -10,9 +10,10 @@ import (
 	"github.com/ajay-v11/erid/server/auth"
 	"github.com/ajay-v11/erid/server/core"
 	"github.com/ajay-v11/erid/server/journal"
+	"github.com/ajay-v11/erid/server/plans"
 )
 
-func TestJournalCSRFWiring(t *testing.T) {
+func TestModuleCSRFWiring(t *testing.T) {
 	const origin = "https://erid.test"
 	dir := t.TempDir()
 	db, err := core.OpenDB(dir)
@@ -20,7 +21,7 @@ func TestJournalCSRFWiring(t *testing.T) {
 		t.Fatal(err)
 	}
 	defer db.Close()
-	if err := core.Migrate(t.Context(), db, auth.Migrations(), journal.Migrations()); err != nil {
+	if err := core.Migrate(t.Context(), db, auth.Migrations(), journal.Migrations(), plans.Migrations()); err != nil {
 		t.Fatal(err)
 	}
 	a, err := auth.New(db, auth.Options{Origin: origin})
@@ -31,10 +32,15 @@ func TestJournalCSRFWiring(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	handler := newHandler(a, j)
+	p, err := plans.New(db, plans.Options{Timezone: time.UTC})
+	if err != nil {
+		t.Fatal(err)
+	}
+	handler := newHandler(a, j, p)
 	const (
 		photos    = "/api/journal/photos"
 		entry     = "/api/journal/days/2026-12-11/entry"
+		tasks     = "/api/plans/tasks"
 		multipart = "multipart/form-data; boundary=photo"
 		jsonType  = "application/json"
 	)
@@ -57,6 +63,10 @@ func TestJournalCSRFWiring(t *testing.T) {
 		{"entry reaches session check", "PUT", entry, jsonType, []string{origin}, 401, api.Unauthorized},
 		{"unknown read", "GET", "/api/journal/missing", "", nil, 404, api.NotFound},
 		{"unknown write", "POST", "/api/journal/missing", jsonType, []string{origin}, 404, api.NotFound},
+		{"planning write origin checked first", "POST", tasks, jsonType, nil, 403, api.ForbiddenOrigin},
+		{"planning write requires JSON", "POST", tasks, multipart, []string{origin}, 415, api.UnsupportedMediaType},
+		{"planning write reaches session check", "POST", tasks, jsonType, []string{origin}, 401, api.Unauthorized},
+		{"planning read requires session", "GET", "/api/plans/today", "", nil, 401, api.Unauthorized},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			req := httptest.NewRequest(tc.method, origin+tc.path, nil)

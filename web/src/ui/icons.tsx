@@ -144,3 +144,6 @@ export const BulletList = ({ size = 22 }: P) => (
 export const Clock = ({ size = 18 }: P) => (
   <svg {...base(size)}><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5v5l3 2" /></svg>
 );
+export const SettingsIcon = ({ size = 24 }: P) => (
+  <svg {...base(size)}><path d="M4 7h9M17 7h3M4 17h3M11 17h9" /><circle cx="15" cy="7" r="2" /><circle cx="9" cy="17" r="2" /></svg>
+);

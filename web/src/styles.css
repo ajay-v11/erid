@@ -195,3 +195,28 @@ h1, p { margin: 0; }
 .home-body { margin-top: 24px; }
 .link-row { margin-top: 32px; }
 .desk-brand .brand { height: auto; }
+
+/* ---- app shell: the desktop side rail (DesktopHome board) ---- */
+.side-nav { display: none; }
+.j-nav a:focus:not(:focus-visible), .side-nav a:focus:not(:focus-visible) { outline: none; }
+.j-nav a:focus-visible, .side-nav a:focus-visible { outline: 2px solid var(--ink2); outline-offset: -2px; border-radius: 10px; }
+@media (min-width: 1024px) {
+  .side-nav {
+    z-index: 10; position: fixed; left: 0; top: 0; bottom: 0; width: 72px;
+    display: flex; flex-direction: column; align-items: center; padding: 24px 0;
+    background: var(--nav); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); border-right: 1px solid var(--line);
+  }
+  .side-nav-mark { display: flex; align-items: center; height: 44px; margin-bottom: 16px; color: var(--ink); }
+  .side-nav > a, .side-nav > [role='link'] {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+    width: 56px; height: 56px; border-radius: 10px; text-decoration: none;
+    color: var(--muted); font-size: 12px; line-height: 16px; font-weight: 500;
+  }
+  .side-nav > a, .side-nav > [role='link'] { margin-top: 8px; }
+  .side-nav > .side-nav-mark + * { margin-top: 0; }
+  .side-nav > a.side-nav-end { margin-top: auto; }
+  .side-nav [aria-current='page'] { color: var(--ink); background: var(--panel2); }
+  .side-nav [aria-disabled] { opacity: .38; cursor: default; }
+  .side-nav > a:not([aria-current='page']):hover { color: var(--ink2); }
+  .app-content { padding-left: 72px; }
+}

@@ -316,3 +316,12 @@
   .j-cloud, .j-flyer, .j-sheet { animation: none; }
   .j-dial-progress { transition: none; }
 }
+
+/* Desktop: the side rail replaces the bottom nav; Journal reads in a centred column. */
+@media (min-width: 1024px) {
+  .j-screen { max-width: 640px; }
+  .j-nav { display: none; }
+  .j-page-padding, .j-archive-scroll { padding-bottom: 48px; }
+  .j-today { padding-bottom: 48px; }
+  .j-day-body { margin-bottom: 0; }
+}

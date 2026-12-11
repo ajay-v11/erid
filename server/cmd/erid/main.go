@@ -17,6 +17,7 @@ import (
 	"github.com/ajay-v11/erid/server/backup"
 	"github.com/ajay-v11/erid/server/core"
 	"github.com/ajay-v11/erid/server/journal"
+	"github.com/ajay-v11/erid/server/plans"
 	"github.com/ajay-v11/erid/server/webui"
 )
 
@@ -97,10 +98,14 @@ func serve(log *slog.Logger) error {
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
 
-	if err := core.Migrate(ctx, db, journal.Migrations(), backup.Migrations()); err != nil {
+	if err := core.Migrate(ctx, db, journal.Migrations(), plans.Migrations(), backup.Migrations()); err != nil {
 		return err
 	}
 	journalSvc, err := journal.New(db, journal.Options{DataDir: cfg.DataDir, Timezone: cfg.Timezone, Log: log})
+	if err != nil {
+		return err
+	}
+	plansSvc, err := plans.New(db, plans.Options{Timezone: cfg.Timezone, Log: log})
 	if err != nil {
 		return err
 	}
@@ -108,13 +113,14 @@ func serve(log *slog.Logger) error {
 	go journalSvc.RunPhotoPruner(ctx, 10*time.Minute)
 	go newBackup(cfg, db, log).RunLoop(ctx, 3*time.Minute, time.Hour)
 
-	return core.Serve(ctx, cfg.Addr, newHandler(authSvc, journalSvc), log)
+	return core.Serve(ctx, cfg.Addr, newHandler(authSvc, journalSvc, plansSvc), log)
 }
 
-func newHandler(authSvc *auth.Service, journalSvc *journal.Service) http.Handler {
+func newHandler(authSvc *auth.Service, journalSvc *journal.Service, plansSvc *plans.Service) http.Handler {
 	mux := core.NewMux()
 	authSvc.Routes(mux)
 	journalSvc.Routes(mux, authSvc)
+	plansSvc.Routes(mux, authSvc)
 	// The web app, for every path the API and /healthz don't claim.
 	mux.Handle("/", webui.Handler())
 	return auth.CSRF(authSvc.Origin())(mux)

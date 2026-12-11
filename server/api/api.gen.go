@@ -33,6 +33,7 @@ const (
 	AlreadySetUp         ErrorCode = "already_set_up"
 	BadRequest           ErrorCode = "bad_request"
 	Busy                 ErrorCode = "busy"
+	Conflict             ErrorCode = "conflict"
 	ForbiddenOrigin      ErrorCode = "forbidden_origin"
 	Internal             ErrorCode = "internal"
 	InvalidCode          ErrorCode = "invalid_code"
@@ -63,6 +64,8 @@ func (e ErrorCode) Valid() bool {
 	case BadRequest:
 		return true
 	case Busy:
+		return true
+	case Conflict:
 		return true
 	case ForbiddenOrigin:
 		return true
@@ -103,6 +106,75 @@ func (e ErrorCode) Valid() bool {
 	case WeakPassword:
 		return true
 	case Wrong:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PlansHistoryScoreKind.
+const (
+	Day   PlansHistoryScoreKind = "day"
+	Month PlansHistoryScoreKind = "month"
+	Phase PlansHistoryScoreKind = "phase"
+	Week  PlansHistoryScoreKind = "week"
+)
+
+// Valid indicates whether the value is a known member of the PlansHistoryScoreKind enum.
+func (e PlansHistoryScoreKind) Valid() bool {
+	switch e {
+	case Day:
+		return true
+	case Month:
+		return true
+	case Phase:
+		return true
+	case Week:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PlansRitualKind.
+const (
+	Evening     PlansRitualKind = "evening"
+	MonthReview PlansRitualKind = "month-review"
+	PhaseEnd    PlansRitualKind = "phase-end"
+	WeekCheckin PlansRitualKind = "week-checkin"
+	WeekReview  PlansRitualKind = "week-review"
+)
+
+// Valid indicates whether the value is a known member of the PlansRitualKind enum.
+func (e PlansRitualKind) Valid() bool {
+	switch e {
+	case Evening:
+		return true
+	case MonthReview:
+		return true
+	case PhaseEnd:
+		return true
+	case WeekCheckin:
+		return true
+	case WeekReview:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PlansTargetMetric.
+const (
+	RoadmapItems PlansTargetMetric = "roadmap_items"
+	Tasks        PlansTargetMetric = "tasks"
+)
+
+// Valid indicates whether the value is a known member of the PlansTargetMetric enum.
+func (e PlansTargetMetric) Valid() bool {
+	switch e {
+	case RoadmapItems:
+		return true
+	case Tasks:
 		return true
 	default:
 		return false
@@ -324,6 +396,365 @@ type PasswordSignInRequest struct {
 	Password string `json:"password"`
 }
 
+// PlansActivityWeek defines model for PlansActivityWeek.
+type PlansActivityWeek struct {
+	// Achieved Number of completed tasks.
+	Achieved int `json:"achieved"`
+
+	// Units Sum of completed task units.
+	Units int `json:"units"`
+
+	// Week Example: 2026-W50
+	Week PlansWeekKey `json:"week"`
+}
+
+// PlansClosePhaseInput defines model for PlansClosePhaseInput.
+type PlansClosePhaseInput struct {
+	Note *string `json:"note,omitempty"`
+}
+
+// PlansCurrentPhase defines model for PlansCurrentPhase.
+type PlansCurrentPhase struct {
+	Phase *PlansPhase `json:"phase,omitempty"`
+}
+
+// PlansDate Example: 2026-12-08
+type PlansDate = string
+
+// PlansDay defines model for PlansDay.
+type PlansDay struct {
+	// BestWeekdayThisMonth True when this scored day beats earlier occurrences of its weekday this month.
+	BestWeekdayThisMonth bool `json:"best_weekday_this_month"`
+
+	// Day Example: 2026-12-08
+	Day   PlansDate   `json:"day"`
+	Score PlansScore  `json:"score"`
+	Tasks []PlansTask `json:"tasks"`
+}
+
+// PlansDoneInput defines model for PlansDoneInput.
+type PlansDoneInput struct {
+	Done bool `json:"done"`
+}
+
+// PlansGoal defines model for PlansGoal.
+type PlansGoal struct {
+	Archived bool               `json:"archived"`
+	Colour   string             `json:"colour"`
+	Icon     string             `json:"icon"`
+	Id       PlansID            `json:"id"`
+	Name     string             `json:"name"`
+	Order    int                `json:"order"`
+	Progress PlansScore         `json:"progress"`
+	Roadmap  []PlansRoadmapItem `json:"roadmap"`
+}
+
+// PlansGoalActivity defines model for PlansGoalActivity.
+type PlansGoalActivity struct {
+	// Tasks Tasks ordered newest day first, then by task order.
+	Tasks []PlansTask         `json:"tasks"`
+	Weeks []PlansActivityWeek `json:"weeks"`
+}
+
+// PlansGoalInput defines model for PlansGoalInput.
+type PlansGoalInput struct {
+	Archived *bool `json:"archived,omitempty"`
+
+	// Colour Colour token or CSS hex colour.
+	Colour string `json:"colour"`
+	Icon   string `json:"icon"`
+	Name   string `json:"name"`
+	Order  *int   `json:"order,omitempty"`
+}
+
+// PlansHistoryScore defines model for PlansHistoryScore.
+type PlansHistoryScore struct {
+	// End Example: 2026-12-08
+	End    PlansDate             `json:"end"`
+	Kind   PlansHistoryScoreKind `json:"kind"`
+	Period string                `json:"period"`
+	Score  PlansScore            `json:"score"`
+
+	// Start Example: 2026-12-08
+	Start PlansDate `json:"start"`
+}
+
+// PlansHistoryScoreKind defines model for PlansHistoryScore.Kind.
+type PlansHistoryScoreKind string
+
+// PlansID defines model for PlansID.
+type PlansID = int64
+
+// PlansMonth defines model for PlansMonth.
+type PlansMonth struct {
+	// End Example: 2026-12-08
+	End PlansDate `json:"end"`
+
+	// Month Example: 2026-12
+	Month  PlansMonthKey `json:"month"`
+	Review *PlansRitual  `json:"review,omitempty"`
+	Score  PlansScore    `json:"score"`
+	SetAt  *int64        `json:"set_at,omitempty"`
+
+	// Start Example: 2026-12-08
+	Start   PlansDate     `json:"start"`
+	Targets []PlansTarget `json:"targets"`
+}
+
+// PlansMonthKey Example: 2026-12
+type PlansMonthKey = string
+
+// PlansMove defines model for PlansMove.
+type PlansMove struct {
+	At int64 `json:"at"`
+
+	// From Example: 2026-12-08
+	From PlansDate `json:"from"`
+
+	// To Example: 2026-12-08
+	To PlansDate `json:"to"`
+}
+
+// PlansMoveInput defines model for PlansMoveInput.
+type PlansMoveInput struct {
+	// Day Example: 2026-12-08
+	Day PlansDate `json:"day"`
+}
+
+// PlansOrderInput defines model for PlansOrderInput.
+type PlansOrderInput struct {
+	Ids []PlansID `json:"ids"`
+}
+
+// PlansPhase defines model for PlansPhase.
+type PlansPhase struct {
+	ClosedAt *int64 `json:"closed_at,omitempty"`
+
+	// Day Local day within the phase; zero before start
+	Day int `json:"day"`
+
+	// End Example: 2026-12-08
+	End     PlansDate  `json:"end"`
+	EndNote *string    `json:"end_note,omitempty"`
+	Id      PlansID    `json:"id"`
+	Name    string     `json:"name"`
+	Score   PlansScore `json:"score"`
+
+	// Start Example: 2026-12-08
+	Start     PlansDate     `json:"start"`
+	Targets   []PlansTarget `json:"targets"`
+	TotalDays int           `json:"total_days"`
+	Weeks     int           `json:"weeks"`
+}
+
+// PlansPhaseInput defines model for PlansPhaseInput.
+type PlansPhaseInput struct {
+	Name string `json:"name"`
+
+	// Start Example: 2026-12-08
+	Start   PlansDate           `json:"start"`
+	Targets *[]PlansTargetInput `json:"targets,omitempty"`
+	Weeks   int                 `json:"weeks"`
+}
+
+// PlansPlacement defines model for PlansPlacement.
+type PlansPlacement struct {
+	// Day Example: 2026-12-08
+	Day PlansDate `json:"day"`
+
+	// TargetIndex Zero-based index into targets.
+	TargetIndex int     `json:"target_index"`
+	TaskId      PlansID `json:"task_id"`
+}
+
+// PlansRitual defines model for PlansRitual.
+type PlansRitual struct {
+	Answers     map[string]any  `json:"answers"`
+	Choice      *string         `json:"choice,omitempty"`
+	CompletedAt *int64          `json:"completed_at,omitempty"`
+	Kind        PlansRitualKind `json:"kind"`
+	Note        *string         `json:"note,omitempty"`
+	Period      string          `json:"period"`
+	UpdatedAt   int64           `json:"updated_at"`
+}
+
+// PlansRitualInput defines model for PlansRitualInput.
+type PlansRitualInput struct {
+	Answers map[string]any `json:"answers"`
+
+	// Choice For example
+	Choice *string `json:"choice,omitempty"`
+
+	// Completed Defaults to true; send false to save a draft.
+	Completed *bool   `json:"completed,omitempty"`
+	Note      *string `json:"note,omitempty"`
+}
+
+// PlansRitualKind defines model for PlansRitualKind.
+type PlansRitualKind string
+
+// PlansRoadmapInput defines model for PlansRoadmapInput.
+type PlansRoadmapInput struct {
+	Kinds *[]string `json:"kinds,omitempty"`
+
+	// Notes Aligned with nonblank lines. Omit to keep notes on matching items.
+	Notes *[]string `json:"notes,omitempty"`
+
+	// Parents Aligned with nonblank lines. Zero means no parent; otherwise use the one-based index of an earlier line.
+	Parents *[]int `json:"parents,omitempty"`
+
+	// Text One item per line. Blank lines ignored; `kind` defaults to topic. Use `kinds` or `parents` to annotate lines after trimming and omitting blanks.
+	Text string `json:"text"`
+
+	// Units Work units per item, aligned with nonblank lines. Zero clears the value; omission preserves matching items' values.
+	Units *[]int `json:"units,omitempty"`
+
+	// WeeklyTargets Suggested weekly count per roadmap item, aligned with nonblank lines. Zero clears the value; omission preserves it.
+	WeeklyTargets *[]int `json:"weekly_targets,omitempty"`
+}
+
+// PlansRoadmapItem defines model for PlansRoadmapItem.
+type PlansRoadmapItem struct {
+	DoneAt       *int64     `json:"done_at,omitempty"`
+	GoalId       PlansID    `json:"goal_id"`
+	Id           PlansID    `json:"id"`
+	Kind         string     `json:"kind"`
+	Notes        *string    `json:"notes,omitempty"`
+	Order        int        `json:"order"`
+	ParentId     *PlansID   `json:"parent_id,omitempty"`
+	Progress     PlansScore `json:"progress"`
+	Title        string     `json:"title"`
+	Units        *int       `json:"units,omitempty"`
+	WeeklyTarget *int       `json:"weekly_target,omitempty"`
+}
+
+// PlansScore defines model for PlansScore.
+type PlansScore struct {
+	Achieved  int `json:"achieved"`
+	Committed int `json:"committed"`
+	Percent   int `json:"percent"`
+}
+
+// PlansSkipInput defines model for PlansSkipInput.
+type PlansSkipInput struct {
+	Skipped bool `json:"skipped"`
+}
+
+// PlansTarget defines model for PlansTarget.
+type PlansTarget struct {
+	Score  PlansScore       `json:"score"`
+	Target PlansTargetInput `json:"target"`
+}
+
+// PlansTargetInput defines model for PlansTargetInput.
+type PlansTargetInput struct {
+	Count  int     `json:"count"`
+	GoalId PlansID `json:"goal_id"`
+
+	// ItemKind Optional kind filter for roadmap completion targets.
+	ItemKind *string            `json:"item_kind,omitempty"`
+	Metric   *PlansTargetMetric `json:"metric,omitempty"`
+	Notes    *string            `json:"notes,omitempty"`
+
+	// RoadmapItemId Limit progress to this item and its descendants.
+	RoadmapItemId *PlansID `json:"roadmap_item_id,omitempty"`
+	Title         string   `json:"title"`
+	Unit          *string  `json:"unit,omitempty"`
+}
+
+// PlansTargetMetric defines model for PlansTargetMetric.
+type PlansTargetMetric string
+
+// PlansTargetsInput defines model for PlansTargetsInput.
+type PlansTargetsInput struct {
+	Targets []PlansTargetInput `json:"targets"`
+}
+
+// PlansTask defines model for PlansTask.
+type PlansTask struct {
+	// Day Example: 2026-12-08
+	Day      PlansDate `json:"day"`
+	DoneAt   *int64    `json:"done_at,omitempty"`
+	Duration *int      `json:"duration,omitempty"`
+	GoalId   *PlansID  `json:"goal_id,omitempty"`
+	Id       PlansID   `json:"id"`
+
+	// MovedFromDay Example: 2026-12-08
+	MovedFromDay  *PlansDate   `json:"moved_from_day,omitempty"`
+	Moves         *[]PlansMove `json:"moves,omitempty"`
+	Notes         string       `json:"notes"`
+	Order         int          `json:"order"`
+	RoadmapItemId *PlansID     `json:"roadmap_item_id,omitempty"`
+	ShortLabel    *string      `json:"short_label,omitempty"`
+	Skipped       bool         `json:"skipped"`
+	Time          *string      `json:"time,omitempty"`
+	Title         string       `json:"title"`
+	Units         int          `json:"units"`
+}
+
+// PlansTaskInput defines model for PlansTaskInput.
+type PlansTaskInput struct {
+	// Day Example: 2026-12-08
+	Day PlansDate `json:"day"`
+
+	// Duration Minutes.
+	Duration      *int     `json:"duration,omitempty"`
+	GoalId        *PlansID `json:"goal_id,omitempty"`
+	Notes         *string  `json:"notes,omitempty"`
+	RoadmapItemId *PlansID `json:"roadmap_item_id,omitempty"`
+
+	// ShortLabel Optional short caption for the Home arc.
+	ShortLabel *string `json:"short_label,omitempty"`
+
+	// Time Owner-local time.
+	Time  *string `json:"time,omitempty"`
+	Title string  `json:"title"`
+
+	// Units Target units credited on completion; defaults to one.
+	Units *int `json:"units,omitempty"`
+}
+
+// PlansToday defines model for PlansToday.
+type PlansToday struct {
+	Day      PlansDay     `json:"day"`
+	Evening  *PlansRitual `json:"evening,omitempty"`
+	Goals    []PlansGoal  `json:"goals"`
+	Month    PlansMonth   `json:"month"`
+	Phase    *PlansPhase  `json:"phase,omitempty"`
+	Timezone string       `json:"timezone"`
+	Tomorrow PlansDay     `json:"tomorrow"`
+	UpNext   *PlansTask   `json:"up_next,omitempty"`
+	Week     PlansWeek    `json:"week"`
+}
+
+// PlansWeek defines model for PlansWeek.
+type PlansWeek struct {
+	Days []PlansDay `json:"days"`
+
+	// End Example: 2026-12-08
+	End        PlansDate        `json:"end"`
+	Placements []PlansPlacement `json:"placements"`
+	Score      PlansScore       `json:"score"`
+	SetAt      *int64           `json:"set_at,omitempty"`
+
+	// Start Example: 2026-12-08
+	Start   PlansDate     `json:"start"`
+	Targets []PlansTarget `json:"targets"`
+
+	// Week Example: 2026-W50
+	Week PlansWeekKey `json:"week"`
+}
+
+// PlansWeekInput defines model for PlansWeekInput.
+type PlansWeekInput struct {
+	// Placements Complete set of explicit assignments. Omit to retain and remap existing assignments.
+	Placements *[]PlansPlacement  `json:"placements,omitempty"`
+	Targets    []PlansTargetInput `json:"targets"`
+}
+
+// PlansWeekKey Example: 2026-W50
+type PlansWeekKey = string
+
 // PublicKeyCredentialJSON Other members (authenticatorAttachment, clientExtensionResults) may be present.
 type PublicKeyCredentialJSON struct {
 	Id       string         `json:"id"`
@@ -374,6 +805,48 @@ type WebAuthnOptions struct {
 // JournalDayPath Valid YYYY-MM-DD date in the owner's configured timezone.
 type JournalDayPath = JournalDate
 
+// PlansDayPath Example: 2026-12-08
+type PlansDayPath = PlansDate
+
+// PlansMonthPath Example: 2026-12
+type PlansMonthPath = PlansMonthKey
+
+// PlansWeekPath Example: 2026-W50
+type PlansWeekPath = PlansWeekKey
+
+// PlansDayResponse defines model for PlansDay.
+type PlansDayResponse = PlansDay
+
+// PlansGoalResponse defines model for PlansGoal.
+type PlansGoalResponse = PlansGoal
+
+// PlansGoals defines model for PlansGoals.
+type PlansGoals = []PlansGoal
+
+// PlansMonthResponse defines model for PlansMonth.
+type PlansMonthResponse = PlansMonth
+
+// PlansPhaseResponse defines model for PlansPhase.
+type PlansPhaseResponse = PlansPhase
+
+// PlansRitualResponse defines model for PlansRitual.
+type PlansRitualResponse = PlansRitual
+
+// PlansTaskResponse defines model for PlansTask.
+type PlansTaskResponse = PlansTask
+
+// PlansWeekResponse defines model for PlansWeek.
+type PlansWeekResponse = PlansWeek
+
+// PlansDone defines model for PlansDone.
+type PlansDone = PlansDoneInput
+
+// PlansGoalBody defines model for PlansGoal.
+type PlansGoalBody = PlansGoalInput
+
+// PlansTaskBody defines model for PlansTask.
+type PlansTaskBody = PlansTaskInput
+
 // PublicKeyCredential Other members (authenticatorAttachment, clientExtensionResults) may be present.
 type PublicKeyCredential = PublicKeyCredentialJSON
 
@@ -397,6 +870,18 @@ type UploadJournalPhotoMultipartBody struct {
 // SearchJournalParams defines parameters for SearchJournal.
 type SearchJournalParams struct {
 	Q string `form:"q" json:"q"`
+}
+
+// PlansGoalActivityParams defines parameters for PlansGoalActivity.
+type PlansGoalActivityParams struct {
+	From PlansDate `form:"from" json:"from"`
+	To   PlansDate `form:"to" json:"to"`
+}
+
+// PlansHistoryParams defines parameters for PlansHistory.
+type PlansHistoryParams struct {
+	From PlansDate `form:"from" json:"from"`
+	To   PlansDate `form:"to" json:"to"`
 }
 
 // CreateDeviceJSONRequestBody defines body for CreateDevice for application/json ContentType.
@@ -464,3 +949,54 @@ type UpdateJournalMomentJSONRequestBody = JournalMomentInput
 
 // UploadJournalPhotoMultipartRequestBody defines body for UploadJournalPhoto for multipart/form-data ContentType.
 type UploadJournalPhotoMultipartRequestBody UploadJournalPhotoMultipartBody
+
+// PlansReorderTasksJSONRequestBody defines body for PlansReorderTasks for application/json ContentType.
+type PlansReorderTasksJSONRequestBody = PlansOrderInput
+
+// PlansCreateGoalJSONRequestBody defines body for PlansCreateGoal for application/json ContentType.
+type PlansCreateGoalJSONRequestBody = PlansGoalInput
+
+// PlansArchiveGoalJSONRequestBody defines body for PlansArchiveGoal for application/json ContentType.
+type PlansArchiveGoalJSONRequestBody = Empty
+
+// PlansUpdateGoalJSONRequestBody defines body for PlansUpdateGoal for application/json ContentType.
+type PlansUpdateGoalJSONRequestBody = PlansGoalInput
+
+// PlansReplaceRoadmapJSONRequestBody defines body for PlansReplaceRoadmap for application/json ContentType.
+type PlansReplaceRoadmapJSONRequestBody = PlansRoadmapInput
+
+// PlansSetMonthJSONRequestBody defines body for PlansSetMonth for application/json ContentType.
+type PlansSetMonthJSONRequestBody = PlansTargetsInput
+
+// PlansCreatePhaseJSONRequestBody defines body for PlansCreatePhase for application/json ContentType.
+type PlansCreatePhaseJSONRequestBody = PlansPhaseInput
+
+// PlansClosePhaseJSONRequestBody defines body for PlansClosePhase for application/json ContentType.
+type PlansClosePhaseJSONRequestBody = PlansClosePhaseInput
+
+// PlansSaveRitualJSONRequestBody defines body for PlansSaveRitual for application/json ContentType.
+type PlansSaveRitualJSONRequestBody = PlansRitualInput
+
+// PlansSetRoadmapDoneJSONRequestBody defines body for PlansSetRoadmapDone for application/json ContentType.
+type PlansSetRoadmapDoneJSONRequestBody = PlansDoneInput
+
+// PlansCreateTaskJSONRequestBody defines body for PlansCreateTask for application/json ContentType.
+type PlansCreateTaskJSONRequestBody = PlansTaskInput
+
+// PlansDeleteTaskJSONRequestBody defines body for PlansDeleteTask for application/json ContentType.
+type PlansDeleteTaskJSONRequestBody = Empty
+
+// PlansUpdateTaskJSONRequestBody defines body for PlansUpdateTask for application/json ContentType.
+type PlansUpdateTaskJSONRequestBody = PlansTaskInput
+
+// PlansSetTaskDoneJSONRequestBody defines body for PlansSetTaskDone for application/json ContentType.
+type PlansSetTaskDoneJSONRequestBody = PlansDoneInput
+
+// PlansMoveTaskJSONRequestBody defines body for PlansMoveTask for application/json ContentType.
+type PlansMoveTaskJSONRequestBody = PlansMoveInput
+
+// PlansSetTaskSkippedJSONRequestBody defines body for PlansSetTaskSkipped for application/json ContentType.
+type PlansSetTaskSkippedJSONRequestBody = PlansSkipInput
+
+// PlansSetWeekJSONRequestBody defines body for PlansSetWeek for application/json ContentType.
+type PlansSetWeekJSONRequestBody = PlansWeekInput
