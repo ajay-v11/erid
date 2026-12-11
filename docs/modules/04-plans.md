@@ -1,6 +1,6 @@
 # 04 · Planning
 
-**Status:** planned · **Build step:** 3 · **Package:** `server/plans` · **Depends on:** core (journal for the full evening ritual)
+**Status:** building · **Build step:** 3 · **Package:** `server/plans` · **Depends on:** core (journal for the full evening ritual)
 
 ## Purpose
 Goals, roadmaps and the time model: phase → month → week → day, with the rituals that set and review each horizon.
@@ -36,9 +36,19 @@ Home (×6), Plans, GoalDSA, GoalFitness, RoadmapEdit, QuickAdd, TaskSheet, the e
 ## Tools for Rocky
 - `plans.today`, `plans.week`, `plans.move(task, day)`, `plans.log("did legs and 3 graph problems")`, `plans.propose_reschedule`.
 
+## Build plan (2026-12-12, approved by the owner)
+- Stage A (parallel): GPT-6.2 Sol builds the API contract, `server/plans` and the core client; a Claude agent builds the pure logic in `packages/core` (quick-add parser, sun times → sky variant, week/score maths) and the desktop shell (sidebar nav from DesktopHome).
+- Stage B (parallel): Home (time-of-day variants + desktop), task sheet, quick add, paper-plane task done; Plans, goals, roadmap editor; the rituals (evening full, week, month, phase create/end).
+- Then independent reviews, fixes, local test with `make dev`, deploy.
+
+## Decisions
+- ~~Do weeks start on Monday?~~ → yes, Monday (2026-12-12).
+- ~~How a roadmap is first entered~~ → typed or pasted as a list, one item per line; Rocky drafts later.
+- Quick add uses a simple rule-based parser in `packages/core` until Rocky exists.
+- Home's sky variant follows real sun times computed in the app for the owner's location (config, default Bengaluru); live weather and wind stay later.
+
 ## Open questions
-- Do weeks start on Monday?
-- How a goal's roadmap is first entered: typed by hand, pasted as a list, or drafted by Rocky later.
+- None.
 
 ## Changelog
 - 2026-12-09 · Doc created; build step 3.
