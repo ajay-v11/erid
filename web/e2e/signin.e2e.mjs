@@ -7,7 +7,8 @@ import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
 import { addVirtualAuthenticator, buildBinary, codeFrom, nextStepAfter, startServer, totp, totpStep } from './lib.mjs';
 
-const PASSWORD = 'slow-river-blue-lantern';
+// Generated per run so no credential-like literal sits in the repo.
+const PASSWORD = `test-pw-${(await import('node:crypto')).randomBytes(12).toString('hex')}`;
 const port = Number(process.env.E2E_PORT ?? 18080);
 const bin = buildBinary();
 const srv = await startServer(bin, port);

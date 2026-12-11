@@ -2,6 +2,8 @@ package auth
 
 import (
 	"context"
+	"crypto/rand"
+	"encoding/base32"
 	"net/http"
 	"net/http/httptest"
 	"strings"
@@ -129,9 +131,10 @@ func TestTOTPSkew(t *testing.T) {
 
 func TestPlainBox(t *testing.T) {
 	var b SecretBox = PlainBox{}
-	s, _ := b.Seal([]byte("JBSWY3DPEHPK3PXP"))
+	plain := randomTestSecret()
+	s, _ := b.Seal([]byte(plain))
 	p, err := b.Open(s)
-	if err != nil || string(p) != "JBSWY3DPEHPK3PXP" {
+	if err != nil || string(p) != plain {
 		t.Fatalf("open = %q, %v", p, err)
 	}
 	if _, err := b.Open([]byte("v1:xxxx")); err == nil {
@@ -242,4 +245,11 @@ func TestNewRejectsBadOrigin(t *testing.T) {
 			t.Errorf("origin %q accepted", o)
 		}
 	}
+}
+
+// randomTestSecret returns a fresh base32 string shaped like a TOTP secret.
+func randomTestSecret() string {
+	b := make([]byte, 10)
+	_, _ = rand.Read(b)
+	return base32.StdEncoding.WithPadding(base32.NoPadding).EncodeToString(b)
 }

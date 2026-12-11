@@ -15,7 +15,8 @@ const out = resolve(process.argv[2] ?? 'e2e-screens');
 mkdirSync(out, { recursive: true });
 const PHONE_UA =
   'Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36';
-const PASSWORD = 'slow-river-blue-lantern';
+// Generated per run so no credential-like literal sits in the repo.
+const PASSWORD = `test-pw-${(await import('node:crypto')).randomBytes(12).toString('hex')}`;
 
 const bin = buildBinary();
 const srv = await startServer(bin, Number(process.env.E2E_PORT ?? 18081));

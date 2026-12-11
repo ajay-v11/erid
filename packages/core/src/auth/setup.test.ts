@@ -1,4 +1,9 @@
 import { describe, expect, it } from 'vitest';
+
+// Sample passwords for the match checks, deliberately not credential-like.
+const LONG = 'sample words for testing only';
+const SHORT = 'sample words';
+const NEAR = 'sample words for testing onlx';
 import { ApiError } from '../api/client';
 import {
   checkPassword,
@@ -115,17 +120,17 @@ describe('setup state machine', () => {
 describe('password rules', () => {
   it('needs 12 characters and a match', () => {
     expect(checkPassword('short', 'short', true).canContinue).toBe(false);
-    expect(checkPassword('slow-river-blue-lantern', 'slow-river-blue-lantern', true)).toMatchObject({
-      length: 23,
+    expect(checkPassword(LONG, LONG, true)).toMatchObject({
+      length: LONG.length,
       canContinue: true,
       showMismatch: false,
     });
   });
 
   it('shows a mismatch only once the repeat goes wrong or is left', () => {
-    expect(checkPassword('slow-river-blue-lantern', 'slow-river', false).showMismatch).toBe(false);
-    expect(checkPassword('slow-river-blue-lantern', 'slow-river', true).showMismatch).toBe(true);
-    expect(checkPassword('slow-river-blue-lantern', 'slow-rivet', false).showMismatch).toBe(true);
+    expect(checkPassword(LONG, SHORT, false).showMismatch).toBe(false);
+    expect(checkPassword(LONG, SHORT, true).showMismatch).toBe(true);
+    expect(checkPassword(LONG, NEAR, false).showMismatch).toBe(true);
   });
 
   it('counts characters like the server (code points)', () => {

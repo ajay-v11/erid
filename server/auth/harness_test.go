@@ -209,7 +209,8 @@ func (c *client) pair() api.DeviceState {
 	return c.state()
 }
 
-const testPassword = "slow-river-blue-lantern"
+// testPassword is generated per run so no credential-like literal sits in the repo.
+var testPassword = func() string { b := make([]byte, 12); _, _ = rand.Read(b); return fmt.Sprintf("test-pw-%x", b) }()
 
 // setup runs first-time setup on c (password + authenticator, and a passkey
 // if auth is given) and returns the TOTP secret.

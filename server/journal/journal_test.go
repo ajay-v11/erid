@@ -4,6 +4,7 @@ import (
 	"archive/zip"
 	"bytes"
 	"context"
+	"crypto/rand"
 	"crypto/sha256"
 	"database/sql"
 	"encoding/base64"
@@ -95,7 +96,7 @@ func newHarness(t *testing.T, signedIn bool) *harness {
 		t.Fatal(err)
 	}
 	h.do("POST", "/api/auth/setup/redeem", fmt.Sprintf(`{"code":%q}`, code), 200)
-	h.do("POST", "/api/auth/setup/password", `{"password":"slow-river-blue-lantern"}`, 200)
+	h.do("POST", "/api/auth/setup/password", `{"password":"`+journalTestPassword+`"}`, 200)
 	enrollment := decode[api.TotpEnrollment](t, h.do("POST", "/api/auth/setup/totp", `{}`, 200))
 	code, err = totp.GenerateCodeCustom(enrollment.Secret, h.now, totp.ValidateOpts{
 		Period: 30, Digits: otp.DigitsSix, Algorithm: otp.AlgorithmSHA1,
@@ -624,3 +625,6 @@ func TestEveryRouteRequiresSession(t *testing.T) {
 		})
 	}
 }
+
+// journalTestPassword is generated per run so no credential-like literal sits in the repo.
+var journalTestPassword = func() string { b := make([]byte, 12); _, _ = rand.Read(b); return fmt.Sprintf("test-pw-%x", b) }()
