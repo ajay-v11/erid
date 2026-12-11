@@ -55,6 +55,10 @@ Sign in	Setup · 2 · create a passkey	SetupPasskey.dc.html	c0d9bd7e763d
 Sign in	Setup · 3 · set a password	SetupPassword.dc.html	9e7e3dfcb6e5
 Sign in	Setup · 4 · authenticator app	SetupAuthenticator.dc.html	ce11ca95267f
 Sign in	Setup · 5 · done, ways in	SetupDone.dc.html	029c4357362c
+Journal	Today · journal only (step 2)	JournalToday.dc.html	72a2f47a25bf
+Journal	A day · read and write	JournalDay.dc.html	702fa358d85a
+Journal	Your days · list and calendar	JournalDays.dc.html	1e49d65ea80f
+Journal	Search	JournalSearch.dc.html	30bcdb08173d
 Wind & motion	Launch · splash into Home	MotionSplash.dc.html	a8ecec698fba
 Wind & motion	Loading · placeholders and a gliding plane	MotionLoading.dc.html	f2390d876dfe
 Wind & motion	Pull to refresh · glider	MotionRefresh.dc.html	f8fc7eb270b8

@@ -877,6 +877,46 @@
    "w": 390,
    "x": 1880,
    "y": 2760
+  },
+  "JournalToday.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "journal",
+   "radius": 48,
+   "title": "Today \u00b7 journal only (step 2)",
+   "w": 390,
+   "x": 0,
+   "y": 0
+  },
+  "JournalDay.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "journal",
+   "radius": 48,
+   "title": "A day \u00b7 read and write",
+   "w": 390,
+   "x": 470,
+   "y": 0
+  },
+  "JournalDays.dc.html": {
+   "h": 1100,
+   "is_interactive": true,
+   "page": "journal",
+   "radius": 48,
+   "title": "Your days \u00b7 list and calendar",
+   "w": 390,
+   "x": 940,
+   "y": 0
+  },
+  "JournalSearch.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "journal",
+   "radius": 48,
+   "title": "Search",
+   "w": 390,
+   "x": 1410,
+   "y": 0
   }
  },
  "createdOnFiles": {
@@ -1123,7 +1163,11 @@
   "MotionSignInHome.dc.html",
   "MotionRitual.dc.html",
   "MotionTaskDone.dc.html",
-  "MotionNotes.dc.html"
+  "MotionNotes.dc.html",
+  "JournalToday.dc.html",
+  "JournalDay.dc.html",
+  "JournalDays.dc.html",
+  "JournalSearch.dc.html"
  ],
  "pages": [
   {
@@ -1153,6 +1197,10 @@
   {
    "id": "signin",
    "name": "Sign in"
+  },
+  {
+   "id": "journal",
+   "name": "Journal"
   },
   {
    "id": "motion",

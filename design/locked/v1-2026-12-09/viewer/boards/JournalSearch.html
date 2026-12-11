@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Journal · Search</title>
+<script src="../runtime.js"></script>
+</head>
+<body>
+<x-dc><template>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap">
+<style>
+body{margin:0}
+@font-face{font-family:'Gambetta';src:url(../../assets/a6883a5034719ae82f2f285179f50f39.woff2) format('woff2');font-weight:400;font-style:normal}
+@font-face{font-family:'Gambetta';src:url(../../assets/08c05b01a915c7d1f7397e18488c5148.woff2) format('woff2');font-weight:500;font-style:normal}
+@font-face{font-family:'Gambetta';src:url(../../assets/86ae41a1342008b224a535f770ad8485.woff2) format('woff2');font-weight:400;font-style:italic}
+@font-face{font-family:'General Sans';src:url(../../assets/1a46aafb7ede16108365e0befa20a97f.woff2) format('woff2');font-weight:400}
+@font-face{font-family:'General Sans';src:url(../../assets/0f4e7a920b84824314877b5784a4f13f.woff2) format('woff2');font-weight:500}
+@font-face{font-family:'General Sans';src:url(../../assets/6481d3bb899243fd19d02979d8c45ae0.woff2) format('woff2');font-weight:600}
+.mono{font-family:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:500}
+.label{font-size:12px;line-height:16px;font-weight:500;letter-spacing:.08em;text-transform:uppercase}
+.press{transition:transform .18s ease,background .2s,border-color .2s,color .2s}
+.press:active{transform:scale(.98)}
+.noscroll{scrollbar-width:none}
+.noscroll::-webkit-scrollbar{display:none}
+button,a,input,textarea{font-family:inherit}
+.field::placeholder{color:var(--ph)}
+.field:focus{outline:none}
+.row:focus-visible,.press:focus-visible{outline:2px solid var(--fo);outline-offset:2px}
+.clamp2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+</style>
+</helmet>
+<div style="position:relative;width:390px;height:844px;overflow:hidden;background:{{t.bg}};color:{{t.ink}};font-family:'General Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased;--ph:{{t.muted}};--fo:{{t.accent}};">
+
+<div style="position:absolute;inset:0;box-sizing:border-box;padding:52px 20px 0;display:flex;flex-direction:column;">
+<div style="flex:none;margin-top:6px;display:flex;align-items:center;gap:4px;">
+<div style="flex:1;min-width:0;height:44px;box-sizing:border-box;padding:0 4px 0 14px;border-radius:10px;background:{{t.panel}};border:1px solid {{t.ink2}};display:flex;align-items:center;gap:10px;color:{{t.muted}};"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4.5 4.5"></path></svg><input id="q" class="field" type="text" aria-label="Search your days" placeholder="Search entries and moments" value="{{query}}" onChange="{{onQuery}}" autofocus style="flex:1;min-width:0;height:42px;padding:0;border:0;background:transparent;color:{{t.ink}};font-size:16px;caret-color:{{t.accent}};">
+<sc-if value="{{hasQuery}}" hint-placeholder-val="{{ true }}"><button type="button" aria-label="Clear search" onClick="{{clear}}" class="press" style="width:36px;height:36px;border:0;padding:0;background:transparent;color:{{t.muted}};cursor:pointer;display:flex;align-items:center;justify-content:center;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></sc-if></div>
+<button type="button" onClick="{{cancel}}" class="press" style="flex:none;height:44px;padding:0 8px 0 10px;border:0;background:transparent;color:{{t.ink2}};font-size:15px;font-weight:500;cursor:pointer;">Cancel</button>
+</div>
+
+<div class="noscroll" style="flex:1;min-height:0;overflow-y:auto;margin:0 -20px;padding:0 20px 104px;">
+
+<sc-if value="{{isResults}}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;align-items:baseline;justify-content:space-between;margin-top:20px;"><span class="mono" style="font-size:13px;line-height:16px;color:{{t.ink}};">{{count}}</span><span style="font-size:13px;line-height:16px;color:{{t.muted}};">newest first</span></div>
+<sc-for list="{{groups}}" as="g" hint-placeholder-count="3">
+<div style="display:flex;align-items:baseline;justify-content:space-between;height:16px;margin:24px 0 12px;"><span class="label" style="color:{{t.ink}};">{{g.label}}</span><span class="label" style="color:{{t.muted}};">{{g.count}}</span></div>
+<section aria-label="{{g.aria}}" style="padding:0 16px;border-radius:12px;background:{{t.panel}};border:1px solid {{t.line}};">
+<sc-for list="{{g.rows}}" as="r" hint-placeholder-count="3">
+<button type="button" aria-label="{{r.aria}}" class="press row" style="display:block;width:100%;box-sizing:border-box;padding:12px 0;border:0;border-top:{{r.bt}};background:transparent;color:inherit;text-align:left;cursor:pointer;"><span style="display:flex;align-items:center;gap:8px;height:16px;"><span aria-hidden="true" style="flex-shrink:0;width:7px;height:7px;box-sizing:border-box;border-radius:50%;background:{{r.dot}};border:1px solid {{r.dotBd}};"></span><span style="font-family:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:500;font-size:12px;line-height:16px;color:{{t.ink}};letter-spacing:.02em;">{{r.date}}</span><span style="font-family:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:500;font-size:12px;line-height:16px;color:{{t.muted}};">{{r.wd}}</span><sc-if value="{{r.today}}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;line-height:16px;font-weight:500;color:{{t.accent}};">Today</span></sc-if><span style="flex:1;"></span><sc-if value="{{r.hasMom}}" hint-placeholder-val="{{ true }}"><span style="display:flex;align-items:center;gap:5px;color:{{t.muted}};"><sc-if value="{{r.photo}}" hint-placeholder-val="{{ true }}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2.5"></rect><circle cx="9" cy="10.5" r="1.6"></circle><path d="M4 17l5-4.5 4 3.5 3-2.5 4 3.5"></path></svg></sc-if><span style="font-family:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:500;font-size:12px;line-height:16px;">{{r.mom}}</span></span></sc-if></span><span class="clamp2" style="display:-webkit-box;margin-top:4px;font-size:15px;line-height:20px;color:{{r.txtColor}};font-style:{{r.txtStyle}};white-space:pre-wrap;"><sc-for list="{{r.parts}}" as="p" hint-placeholder-count="3"><span style="color:{{p.fg}};background:{{p.bg}};box-shadow:{{p.sh}};border-radius:3px;">{{p.s}}</span></sc-for></span></button>
+</sc-for>
+</section>
+</sc-for>
+</sc-if>
+
+<sc-if value="{{isNone}}" hint-placeholder-val="{{ false }}">
+<div style="margin-top:72px;text-align:center;">
+<div class="mono" style="font-size:13px;line-height:16px;color:{{t.muted}};">0 days</div>
+<p style="margin:12px 0 0;font-family:'Gambetta',Georgia,serif;font-size:22px;line-height:28px;letter-spacing:-0.01em;"><span style="font-weight:500;">Nothing</span> <span style="font-weight:400;color:{{t.ink2}};">about that yet</span></p>
+<p style="margin:8px auto 0;max-width:280px;font-size:15px;line-height:22px;color:{{t.muted}};">No entries or moments mention &ldquo;{{query}}&rdquo;.</p>
+<sc-if value="{{hasSuggest}}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{trySuggest}}" class="press" style="margin-top:20px;height:44px;box-sizing:border-box;padding:0 18px;border-radius:10px;background:transparent;border:1px solid {{t.lineHi}};color:{{t.ink}};font-size:15px;font-weight:500;cursor:pointer;">Search &ldquo;{{suggest}}&rdquo; only</button></sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{isRecent}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;align-items:baseline;justify-content:space-between;height:16px;margin:24px 0 12px;"><span class="label" style="color:{{t.muted}};">Recent</span><button type="button" onClick="{{clearRecent}}" class="press" style="height:24px;border:0;padding:0;background:transparent;color:{{t.accent}};font-size:13px;font-weight:500;cursor:pointer;">Clear</button></div>
+<section aria-label="Recent searches" style="padding:0 16px;border-radius:12px;background:{{t.panel}};border:1px solid {{t.line}};">
+<sc-for list="{{recents}}" as="s" hint-placeholder-count="5">
+<button type="button" onClick="{{s.pick}}" class="press row" style="display:flex;align-items:center;gap:12px;width:100%;height:48px;box-sizing:border-box;padding:0;border:0;border-top:{{s.bt}};background:transparent;color:inherit;text-align:left;cursor:pointer;"><span style="flex-shrink:0;color:{{t.muted}};display:flex;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></svg></span><span style="flex:1;min-width:0;font-size:15px;line-height:20px;">{{s.q}}</span><span class="mono" style="flex-shrink:0;font-size:12px;color:{{t.muted}};">{{s.n}}</span></button>
+</sc-for>
+</section>
+<p style="margin:16px 4px 0;font-size:13px;line-height:18px;color:{{t.muted}};">Search reads your entries and your moments. Words only, nothing fancy.</p>
+</sc-if>
+<sc-if value="{{noRecent}}" hint-placeholder-val="{{ false }}"><p style="margin:72px 0 0;text-align:center;font-family:'Gambetta',Georgia,serif;font-style:italic;font-size:15px;line-height:22px;color:{{t.muted}};">Nothing searched lately.</p></sc-if>
+
+</div>
+</div>
+
+<nav aria-label="Main" style="position:absolute;left:0;right:0;bottom:0;height:84px;box-sizing:border-box;padding:10px 8px 22px;display:flex;background:{{t.nav}};-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-top:1px solid {{t.line}};">
+
+<a href="#" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;color:{{t.muted}};text-decoration:none;font-size:12px;line-height:16px;font-weight:500;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M8.2 12.4l2.6 2.6 5-5.4"></path></svg>Today</a>
+<div aria-disabled="true" style="flex:1;opacity:.38;cursor:default;display:flex;flex-direction:column;align-items:center;gap:4px;color:{{t.muted}};text-decoration:none;font-size:12px;line-height:16px;font-weight:500;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h10"></path></svg>Plans</div>
+<div aria-disabled="true" style="flex:1;opacity:.38;cursor:default;display:flex;flex-direction:column;align-items:center;gap:4px;color:{{t.muted}};text-decoration:none;font-size:12px;line-height:16px;font-weight:500;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 5h12l3 4.5-2.5 6.5H11l-4 3.5v-3.5H5.5L3 9.5z"/><circle cx="9" cy="10.5" r=".6" fill="currentColor" stroke="none"/><circle cx="12" cy="10.5" r=".6" fill="currentColor" stroke="none"/><circle cx="15" cy="10.5" r=".6" fill="currentColor" stroke="none"/></svg>Rocky</div>
+<a href="#" aria-current="page" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;color:{{t.ink}};text-decoration:none;font-size:12px;line-height:16px;font-weight:500;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 5 7 4.6 4 5v13c3-.4 6 0 8 1.5 2-1.5 5-1.9 8-1.5V5c-3-.4-6 0-8 1.5zM12 6.5v13"></path></svg>Memories</a>
+</nav>
+</div>
+</template></x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"state":{"editor":"enum","options":["results","no-results","typing"],"default":"results"},"$preview":{"width":390,"height":844}}'>
+var THEMES = {
+  dark:  { bg:'#0D0D0E', panel:'#151516', panel2:'#1C1C1E', line:'#262628', lineHi:'#38383B',
+           ink:'#F4F4F2', ink2:'#C9C9C6', muted:'#8C8C90', faint:'#5C5C60',
+           btnBg:'#F4F4F2', btnInk:'#0D0D0E', accent:'#3DD27A', accentInk:'#0D0D0E',
+           accentSoft:'rgba(61,210,122,.12)', hl:'rgba(61,210,122,.20)', hlLine:'rgba(61,210,122,.6)',
+           gold:'#D8AE62', dsa:'#A096FF', fit:'#FF8F66', life:'#6FA8FF', track:'#232325',
+           m1:'#7C86B8', m2:'#8FA0AE', m3:'#A5A5A0', m4:'#6FC592', m5:'#D8AE62',
+           nav:'rgba(13,13,14,.86)', scrim:'rgba(0,0,0,.62)' },
+  light: { bg:'#F6F5F2', panel:'#FFFFFF', panel2:'#F0EFEB', line:'#E5E3DE', lineHi:'#D2D0CA',
+           ink:'#111112', ink2:'#3A3A3C', muted:'#6B6B6F', faint:'#A3A3A7',
+           btnBg:'#111112', btnInk:'#FFFFFF', accent:'#1F9D55', accentInk:'#FFFFFF',
+           accentSoft:'rgba(31,157,85,.10)', hl:'rgba(31,157,85,.16)', hlLine:'rgba(31,157,85,.55)',
+           gold:'#A87B2E', dsa:'#6C5CE7', fit:'#E0603A', life:'#2F6FD6', track:'#E9E7E2',
+           m1:'#5C68A3', m2:'#6F8191', m3:'#8A8A86', m4:'#3F9A68', m5:'#A87B2E',
+           nav:'rgba(246,245,242,.88)', scrim:'rgba(17,17,18,.38)' }
+};
+var MOODS = ['', 'Heavy', 'Low', 'Okay', 'Good', 'Bright'];
+var MON = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+var MONL = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+var WD = ['SUN','MON','TUE','WED','THU','FRI','SAT'];
+var TODAY = '2026-12-11';
+// date, mood (0 = none), moments, has photo, entry
+var DAYS = [
+  ['2026-12-11',4,2,1,'Quiet morning with graphs again. Chai on the balcony before work, and the first walk without my phone.'],
+  ['2026-12-10',3,1,0,'Skipped the gym and read thirty pages instead. A slow day, and that was fine.'],
+  ['2026-12-09',4,3,1,'Binary search finally clicked. Told Amma about it over chai in the evening.'],
+  ['2026-12-08',5,2,1,'The graphs session ran long. Chai on the balcony afterwards, no phone, just the evening.'],
+  ['2026-12-06',3,0,0,'Lazy Sunday. Laundry, a long call with Appa, and nothing else on the list.'],
+  ['2026-12-05',0,1,1,''],
+  ['2026-12-03',3,2,0,'Gym, legs. Heavy start, better by the third set. Walked home the long way.'],
+  ['2026-12-02',4,1,0,'Finally understood union-find. Wrote it out twice to be sure.'],
+  ['2026-12-01',3,0,0,'New month. Planned December on the back of a receipt.'],
+  ['2026-11-29',4,1,0,'Cooked dal for the week. Chai and a book on the sofa, no screens after nine.'],
+  ['2026-11-27',1,1,0,'A rough day at work. Long walk, early night, nothing more to say.'],
+  ['2026-11-24',3,2,0,'Gym, then reading by the window. My chai went cold again.'],
+  ['2026-11-16',5,4,1,'Back from Coorg, tired and happy. Unpacking can wait until tomorrow.'],
+  ['2026-11-15',5,6,1,'Rain all day at the homestay. Chai under a tarp in Coorg, cards after dinner.'],
+  ['2026-11-14',5,5,1,'Drove up through the ghats before sunrise. Coffee estates on both sides, Coorg by noon.'],
+  ['2026-11-03',4,1,0,'DSA Sprint starts today. Set up the board and solved the first array problem.'],
+  ['2026-10-04',5,4,1,'Sunrise from the hill at Hampi. Climbed before chai and regretted nothing.'],
+  ['2026-10-02',3,1,1,'Left for Hampi on the night bus. Window seat, no sleep.'],
+  ['2026-09-22',3,1,0,'Chai with Karthik after the run. We talked about leaving the job.'],
+  ['2026-09-14',4,0,0,'Slow Sunday. Chai, a book and rain on the window.'],
+  ['2026-09-06',3,1,0,'The chai stall near office, the first cup of the week that tasted right.'],
+  ['2026-08-30',4,2,1,'Two chais and a long walk around Lalbagh.'],
+  ['2026-08-17',5,3,1,'Chai on the terrace during the power cut. Counted stars until the lights came back.']
+].map(function (d) {
+  var y = +d[0].slice(0, 4), m = +d[0].slice(5, 7), dd = +d[0].slice(8, 10);
+  return { key: d[0], y: y, m: m, d: dd, wd: new Date(y, m - 1, dd).getDay(), mood: d[1], mom: d[2], photo: !!d[3], text: d[4] };
+});
+function momLabel(d) { return d.mom === 0 ? '' : d.mom + (d.mom === 1 ? ' moment' : ' moments'); }
+function dateLabel(d) { return (d.d < 10 ? '0' : '') + d.d + ' ' + MON[d.m - 1]; }
+function rowFor(t, d, extra) {
+  var r = {
+    date: dateLabel(d), wd: WD[d.wd], today: d.key === TODAY,
+    dot: d.mood ? t['m' + d.mood] : 'transparent', dotBd: d.mood ? 'transparent' : t.faint,
+    mood: d.mood ? MOODS[d.mood] : 'no mood',
+    mom: momLabel(d), hasMom: d.mom > 0, photo: d.photo,
+    empty: d.text === '', text: d.text || 'No entry, just a moment.',
+    txtColor: d.text ? t.ink : t.muted, txtStyle: d.text ? 'normal' : 'italic',
+    aria: dateLabel(d) + ', ' + (d.mood ? MOODS[d.mood] : 'no mood') + (d.mom ? ', ' + momLabel(d) : '') + (d.photo ? ', with photos' : '')
+  };
+  for (var k in extra) { r[k] = extra[k]; }
+  return r;
+}
+
+function esc(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+function words(q) { return q.toLowerCase().split(/\s+/).filter(function (w) { return w.length > 0; }); }
+function matches(d, ws) {
+  var h = d.text.toLowerCase();
+  return ws.length > 0 && ws.every(function (w) { return h.indexOf(w) >= 0; });
+}
+function split(text, ws, t) {
+  var out = [], last = 0, m;
+  if (!ws.length) { return [{ s: text, on: false }]; }
+  var re = new RegExp('(' + ws.map(esc).join('|') + ')', 'gi');
+  while ((m = re.exec(text))) {
+    if (m.index > last) { out.push({ s: text.slice(last, m.index), on: false }); }
+    out.push({ s: m[0], on: true });
+    last = m.index + m[0].length;
+    if (m[0].length === 0) { re.lastIndex++; }
+  }
+  if (last < text.length) { out.push({ s: text.slice(last), on: false }); }
+  return out.map(function (p) {
+    return { s: p.s, fg: p.on ? t.ink : 'inherit', bg: p.on ? t.hl : 'transparent', sh: p.on ? 'inset 0 -1px 0 ' + t.hlLine : 'none' };
+  });
+}
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { q: null, recents: ['chai', 'union-find', 'Coorg', 'gym', 'rain'] }; }
+  renderVals() {
+    var t = THEMES[this.props.theme === 'light' ? 'light' : 'dark'];
+    var self = this;
+    var st = this.props.state;
+    var q = this.state.q;
+    if (q === null) { q = st === 'no-results' ? 'coorg trek' : (st === 'typing' ? '' : 'chai'); }
+    var ws = words(q);
+    var hits = ws.length ? DAYS.filter(function (d) { return matches(d, ws); }) : [];
+    var groups = [], cur = null;
+    hits.forEach(function (d) {
+      var k = d.y + '-' + d.m;
+      if (!cur || cur.k !== k) { cur = { k: k, m: d.m, y: d.y, days: [] }; groups.push(cur); }
+      cur.days.push(d);
+    });
+    var glist = groups.map(function (g) {
+      return { label: MON[g.m - 1][0] + MON[g.m - 1].slice(1).toLowerCase(), count: g.days.length + (g.days.length === 1 ? ' day' : ' days'), aria: MONL[g.m - 1] + ' matches',
+        rows: g.days.map(function (d, i) {
+          return rowFor(t, d, { bt: i === 0 ? '0' : '1px solid ' + t.line, parts: split(d.text, ws, t) });
+        }) };
+    });
+    var hasQ = q.length > 0;
+    var mode = !hasQ ? 'recent' : (hits.length ? 'results' : 'none');
+    var rec = this.state.recents;
+    var recents = rec.map(function (s, i) {
+      var n = DAYS.filter(function (d) { return matches(d, words(s)); }).length;
+      return { q: s, n: n + (n === 1 ? ' day' : ' days'), bt: i === 0 ? '0' : '1px solid ' + t.line, pick: function () { self.setState({ q: s }); } };
+    });
+    var suggest = '';
+    for (var i = 0; i < ws.length; i++) { if (DAYS.some(function (d) { return matches(d, [ws[i]]); })) { suggest = ws[i]; break; } }
+    return {
+      t: t, query: q, hasQuery: hasQ,
+      onQuery: function (e) { self.setState({ q: e.target.value }); },
+      clear: function () { self.setState({ q: '' }); },
+      cancel: function () { self.setState({ q: '' }); },
+      isResults: mode === 'results', isNone: mode === 'none', isRecent: mode === 'recent' && rec.length > 0, noRecent: mode === 'recent' && rec.length === 0,
+      count: hits.length + (hits.length === 1 ? ' day' : ' days'), groups: glist,
+      recents: recents, clearRecent: function () { self.setState({ recents: [] }); },
+      hasSuggest: suggest !== '' && ws.length > 1, suggest: suggest,
+      trySuggest: function () { self.setState({ q: suggest }); }
+    };
+  }
+}
+
+</script>
+</body>
+</html>

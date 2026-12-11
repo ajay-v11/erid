@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Journal · Today</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap">
+<style>
+body{margin:0}
+@font-face{font-family:'Gambetta';src:url(/_blob/a6883a5034719ae82f2f285179f50f39) format('woff2');font-weight:400;font-style:normal}
+@font-face{font-family:'Gambetta';src:url(/_blob/08c05b01a915c7d1f7397e18488c5148) format('woff2');font-weight:500;font-style:normal}
+@font-face{font-family:'Gambetta';src:url(/_blob/86ae41a1342008b224a535f770ad8485) format('woff2');font-weight:400;font-style:italic}
+@font-face{font-family:'General Sans';src:url(/_blob/1a46aafb7ede16108365e0befa20a97f) format('woff2');font-weight:400}
+@font-face{font-family:'General Sans';src:url(/_blob/0f4e7a920b84824314877b5784a4f13f) format('woff2');font-weight:500}
+@font-face{font-family:'General Sans';src:url(/_blob/6481d3bb899243fd19d02979d8c45ae0) format('woff2');font-weight:600}
+.mono{font-family:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:500}
+.label{font-size:12px;line-height:16px;font-weight:500;letter-spacing:.06em;text-transform:uppercase}
+.press{transition:transform .18s ease,background .2s,border-color .2s,color .2s}
+.press:active{transform:scale(.98)}
+.sky{position:absolute;inset:0;opacity:1;background:url(/_blob/1875d8490e70c488815d72c660c20137) center 30%/cover no-repeat}
+.cl{position:absolute;background-position:center;background-size:contain;background-repeat:no-repeat;animation:drift var(--d) ease-in-out infinite alternate}
+.cl-cum{background-image:url(/_blob/d54833e50aa3461ccdce32c023da30d6)}
+.cl-wisp{background-image:url(/_blob/c32440ea50443227da9c02d03f883d8f)}
+@keyframes drift{from{transform:translateX(-14px)}to{transform:translateX(18px)}}
+.far{position:absolute;left:0;background:url(/_blob/25261a68eb3cc7cc0e1218f8b7248ef2) center/contain no-repeat;opacity:.82;filter:saturate(.7) brightness(1.06) blur(.3px);animation:cruise var(--f) linear infinite;animation-delay:var(--dl,0s)}
+.far::before{content:'';position:absolute;right:92%;top:38%;width:120px;height:5px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.6)) 0 0/100% 1px no-repeat,linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.45)) 0 100%/100% 1px no-repeat}
+@keyframes cruise{from{transform:translate(-80px,10px)}to{transform:translate(var(--w),-14px)}}
+@media (prefers-reduced-motion:reduce){.far{animation:none}}
+.shd{text-shadow:0 1px 12px rgba(0,0,0,.35)}
+.sheet{animation:sheetin .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes sheetin{from{opacity:0;transform:translateY(40px)}}
+.wv{animation:wv .6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes wv{from{opacity:0;transform:translateY(10px)}}
+.noscroll{scrollbar-width:none}
+.noscroll::-webkit-scrollbar{display:none}
+button,a,input,textarea{font-family:inherit}
+.clamp{display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden}
+@media (prefers-reduced-motion:reduce){.wv,.sheet{animation:none}}
+</style>
+</helmet>
+<div style="position:relative;width:390px;height:844px;overflow:hidden;background:{{t.bg}};color:{{t.ink}};font-family:'General Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased;">
+<div class="noscroll" style="position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;">
+<div style="position:relative;box-sizing:border-box;padding:52px 20px 112px;">
+<div aria-hidden="true" style="position:absolute;left:0;top:0;width:390px;height:340px;overflow:hidden;background:#2A4C86;-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 55%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000 55%,transparent 100%);">
+<div class="sky"></div>
+<div class="cl cl-wisp" style="left:-40px;top:60px;width:260px;height:100px;opacity:.7;--d:80s"></div>
+<div class="cl cl-cum" style="left:170px;top:150px;width:270px;height:170px;opacity:.95;--d:60s"></div>
+<div class="cl cl-cum" style="left:-110px;top:190px;width:250px;height:160px;opacity:.8;--d:75s"></div>
+<div class="far" style="top:20px;width:44px;height:14px;--f:28s;--w:440px;--dl:-3s;"></div>
+<div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.38),rgba(0,0,0,0) 65%);"></div>
+</div>
+<div style="position:relative;">
+<header style="display:flex;align-items:center;justify-content:space-between;height:56px;">
+<span aria-hidden="true" style="display:flex;margin-left:4px;color:#FFFFFF;filter:drop-shadow(0 1px 6px rgba(0,0,0,.35));"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12.0 9.4 16.4 11.5 17.5 16.2 14.4 20.0 9.6 20.0 6.5 16.2 7.6 11.5z"/><path d="M8.2 11.6 12 15.4l4.6-2.2M12 15.4l-1.6 5"/><path d="M3 13.5a9 9 0 0 1 18 0"/><circle cx="12" cy="4.5" r="1.4" fill="currentColor" stroke="none"/></svg></span>
+<button type="button" aria-label="Profile and settings" style="width:44px;height:44px;margin-right:-10px;border:0;background:transparent;filter:drop-shadow(0 1px 6px rgba(0,0,0,.35));color:#FFFFFF;display:flex;align-items:center;justify-content:center;cursor:pointer;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6"></circle><path d="M4.8 20c.6-3.6 3.6-5.6 7.2-5.6s6.6 2 7.2 5.6"></path></svg></button>
+</header>
+<h1 class="shd" style="margin:0 4px;font-family:'Gambetta',Georgia,serif;font-size:32px;line-height:38px;letter-spacing:-0.01em;"><span style="font-weight:500;color:#FFFFFF;">Good</span> <span style="font-weight:400;color:rgba(255,255,255,.84);">{{greet}}</span></h1>
+<p class="shd" style="margin:4px 4px 0;font-size:15px;line-height:22px;color:rgba(255,255,255,.9);">{{sub}}</p>
+
+<sc-if value="{{showRitual}}" hint-placeholder-val="{{ true }}">
+<section aria-label="Close the day" style="margin-top:28px;box-sizing:border-box;padding:16px;border-radius:12px;border:1px solid {{t.line}};background:{{t.panelA}};">
+<span class="label" style="display:block;color:{{t.muted}};">Tonight · about 30 seconds</span>
+<div style="margin-top:8px;font-family:'Gambetta',Georgia,serif;font-size:22px;line-height:28px;letter-spacing:-0.022em;"><span style="font-weight:500;color:{{t.ink}};">Close</span> <span style="font-weight:400;color:{{t.ink2}};">the day</span></div>
+<div style="margin-top:4px;font-family:'Gambetta',Georgia,serif;font-style:italic;font-size:14px;line-height:20px;color:{{t.ink2}};">Your mood, one line, and you are done.</div>
+<button class="press" type="button" style="margin-top:12px;width:100%;height:48px;border:0;border-radius:10px;background:{{t.btnBg}};color:{{t.btnInk}};font-size:16px;font-weight:500;letter-spacing:.005em;padding:0 16px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;">Start<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+</section>
+</sc-if>
+
+<section aria-label="Today's page" style="margin-top:{{pageTop}}px;box-sizing:border-box;padding:16px;border-radius:12px;background:{{t.panel}};border:1px solid {{t.line}};">
+<div style="display:flex;align-items:center;justify-content:space-between;height:16px;"><span class="label" style="color:{{t.muted}};">Today's page</span><sc-if value="{{hasEntry}}" hint-placeholder-val="{{ true }}"><span class="mono" style="font-size:12px;color:{{t.muted}};">{{words}} words</span></sc-if></div>
+<sc-if value="{{hasEntry}}" hint-placeholder-val="{{ true }}">
+<p class="clamp" style="-webkit-line-clamp:4;margin:12px 0 0;font-family:'Gambetta',Georgia,serif;font-size:17px;line-height:26px;color:{{t.ink2}};">Graphs finally clicked today. BFS on the grid felt slow at first, then <span style="font-weight:500;color:{{t.ink}};">the queue idea</span> made sense and the rest wrote itself. Chai on the balcony after, the air smelling of rain.</p>
+<button class="press" type="button" style="margin-top:14px;width:100%;height:44px;border-radius:10px;background:transparent;border:1px solid {{t.lineHi}};color:{{t.ink}};font-size:15px;font-weight:500;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19z"></path></svg>Keep writing</button>
+</sc-if>
+<sc-if value="{{noEntry}}" hint-placeholder-val="{{ false }}">
+<p style="margin:12px 0 0;font-family:'Gambetta',Georgia,serif;font-style:italic;font-size:17px;line-height:26px;color:{{t.ink2}};">Nothing here yet. A line about how the morning feels is plenty.</p>
+<button class="press" type="button" style="margin-top:14px;width:100%;height:48px;border:0;border-radius:10px;background:{{t.btnBg}};color:{{t.btnInk}};font-size:16px;font-weight:500;letter-spacing:.005em;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19z"></path></svg>Write</button>
+</sc-if>
+</section>
+
+<button class="press" type="button" aria-label="{{moodAria}}" style="margin-top:12px;width:100%;box-sizing:border-box;height:76px;padding:0 16px;border-radius:12px;background:{{t.panel}};border:1px solid {{t.line}};color:{{t.ink}};cursor:pointer;display:flex;align-items:center;gap:16px;text-align:left;">
+<svg width="64" height="40" viewBox="0 0 64 40" aria-hidden="true" style="flex-shrink:0;overflow:visible;"><path d="M6 34A26 26 0 0 1 58 34" fill="none" stroke="{{t.track}}" stroke-width="3" stroke-linecap="round"></path><path d="M6 34A26 26 0 0 1 58 34" pathLength="100" fill="none" stroke="{{t.ink}}" stroke-width="3" stroke-linecap="round" stroke-dasharray="{{dash}} 100"></path><sc-for list="{{dots}}" as="d" hint-placeholder-count="5"><circle cx="{{d.x}}" cy="{{d.y}}" r="1.6" fill="{{t.faint}}"></circle></sc-for><sc-if value="{{hasMood}}" hint-placeholder-val="{{ true }}"><circle cx="{{ox}}" cy="{{oy}}" r="5" fill="{{t.ink}}" stroke="{{t.panel}}" stroke-width="2.5"></circle></sc-if></svg>
+<span style="flex:1;min-width:0;">
+<sc-if value="{{hasMood}}" hint-placeholder-val="{{ true }}"><span style="display:block;font-family:'Gambetta',Georgia,serif;font-size:22px;line-height:28px;letter-spacing:-0.022em;"><span style="font-weight:500;">{{moodWord}}</span> <span class="mono" style="font-size:12px;letter-spacing:0;color:{{t.muted}};">{{moodIdx}} / 5</span></span><span style="display:block;font-size:13px;line-height:18px;color:{{t.muted}};">{{moodNote}}</span></sc-if>
+<sc-if value="{{noMood}}" hint-placeholder-val="{{ false }}"><span style="display:block;font-family:'Gambetta',Georgia,serif;font-size:22px;line-height:28px;letter-spacing:-0.022em;"><span style="font-weight:500;">How</span> <span style="font-weight:400;color:{{t.ink2}};">is today?</span></span><span style="display:block;font-size:13px;line-height:18px;color:{{t.muted}};">Open the mood dial</span></sc-if>
+</span>
+<span aria-hidden="true" style="flex-shrink:0;display:flex;color:{{t.muted}};"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span>
+</button>
+
+<section aria-label="Moments" style="margin-top:12px;padding:0 16px;border-radius:12px;background:{{t.panel}};border:1px solid {{t.line}};">
+<div style="height:48px;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;"><span class="label" style="color:{{t.muted}};">Moments</span><span class="mono" style="font-size:12px;color:{{t.muted}};">{{momentCount}}</span></div>
+<sc-if value="{{noMoments}}" hint-placeholder-val="{{ false }}"><div style="border-top:1px solid {{t.line}};padding:14px 0;font-family:'Gambetta',Georgia,serif;font-style:italic;font-size:16px;line-height:24px;color:{{t.ink2}};">No moments yet. They fill in as the day goes.</div></sc-if>
+<ul style="list-style:none;margin:0;padding:0;">
+<sc-for list="{{moments}}" as="m" hint-placeholder-count="3">
+<li class="{{m.cls}}" style="border-top:1px solid {{t.line}};min-height:56px;box-sizing:border-box;padding:8px 0;display:flex;align-items:center;gap:12px;">
+<span class="mono" style="flex-shrink:0;width:44px;font-size:12px;color:{{t.muted}};">{{m.time}}</span>
+<span class="clamp" style="flex:1;min-width:0;-webkit-line-clamp:2;font-size:15px;line-height:20px;">{{m.text}}</span>
+<sc-if value="{{m.photo}}" hint-placeholder-val="{{ false }}"><div data-picture-slot style="flex-shrink:0;box-sizing:border-box;background:{{t.panel2}};border:1px dashed {{t.lineHi}};display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;font-family:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:500;font-size:10px;line-height:13px;letter-spacing:.04em;color:{{t.ink2}};width:40px;height:40px;border-radius:8px;">{{m.slot}}</div></sc-if>
+</li>
+</sc-for>
+</ul>
+<button class="press" type="button" onClick="{{openSheet}}" style="width:100%;height:52px;border:0;border-top:1px solid {{t.line}};background:transparent;color:{{t.ink}};font-size:15px;font-weight:500;cursor:pointer;display:flex;align-items:center;gap:10px;padding:0;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Add a moment</button>
+</section>
+
+<button class="press" type="button" style="margin-top:8px;width:100%;height:48px;padding:0 4px;border:0;background:transparent;color:{{t.ink2}};font-size:15px;font-weight:500;cursor:pointer;display:flex;align-items:center;justify-content:space-between;"><span>All days</span><span style="display:flex;align-items:center;gap:6px;color:{{t.muted}};"><span class="mono" style="font-size:12px;">{{daysCount}}</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span></button>
+</div>
+</div>
+</div>
+
+<nav aria-label="Main" style="position:absolute;left:0;right:0;bottom:0;height:84px;box-sizing:border-box;padding:10px 8px 22px;display:flex;background:{{t.nav}};-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-top:1px solid {{t.line}};"><a href="#" aria-current="page" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;color:{{t.ink}};text-decoration:none;font-size:12px;line-height:16px;font-weight:500;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M8.2 12.4l2.6 2.6 5-5.4"></path></svg>Today</a><a aria-disabled="true" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;color:{{t.faint}};text-decoration:none;font-size:12px;line-height:16px;font-weight:500;cursor:default;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h10"></path></svg>Plans</a><a aria-disabled="true" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;color:{{t.faint}};text-decoration:none;font-size:12px;line-height:16px;font-weight:500;cursor:default;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 5h12l3 4.5-2.5 6.5H11l-4 3.5v-3.5H5.5L3 9.5z"/><circle cx="9" cy="10.5" r=".6" fill="currentColor" stroke="none"/><circle cx="12" cy="10.5" r=".6" fill="currentColor" stroke="none"/><circle cx="15" cy="10.5" r=".6" fill="currentColor" stroke="none"/></svg>Rocky</a><a href="#" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;color:{{t.muted}};text-decoration:none;font-size:12px;line-height:16px;font-weight:500;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 5 7 4.6 4 5v13c3-.4 6 0 8 1.5 2-1.5 5-1.9 8-1.5V5c-3-.4-6 0-8 1.5zM12 6.5v13"></path></svg>Memories</a></nav>
+
+<sc-if value="{{open}}" hint-placeholder-val="{{ false }}"><div aria-hidden="true" onClick="{{closeSheet}}" style="position:absolute;inset:0;background:{{t.scrim}};"></div>
+<section class="sheet" role="dialog" aria-label="New moment" style="position:absolute;left:0;right:0;bottom:0;box-sizing:border-box;padding:10px 20px 30px;border-radius:16px 16px 0 0;background:{{t.panel}};border-top:1px solid {{t.lineHi}};">
+<div aria-hidden="true" style="width:36px;height:5px;border-radius:3px;background:{{t.lineHi}};margin:0 auto;"></div>
+<div style="margin-top:4px;height:44px;display:flex;align-items:center;justify-content:space-between;"><span class="label" style="color:{{t.muted}};">New moment · now · {{nowLabel}}</span><button type="button" aria-label="Close" onClick="{{closeSheet}}" style="margin-right:-12px;width:44px;height:44px;border:0;padding:0;background:transparent;color:{{t.muted}};cursor:pointer;display:flex;align-items:center;justify-content:center;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+<textarea aria-label="One line about this moment" onChange="{{onText}}" placeholder="A line about right now" style="display:block;width:100%;box-sizing:border-box;margin:8px 0 0;height:64px;padding:0;border:0;outline:0;resize:none;background:transparent;color:{{t.ink}};caret-color:{{t.accent}};font-family:'Gambetta',Georgia,serif;font-size:22px;line-height:28px;letter-spacing:-0.022em;">{{text}}</textarea>
+<div style="height:1px;background:{{t.line}};"></div><div class="mono" style="height:18px;display:flex;justify-content:flex-end;align-items:center;font-size:12px;color:{{t.muted}};">{{count}} / 140</div>
+<div style="margin-top:14px;"><div class="label" style="height:16px;margin-bottom:8px;color:{{t.muted}};">Photo</div><div style="display:flex;align-items:center;gap:8px;"><sc-if value="{{photo}}" hint-placeholder-val="{{ true }}"><div data-picture-slot style="flex-shrink:0;box-sizing:border-box;background:{{t.panel2}};border:1px dashed {{t.lineHi}};display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;font-family:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:500;font-size:10px;line-height:13px;letter-spacing:.04em;color:{{t.ink2}};width:64px;height:64px;border-radius:8px;margin-right:4px;">photo</div><button type="button" onClick="{{removePhoto}}" class="press" style="height:44px;padding:0 16px;border-radius:10px;cursor:pointer;font-size:15px;font-weight:500;color:{{t.ink}};background:transparent;border:1px solid {{t.lineHi}};">Replace</button><button type="button" onClick="{{removePhoto}}" style="height:44px;padding:0 12px;border:0;background:transparent;cursor:pointer;font-size:15px;color:{{t.muted}};">Remove</button></sc-if><sc-if value="{{noPhoto}}" hint-placeholder-val="{{ false }}"><button type="button" aria-label="Add a photo" onClick="{{addPhoto}}" class="press" style="flex-shrink:0;width:64px;height:64px;box-sizing:border-box;border-radius:8px;margin-right:4px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:{{t.ink}};background:transparent;border:1px dashed {{t.lineHi}};"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button><button type="button" onClick="{{addPhoto}}" class="press" style="height:44px;padding:0 16px;border-radius:10px;cursor:pointer;font-size:15px;font-weight:500;color:{{t.ink}};background:transparent;border:1px solid {{t.lineHi}};">Take photo</button><button type="button" onClick="{{addPhoto}}" class="press" style="height:44px;padding:0 16px;border-radius:10px;cursor:pointer;font-size:15px;font-weight:500;color:{{t.ink}};background:transparent;border:1px solid {{t.lineHi}};">Library</button></sc-if></div></div>
+<div style="margin-top:18px;"><div class="label" style="height:16px;margin-bottom:8px;color:{{t.muted}};">Mood, if you like</div><div role="group" aria-label="Mood word" style="display:flex;gap:8px;"><sc-for list="{{words5}}" as="m" hint-placeholder-count="5"><button type="button" aria-pressed="{{m.pressed}}" onClick="{{m.pick}}" class="press" style="flex:1;height:36px;padding:0;border-radius:8px;cursor:pointer;font-size:14px;font-weight:500;color:{{m.fg}};background:{{m.bg}};border:1px solid {{m.bd}};">{{m.label}}</button></sc-for></div></div>
+<button type="button" onClick="{{save}}" aria-disabled="{{blocked}}" class="press" style="margin-top:20px;width:100%;height:52px;border-radius:10px;border:0;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;font-size:16px;font-weight:500;letter-spacing:.005em;background:{{t.btnBg}};color:{{t.btnInk}};opacity:{{saveO}};">Save moment</button>
+</section></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"state":{"editor":"enum","options":["morning-empty","evening-filled"],"default":"evening-filled"},"$preview":{"width":390,"height":844}}'>
+var THEMES = {
+  dark:  { bg:'#0D0D0E', panel:'#151516', panelA:'#151516D9', panel2:'#1C1C1E', line:'#262628', lineHi:'#38383B',
+           ink:'#F4F4F2', ink2:'#C9C9C6', muted:'#8C8C90', faint:'#5C5C60',
+           btnBg:'#F4F4F2', btnInk:'#0D0D0E', accent:'#3DD27A', accentInk:'#0D0D0E', track:'#232325',
+           nav:'rgba(13,13,14,.86)', scrim:'rgba(0,0,0,.62)' },
+  light: { bg:'#F6F5F2', panel:'#FFFFFF', panelA:'#FFFFFFD9', panel2:'#F0EFEB', line:'#E5E3DE', lineHi:'#D2D0CA',
+           ink:'#111112', ink2:'#3A3A3C', muted:'#6B6B6F', faint:'#A3A3A7',
+           btnBg:'#111112', btnInk:'#FFFFFF', accent:'#1F9D55', accentInk:'#FFFFFF', track:'#E9E7E2',
+           nav:'rgba(246,245,242,.88)', scrim:'rgba(17,17,18,.38)' }
+};
+var WORDS = ['Heavy', 'Low', 'Okay', 'Good', 'Bright'];
+var NOTES = ['A lot to carry today.', 'Quiet and a bit flat.', 'Steady. Nothing to fix.', 'Warm, mostly.', 'Lit up from inside.'];
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { open: false, text: '', photo: false, word: '', added: [] };
+  }
+  renderVals() {
+    var self = this, s = this.state;
+    var t = THEMES[this.props.theme === 'light' ? 'light' : 'dark'];
+    var evening = this.props.state !== 'morning-empty';
+    var base = evening ? [
+      { time: '7:12a', text: 'Walked to the lake before the traffic', photo: false },
+      { time: '1:05p', text: 'Grid BFS, solved on the first run', photo: false },
+      { time: '6:42p', text: 'Chai on the balcony after the graphs session', photo: true, slot: 'chai' }
+    ] : [];
+    var all = base.concat(s.added);
+    var moments = all.map(function (m) {
+      return { time: m.time, text: m.text, photo: !!m.photo, slot: m.slot || 'photo', cls: m.fresh ? 'wv' : '' };
+    });
+    var mi = evening ? 3 : -1;
+    var P = WORDS.map(function (w, i) { var a = Math.PI - i * Math.PI / 4; return { x: (32 + 26 * Math.cos(a)).toFixed(1), y: (34 - 26 * Math.sin(a)).toFixed(1) }; });
+    var words5 = WORDS.map(function (w) {
+      var on = s.word === w;
+      return { label: w, pressed: on ? 'true' : 'false', fg: on ? t.bg : t.ink, bg: on ? t.ink : 'transparent', bd: on ? t.ink : t.lineHi,
+        pick: function () { self.setState({ word: on ? '' : w }); } };
+    });
+    var empty = s.text.replace(/\s/g, '').length === 0;
+    var nowLabel = evening ? '9:41p' : '7:05a';
+    var n = all.length;
+    return {
+      t: t, greet: evening ? 'evening' : 'morning', sub: 'Tuesday 8 December',
+      showRitual: evening, pageTop: evening ? 12 : 28,
+      hasEntry: evening, noEntry: !evening, words: 128,
+      hasMood: mi >= 0, noMood: mi < 0, moodWord: mi >= 0 ? WORDS[mi] : '', moodIdx: mi + 1, moodNote: mi >= 0 ? NOTES[mi] : '',
+      moodAria: mi >= 0 ? 'Mood today: ' + WORDS[mi] + '. Open the mood dial' : 'How is today? Open the mood dial',
+      dash: mi >= 0 ? (mi === 0 ? 0.01 : mi * 25) : 0.01,
+      dots: P, ox: mi >= 0 ? P[mi].x : 0, oy: mi >= 0 ? P[mi].y : 0,
+      moments: moments, noMoments: n === 0, momentCount: String(n),
+      daysCount: evening ? '8 this month' : '7 this month',
+      open: s.open, openSheet: function () { self.setState({ open: true, text: '', photo: false, word: '' }); },
+      closeSheet: function () { self.setState({ open: false }); },
+      nowLabel: nowLabel, text: s.text, count: s.text.length, photo: s.photo, noPhoto: !s.photo, words5: words5,
+      onText: function (e) { self.setState({ text: e && e.target ? e.target.value.slice(0, 140) : '' }); },
+      addPhoto: function () { self.setState({ photo: true }); },
+      removePhoto: function () { self.setState({ photo: false }); },
+      blocked: empty ? 'true' : 'false', saveO: empty ? 0.4 : 1,
+      save: function () {
+        if (s.text.replace(/\s/g, '').length === 0) { return; }
+        self.setState({ open: false, added: s.added.concat([{ time: nowLabel, text: s.text, photo: s.photo, slot: 'photo', fresh: true }]) });
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

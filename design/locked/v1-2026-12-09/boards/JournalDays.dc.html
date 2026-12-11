@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Journal · Your days</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap">
+<style>
+body{margin:0}
+@font-face{font-family:'Gambetta';src:url(/_blob/a6883a5034719ae82f2f285179f50f39) format('woff2');font-weight:400;font-style:normal}
+@font-face{font-family:'Gambetta';src:url(/_blob/08c05b01a915c7d1f7397e18488c5148) format('woff2');font-weight:500;font-style:normal}
+@font-face{font-family:'Gambetta';src:url(/_blob/86ae41a1342008b224a535f770ad8485) format('woff2');font-weight:400;font-style:italic}
+@font-face{font-family:'General Sans';src:url(/_blob/1a46aafb7ede16108365e0befa20a97f) format('woff2');font-weight:400}
+@font-face{font-family:'General Sans';src:url(/_blob/0f4e7a920b84824314877b5784a4f13f) format('woff2');font-weight:500}
+@font-face{font-family:'General Sans';src:url(/_blob/6481d3bb899243fd19d02979d8c45ae0) format('woff2');font-weight:600}
+.mono{font-family:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:500}
+.label{font-size:12px;line-height:16px;font-weight:500;letter-spacing:.08em;text-transform:uppercase}
+.press{transition:transform .18s ease,background .2s,border-color .2s,color .2s}
+.press:active{transform:scale(.98)}
+.noscroll{scrollbar-width:none}
+.noscroll::-webkit-scrollbar{display:none}
+button,a,input,textarea{font-family:inherit}
+.field::placeholder{color:var(--ph)}
+.field:focus{outline:none}
+.row:focus-visible,.press:focus-visible{outline:2px solid var(--fo);outline-offset:2px}
+.clamp2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+</style>
+</helmet>
+<div style="position:relative;width:390px;height:1100px;overflow:hidden;background:{{t.bg}};color:{{t.ink}};font-family:'General Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased;--ph:{{t.muted}};--fo:{{t.accent}};">
+
+<div style="position:absolute;inset:0;box-sizing:border-box;padding:52px 20px 0;display:flex;flex-direction:column;">
+<header style="flex:none;display:flex;align-items:center;justify-content:space-between;height:56px;">
+<button type="button" aria-label="Back" class="press" style="width:44px;height:44px;margin-left:-12px;border:0;padding:0;background:transparent;color:{{t.ink}};cursor:pointer;display:flex;align-items:center;justify-content:center;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
+<span class="mono" style="font-size:12px;line-height:16px;color:{{t.muted}};">{{total}}</span>
+</header>
+<h1 style="flex:none;margin:8px 0 0;font-family:'Gambetta',Georgia,serif;font-size:28px;line-height:34px;letter-spacing:-0.022em;"><span style="font-weight:500;">Your</span> <span style="font-weight:400;color:{{t.ink2}};">days</span></h1>
+<button type="button" aria-label="Search your days" class="press" style="flex:none;margin-top:16px;width:100%;height:44px;box-sizing:border-box;padding:0 14px;border-radius:10px;background:{{t.panel}};border:1px solid {{t.line}};color:{{t.muted}};font-size:15px;text-align:left;cursor:pointer;display:flex;align-items:center;gap:10px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4.5 4.5"></path></svg><span>Search entries and moments</span></button>
+<div role="group" aria-label="View" style="flex:none;margin-top:12px;height:36px;box-sizing:border-box;padding:2px;display:flex;gap:2px;border-radius:10px;background:{{t.panel}};border:1px solid {{t.line}};"><sc-for list="{{views}}" as="v" hint-placeholder-count="2"><button type="button" aria-pressed="{{v.pressed}}" onClick="{{v.pick}}" class="press" style="flex:1;border:0;border-radius:8px;cursor:pointer;font-size:14px;font-weight:500;background:{{v.bg}};color:{{v.fg}};">{{v.label}}</button></sc-for></div>
+
+<div class="noscroll" style="flex:1;min-height:0;overflow-y:auto;margin:0 -20px;padding:0 20px 104px;">
+
+<sc-if value="{{isList}}" hint-placeholder-val="{{ true }}">
+<sc-for list="{{months}}" as="g" hint-placeholder-count="3">
+<div style="display:flex;align-items:baseline;justify-content:space-between;height:16px;margin:24px 0 12px;"><span class="label" style="color:{{t.ink}};">{{g.label}}</span><span class="label" style="color:{{t.muted}};">{{g.count}}</span></div>
+<section aria-label="{{g.aria}}" style="padding:0 16px;border-radius:12px;background:{{t.panel}};border:1px solid {{t.line}};">
+<sc-for list="{{g.rows}}" as="r" hint-placeholder-count="4">
+<button type="button" aria-label="{{r.aria}}" class="press row" style="display:block;width:100%;box-sizing:border-box;padding:12px 0;border:0;border-top:{{r.bt}};background:transparent;color:inherit;text-align:left;cursor:pointer;"><span style="display:flex;align-items:center;gap:8px;height:16px;"><span aria-hidden="true" style="flex-shrink:0;width:7px;height:7px;box-sizing:border-box;border-radius:50%;background:{{r.dot}};border:1px solid {{r.dotBd}};"></span><span style="font-family:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:500;font-size:12px;line-height:16px;color:{{t.ink}};letter-spacing:.02em;">{{r.date}}</span><span style="font-family:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:500;font-size:12px;line-height:16px;color:{{t.muted}};">{{r.wd}}</span><sc-if value="{{r.today}}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;line-height:16px;font-weight:500;color:{{t.accent}};">Today</span></sc-if><span style="flex:1;"></span><sc-if value="{{r.hasMom}}" hint-placeholder-val="{{ true }}"><span style="display:flex;align-items:center;gap:5px;color:{{t.muted}};"><sc-if value="{{r.photo}}" hint-placeholder-val="{{ true }}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2.5"></rect><circle cx="9" cy="10.5" r="1.6"></circle><path d="M4 17l5-4.5 4 3.5 3-2.5 4 3.5"></path></svg></sc-if><span style="font-family:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:500;font-size:12px;line-height:16px;">{{r.mom}}</span></span></sc-if></span><span style="display:block;margin-top:4px;font-size:15px;line-height:20px;color:{{r.txtColor}};font-style:{{r.txtStyle}};white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{r.text}}</span></button>
+</sc-for>
+</section>
+</sc-for>
+<p style="margin:24px 0 0;text-align:center;font-family:'Gambetta',Georgia,serif;font-style:italic;font-size:15px;line-height:22px;color:{{t.muted}};">Days with nothing written are left out.</p>
+</sc-if>
+
+<sc-if value="{{isCal}}" hint-placeholder-val="{{ false }}">
+<div style="margin-top:12px;height:44px;display:flex;align-items:center;justify-content:space-between;">
+<div style="display:flex;align-items:center;margin-left:-12px;color:{{t.muted}};">
+<button type="button" aria-label="Previous month" onClick="{{prevMonth}}" class="press" style="width:44px;height:44px;border:0;padding:0;background:transparent;color:inherit;cursor:pointer;display:flex;align-items:center;justify-content:center;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
+<span style="min-width:150px;text-align:center;font-family:'Gambetta',Georgia,serif;font-size:22px;line-height:28px;color:{{t.ink}};">{{monthName}}</span>
+<button type="button" aria-label="Next month" aria-disabled="{{nextOff}}" onClick="{{nextMonth}}" class="press" style="width:44px;height:44px;border:0;padding:0;background:transparent;color:inherit;opacity:{{nextOp}};cursor:{{nextCur}};display:flex;align-items:center;justify-content:center;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button>
+</div>
+<span class="label" style="color:{{t.muted}};">{{monthCount}}</span>
+</div>
+<div style="margin-top:8px;display:grid;grid-template-columns:repeat(7,1fr);height:24px;align-items:center;"><sc-for list="{{wdays}}" as="w" hint-placeholder-count="7"><span class="mono" style="text-align:center;font-size:11px;line-height:16px;color:{{t.muted}};letter-spacing:.04em;">{{w}}</span></sc-for></div>
+<div role="grid" aria-label="{{monthName}}" style="display:grid;grid-template-columns:repeat(7,1fr);">
+<sc-for list="{{cells}}" as="c" hint-placeholder-count="35">
+<button type="button" aria-label="{{c.aria}}" aria-pressed="{{c.sel}}" aria-disabled="{{c.off}}" onClick="{{c.pick}}" style="visibility:{{c.vis}};height:54px;box-sizing:border-box;padding:0;border-radius:10px;border:1px solid {{c.bd}};background:{{c.bg}};color:{{c.fg}};cursor:{{c.cur}};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;"><span style="font-size:16px;line-height:20px;font-weight:{{c.fw}};">{{c.n}}</span><span aria-hidden="true" style="width:6px;height:6px;box-sizing:border-box;border-radius:50%;background:{{c.dot}};border:1px solid {{c.dotBd}};"></span></button>
+</sc-for>
+</div>
+<div role="group" aria-label="Mood marks" style="margin-top:16px;display:flex;align-items:center;justify-content:space-between;"><sc-for list="{{legend}}" as="l" hint-placeholder-count="5"><span style="display:flex;align-items:center;gap:6px;"><span aria-hidden="true" style="width:6px;height:6px;border-radius:50%;background:{{l.c}};"></span><span class="mono" style="font-size:11px;line-height:16px;color:{{t.muted}};">{{l.w}}</span></span></sc-for></div>
+
+<sc-if value="{{hasSel}}" hint-placeholder-val="{{ true }}">
+<section aria-label="Selected day" style="margin-top:24px;box-sizing:border-box;padding:16px;border-radius:12px;background:{{t.panel}};border:1px solid {{t.line}};">
+<div style="display:flex;align-items:center;gap:8px;height:16px;"><span aria-hidden="true" style="flex-shrink:0;width:7px;height:7px;box-sizing:border-box;border-radius:50%;background:{{sel.dot}};border:1px solid {{sel.dotBd}};"></span><span class="mono" style="font-size:12px;line-height:16px;color:{{t.ink}};">{{sel.date}}</span><span class="mono" style="font-size:12px;line-height:16px;color:{{t.muted}};">{{sel.wd}}</span><span style="flex:1;"></span><span style="font-size:13px;line-height:16px;color:{{t.muted}};">{{sel.mood}}</span></div>
+<p class="clamp2" style="display:-webkit-box;-webkit-line-clamp:3;margin:10px 0 0;font-size:15px;line-height:22px;color:{{sel.txtColor}};font-style:{{sel.txtStyle}};">{{sel.text}}</p>
+<div style="margin-top:12px;display:flex;align-items:center;justify-content:space-between;height:24px;">
+<span style="display:flex;align-items:center;gap:6px;color:{{t.muted}};"><sc-if value="{{sel.photo}}" hint-placeholder-val="{{ true }}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2.5"></rect><circle cx="9" cy="10.5" r="1.6"></circle><path d="M4 17l5-4.5 4 3.5 3-2.5 4 3.5"></path></svg></sc-if><span class="mono" style="font-size:12px;line-height:16px;">{{sel.mom}}</span></span>
+<a href="#" style="display:flex;align-items:center;gap:2px;height:24px;font-size:15px;font-weight:500;color:{{t.accent}};text-decoration:none;">Open day<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a>
+</div>
+</section>
+</sc-if>
+<sc-if value="{{noSel}}" hint-placeholder-val="{{ false }}"><p style="margin:24px 0 0;text-align:center;font-family:'Gambetta',Georgia,serif;font-style:italic;font-size:15px;line-height:22px;color:{{t.muted}};">Nothing written this month yet.</p></sc-if>
+</sc-if>
+
+</div>
+</div>
+
+<nav aria-label="Main" style="position:absolute;left:0;right:0;bottom:0;height:84px;box-sizing:border-box;padding:10px 8px 22px;display:flex;background:{{t.nav}};-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-top:1px solid {{t.line}};">
+
+<a href="#" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;color:{{t.muted}};text-decoration:none;font-size:12px;line-height:16px;font-weight:500;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M8.2 12.4l2.6 2.6 5-5.4"></path></svg>Today</a>
+<div aria-disabled="true" style="flex:1;opacity:.38;cursor:default;display:flex;flex-direction:column;align-items:center;gap:4px;color:{{t.muted}};text-decoration:none;font-size:12px;line-height:16px;font-weight:500;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h10"></path></svg>Plans</div>
+<div aria-disabled="true" style="flex:1;opacity:.38;cursor:default;display:flex;flex-direction:column;align-items:center;gap:4px;color:{{t.muted}};text-decoration:none;font-size:12px;line-height:16px;font-weight:500;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 5h12l3 4.5-2.5 6.5H11l-4 3.5v-3.5H5.5L3 9.5z"/><circle cx="9" cy="10.5" r=".6" fill="currentColor" stroke="none"/><circle cx="12" cy="10.5" r=".6" fill="currentColor" stroke="none"/><circle cx="15" cy="10.5" r=".6" fill="currentColor" stroke="none"/></svg>Rocky</div>
+<a href="#" aria-current="page" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;color:{{t.ink}};text-decoration:none;font-size:12px;line-height:16px;font-weight:500;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 5 7 4.6 4 5v13c3-.4 6 0 8 1.5 2-1.5 5-1.9 8-1.5V5c-3-.4-6 0-8 1.5zM12 6.5v13"></path></svg>Memories</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"view":{"editor":"enum","options":["list","calendar"],"default":"list"},"$preview":{"width":390,"height":1100}}'>
+var THEMES = {
+  dark:  { bg:'#0D0D0E', panel:'#151516', panel2:'#1C1C1E', line:'#262628', lineHi:'#38383B',
+           ink:'#F4F4F2', ink2:'#C9C9C6', muted:'#8C8C90', faint:'#5C5C60',
+           btnBg:'#F4F4F2', btnInk:'#0D0D0E', accent:'#3DD27A', accentInk:'#0D0D0E',
+           accentSoft:'rgba(61,210,122,.12)', hl:'rgba(61,210,122,.20)', hlLine:'rgba(61,210,122,.6)',
+           gold:'#D8AE62', dsa:'#A096FF', fit:'#FF8F66', life:'#6FA8FF', track:'#232325',
+           m1:'#7C86B8', m2:'#8FA0AE', m3:'#A5A5A0', m4:'#6FC592', m5:'#D8AE62',
+           nav:'rgba(13,13,14,.86)', scrim:'rgba(0,0,0,.62)' },
+  light: { bg:'#F6F5F2', panel:'#FFFFFF', panel2:'#F0EFEB', line:'#E5E3DE', lineHi:'#D2D0CA',
+           ink:'#111112', ink2:'#3A3A3C', muted:'#6B6B6F', faint:'#A3A3A7',
+           btnBg:'#111112', btnInk:'#FFFFFF', accent:'#1F9D55', accentInk:'#FFFFFF',
+           accentSoft:'rgba(31,157,85,.10)', hl:'rgba(31,157,85,.16)', hlLine:'rgba(31,157,85,.55)',
+           gold:'#A87B2E', dsa:'#6C5CE7', fit:'#E0603A', life:'#2F6FD6', track:'#E9E7E2',
+           m1:'#5C68A3', m2:'#6F8191', m3:'#8A8A86', m4:'#3F9A68', m5:'#A87B2E',
+           nav:'rgba(246,245,242,.88)', scrim:'rgba(17,17,18,.38)' }
+};
+var MOODS = ['', 'Heavy', 'Low', 'Okay', 'Good', 'Bright'];
+var MON = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+var MONL = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+var WD = ['SUN','MON','TUE','WED','THU','FRI','SAT'];
+var TODAY = '2026-12-11';
+// date, mood (0 = none), moments, has photo, entry
+var DAYS = [
+  ['2026-12-11',4,2,1,'Quiet morning with graphs again. Chai on the balcony before work, and the first walk without my phone.'],
+  ['2026-12-10',3,1,0,'Skipped the gym and read thirty pages instead. A slow day, and that was fine.'],
+  ['2026-12-09',4,3,1,'Binary search finally clicked. Told Amma about it over chai in the evening.'],
+  ['2026-12-08',5,2,1,'The graphs session ran long. Chai on the balcony afterwards, no phone, just the evening.'],
+  ['2026-12-06',3,0,0,'Lazy Sunday. Laundry, a long call with Appa, and nothing else on the list.'],
+  ['2026-12-05',0,1,1,''],
+  ['2026-12-03',3,2,0,'Gym, legs. Heavy start, better by the third set. Walked home the long way.'],
+  ['2026-12-02',4,1,0,'Finally understood union-find. Wrote it out twice to be sure.'],
+  ['2026-12-01',3,0,0,'New month. Planned December on the back of a receipt.'],
+  ['2026-11-29',4,1,0,'Cooked dal for the week. Chai and a book on the sofa, no screens after nine.'],
+  ['2026-11-27',1,1,0,'A rough day at work. Long walk, early night, nothing more to say.'],
+  ['2026-11-24',3,2,0,'Gym, then reading by the window. My chai went cold again.'],
+  ['2026-11-16',5,4,1,'Back from Coorg, tired and happy. Unpacking can wait until tomorrow.'],
+  ['2026-11-15',5,6,1,'Rain all day at the homestay. Chai under a tarp in Coorg, cards after dinner.'],
+  ['2026-11-14',5,5,1,'Drove up through the ghats before sunrise. Coffee estates on both sides, Coorg by noon.'],
+  ['2026-11-03',4,1,0,'DSA Sprint starts today. Set up the board and solved the first array problem.'],
+  ['2026-10-04',5,4,1,'Sunrise from the hill at Hampi. Climbed before chai and regretted nothing.'],
+  ['2026-10-02',3,1,1,'Left for Hampi on the night bus. Window seat, no sleep.'],
+  ['2026-09-22',3,1,0,'Chai with Karthik after the run. We talked about leaving the job.'],
+  ['2026-09-14',4,0,0,'Slow Sunday. Chai, a book and rain on the window.'],
+  ['2026-09-06',3,1,0,'The chai stall near office, the first cup of the week that tasted right.'],
+  ['2026-08-30',4,2,1,'Two chais and a long walk around Lalbagh.'],
+  ['2026-08-17',5,3,1,'Chai on the terrace during the power cut. Counted stars until the lights came back.']
+].map(function (d) {
+  var y = +d[0].slice(0, 4), m = +d[0].slice(5, 7), dd = +d[0].slice(8, 10);
+  return { key: d[0], y: y, m: m, d: dd, wd: new Date(y, m - 1, dd).getDay(), mood: d[1], mom: d[2], photo: !!d[3], text: d[4] };
+});
+function momLabel(d) { return d.mom === 0 ? '' : d.mom + (d.mom === 1 ? ' moment' : ' moments'); }
+function dateLabel(d) { return (d.d < 10 ? '0' : '') + d.d + ' ' + MON[d.m - 1]; }
+function rowFor(t, d, extra) {
+  var r = {
+    date: dateLabel(d), wd: WD[d.wd], today: d.key === TODAY,
+    dot: d.mood ? t['m' + d.mood] : 'transparent', dotBd: d.mood ? 'transparent' : t.faint,
+    mood: d.mood ? MOODS[d.mood] : 'no mood',
+    mom: momLabel(d), hasMom: d.mom > 0, photo: d.photo,
+    empty: d.text === '', text: d.text || 'No entry, just a moment.',
+    txtColor: d.text ? t.ink : t.muted, txtStyle: d.text ? 'normal' : 'italic',
+    aria: dateLabel(d) + ', ' + (d.mood ? MOODS[d.mood] : 'no mood') + (d.mom ? ', ' + momLabel(d) : '') + (d.photo ? ', with photos' : '')
+  };
+  for (var k in extra) { r[k] = extra[k]; }
+  return r;
+}
+
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { view: null, mon: 0, sel: 11 }; }
+  renderVals() {
+    var t = THEMES[this.props.theme === 'light' ? 'light' : 'dark'];
+    var self = this;
+    var view = this.state.view || (this.props.view === 'calendar' ? 'calendar' : 'list');
+    var views = [['list', 'List'], ['calendar', 'Calendar']].map(function (d) {
+      var on = view === d[0];
+      return { label: d[1], pressed: on ? 'true' : 'false', bg: on ? t.ink : 'transparent', fg: on ? t.bg : t.ink2,
+        pick: function () { self.setState({ view: d[0] }); } };
+    });
+    // list
+    var months = [], cur = null;
+    DAYS.forEach(function (d) {
+      var k = d.y + '-' + d.m;
+      if (!cur || cur.k !== k) { cur = { k: k, y: d.y, m: d.m, days: [] }; months.push(cur); }
+      cur.days.push(d);
+    });
+    var mlist = months.map(function (g) {
+      return { label: MON[g.m - 1][0] + MON[g.m - 1].slice(1).toLowerCase(), count: g.days.length + (g.days.length === 1 ? ' day' : ' days'),
+        aria: MONL[g.m - 1] + ' days',
+        rows: g.days.map(function (d, i) { return rowFor(t, d, { bt: i === 0 ? '0' : '1px solid ' + t.line }); }) };
+    });
+    // calendar: month offset from Dec 2026
+    var off = this.state.mon, base = 12 + off, y = 2026;
+    while (base < 1) { base += 12; y -= 1; }
+    var mo = base;
+    var first = new Date(y, mo - 1, 1).getDay();
+    var lead = (first + 6) % 7;
+    var nd = new Date(y, mo, 0).getDate();
+    var byDay = {};
+    DAYS.forEach(function (d) { if (d.y === y && d.m === mo) { byDay[d.d] = d; } });
+    var haveDays = Object.keys(byDay).map(Number);
+    var sel = this.state.sel;
+    if (sel === null || !byDay[sel]) { sel = haveDays.length ? Math.max.apply(null, haveDays) : null; }
+    var todayD = (y === 2026 && mo === 12) ? 11 : 0;
+    var cells = [];
+    for (var i = 0; i < lead; i++) { cells.push({ n: '', vis: 'hidden', aria: '', sel: 'false', off: 'true', pick: function () {}, bd: 'transparent', bg: 'transparent', fg: t.muted, cur: 'default', fw: 400, dot: 'transparent', dotBd: 'transparent' }); }
+    var _loop = function (n) {
+      var d = byDay[n];
+      var isSel = n === sel, isToday = n === todayD;
+      var future = y === 2026 && mo === 12 && n > 11;
+      cells.push({
+        n: String(n), vis: 'visible',
+        aria: n + ' ' + MONL[mo - 1] + (d ? ', ' + (d.mood ? MOODS[d.mood] : 'no mood') : ', nothing written') + (isToday ? ', today' : ''),
+        sel: isSel ? 'true' : 'false', off: d ? 'false' : 'true',
+        bd: isToday ? t.ink : (isSel ? t.lineHi : 'transparent'),
+        bg: isSel ? t.panel2 : 'transparent',
+        fg: future ? t.faint : (d ? t.ink : t.muted), fw: isToday ? 600 : 400,
+        cur: d ? 'pointer' : 'default',
+        dot: d && d.mood ? t['m' + d.mood] : 'transparent', dotBd: d ? (d.mood ? 'transparent' : t.faint) : 'transparent',
+        pick: function () { if (d) { self.setState({ sel: n }); } }
+      });
+    };
+    for (var n = 1; n <= nd; n++) { _loop(n); }
+    var sd = sel ? byDay[sel] : null;
+    var selRow = sd ? rowFor(t, sd, {}) : null;
+    var legend = [1, 2, 3, 4, 5].map(function (k) { return { c: t['m' + k], w: MOODS[k] }; });
+    var atEnd = off >= 0;
+    return {
+      t: t, views: views, isList: view === 'list', isCal: view === 'calendar', months: mlist, total: DAYS.length + ' days',
+      monthName: MONL[mo - 1] + ' ' + y, monthCount: haveDays.length + (haveDays.length === 1 ? ' day' : ' days'),
+      wdays: ['M', 'T', 'W', 'T', 'F', 'S', 'S'], cells: cells, legend: legend,
+      hasSel: !!sd, noSel: !sd, sel: selRow || {},
+      prevMonth: function () { self.setState({ mon: off - 1, sel: null }); },
+      nextMonth: function () { if (!atEnd) { self.setState({ mon: off + 1, sel: null }); } },
+      nextOff: atEnd ? 'true' : 'false', nextOp: atEnd ? 0.4 : 1, nextCur: atEnd ? 'default' : 'pointer'
+    };
+  }
+}
+
+</script>
+</body>
+</html>

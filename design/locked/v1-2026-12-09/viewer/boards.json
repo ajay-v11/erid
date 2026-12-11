@@ -560,6 +560,46 @@
   "themed": true
  },
  {
+  "page": "Journal",
+  "pageSlug": "journal",
+  "title": "Today · journal only (step 2)",
+  "file": "JournalToday.html",
+  "name": "JournalToday",
+  "w": 390,
+  "h": 844,
+  "themed": true
+ },
+ {
+  "page": "Journal",
+  "pageSlug": "journal",
+  "title": "A day · read and write",
+  "file": "JournalDay.html",
+  "name": "JournalDay",
+  "w": 390,
+  "h": 844,
+  "themed": true
+ },
+ {
+  "page": "Journal",
+  "pageSlug": "journal",
+  "title": "Your days · list and calendar",
+  "file": "JournalDays.html",
+  "name": "JournalDays",
+  "w": 390,
+  "h": 1100,
+  "themed": true
+ },
+ {
+  "page": "Journal",
+  "pageSlug": "journal",
+  "title": "Search",
+  "file": "JournalSearch.html",
+  "name": "JournalSearch",
+  "w": 390,
+  "h": 844,
+  "themed": true
+ },
+ {
   "page": "Wind & motion",
   "pageSlug": "wind-and-motion",
   "title": "Launch · splash into Home",
