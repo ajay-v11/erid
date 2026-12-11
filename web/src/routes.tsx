@@ -11,6 +11,9 @@ import { JournalDays, JournalSearch } from './screens/journal/Archive';
 import { Devices } from './screens/Devices';
 import { Brand } from './ui/parts';
 import { AppShell } from './shell/AppShell';
+import { homeRoutes } from './screens/home/routes';
+import { plansRoutes } from './screens/plans/routes';
+import { ritualsRoutes } from './screens/rituals/routes';
 
 const paths = { pair: '/pair', setup: '/setup', signin: '/signin', home: '/' } as const;
 
@@ -49,6 +52,9 @@ export const router = createBrowserRouter([
       { path: '/days', element: <JournalDays /> },
       { path: '/search', element: <JournalSearch /> },
       { path: '/settings/devices', element: <Devices /> },
+      ...homeRoutes,
+      ...plansRoutes,
+      ...ritualsRoutes,
     ],
   },
   { path: '*', element: <Navigate to="/" replace /> },
