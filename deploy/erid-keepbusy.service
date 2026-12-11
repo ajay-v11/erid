@@ -1,0 +1,24 @@
+# Keeps the VM's CPU around 40% so Oracle doesn't reclaim it as idle
+# (Always Free instances under ~20% CPU for 7 days can be reclaimed).
+# Runs at the lowest priority: Erid and everything else always come first.
+# Remove once the account is on Pay As You Go.
+[Unit]
+Description=Keep the Erid VM above Oracle's idle threshold
+
+[Service]
+ExecStart=/bin/sh -c 'while :; do :; done'
+CPUQuota=80%
+CPUSchedulingPolicy=idle
+Nice=19
+CPUWeight=1
+MemoryMax=16M
+DynamicUser=yes
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateNetwork=true
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
