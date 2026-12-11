@@ -64,3 +64,6 @@ tmp/
 !/server/webui/dist/.keep
 /bin/
 /server/data/
+
+# Local development data
+/.dev-data/

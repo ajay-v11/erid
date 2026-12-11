@@ -52,7 +52,8 @@ Erid is a personal growth app for one user (the owner): journal, planning (phase
   - `make gen`: regenerate Go types (`server/api/api.gen.go`) from `api/openapi.yaml` with oapi-codegen; commit the result.
   - `erid auth add-device <code> | devices | remove-device <id> | setup | reset-signin --keep <id>`: auth admin, run on the server with the same `ERID_*` env as the service (`erid help` lists them).
   - `erid backup now | status`: take an encrypted backup now; show the last runs and each destination's last success. Restore runs on the Mac: `deploy/restore.md`, `deploy/restore-latest.sh`.
-  - `make deploy HOST=erid.tailf67c00.ts.net`: build for linux/arm64 and install on the VM. One-time VM setup is `deploy/setup.sh`.
+  - `make dev`: the whole app locally in one command (Go server + Vite) at http://localhost:5173, on its own database in `.dev-data/` (never the real one, never backed up). Pair the browser with `make dev-pair CODE=<code>`, get a setup code with `make dev-setup`, run other commands with `make dev-erid ARGS="auth devices"`, start over with `make dev-reset`. Test here before deploying.
+  - `make deploy HOST=erid.tailf67c00.ts.net`: ships only a clean, pushed commit. It refuses uncommitted changes or a HEAD that isn't on GitHub, builds from a fresh checkout of that commit for the VM's architecture, and installs it. So: commit → push → deploy. One-time VM setup is `deploy/setup.sh`.
   - `pnpm install`, then `pnpm dev`: Vite on `http://localhost:5173`, proxying `/api` to `127.0.0.1:8080`. Run the server alongside with `ERID_ORIGIN=http://localhost:5173 make run`, so cookies and passkeys work on localhost.
   - `pnpm gen`: regenerate the TypeScript API types (`packages/core/src/api/schema.d.ts`) from `api/openapi.yaml`; commit the result.
   - `pnpm build` (web app into `web/dist`), `pnpm typecheck`, `pnpm test` (Vitest in `packages/core`). `make web-test` runs typecheck and tests.

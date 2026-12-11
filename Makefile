@@ -1,4 +1,4 @@
-.PHONY: test vet run build gen deploy web web-test
+.PHONY: test vet run build gen deploy dev dev-pair dev-setup dev-erid dev-reset web web-test
 
 test:
 	cd server && go test ./...
@@ -33,3 +33,25 @@ web:
 web-test:
 	pnpm -r typecheck
 	pnpm -r test
+
+# Local development: server + app on a separate database in .dev-data/.
+dev:
+	scripts/dev.sh
+
+DEV_ENV = ERID_ORIGIN=http://localhost:5173 ERID_DATA_DIR=$(CURDIR)/.dev-data ERID_BACKUP_SECRETS_FILE=/dev/null
+
+# make dev-pair CODE=K7Q-4M2   approve the browser showing that code (local only)
+dev-pair:
+	cd server && $(DEV_ENV) go run ./cmd/erid auth add-device $(CODE)
+
+# print a one-time setup code for the local app
+dev-setup:
+	cd server && $(DEV_ENV) go run ./cmd/erid auth setup
+
+# any other command against the local database, e.g. make dev-erid ARGS="auth devices"
+dev-erid:
+	cd server && $(DEV_ENV) go run ./cmd/erid $(ARGS)
+
+# wipe the local database and photos (start over)
+dev-reset:
+	rm -rf .dev-data
