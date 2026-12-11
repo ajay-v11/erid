@@ -7,7 +7,7 @@ Personal use only. Never published.
 ## Status
 - **Design: locked** (9 Dec 2026), extended 10 Dec with sign-in, setup and the Wind & motion pass: 63 boards.
 - **Architecture: approved** (9 Dec 2026). Hosting on Oracle Cloud Always Free, Hyderabad.
-- **Code:** not started. Step 1 (Core + Auth) is planned, reviewed and designed; next is the repo skeleton and a hello-world deploy.
+- **Code:** step 1 (sign-in) and step 2 (Journal) are live at https://erid.ajay-v11.tech, with hourly encrypted backups to Oracle and R2. Next is step 3 (Planning).
 
 ## Read first
 | Doc | For |
