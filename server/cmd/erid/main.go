@@ -7,6 +7,7 @@ import (
 	"database/sql"
 	"fmt"
 	"log/slog"
+	"net/http"
 	"os"
 	"os/signal"
 	"syscall"
@@ -14,6 +15,7 @@ import (
 
 	"github.com/ajay-v11/erid/server/auth"
 	"github.com/ajay-v11/erid/server/core"
+	"github.com/ajay-v11/erid/server/journal"
 	"github.com/ajay-v11/erid/server/webui"
 )
 
@@ -90,11 +92,24 @@ func serve(log *slog.Logger) error {
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
 
+	if err := core.Migrate(ctx, db, journal.Migrations()); err != nil {
+		return err
+	}
+	journalSvc, err := journal.New(db, journal.Options{DataDir: cfg.DataDir, Timezone: cfg.Timezone, Log: log})
+	if err != nil {
+		return err
+	}
 	go authSvc.RunPruner(ctx, 10*time.Minute)
+	go journalSvc.RunPhotoPruner(ctx, 10*time.Minute)
 
+	return core.Serve(ctx, cfg.Addr, newHandler(authSvc, journalSvc), log)
+}
+
+func newHandler(authSvc *auth.Service, journalSvc *journal.Service) http.Handler {
 	mux := core.NewMux()
 	authSvc.Routes(mux)
+	journalSvc.Routes(mux, authSvc)
 	// The web app, for every path the API and /healthz don't claim.
 	mux.Handle("/", webui.Handler())
-	return core.Serve(ctx, cfg.Addr, auth.CSRF(authSvc.Origin())(mux), log)
+	return auth.CSRF(authSvc.Origin())(mux)
 }

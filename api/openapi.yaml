@@ -11,7 +11,7 @@ info:
       `Origin` header exactly equal to the server's origin and a JSON body
       (`Content-Type: application/json`; send `{}` when there is nothing to
       say). Anything else gets 403 `forbidden_origin` or 415
-      `unsupported_media_type`.
+      `unsupported_media_type`. Journal photo upload uses multipart instead.
     - Two cookies, both set and read only by the server:
       `__Host-erid_device` (the paired device, SameSite=Lax, up to 400 days,
       refreshed on use) and `__Host-erid_session` (signed in, SameSite=Strict,
@@ -30,6 +30,8 @@ tags:
     description: First-time setup, unlocked by `erid auth setup` on the server.
   - name: account
     description: Devices, sessions and ways in, for a signed-in owner.
+  - name: journal
+    description: Owner-local journal entries, mood, moments and photos.
 
 paths:
   /api/auth/device:
@@ -337,7 +339,236 @@ paths:
         "400": { $ref: "#/components/responses/Error" }
         "401": { $ref: "#/components/responses/Error" }
 
+  /api/journal/days/{day}:
+    parameters:
+      - $ref: "#/components/parameters/JournalDayPath"
+    get:
+      tags: [journal]
+      security: [{ JournalSession: [] }]
+      operationId: getJournalDay
+      responses:
+        "200":
+          description: The day, even if it has no journal data.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/JournalDay" }
+        default: { $ref: "#/components/responses/Error" }
+  /api/journal/days/{day}/entry:
+    parameters:
+      - $ref: "#/components/parameters/JournalDayPath"
+    put:
+      tags: [journal]
+      security: [{ JournalSession: [] }]
+      operationId: saveJournalEntry
+      description: Last write wins. Identical text keeps its timestamp; empty or whitespace-only text deletes the entry.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [text]
+              properties:
+                text: { type: string, description: Markdown. JSON body limit is 1 MiB. }
+      responses:
+        "200":
+          description: When the entry was saved or deleted.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [updated_at]
+                properties:
+                  updated_at: { $ref: "#/components/schemas/JournalTimestamp" }
+        default: { $ref: "#/components/responses/Error" }
+  /api/journal/days/{day}/mood:
+    parameters:
+      - $ref: "#/components/parameters/JournalDayPath"
+    put:
+      tags: [journal]
+      security: [{ JournalSession: [] }]
+      operationId: saveJournalMood
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/JournalMoodInput" }
+      responses:
+        "200":
+          description: The saved mood.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/JournalMood" }
+        default: { $ref: "#/components/responses/Error" }
+    delete:
+      tags: [journal]
+      security: [{ JournalSession: [] }]
+      operationId: deleteJournalMood
+      requestBody: { $ref: "#/components/requestBodies/Empty" }
+      responses:
+        "204": { description: The day has no mood. }
+        default: { $ref: "#/components/responses/Error" }
+  /api/journal/days/{day}/moments:
+    parameters:
+      - $ref: "#/components/parameters/JournalDayPath"
+    post:
+      tags: [journal]
+      security: [{ JournalSession: [] }]
+      operationId: createJournalMoment
+      description: Supply text or a photo (or both). Without `at`, use now for today or local noon for another day.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/JournalMomentInput" }
+      responses:
+        "201":
+          description: The new moment.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/JournalMoment" }
+        default: { $ref: "#/components/responses/Error" }
+  /api/journal/moments/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema: { type: integer, format: int64, minimum: 1 }
+    patch:
+      tags: [journal]
+      security: [{ JournalSession: [] }]
+      operationId: updateJournalMoment
+      description: Omitted fields stay unchanged. Set `photo_id` to null to remove the photo.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/JournalMomentInput" }
+      responses:
+        "200":
+          description: The updated moment.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/JournalMoment" }
+        default: { $ref: "#/components/responses/Error" }
+    delete:
+      tags: [journal]
+      security: [{ JournalSession: [] }]
+      operationId: deleteJournalMoment
+      requestBody: { $ref: "#/components/requestBodies/Empty" }
+      responses:
+        "204": { description: The moment and its photo have been deleted. }
+        default: { $ref: "#/components/responses/Error" }
+  /api/journal/photos:
+    post:
+      tags: [journal]
+      security: [{ JournalSession: [] }]
+      operationId: uploadJournalPhoto
+      description: Upload one JPEG, PNG or WebP of up to 15 MiB. HEIC/HEIF and other unsupported image types return 415 `unsupported_type`. An unattached upload expires after 24 hours. Each photo can belong to one moment.
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [photo]
+              properties:
+                photo: { type: string, format: binary, x-go-type: string }
+      responses:
+        "201":
+          description: Photo ID to attach to a moment.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [id]
+                properties:
+                  id: { $ref: "#/components/schemas/JournalPhotoId" }
+        default: { $ref: "#/components/responses/Error" }
+  /api/journal/photos/{id}:
+    get:
+      tags: [journal]
+      security: [{ JournalSession: [] }]
+      operationId: getJournalPhoto
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { $ref: "#/components/schemas/JournalPhotoId" }
+      responses:
+        "200":
+          description: Original photo bytes. Cache-Control is private.
+          content:
+            image/jpeg:
+              schema: { type: string, format: binary }
+            image/png:
+              schema: { type: string, format: binary }
+            image/webp:
+              schema: { type: string, format: binary }
+            image/heic:
+              schema: { type: string, format: binary, description: Legacy uploads only. }
+        default: { $ref: "#/components/responses/Error" }
+  /api/journal/days:
+    get:
+      tags: [journal]
+      security: [{ JournalSession: [] }]
+      operationId: listJournalDays
+      parameters:
+        - { name: from, in: query, required: true, schema: { $ref: "#/components/schemas/JournalDate" } }
+        - { name: to, in: query, required: true, schema: { $ref: "#/components/schemas/JournalDate" } }
+      responses:
+        "200":
+          description: Days with journal data, newest first, in the inclusive range.
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/JournalDaySummary" }
+        default: { $ref: "#/components/responses/Error" }
+  /api/journal/search:
+    get:
+      tags: [journal]
+      security: [{ JournalSession: [] }]
+      operationId: searchJournal
+      parameters:
+        - name: q
+          in: query
+          required: true
+          schema: { type: string, maxLength: 200 }
+      responses:
+        "200":
+          description: Up to 30 matching days, best match first, with one highlighted snippet per day. All whitespace-separated prefixes must match. Blank input returns an empty list.
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/JournalSearchHit" }
+        default: { $ref: "#/components/responses/Error" }
+  /api/journal/export.zip:
+    get:
+      tags: [journal]
+      security: [{ JournalSession: [] }]
+      operationId: exportJournal
+      responses:
+        "200":
+          description: ZIP with a Markdown file for each populated day and its attached photos under photos/.
+          content:
+            application/zip:
+              schema: { type: string, format: binary }
+        default: { $ref: "#/components/responses/Error" }
+
 components:
+  securitySchemes:
+    JournalSession:
+      type: apiKey
+      in: cookie
+      name: __Host-erid_session
+  parameters:
+    JournalDayPath:
+      name: day
+      in: path
+      required: true
+      schema: { $ref: "#/components/schemas/JournalDate" }
   requestBodies:
     Empty:
       required: true
@@ -386,7 +617,10 @@ components:
       enum:
         - bad_request            # malformed body
         - forbidden_origin       # Origin missing or not Erid's
-        - unsupported_media_type # not JSON
+        - unsupported_media_type # unexpected request Content-Type
+        - unsupported_type       # unsupported photo format
+        - payload_too_large      # journal body or photo exceeds its limit
+        - photo_in_use           # already attached to another moment
         - no_device              # no valid device cookie
         - not_paired             # device exists but isn't approved yet
         - too_many_pending       # 10 pairing codes already waiting, or 2 from this IP
@@ -587,3 +821,97 @@ components:
           items: { $ref: "#/components/schemas/Passkey" }
         passwordSetAt: { type: string, format: date-time }
         totpSetAt: { type: string, format: date-time }
+
+    JournalDate:
+      type: string
+      pattern: '^[0-9]{4}-[0-9]{2}-[0-9]{2}$'
+      description: Valid YYYY-MM-DD date in the owner's configured timezone.
+    JournalTimestamp:
+      type: integer
+      format: int64
+      description: Unix seconds.
+    JournalPhotoId:
+      type: string
+      pattern: '^[0-9a-f]{32}$'
+    JournalEntry:
+      type: object
+      required: [day, text, created_at, updated_at]
+      properties:
+        day: { $ref: "#/components/schemas/JournalDate" }
+        text: { type: string }
+        created_at: { $ref: "#/components/schemas/JournalTimestamp" }
+        updated_at: { $ref: "#/components/schemas/JournalTimestamp" }
+    JournalMoodInput:
+      type: object
+      required: [value]
+      properties:
+        value:
+          type: integer
+          minimum: 0
+          maximum: 4
+          description: Zero-based dial position (Heavy, Low, Okay, Good, Bright).
+        word: { type: string, maxLength: 500, description: Optional word or line. }
+    JournalMood:
+      type: object
+      required: [day, value, word, updated_at]
+      properties:
+        day: { $ref: "#/components/schemas/JournalDate" }
+        value: { type: integer, minimum: 0, maximum: 4 }
+        word: { type: string }
+        updated_at: { $ref: "#/components/schemas/JournalTimestamp" }
+    JournalMomentInput:
+      type: object
+      properties:
+        text: { type: string, maxLength: 140 }
+        at:
+          allOf: [{ $ref: "#/components/schemas/JournalTimestamp" }]
+          description: Must fall on the moment's owner-local day.
+        photo_id:
+          type: [string, "null"]
+          pattern: '^[0-9a-f]{32}$'
+    JournalMoment:
+      type: object
+      required: [id, day, at, text, created_at, updated_at]
+      properties:
+        id: { type: integer, format: int64 }
+        day: { $ref: "#/components/schemas/JournalDate" }
+        at: { $ref: "#/components/schemas/JournalTimestamp" }
+        text: { type: string }
+        photo_id: { $ref: "#/components/schemas/JournalPhotoId" }
+        created_at: { $ref: "#/components/schemas/JournalTimestamp" }
+        updated_at: { $ref: "#/components/schemas/JournalTimestamp" }
+    JournalDay:
+      type: object
+      required: [day, timezone, moments]
+      properties:
+        day: { $ref: "#/components/schemas/JournalDate" }
+        timezone: { type: string, description: The configured owner timezone. }
+        entry: { $ref: "#/components/schemas/JournalEntry" }
+        mood: { $ref: "#/components/schemas/JournalMood" }
+        moments:
+          type: array
+          items: { $ref: "#/components/schemas/JournalMoment" }
+    JournalDaySummary:
+      type: object
+      required: [day, has_entry, snippet, moment_count]
+      properties:
+        day: { $ref: "#/components/schemas/JournalDate" }
+        has_entry: { type: boolean }
+        snippet: { type: string, description: Plain-text excerpt from the entry or first non-empty moment. }
+        mood: { $ref: "#/components/schemas/JournalMood" }
+        moment_count: { type: integer }
+    JournalSearchHit:
+      type: object
+      required: [day, snippet]
+      properties:
+        day: { $ref: "#/components/schemas/JournalDate" }
+        snippet:
+          type: array
+          description: Plain-text runs, with matching runs flagged for highlighting.
+          items: { $ref: "#/components/schemas/JournalSnippetPart" }
+    JournalSnippetPart:
+      type: object
+      required: [text, highlighted]
+      properties:
+        text: { type: string }
+        highlighted: { type: boolean }

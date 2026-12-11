@@ -51,8 +51,8 @@ export interface ApiOptions {
   fetch?: typeof globalThis.fetch;
 }
 
-/** The auth API, one plain async function per endpoint. Errors throw ApiError. */
-export function createAuthApi(opts: ApiOptions = {}) {
+/** Auth plus the other Erid modules, using the same fetch configuration. */
+export function createApi(opts: ApiOptions = {}) {
   const c = createClient<paths>({
     baseUrl: opts.baseUrl ?? '',
     fetch: opts.fetch,
@@ -60,6 +60,7 @@ export function createAuthApi(opts: ApiOptions = {}) {
     headers: { 'Content-Type': 'application/json' },
   });
   return {
+    journal: createJournalApi(opts),
     getDevice: () => unwrap(c.GET('/api/auth/device')),
     createDevice: () => unwrap(c.POST('/api/auth/device', { body: empty })),
 
@@ -86,4 +87,43 @@ export function createAuthApi(opts: ApiOptions = {}) {
   };
 }
 
-export type AuthApi = ReturnType<typeof createAuthApi>;
+export type AuthApi = ReturnType<typeof createApi>;
+
+export function createJournalApi(opts: ApiOptions = {}) {
+  const c = createClient<paths>({
+    baseUrl: opts.baseUrl ?? '',
+    fetch: opts.fetch,
+    credentials: 'same-origin',
+  });
+  return {
+    day: (day: string) => unwrap(c.GET('/api/journal/days/{day}', { params: { path: { day } } })),
+    saveEntry: (day: string, text: string) =>
+      unwrap(c.PUT('/api/journal/days/{day}/entry', { params: { path: { day } }, body: { text } })),
+    saveMood: (day: string, body: Schemas['JournalMoodInput']) =>
+      unwrap(c.PUT('/api/journal/days/{day}/mood', { params: { path: { day } }, body })),
+    deleteMood: (day: string) =>
+      unwrap(c.DELETE('/api/journal/days/{day}/mood', { params: { path: { day } }, body: empty })),
+    createMoment: (day: string, body: Schemas['JournalMomentInput']) =>
+      unwrap(c.POST('/api/journal/days/{day}/moments', { params: { path: { day } }, body })),
+    updateMoment: (id: number, body: Schemas['JournalMomentInput']) =>
+      unwrap(c.PATCH('/api/journal/moments/{id}', { params: { path: { id } }, body })),
+    deleteMoment: (id: number) =>
+      unwrap(c.DELETE('/api/journal/moments/{id}', { params: { path: { id } }, body: empty })),
+    uploadPhoto: (photo: Blob, filename = 'photo') =>
+      unwrap(c.POST('/api/journal/photos', {
+        body: { photo: filename },
+        bodySerializer: (body) => {
+          const form = new FormData();
+          form.append('photo', photo, body.photo);
+          return form;
+        },
+      })),
+    photo: (id: string) =>
+      unwrap(c.GET('/api/journal/photos/{id}', { params: { path: { id } }, parseAs: 'blob' })),
+    days: (from: string, to: string) => unwrap(c.GET('/api/journal/days', { params: { query: { from, to } } })),
+    search: (q: string) => unwrap(c.GET('/api/journal/search', { params: { query: { q } } })),
+    exportZip: () => unwrap(c.GET('/api/journal/export.zip', { parseAs: 'blob' })),
+  };
+}
+
+export type JournalApi = ReturnType<typeof createJournalApi>;

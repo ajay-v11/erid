@@ -5,6 +5,8 @@ package core
 import (
 	"fmt"
 	"os"
+	"time"
+	_ "time/tzdata" // keep owner timezones available without host zoneinfo
 )
 
 // Config is read from environment variables (on the server, from the
@@ -15,8 +17,10 @@ type Config struct {
 	Addr string
 	// Origin is the exact public origin, e.g. https://erid.ajay-v11.tech.
 	Origin string
-	// DataDir holds the SQLite database.
+	// DataDir holds the SQLite database and journal photos.
 	DataDir string
+	// Timezone defines the owner's calendar day.
+	Timezone *time.Location
 }
 
 // LoadConfig reads the config from the environment, with defaults for
@@ -30,6 +34,15 @@ func LoadConfig() (Config, error) {
 	if c.Addr == "" || c.Origin == "" || c.DataDir == "" {
 		return c, fmt.Errorf("config: ERID_ADDR, ERID_ORIGIN and ERID_DATA_DIR must not be empty")
 	}
+	tz := env("ERID_TZ", "Asia/Kolkata")
+	if tz == "" || tz == "Local" {
+		return c, fmt.Errorf("config: ERID_TZ must name an explicit timezone")
+	}
+	loc, err := time.LoadLocation(tz)
+	if err != nil {
+		return c, fmt.Errorf("config: invalid ERID_TZ: %w", err)
+	}
+	c.Timezone = loc
 	return c, nil
 }
 

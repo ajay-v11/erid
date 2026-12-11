@@ -342,6 +342,180 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/journal/days/{day}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                day: components["parameters"]["JournalDayPath"];
+            };
+            cookie?: never;
+        };
+        get: operations["getJournalDay"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/journal/days/{day}/entry": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                day: components["parameters"]["JournalDayPath"];
+            };
+            cookie?: never;
+        };
+        get?: never;
+        /** @description Last write wins. Identical text keeps its timestamp; empty or whitespace-only text deletes the entry. */
+        put: operations["saveJournalEntry"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/journal/days/{day}/mood": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                day: components["parameters"]["JournalDayPath"];
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["saveJournalMood"];
+        post?: never;
+        delete: operations["deleteJournalMood"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/journal/days/{day}/moments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                day: components["parameters"]["JournalDayPath"];
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Supply text or a photo (or both). Without `at`, use now for today or local noon for another day. */
+        post: operations["createJournalMoment"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/journal/moments/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["deleteJournalMoment"];
+        options?: never;
+        head?: never;
+        /** @description Omitted fields stay unchanged. Set `photo_id` to null to remove the photo. */
+        patch: operations["updateJournalMoment"];
+        trace?: never;
+    };
+    "/api/journal/photos": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Upload one JPEG, PNG or WebP of up to 15 MiB. HEIC/HEIF and other unsupported image types return 415 `unsupported_type`. An unattached upload expires after 24 hours. Each photo can belong to one moment. */
+        post: operations["uploadJournalPhoto"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/journal/photos/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getJournalPhoto"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/journal/days": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listJournalDays"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/journal/search": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["searchJournal"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/journal/export.zip": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["exportJournal"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -361,7 +535,7 @@ export interface components {
             retryAfterSeconds?: number;
         };
         /** @enum {string} */
-        ErrorCode: "bad_request" | "forbidden_origin" | "unsupported_media_type" | "no_device" | "not_paired" | "too_many_pending" | "rate_limited" | "unauthorized" | "setup_needed" | "already_set_up" | "no_setup" | "invalid_code" | "weak_password" | "step_missing" | "wrong" | "paused" | "passkey_failed" | "busy" | "not_found" | "internal";
+        ErrorCode: "bad_request" | "forbidden_origin" | "unsupported_media_type" | "unsupported_type" | "payload_too_large" | "photo_in_use" | "no_device" | "not_paired" | "too_many_pending" | "rate_limited" | "unauthorized" | "setup_needed" | "already_set_up" | "no_setup" | "invalid_code" | "weak_password" | "step_missing" | "wrong" | "paused" | "passkey_failed" | "busy" | "not_found" | "internal";
         /**
          * @description pending: waiting for `erid auth add-device`, `pairing` holds the code.
          *     expired: the code ran out; POST /api/auth/device for a new one.
@@ -486,6 +660,73 @@ export interface components {
             /** Format: date-time */
             totpSetAt?: string;
         };
+        /** @description Valid YYYY-MM-DD date in the owner's configured timezone. */
+        JournalDate: string;
+        /**
+         * Format: int64
+         * @description Unix seconds.
+         */
+        JournalTimestamp: number;
+        JournalPhotoId: string;
+        JournalEntry: {
+            day: components["schemas"]["JournalDate"];
+            text: string;
+            created_at: components["schemas"]["JournalTimestamp"];
+            updated_at: components["schemas"]["JournalTimestamp"];
+        };
+        JournalMoodInput: {
+            /** @description Zero-based dial position (Heavy, Low, Okay, Good, Bright). */
+            value: number;
+            /** @description Optional word or line. */
+            word?: string;
+        };
+        JournalMood: {
+            day: components["schemas"]["JournalDate"];
+            value: number;
+            word: string;
+            updated_at: components["schemas"]["JournalTimestamp"];
+        };
+        JournalMomentInput: {
+            text?: string;
+            /** @description Must fall on the moment's owner-local day. */
+            at?: components["schemas"]["JournalTimestamp"];
+            photo_id?: string | null;
+        };
+        JournalMoment: {
+            /** Format: int64 */
+            id: number;
+            day: components["schemas"]["JournalDate"];
+            at: components["schemas"]["JournalTimestamp"];
+            text: string;
+            photo_id?: components["schemas"]["JournalPhotoId"];
+            created_at: components["schemas"]["JournalTimestamp"];
+            updated_at: components["schemas"]["JournalTimestamp"];
+        };
+        JournalDay: {
+            day: components["schemas"]["JournalDate"];
+            /** @description The configured owner timezone. */
+            timezone: string;
+            entry?: components["schemas"]["JournalEntry"];
+            mood?: components["schemas"]["JournalMood"];
+            moments: components["schemas"]["JournalMoment"][];
+        };
+        JournalDaySummary: {
+            day: components["schemas"]["JournalDate"];
+            has_entry: boolean;
+            /** @description Plain-text excerpt from the entry or first non-empty moment. */
+            snippet: string;
+            mood?: components["schemas"]["JournalMood"];
+            moment_count: number;
+        };
+        JournalSearchHit: {
+            day: components["schemas"]["JournalDate"];
+            /** @description Plain-text runs, with matching runs flagged for highlighting. */
+            snippet: components["schemas"]["JournalSnippetPart"][];
+        };
+        JournalSnippetPart: {
+            text: string;
+            highlighted: boolean;
+        };
     };
     responses: {
         /** @description An error. */
@@ -498,7 +739,9 @@ export interface components {
             };
         };
     };
-    parameters: never;
+    parameters: {
+        JournalDayPath: components["schemas"]["JournalDate"];
+    };
     requestBodies: {
         Empty: {
             content: {
@@ -927,6 +1170,308 @@ export interface operations {
             };
             400: components["responses"]["Error"];
             401: components["responses"]["Error"];
+        };
+    };
+    getJournalDay: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                day: components["parameters"]["JournalDayPath"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The day, even if it has no journal data. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["JournalDay"];
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    saveJournalEntry: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                day: components["parameters"]["JournalDayPath"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @description Markdown. JSON body limit is 1 MiB. */
+                    text: string;
+                };
+            };
+        };
+        responses: {
+            /** @description When the entry was saved or deleted. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        updated_at: components["schemas"]["JournalTimestamp"];
+                    };
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    saveJournalMood: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                day: components["parameters"]["JournalDayPath"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["JournalMoodInput"];
+            };
+        };
+        responses: {
+            /** @description The saved mood. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["JournalMood"];
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    deleteJournalMood: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                day: components["parameters"]["JournalDayPath"];
+            };
+            cookie?: never;
+        };
+        requestBody: components["requestBodies"]["Empty"];
+        responses: {
+            /** @description The day has no mood. */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    createJournalMoment: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                day: components["parameters"]["JournalDayPath"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["JournalMomentInput"];
+            };
+        };
+        responses: {
+            /** @description The new moment. */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["JournalMoment"];
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    deleteJournalMoment: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: components["requestBodies"]["Empty"];
+        responses: {
+            /** @description The moment and its photo have been deleted. */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    updateJournalMoment: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["JournalMomentInput"];
+            };
+        };
+        responses: {
+            /** @description The updated moment. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["JournalMoment"];
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    uploadJournalPhoto: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": {
+                    /** Format: binary */
+                    photo: string;
+                };
+            };
+        };
+        responses: {
+            /** @description Photo ID to attach to a moment. */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        id: components["schemas"]["JournalPhotoId"];
+                    };
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    getJournalPhoto: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["schemas"]["JournalPhotoId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Original photo bytes. Cache-Control is private. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "image/jpeg": string;
+                    "image/png": string;
+                    "image/webp": string;
+                    "image/heic": string;
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    listJournalDays: {
+        parameters: {
+            query: {
+                from: components["schemas"]["JournalDate"];
+                to: components["schemas"]["JournalDate"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Days with journal data, newest first, in the inclusive range. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["JournalDaySummary"][];
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    searchJournal: {
+        parameters: {
+            query: {
+                q: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Up to 30 matching days, best match first, with one highlighted snippet per day. All whitespace-separated prefixes must match. Blank input returns an empty list. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["JournalSearchHit"][];
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    exportJournal: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description ZIP with a Markdown file for each populated day and its attached photos under photos/. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/zip": string;
+                };
+            };
+            default: components["responses"]["Error"];
         };
     };
 }

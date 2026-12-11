@@ -85,6 +85,7 @@ Per-module detail lives in [`docs/modules/`](docs/modules/); the docs index is [
 
 ## 5. Login and security
 - **Login:** single user. Passkeys, plus a password and TOTP as fallback. Devices are registered once. Secure httpOnly session cookies.
+- **CSRF:** global middleware checks the exact Origin on writes before any session lookup. Writes require JSON; `POST /api/journal/photos` requires multipart form data.
 - **Secrets:** API keys are encrypted with a server master key and never returned to the browser.
 - **Private space:** its own passphrase-derived key, auto-lock, never in the vault or in main Rocky's context.
 - **Devices:** every device is paired first, approved only on the server (`erid auth add-device`). This is the main wall: the internet can't reach sign-in without an approved device.
@@ -105,12 +106,12 @@ Per-module detail lives in [`docs/modules/`](docs/modules/); the docs index is [
   - Oracle reclaims always-free VMs that are idle by its measure (roughly under 20% CPU over 7 days), not only ones that are switched off. Erid will sit at low CPU almost all the time, so this is a real risk. Upgrading to Pay As You Go (always-free resources stay free) removes it; still open, see §7.
   - Signup needs a credit card, or a debit card that works like one. PIN-only, prepaid and virtual cards are refused. One free account per person. Set a budget alert of ₹0–100 if upgrading.
 - **Backups:** an hourly `VACUUM INTO` snapshot, encrypted with `age`, uploaded to a private Oracle Object Storage bucket (20 GB always free) and a second copy to Cloudflare R2 (10 GB free), so one Oracle decision can't wipe everything. Up to an hour of loss is accepted. A healthchecks.io ping alerts if backups stop. Litestream was dropped: v0.5 has no encryption. Restores are drilled.
-- **Photos:** Oracle Object Storage (or R2).
+- **Journal photos (2026-12-11):** stored under `ERID_DATA_DIR/photos/`. Encrypted backups must include this directory with the SQLite snapshot; restore them together. Automated backups are pending.
 - **Domain:** `erid.ajay-v11.tech`, an A record pointing at the VM.
 - **In front:** Caddy (automatic HTTPS, security headers). SSH over Tailscale only.
 - **Deploy:** build the web app (`make web`), then build for arm64 with it embedded, copy, restart under systemd. GitHub Actions later.
 - **Web app (2026-12-10):** `server/webui` embeds `web/dist` in the binary and serves it as an SPA fallback; it never answers for `/api/` or `/healthz`. Hashed `/assets/` are cached for a year, `index.html` is `no-cache`, other files revalidate by ETag. No inline scripts, no external hosts (Caddy's CSP).
-- **Portability:** the whole app is one binary plus one SQLite file, so moving hosts later is copy and restart.
+- **Portability:** moving hosts means copying the binary, SQLite snapshot and photo directory, then restarting.
 
 ## 7. Open questions
 1. ~~Web framework~~ → decided: React + Vite (keeps the React Native fallback cheap).

@@ -1,0 +1,78 @@
+package main
+
+import (
+	"encoding/json"
+	"net/http/httptest"
+	"testing"
+	"time"
+
+	"github.com/ajay-v11/erid/server/api"
+	"github.com/ajay-v11/erid/server/auth"
+	"github.com/ajay-v11/erid/server/core"
+	"github.com/ajay-v11/erid/server/journal"
+)
+
+func TestJournalCSRFWiring(t *testing.T) {
+	const origin = "https://erid.test"
+	dir := t.TempDir()
+	db, err := core.OpenDB(dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer db.Close()
+	if err := core.Migrate(t.Context(), db, auth.Migrations(), journal.Migrations()); err != nil {
+		t.Fatal(err)
+	}
+	a, err := auth.New(db, auth.Options{Origin: origin})
+	if err != nil {
+		t.Fatal(err)
+	}
+	j, err := journal.New(db, journal.Options{DataDir: dir, Timezone: time.UTC})
+	if err != nil {
+		t.Fatal(err)
+	}
+	handler := newHandler(a, j)
+	const (
+		photos    = "/api/journal/photos"
+		entry     = "/api/journal/days/2026-12-11/entry"
+		multipart = "multipart/form-data; boundary=photo"
+		jsonType  = "application/json"
+	)
+	for _, tc := range []struct {
+		name, method, path, contentType string
+		origins                         []string
+		status                          int
+		code                            api.ErrorCode
+	}{
+		{"upload without origin", "POST", photos, multipart, nil, 403, api.ForbiddenOrigin},
+		{"upload from elsewhere", "POST", photos, multipart, []string{"https://other.test"}, 403, api.ForbiddenOrigin},
+		{"upload with two origins", "POST", photos, multipart, []string{origin, origin}, 403, api.ForbiddenOrigin},
+		{"multipart upload reaches session check", "POST", photos, multipart, []string{origin}, 401, api.Unauthorized},
+		{"upload requires multipart", "POST", photos, jsonType, []string{origin}, 415, api.UnsupportedMediaType},
+		{"multipart blocked for another method", "PUT", photos, multipart, []string{origin}, 415, api.UnsupportedMediaType},
+		{"multipart blocked for another path", "POST", photos + "/other", multipart, []string{origin}, 415, api.UnsupportedMediaType},
+		{"multipart blocked for encoded path", "POST", "/api/journal/%70hotos", multipart, []string{origin}, 415, api.UnsupportedMediaType},
+		{"entry origin checked first", "PUT", entry, jsonType, nil, 403, api.ForbiddenOrigin},
+		{"entry requires JSON", "PUT", entry, multipart, []string{origin}, 415, api.UnsupportedMediaType},
+		{"entry reaches session check", "PUT", entry, jsonType, []string{origin}, 401, api.Unauthorized},
+		{"unknown read", "GET", "/api/journal/missing", "", nil, 404, api.NotFound},
+		{"unknown write", "POST", "/api/journal/missing", jsonType, []string{origin}, 404, api.NotFound},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			req := httptest.NewRequest(tc.method, origin+tc.path, nil)
+			for _, from := range tc.origins {
+				req.Header.Add("Origin", from)
+			}
+			req.Header.Set("Content-Type", tc.contentType)
+			rec := httptest.NewRecorder()
+			handler.ServeHTTP(rec, req)
+			var got api.Error
+			if err := json.Unmarshal(rec.Body.Bytes(), &got); err != nil {
+				t.Fatalf("want JSON error, got %s (%v)", rec.Body, err)
+			}
+			if rec.Code != tc.status || got.Error != tc.code || got.Message == "" || rec.Header().Get("Content-Type") != jsonType {
+				t.Fatalf("got %d %+v, want %d %s", rec.Code, got, tc.status, tc.code)
+			}
+		})
+	}
+}

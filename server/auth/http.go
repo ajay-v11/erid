@@ -45,8 +45,8 @@ func (s *Service) Routes(mux *http.ServeMux) {
 }
 
 // CSRF refuses any request that can change state (anything but GET, HEAD,
-// OPTIONS) unless its Origin is exactly origin and its body is JSON. A
-// missing Origin is refused. Wrap the whole server in it.
+// OPTIONS) unless its Origin is exactly origin and its body is JSON.
+// The journal photo upload requires multipart instead. Wrap the whole server in it.
 func CSRF(origin string) func(http.Handler) http.Handler {
 	return func(next http.Handler) http.Handler {
 		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -60,8 +60,12 @@ func CSRF(origin string) func(http.Handler) http.Handler {
 				return
 			}
 			mt, _, err := mime.ParseMediaType(r.Header.Get("Content-Type"))
-			if err != nil || mt != "application/json" {
-				writeError(w, http.StatusUnsupportedMediaType, api.UnsupportedMediaType, "send JSON")
+			want, message := "application/json", "send JSON"
+			if r.Method == http.MethodPost && r.URL.EscapedPath() == "/api/journal/photos" {
+				want, message = "multipart/form-data", "send multipart/form-data"
+			}
+			if err != nil || mt != want {
+				writeError(w, http.StatusUnsupportedMediaType, api.UnsupportedMediaType, message)
 				return
 			}
 			next.ServeHTTP(w, r)

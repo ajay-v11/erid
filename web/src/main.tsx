@@ -2,7 +2,7 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { RouterProvider } from 'react-router/dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { CoreProvider, createAuthApi, isApiError } from '@erid/core';
+import { CoreProvider, createApi, isApiError } from '@erid/core';
 import { browserPlatform } from './platform';
 import { installTheme } from './theme';
 import { router } from './routes';
@@ -20,7 +20,7 @@ const queryClient = new QueryClient({
   },
 });
 
-const core = { api: createAuthApi(), platform: browserPlatform() };
+const core = { api: createApi(), platform: browserPlatform() };
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

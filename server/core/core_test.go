@@ -38,3 +38,19 @@ func TestLoadConfigRejectsEmpty(t *testing.T) {
 		t.Fatal("want an error for an empty ERID_ORIGIN")
 	}
 }
+
+func TestLoadConfigJournalTimezone(t *testing.T) {
+	for _, tz := range []string{"America/New_York", "not/a/timezone", "", "Local"} {
+		t.Run(tz, func(t *testing.T) {
+			t.Setenv("ERID_TZ", tz)
+			cfg, err := LoadConfig()
+			if tz == "America/New_York" {
+				if err != nil || cfg.Timezone.String() != tz {
+					t.Fatalf("wanted configured timezone %q, got %v (%v)", tz, cfg.Timezone, err)
+				}
+			} else if err == nil {
+				t.Fatalf("accepted invalid or implicit timezone %q", tz)
+			}
+		})
+	}
+}

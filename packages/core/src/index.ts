@@ -8,3 +8,6 @@ export * from './auth/password';
 export * from './auth/setup';
 export * from './auth/devices';
 export * from './auth/hooks';
+export * from './journal/helpers';
+export * from './journal/autosave';
+export * from './journal/hooks';

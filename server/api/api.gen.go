@@ -42,12 +42,15 @@ const (
 	NotPaired            ErrorCode = "not_paired"
 	PasskeyFailed        ErrorCode = "passkey_failed"
 	Paused               ErrorCode = "paused"
+	PayloadTooLarge      ErrorCode = "payload_too_large"
+	PhotoInUse           ErrorCode = "photo_in_use"
 	RateLimited          ErrorCode = "rate_limited"
 	SetupNeeded          ErrorCode = "setup_needed"
 	StepMissing          ErrorCode = "step_missing"
 	TooManyPending       ErrorCode = "too_many_pending"
 	Unauthorized         ErrorCode = "unauthorized"
 	UnsupportedMediaType ErrorCode = "unsupported_media_type"
+	UnsupportedType      ErrorCode = "unsupported_type"
 	WeakPassword         ErrorCode = "weak_password"
 	Wrong                ErrorCode = "wrong"
 )
@@ -79,6 +82,10 @@ func (e ErrorCode) Valid() bool {
 		return true
 	case Paused:
 		return true
+	case PayloadTooLarge:
+		return true
+	case PhotoInUse:
+		return true
 	case RateLimited:
 		return true
 	case SetupNeeded:
@@ -90,6 +97,8 @@ func (e ErrorCode) Valid() bool {
 	case Unauthorized:
 		return true
 	case UnsupportedMediaType:
+		return true
+	case UnsupportedType:
 		return true
 	case WeakPassword:
 		return true
@@ -168,6 +177,113 @@ type Error struct {
 
 // ErrorCode defines model for ErrorCode.
 type ErrorCode string
+
+// JournalDate Valid YYYY-MM-DD date in the owner's configured timezone.
+type JournalDate = string
+
+// JournalDay defines model for JournalDay.
+type JournalDay struct {
+	// Day Valid YYYY-MM-DD date in the owner's configured timezone.
+	Day     JournalDate     `json:"day"`
+	Entry   *JournalEntry   `json:"entry,omitempty"`
+	Moments []JournalMoment `json:"moments"`
+	Mood    *JournalMood    `json:"mood,omitempty"`
+
+	// Timezone The configured owner timezone.
+	Timezone string `json:"timezone"`
+}
+
+// JournalDaySummary defines model for JournalDaySummary.
+type JournalDaySummary struct {
+	// Day Valid YYYY-MM-DD date in the owner's configured timezone.
+	Day         JournalDate  `json:"day"`
+	HasEntry    bool         `json:"has_entry"`
+	MomentCount int          `json:"moment_count"`
+	Mood        *JournalMood `json:"mood,omitempty"`
+
+	// Snippet Plain-text excerpt from the entry or first non-empty moment.
+	Snippet string `json:"snippet"`
+}
+
+// JournalEntry defines model for JournalEntry.
+type JournalEntry struct {
+	// CreatedAt Unix seconds.
+	CreatedAt JournalTimestamp `json:"created_at"`
+
+	// Day Valid YYYY-MM-DD date in the owner's configured timezone.
+	Day  JournalDate `json:"day"`
+	Text string      `json:"text"`
+
+	// UpdatedAt Unix seconds.
+	UpdatedAt JournalTimestamp `json:"updated_at"`
+}
+
+// JournalMoment defines model for JournalMoment.
+type JournalMoment struct {
+	// At Unix seconds.
+	At JournalTimestamp `json:"at"`
+
+	// CreatedAt Unix seconds.
+	CreatedAt JournalTimestamp `json:"created_at"`
+
+	// Day Valid YYYY-MM-DD date in the owner's configured timezone.
+	Day     JournalDate     `json:"day"`
+	Id      int64           `json:"id"`
+	PhotoId *JournalPhotoId `json:"photo_id,omitempty"`
+	Text    string          `json:"text"`
+
+	// UpdatedAt Unix seconds.
+	UpdatedAt JournalTimestamp `json:"updated_at"`
+}
+
+// JournalMomentInput defines model for JournalMomentInput.
+type JournalMomentInput struct {
+	// At Must fall on the moment's owner-local day.
+	At      *JournalTimestamp `json:"at,omitempty"`
+	PhotoId *string           `json:"photo_id"`
+	Text    *string           `json:"text,omitempty"`
+}
+
+// JournalMood defines model for JournalMood.
+type JournalMood struct {
+	// Day Valid YYYY-MM-DD date in the owner's configured timezone.
+	Day JournalDate `json:"day"`
+
+	// UpdatedAt Unix seconds.
+	UpdatedAt JournalTimestamp `json:"updated_at"`
+	Value     int              `json:"value"`
+	Word      string           `json:"word"`
+}
+
+// JournalMoodInput defines model for JournalMoodInput.
+type JournalMoodInput struct {
+	// Value Zero-based dial position (Heavy, Low, Okay, Good, Bright).
+	Value int `json:"value"`
+
+	// Word Optional word or line.
+	Word *string `json:"word,omitempty"`
+}
+
+// JournalPhotoId defines model for JournalPhotoId.
+type JournalPhotoId = string
+
+// JournalSearchHit defines model for JournalSearchHit.
+type JournalSearchHit struct {
+	// Day Valid YYYY-MM-DD date in the owner's configured timezone.
+	Day JournalDate `json:"day"`
+
+	// Snippet Plain-text runs, with matching runs flagged for highlighting.
+	Snippet []JournalSnippetPart `json:"snippet"`
+}
+
+// JournalSnippetPart defines model for JournalSnippetPart.
+type JournalSnippetPart struct {
+	Highlighted bool   `json:"highlighted"`
+	Text        string `json:"text"`
+}
+
+// JournalTimestamp Unix seconds.
+type JournalTimestamp = int64
 
 // Methods defines model for Methods.
 type Methods struct {
@@ -255,8 +371,33 @@ type WebAuthnOptions struct {
 	PublicKey map[string]any `json:"publicKey"`
 }
 
+// JournalDayPath Valid YYYY-MM-DD date in the owner's configured timezone.
+type JournalDayPath = JournalDate
+
 // PublicKeyCredential Other members (authenticatorAttachment, clientExtensionResults) may be present.
 type PublicKeyCredential = PublicKeyCredentialJSON
+
+// ListJournalDaysParams defines parameters for ListJournalDays.
+type ListJournalDaysParams struct {
+	From JournalDate `form:"from" json:"from"`
+	To   JournalDate `form:"to" json:"to"`
+}
+
+// SaveJournalEntryJSONBody defines body for SaveJournalEntry for application/json ContentType.
+type SaveJournalEntryJSONBody struct {
+	// Text Markdown. JSON body limit is 1 MiB.
+	Text string `json:"text"`
+}
+
+// UploadJournalPhotoMultipartBody defines body for UploadJournalPhoto for multipart/form-data ContentType.
+type UploadJournalPhotoMultipartBody struct {
+	Photo string `json:"photo"`
+}
+
+// SearchJournalParams defines parameters for SearchJournal.
+type SearchJournalParams struct {
+	Q string `form:"q" json:"q"`
+}
 
 // CreateDeviceJSONRequestBody defines body for CreateDevice for application/json ContentType.
 type CreateDeviceJSONRequestBody = Empty
@@ -302,3 +443,24 @@ type SignOutJSONRequestBody = Empty
 
 // SignOutEverywhereJSONRequestBody defines body for SignOutEverywhere for application/json ContentType.
 type SignOutEverywhereJSONRequestBody = Empty
+
+// SaveJournalEntryJSONRequestBody defines body for SaveJournalEntry for application/json ContentType.
+type SaveJournalEntryJSONRequestBody SaveJournalEntryJSONBody
+
+// CreateJournalMomentJSONRequestBody defines body for CreateJournalMoment for application/json ContentType.
+type CreateJournalMomentJSONRequestBody = JournalMomentInput
+
+// DeleteJournalMoodJSONRequestBody defines body for DeleteJournalMood for application/json ContentType.
+type DeleteJournalMoodJSONRequestBody = Empty
+
+// SaveJournalMoodJSONRequestBody defines body for SaveJournalMood for application/json ContentType.
+type SaveJournalMoodJSONRequestBody = JournalMoodInput
+
+// DeleteJournalMomentJSONRequestBody defines body for DeleteJournalMoment for application/json ContentType.
+type DeleteJournalMomentJSONRequestBody = Empty
+
+// UpdateJournalMomentJSONRequestBody defines body for UpdateJournalMoment for application/json ContentType.
+type UpdateJournalMomentJSONRequestBody = JournalMomentInput
+
+// UploadJournalPhotoMultipartRequestBody defines body for UploadJournalPhoto for multipart/form-data ContentType.
+type UploadJournalPhotoMultipartRequestBody UploadJournalPhotoMultipartBody
