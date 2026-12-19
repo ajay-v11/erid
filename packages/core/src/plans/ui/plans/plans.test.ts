@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { Schemas } from '../../../api/client';
 import {
   addDraftItem, addDraftSection, clockLine, goalColourCss, goalFlavour, goalProgressMeta, importPastedList, missingGoalPresets,
-  monthClock, moveDraftNode, nextGoalTask, pasteSummary, phaseMainGoal, plansOverview, readPastedList, removeDraftNode,
+  monthClock, moveDraftNode, nextGoalTask, pasteSummary, phaseMainGoal, phaseRangeLabel, phaseStartsIn, plansOverview, readPastedList, removeDraftNode,
   roadmapDetail, roadmapDraft, roadmapInput, roadmapOutline, roomLine, sectionToComplete, sessionsDetail, sessionsRange,
   setDraftWeekly, toggleGoalArea, weeksSummary, isoWeekKey,
 } from '.';
@@ -199,6 +199,22 @@ describe('plans overview', () => {
     expect(plansOverview(last).hero.action?.to).toBe('/rituals/phase/9/end');
     const before = plansOverview({ ...last, day: { ...emptyDay('2026-12-07'), tasks: [] } });
     expect(before.hero.action).toBeUndefined();
+  });
+  it('reads a phase that starts in the future honestly', () => {
+    const phase = {
+      id: 9, name: 'Winter Build', start: '2026-12-20', end: '2027-01-16', weeks: 4, day: 0, total_days: 28,
+      score: score(5, 0),
+      targets: [{ target: { goal_id: 1, title: 'DSA roadmap', count: 5, metric: 'roadmap_items' as const }, score: score(5, 0) }],
+    };
+    const t = today({ goals: [dsa()], phase });
+    const o = plansOverview(t);
+    expect(o.hero).toMatchObject({ badge: 'Starts 20 Dec', percent: 0, line: 'Not started yet; it starts in 12 days' });
+    expect(o.hero.phase?.range).toBe('20 Dec → 16 Jan · in 12 days');
+    expect(o.hero.action).toBeUndefined();
+    expect(phaseRangeLabel(phase, '2026-12-19')).toBe('20 Dec → 16 Jan · tomorrow');
+    expect(phaseStartsIn('2026-12-08', '2026-12-08')).toBe('starts today');
+    const d = roadmapDetail(dsa(), t);
+    expect(d.hero).toMatchObject({ badge: 'Winter Build · starts 20 Dec', line: 'DSA roadmap · starts in 12 days' });
   });
   it('picks the goal holding most of the phase targets', () => {
     const fitness = goal([], { id: 2, name: 'Fitness', colour: 'fit', icon: 'dumbbell' });

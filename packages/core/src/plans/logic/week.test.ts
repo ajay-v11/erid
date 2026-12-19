@@ -3,6 +3,7 @@ import {
   bestWeekdayLabel, compareWeekday, dayOfWeek, doneOfLabel, isoWeek, isoWeekMonday, isoWeeksInYear, phaseDay, phaseEnd,
   scorePercent, sumTallies, weekDays, weekLabel, weekRange, weekStart,
 } from './week';
+import { isCivilDate } from './dates';
 
 describe('ISO weeks', () => {
   it.each([
@@ -58,6 +59,16 @@ describe('ISO weeks', () => {
 });
 
 describe('phase days', () => {
+  it('accepts only real calendar days from a date input', () => {
+    expect(isCivilDate('2027-02-28')).toBe(true);
+    expect(isCivilDate('2027-02-29')).toBe(false);
+    expect(isCivilDate('')).toBe(false);
+    expect(isCivilDate('2027-2-1')).toBe(false);
+  });
+  it('recalculates the last day from a future start', () => {
+    expect(phaseEnd('2027-01-04', 4 * 7)).toBe('2027-01-31');
+    expect(phaseEnd('2028-02-01', 7)).toBe('2028-02-07');
+  });
   it('reads "Day 36 of 84"', () => {
     expect(phaseDay('2026-11-03', 84, '2026-12-08')).toEqual({ day: 36, of: 84, status: 'during' });
     expect(phaseDay('2026-11-03', 84, '2026-11-03')).toEqual({ day: 1, of: 84, status: 'during' });

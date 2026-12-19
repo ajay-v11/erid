@@ -241,13 +241,28 @@ try {
   await page.locator('#ritual-phase-name').fill('Winter Build');
   await page.getByRole('button', { name: '4 weeks' }).click();
   await page.getByRole('checkbox', { name: /DSA/ }).click();
+  // The start defaults to today; choosing a future day moves the end with it.
+  const short = (date) => {
+    const d = new Date(`${date}T00:00:00Z`);
+    return `${['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][d.getUTCDay()]} ${d.getUTCDate()} ${['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][d.getUTCMonth()]}`;
+  };
+  const dates = page.getByRole('region', { name: 'Dates' });
+  await dates.getByRole('button', { name: `Starts ${short(day)}, today. Change the start date` }).waitFor();
+  const later = addDays(day, 10);
+  await page.locator('.ritual-date-input').fill(later, { force: true });
+  await dates.getByText(short(later), { exact: true }).waitFor();
+  await dates.getByText(short(addDays(later, 27)), { exact: true }).waitFor();
   await page.getByRole('button', { name: 'Start phase' }).click();
   await page.waitForURL('**/plans');
   const current = await api('/api/plans/phases/current');
   assert.equal(current.phase?.name, 'Winter Build');
   assert.equal(current.phase?.weeks, 4);
+  assert.equal(current.phase?.start, later);
+  assert.equal(current.phase?.end, addDays(later, 27));
+  assert.equal(current.phase?.day, 0);
   assert.ok(current.phase?.targets.length > 0);
-  step('phase create started Winter Build with DSA targets');
+  await page.getByText('starts in 10 days', { exact: false }).first().waitFor();
+  step('phase create started Winter Build in ten days with DSA targets; Plans says when it starts');
 
   ok = true;
 } catch (error) {

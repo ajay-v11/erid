@@ -50,6 +50,12 @@ export function isValidCivilDate(year: number, month: number, day: number): bool
   return day <= daysInMonth(year, month);
 }
 
+/** True for a real calendar day written 'YYYY-MM-DD' (what a date input gives, or '' when cleared). */
+export function isCivilDate(value: string): value is CivilDate {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+  return !!m && isValidCivilDate(Number(m[1]), Number(m[2]), Number(m[3]));
+}
+
 export function daysInMonth(year: number, month: number): number {
   return new Date(Date.UTC(year, month, 0)).getUTCDate();
 }

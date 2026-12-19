@@ -287,9 +287,16 @@ describe('month set', () => {
   it('assembles counts per goal and chosen roadmap items, ignoring archived goals', () => {
     expect(monthTargets([goal, { ...other, archived: true }], { 1: 12 }, [10])).toEqual([
       { goal_id: 1, title: 'DSA', roadmap_item_id: undefined, count: 12, metric: 'tasks' },
-      { goal_id: 1, title: 'Graphs', roadmap_item_id: 10, count: 1, metric: 'roadmap_items' },
+      { goal_id: 1, title: 'Graphs', roadmap_item_id: 10, count: 1, metric: 'roadmap_items', item_kind: 'topic' },
     ]);
     expect(monthTargets([goal], {}, [])).toEqual([]);
+  });
+
+  it('counts a chosen section once, by its own kind, not each topic inside it', () => {
+    const sectioned: Goal = { ...goal, roadmap: [{ ...goal.roadmap[0]!, kind: 'section' }, goal.roadmap[1]!] };
+    expect(monthTargets([sectioned], {}, [10])).toEqual([
+      { goal_id: 1, title: 'Graphs', roadmap_item_id: 10, count: 1, metric: 'roadmap_items', item_kind: 'section' },
+    ]);
   });
 
   it('offers chips to roadmap goals and a stepper to a sessions goal with a split', () => {

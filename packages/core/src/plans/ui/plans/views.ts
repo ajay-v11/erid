@@ -3,7 +3,7 @@
 
 import type { Schemas } from '../../../api/client';
 import {
-  addDays, daysInMonth, describeDay, formatDayMonth, formatTaskTime, localClock, monthShortNames,
+  addDays, daysBetween, daysInMonth, describeDay, formatDayMonth, formatTaskTime, localClock, monthShortNames,
   parseCivilDate, weekdayIndex, weekdayShortNames, type CivilDate,
 } from '../../logic/dates';
 import { isoWeek, weekStart } from '../../logic/week';
@@ -32,9 +32,18 @@ export function isoWeekKey(date: CivilDate): string {
 /** 'YYYY-MM' for a date. */
 export const monthKeyOf = (date: CivilDate) => date.slice(0, 7);
 
-/** '3 Nov → 25 Jan · day 36 of 84' */
-export function phaseRangeLabel(phase: Pick<Phase, 'start' | 'end' | 'day' | 'total_days'>): string {
-  return `${formatDayMonth(phase.start)} → ${formatDayMonth(phase.end)} · day ${Math.max(1, phase.day)} of ${phase.total_days}`;
+/** 'starts tomorrow', 'starts in 12 days' for a phase that hasn't begun. */
+export function phaseStartsIn(start: CivilDate, today: CivilDate): string {
+  const days = daysBetween(today, start);
+  if (days <= 0) return 'starts today';
+  return days === 1 ? 'starts tomorrow' : `starts in ${days} days`;
+}
+
+/** '3 Nov → 25 Jan · day 36 of 84', or '5 Jan → 1 Mar · in 17 days' before it begins. */
+export function phaseRangeLabel(phase: Pick<Phase, 'start' | 'end' | 'day' | 'total_days'>, today?: CivilDate): string {
+  const range = `${formatDayMonth(phase.start)} → ${formatDayMonth(phase.end)}`;
+  if (phase.day < 1 && today) return `${range} · ${phaseStartsIn(phase.start, today).replace(/^starts /, '')}`;
+  return `${range} · day ${Math.max(1, phase.day)} of ${phase.total_days}`;
 }
 
 /** Which week of the phase today falls in, 1-based. */
@@ -174,11 +183,12 @@ export function plansOverview(today: Today): PlansOverview {
   if (phase) {
     const phaseClock = Math.round((Math.max(0, phase.day) / phase.total_days) * 100);
     const ended = date >= phase.end;
+    const waiting = phase.day < 1;
     hero = {
-      badge: phase.day < 1 ? `Starts ${formatDayMonth(phase.start)}` : `Week ${phaseWeek(phase)} of ${phase.weeks}`,
+      badge: waiting ? `Starts ${formatDayMonth(phase.start)}` : `Week ${phaseWeek(phase)} of ${phase.weeks}`,
       percent: phase.score.percent, caption: 'overall',
-      line: clockLine(phase.score.percent, phaseClock),
-      phase: { name: phase.name, range: phaseRangeLabel(phase) },
+      line: waiting ? `Not started yet; it ${phaseStartsIn(phase.start, date)}` : clockLine(phase.score.percent, phaseClock),
+      phase: { name: phase.name, range: phaseRangeLabel(phase, date) },
       ...(ended && { action: { label: 'Close the phase', meta: `${phase.name} ended ${formatDayMonth(phase.end)}`, to: `/rituals/phase/${phase.id}/end` } }),
     };
   } else {
@@ -271,9 +281,12 @@ export function roadmapDetail(goal: Goal, today: Today): RoadmapDetail {
   let hero: RoadmapDetail['hero'];
   if (phase && phaseTargets.length) {
     const percent = Math.round(phaseTargets.reduce((n, t) => n + t.score.percent, 0) / phaseTargets.length);
+    const waiting = phase.day < 1;
     hero = {
-      badge: `${phase.name} · week ${phaseWeek(phase)}`, percent, caption: 'of phase goal',
-      line: `${phaseTargets.map((t) => t.target.title).join(' + ')} · day ${Math.max(1, phase.day)} of ${phase.total_days}`,
+      badge: waiting ? `${phase.name} · starts ${formatDayMonth(phase.start)}` : `${phase.name} · week ${phaseWeek(phase)}`,
+      percent, caption: 'of phase goal',
+      line: `${phaseTargets.map((t) => t.target.title).join(' + ')} · ${waiting
+        ? phaseStartsIn(phase.start, today.day.day) : `day ${Math.max(1, phase.day)} of ${phase.total_days}`}`,
     };
   } else {
     hero = {
@@ -382,7 +395,8 @@ export function sessionsDetail(goal: Goal, today: Today, activity: Activity): Se
   const scale = Math.max(target ?? 0, ...bars.map((b) => b.count), 1);
   for (const b of bars) b.height = b.count / scale;
 
-  const phase = today.phase;
+  // A phase that hasn't started yet says nothing about pace; use recent weeks.
+  const phase = today.phase && today.phase.day > 0 ? today.phase : undefined;
   const firstCounted = bars.findIndex((b) => b.count > 0);
   const past = bars.filter((b, i) => !b.current && i >= (firstCounted < 0 ? bars.length : firstCounted)
     && (!phase || b.week >= isoWeekKey(phase.start)));

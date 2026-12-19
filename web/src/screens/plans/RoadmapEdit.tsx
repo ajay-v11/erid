@@ -124,7 +124,7 @@ function Editor({ goal }: { goal: Goal }) {
               <div className="p-ed-section">
                 <span className="p-ed-lockcell" aria-hidden="true">{focus.children.some((c) => c.done) ? <LockIcon /> : <Dot colour={goal.colour} />}</span>
                 <span className="p-grow">
-                  <span className="p-ed-title row-title">{focus.head.title}
+                  <span className="p-ed-title row-title"><span className="ellipsis">{focus.head.title}</span>
                     {focus.head.key === draftCurrentKey(draft) && <span className="p-pill"><Dot colour={goal.colour} />Current</span>}
                   </span>
                   <span className="p-ed-sub">{noun(2)} a week</span>

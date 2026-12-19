@@ -1,7 +1,7 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
 import {
-  formatDayMonth, formatDayShort, goalSummary, goalTargets, countWord, phaseEnd, phaseTargets, phaseWeeks, useCreatePlansPhase,
+  formatDayMonth, formatDayShort, goalSummary, isCivilDate, goalTargets, countWord, phaseEnd, phaseTargets, phaseWeeks, useCreatePlansPhase,
   useFinishPhase, useOptionalRitual, usePlansGoals, usePlansPhase, usePlansToday, useRitualAction, weekRange,
   type Goal, type Ritual, type Schemas,
 } from '@erid/core';
@@ -12,16 +12,24 @@ export function PhaseCreate() {
   const today = usePlansToday();
   if (!today.data) return <Pending label="the new phase" error={today.isError} retry={() => void today.refetch()} />;
   if (today.data.phase) return <Frame action={<Primary to="/plans">Back to Plans</Primary>}>
-    <Header title="New phase" /><Heading lead={today.data.phase.name} rest="is still open." />
-    <p className="ritual-sub">It ends {formatDayShort(today.data.phase.end)}.</p>
+    <Header title="New phase" />
+    {today.data.phase.start > today.data.day.day ? <>
+      <Heading lead={today.data.phase.name} rest="is set." />
+      <p className="ritual-sub">It starts {formatDayShort(today.data.phase.start)} and ends {formatDayShort(today.data.phase.end)}.</p>
+    </> : <>
+      <Heading lead={today.data.phase.name} rest="is still open." />
+      <p className="ritual-sub">It ends {formatDayShort(today.data.phase.end)}.</p>
+    </>}
     {today.data.day.day >= today.data.phase.end && <Link className="ritual-inline" to={`/rituals/phase/${today.data.phase.id}/end`}>End this phase</Link>}
   </Frame>;
-  return <PhaseForm start={today.data.day.day} goals={today.data.goals} />;
+  return <PhaseForm today={today.data.day.day} goals={today.data.goals} />;
 }
 
-function PhaseForm({ start, goals }: { start: string; goals: Goal[] }) {
+function PhaseForm({ today, goals }: { today: string; goals: Goal[] }) {
   const [params] = useSearchParams();
   const [name, setName] = useState('');
+  const [start, setStart] = useState(today);
+  const picker = useRef<HTMLInputElement>(null);
   const [weeks, setWeeks] = useState(() => phaseWeeks(params.get('weeks')));
   const [custom, setCustom] = useState(() => ![4, 8, 12].includes(weeks));
   const [selected, setSelected] = useState<number[]>([]);
@@ -57,7 +65,14 @@ function PhaseForm({ start, goals }: { start: string; goals: Goal[] }) {
       </div>}
     </div>
     <section className="panel ritual-date-band" aria-label="Dates">
-      <div><span className="label">Starts</span><span className="mono">{formatDayShort(start)}</span></div>
+      <div className="ritual-date-start">
+        <span className="label" id="ritual-phase-start-label">Starts</span>
+        <button type="button" className="mono ritual-date-pick press" disabled={action.busy}
+          aria-label={`Starts ${formatDayShort(start)}${start === today ? ', today' : ''}. Change the start date`}
+          onClick={() => openPicker(picker.current)}>{formatDayShort(start)}</button>
+        <input ref={picker} type="date" className="ritual-date-input" tabIndex={-1} aria-labelledby="ritual-phase-start-label"
+          value={start} required onChange={(event) => { if (isCivilDate(event.target.value)) setStart(event.target.value); }} />
+      </div>
       <div><span className="label">Ends</span><span className="mono">{formatDayShort(end)}</span></div>
       <div><span className="label">Days</span><span className="mono">{weeks * 7}</span></div>
     </section>
@@ -77,6 +92,12 @@ function PhaseForm({ start, goals }: { start: string; goals: Goal[] }) {
     </section>
     <p className="ritual-phase-optional">Phases are optional. Skip it, and weeks and months still work on their own.</p>
   </Frame>;
+}
+
+/** Opens the native date picker; falls back to focusing the field where showPicker is missing. */
+function openPicker(input: HTMLInputElement | null) {
+  if (!input) return;
+  try { input.showPicker(); } catch { input.focus(); }
 }
 
 export function PhaseEnd() {

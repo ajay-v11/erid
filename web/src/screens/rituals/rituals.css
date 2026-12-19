@@ -87,6 +87,7 @@
 .ritual-steps span { flex: 1; background: var(--track); }
 .ritual-steps .on { background: var(--ink); }
 .ritual-dot { width: 6px; height: 6px; display: inline-block; flex: none; border-radius: 50%; vertical-align: .15em; }
+.ritual-meta > .ritual-dot { margin-right: 4px; }
 .ritual-check {
   flex: none;
   width: 22px; height: 22px;
@@ -200,7 +201,8 @@
 .ritual-result-row > strong { flex: 1; }
 .ritual-result-lined .ritual-track { margin-top: 8px; }
 .ritual-result-detail { padding-left: 16px; }
-.ritual-result-note { margin: 2px 0 0 16px; font-size: 13px; line-height: 16px; color: var(--muted); }
+.ritual-result-lined > .ritual-result-row { height: 20px; }
+.ritual-result-note { margin: 0 0 0 16px; font-size: 13px; line-height: 16px; color: var(--muted); }
 .ritual-percent.quiet { color: var(--muted); }
 .ritual-disclosure + .ritual-result-detail { padding-bottom: 12px; }
 .ritual-disclosure { width: 100%; min-height: 48px; border: 0; padding: 0; background: none; color: var(--ink); text-align: left; font: inherit; }
@@ -271,6 +273,12 @@
 .ritual-custom-length .ritual-stepper > button span { border-radius: 50%; }
 .ritual .ritual-date-band { display: grid; grid-template-columns: 1fr 1fr 56px; margin-top: 16px; padding-block: 12px; }
 .ritual-date-band .mono { display: block; margin-top: 4px; font-size: 14px; }
+/* The start day is a quiet control: the same mono text, a dotted underline, the native picker underneath. */
+.ritual-date-start { position: relative; }
+.ritual-date-band .ritual-date-pick { padding: 0; border: 0; background: none; color: inherit; text-align: left; cursor: pointer;
+  text-decoration: underline dotted var(--line-hi); text-underline-offset: 4px; }
+.ritual-date-pick:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; border-radius: 4px; }
+.ritual-date-input { position: absolute; left: 0; bottom: 0; width: 1px; height: 1px; padding: 0; border: 0; opacity: 0; pointer-events: none; }
 .ritual-goal-label { display: flex; justify-content: space-between; gap: 8px; margin-top: 20px; }
 .ritual .ritual-phase-goals { margin-top: 8px; }
 .ritual-phase-goals button { display: flex; width: 100%; }

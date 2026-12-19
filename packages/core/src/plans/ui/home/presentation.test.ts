@@ -135,6 +135,13 @@ describe('homeView', () => {
     expect(homeView(today({ phase }), midday).desktopLine).toBe('Tuesday, 8 Dec · Week 50 · Day 36 of 84');
   });
 
+  it('names a phase that has not started yet on the desktop line', () => {
+    const phase: Schemas['PlansPhase'] = { id: 1, name: 'Winter', start: '2026-12-14', end: '2027-01-10', weeks: 4, day: 0, total_days: 28, targets: [], score: score(0, 0) };
+    const v = homeView(today({ phase }), midday);
+    expect(v.desktopLine).toBe('Tuesday, 8 Dec · Week 50 · Winter starts 14 Dec');
+    expect(v.hero.num).not.toBe('Day 1');
+  });
+
   it('leaves skipped tasks out of the count', () => {
     const skipped = tasks.map((t) => t.id === 4 ? { ...t, skipped: true } : t);
     const v = homeView(today({ day: { ...today().day, tasks: skipped } }), midday);

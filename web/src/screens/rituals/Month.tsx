@@ -6,7 +6,6 @@ import {
   openRoadmapSections,
   type Goal, type Schemas,
 } from '@erid/core';
-import { ChevronRight } from '../../ui/icons';
 import { Alert } from '../../ui/parts';
 import { Bar, Calendar, Frame, GoalDot, Header, Heading, Hero, Lock, Pending, Primary, Stepper } from './parts';
 
@@ -36,7 +35,7 @@ function MonthReviewForm({ month, goals }: { month: Month; goals: Goal[] }) {
     <Primary busy={action.busy} onClick={() => void action.run(async () => {
       if (!month.review?.completed_at) await save.mutateAsync({ answers: { score: month.score } });
       void navigate(`/rituals/month-set/${next}`);
-    })}>On to {monthName(`${next}-01`)}<ChevronRight size={18} /></Primary>
+    })}>On to {monthName(`${next}-01`)}</Primary>
   </>}>
     <Header title="Month review" meta={formatJournalDate(month.start, { month: 'short', year: 'numeric' })} />
     <Heading lead={`${name},`} rest="in full" />

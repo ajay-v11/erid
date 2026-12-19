@@ -70,10 +70,14 @@ function useTicks(goal: Goal) {
   const [error, setError] = useState<string>();
   const tickItem = (item: Item) => {
     const done = item.done_at === undefined;
-    const section = done ? sectionToComplete(goal, item.id) : undefined;
+    // Ticking the last topic closes its section; unticking a topic reopens a closed section.
+    const parent = item.parent_id ? goal.roadmap.find((row) => row.id === item.parent_id) : undefined;
+    const section = done ? sectionToComplete(goal, item.id) : parent?.done_at !== undefined ? parent?.id : undefined;
     setError(undefined);
     setItem.mutate({ id: item.id, done }, {
-      onSuccess: () => { if (section) setItem.mutate({ id: section, done: true }); },
+      onSuccess: () => {
+        if (section) setItem.mutate({ id: section, done }, { onError: () => setError(`Couldn't update the section of ${item.title}. Try again.`) });
+      },
       onError: () => setError(`Couldn't update ${item.title}. Try again.`),
     });
   };
@@ -216,6 +220,7 @@ function RoadmapGoal({ goal, today }: { goal: Goal; today: Today }) {
       </Hero>
       <Tiles tiles={view.tiles} />
       {error && <Alert>{error}</Alert>}
+      {(create.isError || remove.isError) && <Alert>Couldn't change tomorrow's plan. Try again.</Alert>}
       <span className="label p-section-label">Roadmap</span>
       {rows.length ? <ul className="p-list" aria-label="Roadmap">{rows}</ul> : (
         <div className="p-list p-list-empty">

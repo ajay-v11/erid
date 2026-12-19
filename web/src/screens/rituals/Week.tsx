@@ -6,7 +6,7 @@ import {
   usePlansWeek, useRitualAction, useSavePlansRitual, weekPlanDrafts, weekPlanRequest, weekRange, weekdayIndex, weekdayNames,
   type Goal, type PlacementDraft, type Ritual, type Schemas, type Target,
 } from '@erid/core';
-import { Check, ChevronRight } from '../../ui/icons';
+import { Check } from '../../ui/icons';
 import { Alert } from '../../ui/parts';
 import { Bar, Frame, GoalDot, Header, Heading, Hero, Lock, Pending, Primary, Stepper } from './parts';
 
@@ -119,7 +119,7 @@ function WeekReviewForm({ week, goals, saved }: { week: Week; goals: Goal[]; sav
     <Primary busy={action.busy} onClick={() => void action.run(async () => {
       if (!saved?.completed_at) await save.mutateAsync({ answers: { score: week.score } });
       void navigate(`/rituals/week-plan/${isoWeekKey(next)}`);
-    })}>Plan week {isoWeek(next).week}<ChevronRight size={18} /></Primary>
+    })}>Plan week {isoWeek(next).week}</Primary>
   </>}>
     <Header title="Week review" meta={formatDayShort(week.end)} />
     <Heading lead="A steady" rest="week" />
@@ -142,7 +142,7 @@ function WeekReviewForm({ week, goals, saved }: { week: Week; goals: Goal[]; sav
           </button>
           {expanded === index && <div className="ritual-result-detail">
             <Bar percent={score.percent} goal={goal} />
-            <p className="ritual-meta">{target.notes || `${score.achieved} of ${score.committed} ${target.unit || 'units'} complete`}</p>
+            <p className="ritual-meta">{target.notes || `${score.achieved} of ${score.committed}${target.unit ? ` ${target.unit}` : ''} done`}</p>
           </div>}
         </li>;
       })}</ul>
@@ -209,11 +209,12 @@ function WeekPlanForm({ week, goals }: { week: Week; goals: Goal[] }) {
     <section className="panel ritual-results" aria-label="Weekly targets">
       {targets.length ? <ul>{targets.map((target, index) => {
         const goal = goals.find(({ id }) => id === target.goal_id);
+        const meta = `${goal?.name ?? 'Goal'}${roadmapLabel(goal, target)}`;
         return <li className="ritual-target-row" key={index}>
           <GoalDot goal={goal} />
           <button type="button" className="ritual-target-choice" aria-pressed={targetIndex === index}
             onClick={() => { setTargetIndex(index); selectDay(''); }}>
-            <strong>{target.title}</strong><span className="ritual-meta">{goal?.name ?? 'Goal'}{roadmapLabel(goal, target)}</span>
+            <strong>{target.title}</strong>{meta !== target.title && <span className="ritual-meta">{meta}</span>}
           </button>
           <Stepper title={target.title} value={target.count} disabled={saved || action.busy} change={(count) => {
             setTargets(targets.map((item, i) => i === index ? { ...item, count } : item));

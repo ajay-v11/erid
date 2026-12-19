@@ -142,8 +142,11 @@ export function weekPlanDrafts(placements: PlacedDraft[], kept: Target[], target
 export function monthTargets(goals: Goal[], counts: Record<number, number>, roadmapIds: number[]): Target[] {
   return goals.filter((goal) => !goal.archived).flatMap((goal): Target[] => [
     ...(counts[goal.id] ? [countTarget(goal, undefined, counts[goal.id])] : []),
+    // A chosen section is one completion: the section itself. Without the kind
+    // filter the server credits every finished topic inside it, so the first
+    // topic would already read 1 of 1.
     ...goal.roadmap.filter((item) => roadmapIds.includes(item.id))
-      .map((item): Target => ({ ...countTarget(goal, item), metric: 'roadmap_items' })),
+      .map((item): Target => ({ ...countTarget(goal, item), metric: 'roadmap_items', item_kind: item.kind })),
   ]);
 }
 

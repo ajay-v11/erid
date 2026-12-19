@@ -231,6 +231,7 @@ export function homeView(data: Today, now: Date, place: SunPlace = { ...bengalur
 
   const parts = [`${weekdayNames[weekdayIndex(today)]}, ${formatDayMonth(today)}`, weekLabel(today).split(' · ')[0]!];
   if (data.phase && data.phase.day > 0) parts.push(`Day ${data.phase.day} of ${data.phase.total_days}`);
+  else if (data.phase && data.phase.start > today) parts.push(`${data.phase.name} starts ${formatDayMonth(data.phase.start)}`);
 
   return {
     state, today, greeting: g, sub, hero, sky,
