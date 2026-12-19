@@ -96,7 +96,8 @@ fi
 for profile in main nightly_plan summaries; do
   if have sarvam; then
     erid set-default "$profile" sarvam deepseekv4.1-flash-1214 </dev/null
-    if have deepseek; then erid set-fallback "$profile" deepseek deepseek-v4-flash </dev/null; fi
+    if have deepseek; then erid set-fallback "$profile" deepseek deepseek-v4-flash </dev/null
+    elif have xai; then erid set-fallback "$profile" xai grok-4.20-0309-non-reasoning </dev/null; fi
   elif have deepseek; then
     echo "-- no Sarvam provider: $profile uses DeepSeek until SARVAM_API_KEY is set and this runs again"
     erid set-default "$profile" deepseek deepseek-v4-flash </dev/null

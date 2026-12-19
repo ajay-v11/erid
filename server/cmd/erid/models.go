@@ -26,6 +26,8 @@ const modelsUsage = `usage: erid models <command>
                                                 kind: openai, sarvam or anthropic;
                                                 the API key is read from stdin
   set-key <provider>                            replace a provider's key (stdin)
+  remove-provider <provider>                    remove a provider and its catalogue models
+                                                (refused while a profile uses one of them)
   test <provider> [<model>]                     check the key: list models (free), or send a
                                                 tiny chat to a catalogue model (a few tokens)
   catalogue                                     list catalogue models
@@ -140,6 +142,31 @@ func runModels(ctx context.Context, svc *models.Service, args []string, in io.Re
 			return err
 		}
 		fmt.Fprintf(out, "Saved the key for %s: %s.\n", p.Name, p.KeyHint)
+		return nil
+
+	case "remove-provider":
+		if len(args) != 2 {
+			return usage("remove-provider <provider>")
+		}
+		p, err := providerByName(ctx, svc, args[1])
+		if err != nil {
+			return err
+		}
+		cat, err := svc.Models(ctx)
+		if err != nil {
+			return err
+		}
+		for _, m := range cat {
+			if m.ProviderID == p.ID {
+				if err := svc.DeleteModel(ctx, m.ID); err != nil {
+					return fmt.Errorf("%s/%s: %w", p.Name, m.Model, err)
+				}
+			}
+		}
+		if err := svc.DeleteProvider(ctx, p.ID); err != nil {
+			return err
+		}
+		fmt.Fprintf(out, "Removed provider %s.\n", p.Name)
 		return nil
 
 	case "test":

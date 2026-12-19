@@ -123,6 +123,19 @@ func TestModelsCLI(t *testing.T) {
 	if _, err := run("", "test", "ds"); err == nil || !strings.Contains(err.Error(), "401") {
 		t.Fatalf("a wrong key fails the test: %v", err)
 	}
+
+	// A provider in use by a profile can't be removed; one that isn't can.
+	if _, err := run("", "remove-provider", "ds"); err == nil {
+		t.Fatal("removed a provider that main uses")
+	}
+	must(key+"\n", "add-provider", "spare", "openai", srv.URL+"/v1")
+	must("", "add-model", "spare", "flash", "--input", "1", "--output", "2")
+	if out := must("", "remove-provider", "spare"); !strings.Contains(out, "Removed provider spare") {
+		t.Fatalf("remove: %s", out)
+	}
+	if out := must("", "providers"); strings.Contains(out, "spare") {
+		t.Fatalf("spare still listed: %s", out)
+	}
 	if strings.Contains(all.String(), key) {
 		t.Fatal("an API key was printed")
 	}

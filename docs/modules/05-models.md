@@ -80,7 +80,7 @@ Providers and keys, model catalogue, defaults, usage. **Web-only, not designed y
 | xai | openai | https://api.x.ai/v1 | `grok-4.3`, `grok-4.20-0309-non-reasoning` $1.25 / $0.20 / $2.50 under 200k (docs.x.ai) |
 | anthropic | anthropic | https://api.anthropic.com/v1 | `claude-opus-5-5` $4 / $0.20 / $20, `claude-sonnet-5-5` $2 / $0.10 / $10, `claude-haiku-5-5` $0.10 / $0.01 / $0.50 (platform.claude.com pricing) |
 
-- Defaults: main, nightly_plan and summaries → Sarvam flash, fallback DeepSeek flash. Private Rocky: not set (owner's choice). Budget ₹500, warning at 80%. USD→INR ₹92.
+- Defaults: main, nightly_plan and summaries → Sarvam flash; fallback DeepSeek flash if a DeepSeek key is set, otherwise xAI Grok 4.20 (fast). Live now: fallback Grok 4.20 (no DeepSeek account). Private Rocky: not set (owner's choice). Budget ₹500, warning at 80%. USD→INR ₹92.
 - Deletes are refused (409 `in_use`) while a provider has models or a model is a profile's model or fallback.
 
 ## Interfaces
@@ -101,3 +101,4 @@ Providers and keys, model catalogue, defaults, usage. **Web-only, not designed y
 - 2026-12-09 · Doc created.
 - 2026-12-19 · Money in INR (catalogue price currency, USD→INR rate, rupee budget and usage); Sarvam and native Claude providers; `erid models` CLI; `deploy/seed-models.sh`; live check (xAI passed).
 - 2026-12-19 · Building. Backend built: master key (`core.Box`), `server/models` with tables, ported tin `llm` client (`server/models/llm`), connection test, `Client`/`ClientFor` with fallback and usage logging, cost from provider or price table, usage summary and 80% budget flag, `/api/models/*` endpoints, tests. Screens wait for designs.
+- 2026-12-19 · `erid models remove-provider`; the seed falls back to Grok 4.20 (fast) when there is no DeepSeek key. Sarvam live as the default.
