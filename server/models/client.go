@@ -20,7 +20,7 @@ type Client struct {
 
 type target struct {
 	model Model
-	llm   *llm.Client
+	llm   llm.Backend
 }
 
 // Call describes one request for the usage log.
@@ -73,7 +73,7 @@ func (s *Service) ClientFor(ctx context.Context, modelID int64, profile string) 
 		if err != nil {
 			return nil, err
 		}
-		c.chain = append(c.chain, target{model: m, llm: llm.New(p.BaseURL, key)})
+		c.chain = append(c.chain, target{model: m, llm: llm.NewBackend(p.Kind, p.BaseURL, key)})
 	}
 	return c, nil
 }
@@ -161,7 +161,7 @@ func (c *Client) record(ctx context.Context, m Model, call Call, u *llm.Usage, l
 	}
 	if u != nil {
 		rec.TokensIn, rec.TokensOut, rec.TokensCached = u.PromptTokens, u.CompletionTokens, u.CachedTokens()
-		rec.CostUSD, rec.CostSource = Cost(m, *u)
+		rec.CostAmount, rec.CostCurrency, rec.CostSource = Cost(m, *u)
 	}
 	if failure != nil {
 		rec.Error = failure.Error()
@@ -174,16 +174,21 @@ func (c *Client) record(ctx context.Context, m Model, call Call, u *llm.Usage, l
 	}
 }
 
-// Cost is what one request cost in USD: the provider's reported cost when
-// it gives one, otherwise the catalogue prices (cached tokens at the cached
-// price, or the input price when none is set). Without prices it is 0 with
-// source "none".
-func Cost(m Model, u llm.Usage) (usd float64, source string) {
+// Cost is what one request cost, in the currency it was billed in: the
+// provider's reported cost when it gives one (always USD), otherwise the
+// catalogue prices in the model's price currency (cached tokens at the
+// cached price, or the input price when none is set). Without prices it is
+// 0 with source "none". Record converts it to rupees.
+func Cost(m Model, u llm.Usage) (amount float64, currency, source string) {
 	if c, ok := u.ReportedCostUSD(); ok {
-		return c, "provider"
+		return c, CurrencyUSD, "provider"
+	}
+	currency = m.PriceCurrency
+	if currency == "" {
+		currency = CurrencyUSD
 	}
 	if m.PriceInput == nil || m.PriceOutput == nil {
-		return 0, "none"
+		return 0, currency, "none"
 	}
 	cached := u.CachedTokens()
 	cachedPrice := *m.PriceInput
@@ -191,5 +196,5 @@ func Cost(m Model, u llm.Usage) (usd float64, source string) {
 		cachedPrice = *m.PriceCached
 	}
 	in := max(u.PromptTokens-cached, 0)
-	return (float64(in)**m.PriceInput + float64(cached)*cachedPrice + float64(u.CompletionTokens)**m.PriceOutput) / 1e6, "prices"
+	return (float64(in)**m.PriceInput + float64(cached)*cachedPrice + float64(u.CompletionTokens)**m.PriceOutput) / 1e6, currency, "prices"
 }

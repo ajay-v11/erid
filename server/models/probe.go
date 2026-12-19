@@ -44,7 +44,7 @@ func (s *Service) TestProvider(ctx context.Context, id, modelID int64) (TestResu
 		// An undecryptable key is a failed test, not a server error.
 		return s.saveTest(ctx, id, TestResult{Error: err.Error(), At: s.now()})
 	}
-	client := llm.New(p.BaseURL, key)
+	client := llm.NewBackend(p.Kind, p.BaseURL, key)
 	start := s.now()
 	res := TestResult{}
 	if modelID == 0 {
@@ -63,7 +63,7 @@ func (s *Service) TestProvider(ctx context.Context, id, modelID int64) (TestResu
 	return s.saveTest(ctx, id, res)
 }
 
-func (s *Service) chatProbe(ctx context.Context, client *llm.Client, m Model) error {
+func (s *Service) chatProbe(ctx context.Context, client llm.Backend, m Model) error {
 	ctx, cancel := context.WithTimeout(ctx, 30*time.Second)
 	defer cancel()
 	req := prepare(llm.Request{
@@ -84,7 +84,7 @@ func (s *Service) chatProbe(ctx context.Context, client *llm.Client, m Model) er
 	rec := Usage{Profile: "test", Provider: m.ProviderName, ModelID: m.ID, Model: m.Model, Latency: s.now().Sub(start)}
 	if usage != nil {
 		rec.TokensIn, rec.TokensOut, rec.TokensCached = usage.PromptTokens, usage.CompletionTokens, usage.CachedTokens()
-		rec.CostUSD, rec.CostSource = Cost(m, *usage)
+		rec.CostAmount, rec.CostCurrency, rec.CostSource = Cost(m, *usage)
 	}
 	if failure != nil {
 		rec.Error = failure.Error()

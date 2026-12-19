@@ -118,6 +118,24 @@ func (e ErrorCode) Valid() bool {
 	}
 }
 
+// Defines values for ModelPriceCurrency.
+const (
+	INR ModelPriceCurrency = "INR"
+	USD ModelPriceCurrency = "USD"
+)
+
+// Valid indicates whether the value is a known member of the ModelPriceCurrency enum.
+func (e ModelPriceCurrency) Valid() bool {
+	switch e {
+	case INR:
+		return true
+	case USD:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ModelProfile.
 const (
 	Main        ModelProfile = "main"
@@ -144,13 +162,19 @@ func (e ModelProfile) Valid() bool {
 
 // Defines values for ModelProviderKind.
 const (
-	Openai ModelProviderKind = "openai"
+	Anthropic ModelProviderKind = "anthropic"
+	Openai    ModelProviderKind = "openai"
+	Sarvam    ModelProviderKind = "sarvam"
 )
 
 // Valid indicates whether the value is a known member of the ModelProviderKind enum.
 func (e ModelProviderKind) Valid() bool {
 	switch e {
+	case Anthropic:
+		return true
 	case Openai:
+		return true
+	case Sarvam:
 		return true
 	default:
 		return false
@@ -242,13 +266,16 @@ type CatalogueModel struct {
 	Model string `json:"model"`
 	Name  string `json:"name"`
 
-	// PriceCached USD per million cached input tokens; absent means the input price.
+	// PriceCached Per million cached input tokens
 	PriceCached *float64 `json:"price_cached,omitempty"`
 
-	// PriceInput USD per million uncached input tokens.
+	// PriceCurrency What the provider bills in. Defaults to USD.
+	PriceCurrency ModelPriceCurrency `json:"price_currency"`
+
+	// PriceInput Per million uncached input tokens
 	PriceInput *float64 `json:"price_input,omitempty"`
 
-	// PriceOutput USD per million output tokens.
+	// PriceOutput Per million output tokens
 	PriceOutput *float64 `json:"price_output,omitempty"`
 
 	// Provider The provider's name.
@@ -276,9 +303,12 @@ type CatalogueModelInput struct {
 	// Name Defaults to the model ID.
 	Name        *string  `json:"name,omitempty"`
 	PriceCached *float64 `json:"price_cached"`
-	PriceInput  *float64 `json:"price_input"`
-	PriceOutput *float64 `json:"price_output"`
-	ProviderId  *int64   `json:"provider_id,omitempty"`
+
+	// PriceCurrency What the provider bills in. Defaults to USD.
+	PriceCurrency *ModelPriceCurrency `json:"price_currency,omitempty"`
+	PriceInput    *float64            `json:"price_input"`
+	PriceOutput   *float64            `json:"price_output"`
+	ProviderId    *int64              `json:"provider_id,omitempty"`
 
 	// Request At most 8 KiB; can't set model, messages, stream, stream_options, tools or tool_choice.
 	Request     *map[string]any `json:"request,omitempty"`
@@ -477,14 +507,17 @@ type ModelBudget struct {
 	// Fraction spent / budget; absent without a positive budget.
 	Fraction *float64 `json:"fraction,omitempty"`
 
-	// MonthlyUsd Absent when no budget is set.
-	MonthlyUsd *float64 `json:"monthly_usd,omitempty"`
+	// MonthlyInr Rupees; absent when no budget is set.
+	MonthlyInr *float64 `json:"monthly_inr,omitempty"`
 
 	// Over At 100% or more.
 	Over bool `json:"over"`
 
-	// SpentUsd This month so far.
-	SpentUsd float64 `json:"spent_usd"`
+	// SpentInr This month so far
+	SpentInr float64 `json:"spent_inr"`
+
+	// UsdInr The USD→INR rate in use; absent when none is set.
+	UsdInr *float64 `json:"usd_inr,omitempty"`
 
 	// Warn At 80% of the budget or more.
 	Warn bool `json:"warn"`
@@ -496,6 +529,9 @@ type ModelDefault struct {
 	ModelId    *int64       `json:"model_id,omitempty"`
 	Profile    ModelProfile `json:"profile"`
 }
+
+// ModelPriceCurrency What the provider bills in. Defaults to USD.
+type ModelPriceCurrency string
 
 // ModelProfile defines model for ModelProfile.
 type ModelProfile string
@@ -513,7 +549,10 @@ type ModelProvider struct {
 	// KeyHint Masked, e.g. ••••a1b2. The key itself is never returned.
 	KeyHint string `json:"key_hint"`
 
-	// Kind OpenAI-compatible.
+	// Kind openai: OpenAI-compatible chat completions (xAI, DeepSeek, OpenRouter, Gemini's
+	// OpenAI endpoint). sarvam: the same, plus Sarvam's api-subscription-key header
+	// (base https://api.sarvam.ai/v2). anthropic: Claude's native Messages API
+	// (base https://api.anthropic.com/v1).
 	Kind     ModelProviderKind  `json:"kind"`
 	LastTest *ModelProviderTest `json:"last_test,omitempty"`
 	Name     string             `json:"name"`
@@ -522,17 +561,26 @@ type ModelProvider struct {
 	UpdatedAt JournalTimestamp `json:"updated_at"`
 }
 
-// ModelProviderKind OpenAI-compatible.
-type ModelProviderKind string
-
 // ModelProviderInput defines model for ModelProviderInput.
 type ModelProviderInput struct {
 	ApiKey *string `json:"api_key,omitempty"`
 
 	// BaseUrl HTTPS only (plain HTTP for loopback).
 	BaseUrl *string `json:"base_url,omitempty"`
-	Name    *string `json:"name,omitempty"`
+
+	// Kind openai: OpenAI-compatible chat completions (xAI, DeepSeek, OpenRouter, Gemini's
+	// OpenAI endpoint). sarvam: the same, plus Sarvam's api-subscription-key header
+	// (base https://api.sarvam.ai/v2). anthropic: Claude's native Messages API
+	// (base https://api.anthropic.com/v1).
+	Kind *ModelProviderKind `json:"kind,omitempty"`
+	Name *string            `json:"name,omitempty"`
 }
+
+// ModelProviderKind openai: OpenAI-compatible chat completions (xAI, DeepSeek, OpenRouter, Gemini's
+// OpenAI endpoint). sarvam: the same, plus Sarvam's api-subscription-key header
+// (base https://api.sarvam.ai/v2). anthropic: Claude's native Messages API
+// (base https://api.anthropic.com/v1).
+type ModelProviderKind string
 
 // ModelProviderTest defines model for ModelProviderTest.
 type ModelProviderTest struct {
@@ -548,8 +596,10 @@ type ModelProviderTest struct {
 
 // ModelUsageByChat defines model for ModelUsageByChat.
 type ModelUsageByChat struct {
-	ChatId       string  `json:"chat_id"`
-	CostUsd      float64 `json:"cost_usd"`
+	ChatId string `json:"chat_id"`
+
+	// CostInr Rupees.
+	CostInr      float64 `json:"cost_inr"`
 	Errors       int     `json:"errors"`
 	Requests     int     `json:"requests"`
 	TokensCached int64   `json:"tokens_cached"`
@@ -557,11 +607,15 @@ type ModelUsageByChat struct {
 	// TokensIn Whole prompts
 	TokensIn  int64 `json:"tokens_in"`
 	TokensOut int64 `json:"tokens_out"`
+
+	// Unconverted Requests with a USD cost but no USD→INR rate set at the time; not in cost_inr.
+	Unconverted int `json:"unconverted"`
 }
 
 // ModelUsageByModel defines model for ModelUsageByModel.
 type ModelUsageByModel struct {
-	CostUsd float64 `json:"cost_usd"`
+	// CostInr Rupees.
+	CostInr float64 `json:"cost_inr"`
 	Errors  int     `json:"errors"`
 	Model   string  `json:"model"`
 
@@ -574,6 +628,9 @@ type ModelUsageByModel struct {
 	// TokensIn Whole prompts
 	TokensIn  int64 `json:"tokens_in"`
 	TokensOut int64 `json:"tokens_out"`
+
+	// Unconverted Requests with a USD cost but no USD→INR rate set at the time; not in cost_inr.
+	Unconverted int `json:"unconverted"`
 }
 
 // ModelUsageSummary defines model for ModelUsageSummary.
@@ -597,7 +654,8 @@ type ModelUsageSummary struct {
 
 // ModelUsageTotals defines model for ModelUsageTotals.
 type ModelUsageTotals struct {
-	CostUsd      float64 `json:"cost_usd"`
+	// CostInr Rupees.
+	CostInr      float64 `json:"cost_inr"`
 	Errors       int     `json:"errors"`
 	Requests     int     `json:"requests"`
 	TokensCached int64   `json:"tokens_cached"`
@@ -605,6 +663,9 @@ type ModelUsageTotals struct {
 	// TokensIn Whole prompts
 	TokensIn  int64 `json:"tokens_in"`
 	TokensOut int64 `json:"tokens_out"`
+
+	// Unconverted Requests with a USD cost but no USD→INR rate set at the time; not in cost_inr.
+	Unconverted int `json:"unconverted"`
 }
 
 // PairingCode defines model for PairingCode.
@@ -1120,8 +1181,8 @@ type SearchJournalParams struct {
 
 // SetModelBudgetJSONBody defines body for SetModelBudget for application/json ContentType.
 type SetModelBudgetJSONBody struct {
-	// MonthlyUsd null removes the budget.
-	MonthlyUsd *float64 `json:"monthly_usd"`
+	// MonthlyInr Rupees; null removes the budget.
+	MonthlyInr *float64 `json:"monthly_inr"`
 }
 
 // CreateModelJSONBody defines body for CreateModel for application/json ContentType.
@@ -1133,9 +1194,12 @@ type CreateModelJSONBody struct {
 	// Name Defaults to the model ID.
 	Name        *string  `json:"name,omitempty"`
 	PriceCached *float64 `json:"price_cached"`
-	PriceInput  *float64 `json:"price_input"`
-	PriceOutput *float64 `json:"price_output"`
-	ProviderId  int64    `json:"provider_id"`
+
+	// PriceCurrency What the provider bills in. Defaults to USD.
+	PriceCurrency *ModelPriceCurrency `json:"price_currency,omitempty"`
+	PriceInput    *float64            `json:"price_input"`
+	PriceOutput   *float64            `json:"price_output"`
+	ProviderId    int64               `json:"provider_id"`
 
 	// Request At most 8 KiB; can't set model, messages, stream, stream_options, tools or tool_choice.
 	Request     *map[string]any `json:"request,omitempty"`
@@ -1158,12 +1222,24 @@ type CreateModelProviderJSONBody struct {
 
 	// BaseUrl HTTPS only (plain HTTP for loopback).
 	BaseUrl string `json:"base_url"`
-	Name    string `json:"name"`
+
+	// Kind openai: OpenAI-compatible chat completions (xAI, DeepSeek, OpenRouter, Gemini's
+	// OpenAI endpoint). sarvam: the same, plus Sarvam's api-subscription-key header
+	// (base https://api.sarvam.ai/v2). anthropic: Claude's native Messages API
+	// (base https://api.anthropic.com/v1).
+	Kind *ModelProviderKind `json:"kind,omitempty"`
+	Name string             `json:"name"`
 }
 
 // TestModelProviderJSONBody defines body for TestModelProvider for application/json ContentType.
 type TestModelProviderJSONBody struct {
 	ModelId *int64 `json:"model_id,omitempty"`
+}
+
+// SetModelUsdInrJSONBody defines body for SetModelUsdInr for application/json ContentType.
+type SetModelUsdInrJSONBody struct {
+	// UsdInr Rupees per US dollar.
+	UsdInr float64 `json:"usd_inr"`
 }
 
 // PlansGoalActivityParams defines parameters for PlansGoalActivity.
@@ -1270,6 +1346,9 @@ type UpdateModelProviderJSONRequestBody = ModelProviderInput
 
 // TestModelProviderJSONRequestBody defines body for TestModelProvider for application/json ContentType.
 type TestModelProviderJSONRequestBody TestModelProviderJSONBody
+
+// SetModelUsdInrJSONRequestBody defines body for SetModelUsdInr for application/json ContentType.
+type SetModelUsdInrJSONRequestBody SetModelUsdInrJSONBody
 
 // PlansReorderTasksJSONRequestBody defines body for PlansReorderTasks for application/json ContentType.
 type PlansReorderTasksJSONRequestBody = PlansOrderInput

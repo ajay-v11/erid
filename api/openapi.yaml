@@ -39,7 +39,8 @@ tags:
       AI providers and keys, the model catalogue, each profile's model and
       fallback, usage and the monthly budget. Web-only. Absent (404) when the
       server has no master key. API keys are write-only: responses carry a
-      masked hint, never the key. Money is USD.
+      masked hint, never the key. Money is INR: USD costs and prices convert at
+      the owner-set USD→INR rate when a request is logged.
 
 paths:
   /api/auth/device:
@@ -1139,15 +1140,43 @@ paths:
           application/json:
             schema:
               type: object
-              required: [monthly_usd]
+              required: [monthly_inr]
               properties:
-                monthly_usd: { type: [number, "null"], format: double, minimum: 0, description: null removes the budget. }
+                monthly_inr: { type: [number, "null"], format: double, minimum: 0, description: Rupees; null removes the budget. }
       responses:
         "200":
           description: The budget against this month's spend.
           content:
             application/json:
               schema: { $ref: "#/components/schemas/ModelBudget" }
+        default: { $ref: "#/components/responses/Error" }
+  /api/models/usd-inr:
+    put:
+      tags: [models]
+      security: [{ JournalSession: [] }]
+      operationId: setModelUsdInr
+      description: |
+        Sets the USD→INR rate used to convert USD prices and provider-reported
+        USD costs from now on. Rows already logged keep their rupee cost.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [usd_inr]
+              properties:
+                usd_inr: { type: number, format: double, exclusiveMinimum: 0, maximum: 10000, description: Rupees per US dollar. }
+      responses:
+        "200":
+          description: The rate now in use.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [usd_inr]
+                properties:
+                  usd_inr: { type: number, format: double }
         default: { $ref: "#/components/responses/Error" }
 
 components:
@@ -1896,17 +1925,26 @@ components:
       properties:
         id: { type: integer, format: int64 }
         name: { type: string }
-        kind: { type: string, enum: [openai], description: OpenAI-compatible. }
+        kind: { $ref: "#/components/schemas/ModelProviderKind" }
         base_url: { type: string, description: "e.g. https://api.x.ai/v1" }
         has_key: { type: boolean }
         key_hint: { type: string, description: "Masked, e.g. ••••a1b2. The key itself is never returned." }
         created_at: { $ref: "#/components/schemas/JournalTimestamp" }
         updated_at: { $ref: "#/components/schemas/JournalTimestamp" }
         last_test: { $ref: "#/components/schemas/ModelProviderTest" }
+    ModelProviderKind:
+      type: string
+      enum: [openai, sarvam, anthropic]
+      description: |
+        openai: OpenAI-compatible chat completions (xAI, DeepSeek, OpenRouter, Gemini's
+        OpenAI endpoint). sarvam: the same, plus Sarvam's api-subscription-key header
+        (base https://api.sarvam.ai/v2). anthropic: Claude's native Messages API
+        (base https://api.anthropic.com/v1).
     ModelProviderInput:
       type: object
       properties:
         name: { type: string, maxLength: 60 }
+        kind: { $ref: "#/components/schemas/ModelProviderKind" }
         base_url: { type: string, description: HTTPS only (plain HTTP for loopback). }
         api_key: { type: string, writeOnly: true, maxLength: 512 }
     ModelProviderTest:
@@ -1920,7 +1958,7 @@ components:
         models_found: { type: integer, description: From the model list; absent after a chat test. }
     CatalogueModel:
       type: object
-      required: [id, provider_id, provider, model, name, context_window, max_output_tokens, tools, vision, request, created_at, updated_at]
+      required: [id, provider_id, provider, model, name, context_window, max_output_tokens, tools, vision, request, price_currency, created_at, updated_at]
       properties:
         id: { type: integer, format: int64 }
         provider_id: { type: integer, format: int64 }
@@ -1936,9 +1974,10 @@ components:
           type: object
           additionalProperties: true
           description: "Merged into every request, e.g. {\"thinking\": {\"type\": \"disabled\"}}."
-        price_input: { type: number, format: double, description: USD per million uncached input tokens. }
-        price_output: { type: number, format: double, description: USD per million output tokens. }
-        price_cached: { type: number, format: double, description: USD per million cached input tokens; absent means the input price. }
+        price_currency: { $ref: "#/components/schemas/ModelPriceCurrency" }
+        price_input: { type: number, format: double, description: Per million uncached input tokens, in price_currency. }
+        price_output: { type: number, format: double, description: Per million output tokens, in price_currency. }
+        price_cached: { type: number, format: double, description: Per million cached input tokens, in price_currency; absent means the input price. }
         created_at: { $ref: "#/components/schemas/JournalTimestamp" }
         updated_at: { $ref: "#/components/schemas/JournalTimestamp" }
     CatalogueModelInput:
@@ -1953,9 +1992,14 @@ components:
         tools: { type: boolean, description: Defaults to true. }
         vision: { type: boolean }
         request: { type: object, additionalProperties: true, description: "At most 8 KiB; can't set model, messages, stream, stream_options, tools or tool_choice." }
+        price_currency: { $ref: "#/components/schemas/ModelPriceCurrency" }
         price_input: { type: [number, "null"], format: double, minimum: 0 }
         price_output: { type: [number, "null"], format: double, minimum: 0 }
         price_cached: { type: [number, "null"], format: double, minimum: 0 }
+    ModelPriceCurrency:
+      type: string
+      enum: [USD, INR]
+      description: What the provider bills in. Defaults to USD.
     ModelDefault:
       type: object
       required: [profile]
@@ -1965,14 +2009,15 @@ components:
         fallback_id: { type: integer, format: int64 }
     ModelUsageTotals:
       type: object
-      required: [requests, errors, tokens_in, tokens_out, tokens_cached, cost_usd]
+      required: [requests, errors, tokens_in, tokens_out, tokens_cached, cost_inr, unconverted]
       properties:
         requests: { type: integer }
         errors: { type: integer }
         tokens_in: { type: integer, format: int64, description: Whole prompts, cached tokens included. }
         tokens_out: { type: integer, format: int64 }
         tokens_cached: { type: integer, format: int64 }
-        cost_usd: { type: number, format: double }
+        cost_inr: { type: number, format: double, description: Rupees. }
+        unconverted: { type: integer, description: Requests with a USD cost but no USD→INR rate set at the time; not in cost_inr. }
     ModelUsageByModel:
       allOf:
         - $ref: "#/components/schemas/ModelUsageTotals"
@@ -1991,10 +2036,11 @@ components:
             chat_id: { type: string }
     ModelBudget:
       type: object
-      required: [spent_usd, warn, over]
+      required: [spent_inr, warn, over]
       properties:
-        monthly_usd: { type: number, format: double, description: Absent when no budget is set. }
-        spent_usd: { type: number, format: double, description: This month so far. }
+        monthly_inr: { type: number, format: double, description: Rupees; absent when no budget is set. }
+        spent_inr: { type: number, format: double, description: This month so far, in rupees. }
+        usd_inr: { type: number, format: double, description: The USD→INR rate in use; absent when none is set. }
         fraction: { type: number, format: double, description: spent / budget; absent without a positive budget. }
         warn: { type: boolean, description: At 80% of the budget or more. }
         over: { type: boolean, description: At 100% or more. }

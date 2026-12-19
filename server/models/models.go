@@ -17,12 +17,14 @@ import (
 	"log/slog"
 	"net"
 	"net/url"
+	"slices"
 	"strings"
 	"time"
 	"unicode"
 	"unicode/utf8"
 
 	"github.com/ajay-v11/erid/server/core"
+	"github.com/ajay-v11/erid/server/models/llm"
 )
 
 //go:embed migrations/*.sql
@@ -105,9 +107,11 @@ type Provider struct {
 	Test      *TestResult
 }
 
-// ProviderInput: nil fields stay unchanged on update.
+// ProviderInput: nil fields stay unchanged on update. Kind is set on
+// create only (default openai).
 type ProviderInput struct {
 	Name    *string
+	Kind    *string
 	BaseURL *string
 	APIKey  *string
 }
@@ -164,14 +168,21 @@ func (s *Service) CreateProvider(ctx context.Context, in ProviderInput) (Provide
 	if err != nil {
 		return Provider{}, err
 	}
+	kind := llm.KindOpenAI
+	if in.Kind != nil {
+		kind = *in.Kind
+	}
+	if !slices.Contains(llm.Kinds, kind) {
+		return Provider{}, invalid("kind must be one of %s", strings.Join(llm.Kinds, ", "))
+	}
 	sealed, hint, err := s.sealKey(*in.APIKey)
 	if err != nil {
 		return Provider{}, err
 	}
 	now := s.now().Unix()
 	res, err := s.db.ExecContext(ctx,
-		`INSERT INTO providers (name, base_url, api_key, key_hint, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?)`,
-		name, base, sealed, hint, now, now)
+		`INSERT INTO providers (name, kind, base_url, api_key, key_hint, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?)`,
+		name, kind, base, sealed, hint, now, now)
 	if err != nil {
 		return Provider{}, constraintErr(err)
 	}
@@ -183,6 +194,9 @@ func (s *Service) UpdateProvider(ctx context.Context, id int64, in ProviderInput
 	p, err := s.Provider(ctx, id)
 	if err != nil {
 		return p, err
+	}
+	if in.Kind != nil && *in.Kind != p.Kind {
+		return p, invalid("kind can't change; add a new provider instead")
 	}
 	name, base := p.Name, p.BaseURL
 	if in.Name != nil {

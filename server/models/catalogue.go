@@ -27,7 +27,8 @@ type Model struct {
 	Tools           bool
 	Vision          bool
 	Request         map[string]any // merged into every request, e.g. DeepSeek's thinking switch
-	PriceInput      *float64       // USD per million tokens
+	PriceCurrency   string         // USD or INR: what the provider bills in
+	PriceInput      *float64       // per million tokens, in PriceCurrency
 	PriceOutput     *float64
 	PriceCached     *float64
 	CreatedAt       time.Time
@@ -46,6 +47,7 @@ type ModelInput struct {
 	Tools           *bool
 	Vision          *bool
 	Request         map[string]any
+	PriceCurrency   *string
 	PriceInput      *float64
 	PriceOutput     *float64
 	PriceCached     *float64
@@ -54,7 +56,7 @@ type ModelInput struct {
 }
 
 const modelCols = `m.id, m.provider_id, p.name, m.model, m.name, m.context_window, m.max_output_tokens,
-	m.temperature, m.tools, m.vision, m.request, m.price_input, m.price_output, m.price_cached,
+	m.temperature, m.tools, m.vision, m.request, m.price_currency, m.price_input, m.price_output, m.price_cached,
 	m.created_at, m.updated_at`
 
 func scanModel(sc interface{ Scan(...any) error }) (Model, error) {
@@ -63,7 +65,7 @@ func scanModel(sc interface{ Scan(...any) error }) (Model, error) {
 	var req string
 	var created, updated int64
 	err := sc.Scan(&m.ID, &m.ProviderID, &m.ProviderName, &m.Model, &m.Name, &m.ContextWindow, &m.MaxOutputTokens,
-		&temp, &m.Tools, &m.Vision, &req, &pin, &pout, &pcached, &created, &updated)
+		&temp, &m.Tools, &m.Vision, &req, &m.PriceCurrency, &pin, &pout, &pcached, &created, &updated)
 	if err != nil {
 		return m, err
 	}
@@ -110,7 +112,7 @@ func (s *Service) CreateModel(ctx context.Context, in ModelInput) (Model, error)
 	if in.ProviderID == nil || in.Model == nil {
 		return Model{}, invalid("provider_id and model are required")
 	}
-	m := Model{Tools: true, Request: map[string]any{}}
+	m := Model{Tools: true, Request: map[string]any{}, PriceCurrency: CurrencyUSD}
 	if err := apply(&m, in); err != nil {
 		return m, err
 	}
@@ -122,10 +124,10 @@ func (s *Service) CreateModel(ctx context.Context, in ModelInput) (Model, error)
 	req, _ := json.Marshal(m.Request)
 	now := s.now().Unix()
 	res, err := s.db.ExecContext(ctx, `INSERT INTO models (provider_id, model, name, context_window, max_output_tokens,
-		temperature, tools, vision, request, price_input, price_output, price_cached, created_at, updated_at)
-		VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+		temperature, tools, vision, request, price_currency, price_input, price_output, price_cached, created_at, updated_at)
+		VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
 		m.ProviderID, m.Model, m.Name, m.ContextWindow, m.MaxOutputTokens, m.Temperature, m.Tools, m.Vision,
-		string(req), m.PriceInput, m.PriceOutput, m.PriceCached, now, now)
+		string(req), m.PriceCurrency, m.PriceInput, m.PriceOutput, m.PriceCached, now, now)
 	if err != nil {
 		return m, constraintErr(err)
 	}
@@ -146,10 +148,10 @@ func (s *Service) UpdateModel(ctx context.Context, id int64, in ModelInput) (Mod
 	}
 	req, _ := json.Marshal(m.Request)
 	_, err = s.db.ExecContext(ctx, `UPDATE models SET model = ?, name = ?, context_window = ?, max_output_tokens = ?,
-		temperature = ?, tools = ?, vision = ?, request = ?, price_input = ?, price_output = ?, price_cached = ?,
-		updated_at = ? WHERE id = ?`,
+		temperature = ?, tools = ?, vision = ?, request = ?, price_currency = ?, price_input = ?, price_output = ?,
+		price_cached = ?, updated_at = ? WHERE id = ?`,
 		m.Model, m.Name, m.ContextWindow, m.MaxOutputTokens, m.Temperature, m.Tools, m.Vision, string(req),
-		m.PriceInput, m.PriceOutput, m.PriceCached, s.now().Unix(), id)
+		m.PriceCurrency, m.PriceInput, m.PriceOutput, m.PriceCached, s.now().Unix(), id)
 	if err != nil {
 		return m, constraintErr(err)
 	}
@@ -211,9 +213,15 @@ func apply(m *Model, in ModelInput) error {
 	if t := m.Temperature; t != nil && (math.IsNaN(*t) || *t < 0 || *t > 2) {
 		return invalid("temperature must be between 0 and 2")
 	}
+	if in.PriceCurrency != nil {
+		m.PriceCurrency = strings.ToUpper(strings.TrimSpace(*in.PriceCurrency))
+	}
+	if m.PriceCurrency != CurrencyUSD && m.PriceCurrency != CurrencyINR {
+		return invalid("price_currency must be USD or INR")
+	}
 	for _, p := range []*float64{m.PriceInput, m.PriceOutput, m.PriceCached} {
-		if p != nil && (math.IsNaN(*p) || *p < 0 || *p > 10_000) {
-			return invalid("prices must be between 0 and 10000 USD per million tokens")
+		if p != nil && (math.IsNaN(*p) || *p < 0 || *p > 100_000) {
+			return invalid("prices must be between 0 and 100000 per million tokens")
 		}
 	}
 	if in.Tools != nil {

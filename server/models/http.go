@@ -34,6 +34,7 @@ func (s *Service) Routes(mux *http.ServeMux, a Sessions) {
 	route("PUT /api/models/defaults/{profile}", s.handleSetDefault)
 	route("GET /api/models/usage", s.handleUsage)
 	route("PUT /api/models/budget", s.handleSetBudget)
+	route("PUT /api/models/usd-inr", s.handleSetUSDINR)
 	mux.HandleFunc("/api/models/", func(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusNotFound, api.NotFound, "not found")
 	})
@@ -59,7 +60,7 @@ func (s *Service) handleCreateProvider(w http.ResponseWriter, r *http.Request) {
 	if !decodeJSON(w, r, &in) {
 		return
 	}
-	p, err := s.CreateProvider(r.Context(), ProviderInput{Name: in.Name, BaseURL: in.BaseUrl, APIKey: in.ApiKey})
+	p, err := s.CreateProvider(r.Context(), ProviderInput{Name: in.Name, Kind: (*string)(in.Kind), BaseURL: in.BaseUrl, APIKey: in.ApiKey})
 	if err != nil {
 		s.respondErr(w, "create provider", err)
 		return
@@ -76,7 +77,7 @@ func (s *Service) handleUpdateProvider(w http.ResponseWriter, r *http.Request) {
 	if !decodeJSON(w, r, &in) {
 		return
 	}
-	p, err := s.UpdateProvider(r.Context(), id, ProviderInput{Name: in.Name, BaseURL: in.BaseUrl, APIKey: in.ApiKey})
+	p, err := s.UpdateProvider(r.Context(), id, ProviderInput{Name: in.Name, Kind: (*string)(in.Kind), BaseURL: in.BaseUrl, APIKey: in.ApiKey})
 	if err != nil {
 		s.respondErr(w, "update provider", err)
 		return
@@ -217,7 +218,8 @@ func decodeModelInput(w http.ResponseWriter, r *http.Request) (ModelInput, bool)
 		ProviderID: in.ProviderId, Model: in.Model, Name: in.Name,
 		ContextWindow: in.ContextWindow, MaxOutputTokens: in.MaxOutputTokens,
 		Temperature: in.Temperature, Tools: in.Tools, Vision: in.Vision,
-		PriceInput: in.PriceInput, PriceOutput: in.PriceOutput, PriceCached: in.PriceCached,
+		PriceCurrency: (*string)(in.PriceCurrency),
+		PriceInput:    in.PriceInput, PriceOutput: in.PriceOutput, PriceCached: in.PriceCached,
 		ClearTemperature: isNull("temperature"), ClearPriceInput: isNull("price_input"),
 		ClearPriceOutput: isNull("price_output"), ClearPriceCached: isNull("price_cached"),
 	}
@@ -235,7 +237,7 @@ func toAPIModel(m Model) api.CatalogueModel {
 	return api.CatalogueModel{
 		Id: m.ID, ProviderId: m.ProviderID, Provider: m.ProviderName, Model: m.Model, Name: m.Name,
 		ContextWindow: m.ContextWindow, MaxOutputTokens: m.MaxOutputTokens, Temperature: m.Temperature,
-		Tools: m.Tools, Vision: m.Vision, Request: m.Request,
+		Tools: m.Tools, Vision: m.Vision, Request: m.Request, PriceCurrency: api.ModelPriceCurrency(m.PriceCurrency),
 		PriceInput: m.PriceInput, PriceOutput: m.PriceOutput, PriceCached: m.PriceCached,
 		CreatedAt: m.CreatedAt.Unix(), UpdatedAt: m.UpdatedAt.Unix(),
 	}
@@ -292,14 +294,14 @@ func (s *Service) handleUsage(w http.ResponseWriter, r *http.Request) {
 		out.PerModel = append(out.PerModel, api.ModelUsageByModel{
 			ModelId: m.ModelID, Provider: m.Provider, Model: m.Model,
 			Requests: t.Requests, Errors: t.Errors, TokensIn: t.TokensIn, TokensOut: t.TokensOut,
-			TokensCached: t.TokensCached, CostUsd: t.CostUsd,
+			TokensCached: t.TokensCached, CostInr: t.CostInr, Unconverted: t.Unconverted,
 		})
 	}
 	for _, c := range sum.TopChats {
 		t := toAPITotals(c.Totals)
 		out.TopChats = append(out.TopChats, api.ModelUsageByChat{
 			ChatId: c.ChatID, Requests: t.Requests, Errors: t.Errors, TokensIn: t.TokensIn,
-			TokensOut: t.TokensOut, TokensCached: t.TokensCached, CostUsd: t.CostUsd,
+			TokensOut: t.TokensOut, TokensCached: t.TokensCached, CostInr: t.CostInr, Unconverted: t.Unconverted,
 		})
 	}
 	writeJSON(w, http.StatusOK, out)
@@ -310,7 +312,7 @@ func (s *Service) handleSetBudget(w http.ResponseWriter, r *http.Request) {
 	if !decodeJSON(w, r, &in) {
 		return
 	}
-	if err := s.SetBudget(r.Context(), in.MonthlyUsd); err != nil {
+	if err := s.SetBudget(r.Context(), in.MonthlyInr); err != nil {
 		s.respondErr(w, "set budget", err)
 		return
 	}
@@ -322,15 +324,27 @@ func (s *Service) handleSetBudget(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, toAPIBudget(sum.Budget))
 }
 
+func (s *Service) handleSetUSDINR(w http.ResponseWriter, r *http.Request) {
+	var in api.SetModelUsdInrJSONBody
+	if !decodeJSON(w, r, &in) {
+		return
+	}
+	if err := s.SetUSDINR(r.Context(), in.UsdInr); err != nil {
+		s.respondErr(w, "set usd-inr", err)
+		return
+	}
+	writeJSON(w, http.StatusOK, map[string]float64{"usd_inr": in.UsdInr})
+}
+
 func toAPITotals(t Totals) api.ModelUsageTotals {
 	return api.ModelUsageTotals{
 		Requests: t.Requests, Errors: t.Errors, TokensIn: t.TokensIn, TokensOut: t.TokensOut,
-		TokensCached: t.TokensCached, CostUsd: t.CostUSD,
+		TokensCached: t.TokensCached, CostInr: t.CostINR, Unconverted: t.Unconverted,
 	}
 }
 
 func toAPIBudget(b Budget) api.ModelBudget {
-	return api.ModelBudget{MonthlyUsd: b.MonthlyUSD, SpentUsd: b.SpentUSD, Fraction: b.Fraction, Warn: b.Warn, Over: b.Over}
+	return api.ModelBudget{MonthlyInr: b.MonthlyINR, SpentInr: b.SpentINR, UsdInr: b.USDINR, Fraction: b.Fraction, Warn: b.Warn, Over: b.Over}
 }
 
 // ---- plumbing ----

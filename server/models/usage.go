@@ -21,14 +21,23 @@ type Usage struct {
 	TokensIn     int // the whole prompt, cached tokens included
 	TokensOut    int
 	TokensCached int
-	CostUSD      float64
-	CostSource   string // provider, prices or none
+	CostAmount   float64 // as billed, in CostCurrency
+	CostCurrency string  // USD or INR; empty means INR
+	CostSource   string  // provider, prices or none
 	Latency      time.Duration
 	Error        string
 }
 
-// Record writes one usage row. The private profile's chat ID is never
-// stored, and errors are cut to 300 characters.
+// Currencies for prices and costs. Erid counts money in rupees.
+const (
+	CurrencyUSD = "USD"
+	CurrencyINR = "INR"
+)
+
+// Record writes one usage row with its cost converted to rupees at the
+// current USD→INR rate (left unconverted, and counted as such, when no rate
+// is set). The private profile's chat ID is never stored, and errors are
+// cut to 300 characters.
 func (s *Service) Record(ctx context.Context, u Usage) error {
 	if u.At.IsZero() {
 		u.At = s.now()
@@ -44,8 +53,24 @@ func (s *Service) Record(ctx context.Context, u Usage) error {
 	default:
 		u.CostSource = "none"
 	}
-	if math.IsNaN(u.CostUSD) || u.CostUSD < 0 {
-		u.CostUSD = 0
+	if math.IsNaN(u.CostAmount) || math.IsInf(u.CostAmount, 0) || u.CostAmount < 0 {
+		u.CostAmount = 0
+	}
+	if u.CostCurrency != CurrencyUSD {
+		u.CostCurrency = CurrencyINR
+	}
+	var costINR any = u.CostAmount
+	if u.CostCurrency == CurrencyUSD && u.CostAmount > 0 {
+		m, err := s.Money(ctx)
+		if err != nil {
+			return err
+		}
+		if m.USDINR == nil {
+			costINR = nil
+			s.log.Warn("models: no USD→INR rate set; cost left unconverted (erid models set-rate)")
+		} else {
+			costINR = u.CostAmount * *m.USDINR
+		}
 	}
 	var chat, modelID, errText any
 	if u.ChatID != "" {
@@ -58,10 +83,11 @@ func (s *Service) Record(ctx context.Context, u Usage) error {
 		errText = cut(u.Error, 300)
 	}
 	_, err := s.db.ExecContext(ctx, `INSERT INTO usage (at, profile, chat_id, provider, model_id, model,
-		tokens_in, tokens_out, tokens_cached, cost_usd, cost_source, latency_ms, error)
-		VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+		tokens_in, tokens_out, tokens_cached, cost_inr, cost_amount, cost_currency, cost_source, latency_ms, error)
+		VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
 		u.At.UnixMilli(), u.Profile, chat, u.Provider, modelID, u.Model,
-		u.TokensIn, u.TokensOut, u.TokensCached, u.CostUSD, u.CostSource, u.Latency.Milliseconds(), errText)
+		u.TokensIn, u.TokensOut, u.TokensCached, costINR, u.CostAmount, u.CostCurrency, u.CostSource,
+		u.Latency.Milliseconds(), errText)
 	return err
 }
 
@@ -80,7 +106,8 @@ type Totals struct {
 	TokensIn     int64
 	TokensOut    int64
 	TokensCached int64
-	CostUSD      float64
+	CostINR      float64
+	Unconverted  int // USD costs logged while no rate was set; not in CostINR
 }
 
 type ModelTotals struct {
@@ -95,14 +122,15 @@ type ChatTotals struct {
 	Totals
 }
 
-// Budget is the monthly budget and how much of it is spent. Warn is set at
-// 80% and stays set past 100% (Over).
+// Budget is the monthly budget in rupees and how much of it is spent. Warn
+// is set at 80% and stays set past 100% (Over). USDINR is the rate in use.
 type Budget struct {
-	MonthlyUSD *float64
-	SpentUSD   float64
+	MonthlyINR *float64
+	SpentINR   float64
 	Fraction   *float64
 	Warn       bool
 	Over       bool
+	USDINR     *float64
 }
 
 // BudgetWarnAt is the share of the budget that raises the warning.
@@ -119,10 +147,10 @@ type Summary struct {
 }
 
 const totalsCols = `count(*), count(error), coalesce(sum(tokens_in), 0), coalesce(sum(tokens_out), 0),
-	coalesce(sum(tokens_cached), 0), coalesce(sum(cost_usd), 0)`
+	coalesce(sum(tokens_cached), 0), coalesce(sum(cost_inr), 0), count(*) - count(cost_inr)`
 
 func (t *Totals) dest() []any {
-	return []any{&t.Requests, &t.Errors, &t.TokensIn, &t.TokensOut, &t.TokensCached, &t.CostUSD}
+	return []any{&t.Requests, &t.Errors, &t.TokensIn, &t.TokensOut, &t.TokensCached, &t.CostINR, &t.Unconverted}
 }
 
 // Summary reports today, this month, per model, the top chats and the
@@ -145,7 +173,7 @@ func (s *Service) Summary(ctx context.Context) (Summary, error) {
 	}
 
 	rows, err := s.db.QueryContext(ctx, `SELECT model_id, provider, model, `+totalsCols+` FROM usage
-		WHERE at >= ? AND at < ? GROUP BY model_id, provider, model ORDER BY sum(cost_usd) DESC, count(*) DESC`, from, to)
+		WHERE at >= ? AND at < ? GROUP BY model_id, provider, model ORDER BY coalesce(sum(cost_inr), 0) DESC, count(*) DESC`, from, to)
 	if err != nil {
 		return sum, err
 	}
@@ -167,7 +195,7 @@ func (s *Service) Summary(ctx context.Context) (Summary, error) {
 	}
 
 	rows, err = s.db.QueryContext(ctx, `SELECT chat_id, `+totalsCols+` FROM usage
-		WHERE at >= ? AND at < ? AND chat_id IS NOT NULL GROUP BY chat_id ORDER BY sum(cost_usd) DESC, count(*) DESC LIMIT 10`, from, to)
+		WHERE at >= ? AND at < ? AND chat_id IS NOT NULL GROUP BY chat_id ORDER BY coalesce(sum(cost_inr), 0) DESC, count(*) DESC LIMIT 10`, from, to)
 	if err != nil {
 		return sum, err
 	}
@@ -184,16 +212,17 @@ func (s *Service) Summary(ctx context.Context) (Summary, error) {
 		return sum, err
 	}
 
-	limit, err := s.BudgetLimit(ctx)
+	money, err := s.Money(ctx)
 	if err != nil {
 		return sum, err
 	}
-	sum.Budget = budget(limit, sum.ThisMonth.CostUSD)
+	sum.Budget = budget(money.MonthlyINR, sum.ThisMonth.CostINR)
+	sum.Budget.USDINR = money.USDINR
 	return sum, nil
 }
 
 func budget(limit *float64, spent float64) Budget {
-	b := Budget{MonthlyUSD: limit, SpentUSD: spent}
+	b := Budget{MonthlyINR: limit, SpentINR: spent}
 	if limit == nil {
 		return b
 	}
@@ -208,26 +237,44 @@ func budget(limit *float64, spent float64) Budget {
 	return b
 }
 
-// BudgetLimit is the monthly budget in USD, or nil when none is set.
-func (s *Service) BudgetLimit(ctx context.Context) (*float64, error) {
-	var v sql.NullFloat64
-	err := s.db.QueryRowContext(ctx, `SELECT monthly_usd FROM model_budget WHERE id = 1`).Scan(&v)
-	if errors.Is(err, sql.ErrNoRows) {
-		return nil, nil
-	}
-	if err != nil {
-		return nil, err
-	}
-	return nf(v), nil
+// Money is the owner's money settings: the monthly budget and the USD→INR
+// rate, both in rupees and both nil until set.
+type Money struct {
+	MonthlyINR *float64
+	USDINR     *float64
 }
 
-// SetBudget sets the monthly budget in USD; nil removes it.
-func (s *Service) SetBudget(ctx context.Context, monthlyUSD *float64) error {
-	if v := monthlyUSD; v != nil && (math.IsNaN(*v) || *v < 0 || *v > 1_000_000) {
-		return invalid("monthly_usd must be between 0 and 1000000")
+func (s *Service) Money(ctx context.Context) (Money, error) {
+	var budget, rate sql.NullFloat64
+	err := s.db.QueryRowContext(ctx, `SELECT monthly_inr, usd_inr FROM model_money WHERE id = 1`).Scan(&budget, &rate)
+	if errors.Is(err, sql.ErrNoRows) {
+		return Money{}, nil
 	}
-	_, err := s.db.ExecContext(ctx, `INSERT INTO model_budget (id, monthly_usd, updated_at) VALUES (1, ?, ?)
-		ON CONFLICT (id) DO UPDATE SET monthly_usd = excluded.monthly_usd, updated_at = excluded.updated_at`,
-		monthlyUSD, s.now().Unix())
+	if err != nil {
+		return Money{}, err
+	}
+	return Money{MonthlyINR: nf(budget), USDINR: nf(rate)}, nil
+}
+
+// SetBudget sets the monthly budget in rupees; nil removes it.
+func (s *Service) SetBudget(ctx context.Context, monthlyINR *float64) error {
+	if v := monthlyINR; v != nil && (math.IsNaN(*v) || *v < 0 || *v > 100_000_000) {
+		return invalid("monthly_inr must be between 0 and 100000000")
+	}
+	_, err := s.db.ExecContext(ctx, `INSERT INTO model_money (id, monthly_inr, updated_at) VALUES (1, ?, ?)
+		ON CONFLICT (id) DO UPDATE SET monthly_inr = excluded.monthly_inr, updated_at = excluded.updated_at`,
+		monthlyINR, s.now().Unix())
+	return err
+}
+
+// SetUSDINR sets the rupees-per-dollar rate that converts USD prices and
+// provider-reported USD costs from now on. Logged rows keep their cost.
+func (s *Service) SetUSDINR(ctx context.Context, rate float64) error {
+	if math.IsNaN(rate) || rate <= 0 || rate > 10_000 {
+		return invalid("usd_inr must be above 0 and at most 10000")
+	}
+	_, err := s.db.ExecContext(ctx, `INSERT INTO model_money (id, usd_inr, updated_at) VALUES (1, ?, ?)
+		ON CONFLICT (id) DO UPDATE SET usd_inr = excluded.usd_inr, updated_at = excluded.updated_at`,
+		rate, s.now().Unix())
 	return err
 }

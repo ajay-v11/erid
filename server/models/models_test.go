@@ -200,12 +200,15 @@ type usageRow struct {
 	profile, model, source string
 	chat, errText          sql.NullString
 	in, out, cached        int
-	cost                   float64
+	cost                   float64 // rupees; -1 when unconverted
+	amount                 float64
+	currency               string
 }
 
 func (h *harness) usage() []usageRow {
 	h.t.Helper()
-	rows, err := h.db.Query(`SELECT profile, model, cost_source, chat_id, error, tokens_in, tokens_out, tokens_cached, cost_usd FROM usage ORDER BY id`)
+	rows, err := h.db.Query(`SELECT profile, model, cost_source, chat_id, error, tokens_in, tokens_out, tokens_cached,
+		coalesce(cost_inr, -1), cost_amount, cost_currency FROM usage ORDER BY id`)
 	if err != nil {
 		h.t.Fatal(err)
 	}
@@ -213,7 +216,7 @@ func (h *harness) usage() []usageRow {
 	var out []usageRow
 	for rows.Next() {
 		var u usageRow
-		if err := rows.Scan(&u.profile, &u.model, &u.source, &u.chat, &u.errText, &u.in, &u.out, &u.cached, &u.cost); err != nil {
+		if err := rows.Scan(&u.profile, &u.model, &u.source, &u.chat, &u.errText, &u.in, &u.out, &u.cached, &u.cost, &u.amount, &u.currency); err != nil {
 			h.t.Fatal(err)
 		}
 		out = append(out, u)
@@ -350,8 +353,34 @@ func TestClientStreamsWithCatalogueSettingsAndRecordsUsage(t *testing.T) {
 		t.Fatalf("usage %+v", u)
 	}
 	// 600 uncached × $2 + 400 cached × $0.5 + 200 out × $10, per million.
-	if want := (600*2 + 400*0.5 + 200*10) / 1e6; math.Abs(u[0].cost-want) > 1e-12 {
-		t.Fatalf("cost %v, want %v", u[0].cost, want)
+	// No USD→INR rate yet: the dollar cost is kept, the rupee cost is unknown.
+	want := (600*2 + 400*0.5 + 200*10) / 1e6
+	if math.Abs(u[0].amount-want) > 1e-12 || u[0].currency != "USD" || u[0].cost != -1 {
+		t.Fatalf("cost %+v, want $%v unconverted", u[0], want)
+	}
+	if sum, _ := h.svc.Summary(context.Background()); sum.Today.Unconverted != 1 || sum.Today.CostINR != 0 {
+		t.Fatalf("unconverted %+v", sum.Today)
+	}
+	// With a rate, USD costs are logged in rupees.
+	h.do("PUT", "/api/models/usd-inr", `{"usd_inr":90}`, 200)
+	h.do("PUT", "/api/models/usd-inr", `{"usd_inr":0}`, 400)
+	collect(c.Stream(context.Background(), req, models.Call{ChatID: "chat-1"}))
+	if u = h.usage(); math.Abs(u[1].cost-want*90) > 1e-9 || math.Abs(u[1].amount-want) > 1e-12 {
+		t.Fatalf("converted %+v", u[1])
+	}
+	// A model priced in rupees (Sarvam) needs no rate.
+	inr := h.model(h.provider(f, "fake-inr").Id, "ok", `,"name":"OK in rupees","price_currency":"INR","price_input":14,"price_output":55,"price_cached":0.25`)
+	if inr.PriceCurrency != api.INR {
+		t.Fatalf("currency %v", inr.PriceCurrency)
+	}
+	ci, err := h.svc.ClientFor(context.Background(), inr.Id, "main")
+	if err != nil {
+		t.Fatal(err)
+	}
+	collect(ci.Stream(context.Background(), llm.Request{Messages: req.Messages}, models.Call{}))
+	wantINR := (600*14 + 400*0.25 + 200*55) / 1e6
+	if u = h.usage(); u[2].currency != "INR" || math.Abs(u[2].cost-wantINR) > 1e-12 || u[2].amount != u[2].cost {
+		t.Fatalf("rupee cost %+v, want ₹%v", u[2], wantINR)
 	}
 
 	// A request's own temperature wins; a model without tools gets none.
@@ -451,10 +480,18 @@ func TestCost(t *testing.T) {
 		{"no cached price means input price", models.Model{PriceInput: p(2), PriceOutput: p(8)}, cached, 2 + 8, "prices"},
 		{"no prices", models.Model{PriceInput: p(2)}, cached, 0, "none"},
 	} {
-		got, source := models.Cost(tc.m, tc.u)
-		if math.Abs(got-tc.want) > 1e-9 || source != tc.source {
-			t.Errorf("%s: %v %s, want %v %s", tc.name, got, source, tc.want, tc.source)
+		got, currency, source := models.Cost(tc.m, tc.u)
+		if math.Abs(got-tc.want) > 1e-9 || source != tc.source || currency != "USD" {
+			t.Errorf("%s: %v %s %s, want %v USD %s", tc.name, got, currency, source, tc.want, tc.source)
 		}
+	}
+	// Sarvam bills in rupees; a provider-reported cost is always dollars.
+	rupees := models.Model{PriceCurrency: "INR", PriceInput: p(14), PriceOutput: p(55), PriceCached: p(0.25)}
+	if got, currency, _ := models.Cost(rupees, cached); currency != "INR" || math.Abs(got-(0.75*14+0.25*0.25+55)) > 1e-9 {
+		t.Errorf("rupees: %v %s", got, currency)
+	}
+	if _, currency, source := models.Cost(rupees, ticks); currency != "USD" || source != "provider" {
+		t.Errorf("reported: %s %s", currency, source)
 	}
 }
 
@@ -463,7 +500,7 @@ func TestUsageSummaryAndBudget(t *testing.T) {
 	ctx := context.Background()
 	rec := func(at time.Time, profile, chat, model string, cost float64, failed bool) {
 		u := models.Usage{At: at, Profile: profile, ChatID: chat, Provider: "p", ModelID: 0, Model: model,
-			TokensIn: 100, TokensOut: 10, TokensCached: 5, CostUSD: cost, CostSource: "prices"}
+			TokensIn: 100, TokensOut: 10, TokensCached: 5, CostAmount: cost, CostCurrency: "INR", CostSource: "prices"}
 		if failed {
 			u.Error = "boom"
 		}
@@ -485,22 +522,22 @@ func TestUsageSummaryAndBudget(t *testing.T) {
 	if sum.Day != "2026-12-19" || sum.Month != "2026-12" {
 		t.Fatalf("period %s %s", sum.Day, sum.Month)
 	}
-	if sum.Today.Requests != 2 || sum.Today.Errors != 1 || sum.Today.CostUsd != 4 || sum.Today.TokensIn != 200 {
+	if sum.Today.Requests != 2 || sum.Today.Errors != 1 || sum.Today.CostInr != 4 || sum.Today.TokensIn != 200 {
 		t.Fatalf("today %+v", sum.Today)
 	}
-	if sum.ThisMonth.Requests != 4 || sum.ThisMonth.CostUsd != 7.5 {
+	if sum.ThisMonth.Requests != 4 || sum.ThisMonth.CostInr != 7.5 {
 		t.Fatalf("month %+v", sum.ThisMonth)
 	}
-	if len(sum.PerModel) != 2 || sum.PerModel[0].Model != "big" || sum.PerModel[0].CostUsd != 6.5 || sum.PerModel[0].ModelId != nil {
+	if len(sum.PerModel) != 2 || sum.PerModel[0].Model != "big" || sum.PerModel[0].CostInr != 6.5 || sum.PerModel[0].ModelId != nil {
 		t.Fatalf("per model %+v", sum.PerModel)
 	}
-	if len(sum.TopChats) != 2 || sum.TopChats[0].ChatId != "a" || sum.TopChats[0].CostUsd != 5 {
+	if len(sum.TopChats) != 2 || sum.TopChats[0].ChatId != "a" || sum.TopChats[0].CostInr != 5 {
 		t.Fatalf("top chats %+v", sum.TopChats)
 	}
 	if strings.Contains(string(h.do("GET", "/api/models/usage", "", 200)), "secret-chat") {
 		t.Fatal("private chat ID stored")
 	}
-	if sum.Budget.MonthlyUsd != nil || sum.Budget.Warn || sum.Budget.SpentUsd != 7.5 {
+	if sum.Budget.MonthlyInr != nil || sum.Budget.Warn || sum.Budget.SpentInr != 7.5 || sum.Budget.UsdInr != nil {
 		t.Fatalf("no budget %+v", sum.Budget)
 	}
 
@@ -508,16 +545,18 @@ func TestUsageSummaryAndBudget(t *testing.T) {
 		limit      float64
 		warn, over bool
 	}{{10, false, false}, {9.375, true, false}, {7.5, true, true}, {5, true, true}} {
-		b := decode[api.ModelBudget](t, h.do("PUT", "/api/models/budget", fmt.Sprintf(`{"monthly_usd":%v}`, tc.limit), 200))
-		if b.Warn != tc.warn || b.Over != tc.over || b.MonthlyUsd == nil || *b.MonthlyUsd != tc.limit || b.Fraction == nil {
+		b := decode[api.ModelBudget](t, h.do("PUT", "/api/models/budget", fmt.Sprintf(`{"monthly_inr":%v}`, tc.limit), 200))
+		if b.Warn != tc.warn || b.Over != tc.over || b.MonthlyInr == nil || *b.MonthlyInr != tc.limit || b.Fraction == nil {
 			t.Fatalf("budget %v: %+v", tc.limit, b)
 		}
 	}
-	b := decode[api.ModelBudget](t, h.do("PUT", "/api/models/budget", `{"monthly_usd":null}`, 200))
-	if b.MonthlyUsd != nil || b.Warn {
+	// The rate and the budget are separate settings.
+	h.do("PUT", "/api/models/usd-inr", `{"usd_inr":88.5}`, 200)
+	b := decode[api.ModelBudget](t, h.do("PUT", "/api/models/budget", `{"monthly_inr":null}`, 200))
+	if b.MonthlyInr != nil || b.Warn || b.UsdInr == nil || *b.UsdInr != 88.5 {
 		t.Fatalf("cleared %+v", b)
 	}
-	h.do("PUT", "/api/models/budget", `{"monthly_usd":-1}`, 400)
+	h.do("PUT", "/api/models/budget", `{"monthly_inr":-1}`, 400)
 }
 
 func TestValidationAndConflicts(t *testing.T) {
@@ -563,4 +602,42 @@ func TestValidationAndConflicts(t *testing.T) {
 	h.do("DELETE", fmt.Sprintf("/api/models/providers/%d", p.Id), `{}`, 204)
 	h.do("DELETE", fmt.Sprintf("/api/models/providers/%d", p.Id), `{}`, 404)
 	h.do("GET", "/api/models/elsewhere", "", 404)
+}
+
+func TestProviderKinds(t *testing.T) {
+	h := newHarness(t)
+	var gotKey, gotVersion string
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		gotKey, gotVersion = r.Header.Get("x-api-key"), r.Header.Get("anthropic-version")
+		w.Header().Set("Content-Type", "text/event-stream")
+		fmt.Fprint(w, "data: {\"type\":\"message_start\",\"message\":{\"usage\":{\"input_tokens\":1000,\"output_tokens\":1}}}\n\n")
+		fmt.Fprint(w, "data: {\"type\":\"content_block_start\",\"index\":0,\"content_block\":{\"type\":\"text\",\"text\":\"\"}}\n\n")
+		fmt.Fprint(w, "data: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"hello\"}}\n\n")
+		fmt.Fprint(w, "data: {\"type\":\"message_delta\",\"delta\":{\"stop_reason\":\"end_turn\"},\"usage\":{\"output_tokens\":100}}\n\n")
+		fmt.Fprint(w, "data: {\"type\":\"message_stop\"}\n\n")
+	}))
+	defer srv.Close()
+
+	body := fmt.Sprintf(`{"name":"claude","kind":"anthropic","base_url":%q,"api_key":%q}`, srv.URL+"/v1", h.key)
+	p := decode[api.ModelProvider](t, h.do("POST", "/api/models/providers", body, 201))
+	if p.Kind != api.Anthropic {
+		t.Fatalf("kind %v", p.Kind)
+	}
+	h.do("PATCH", fmt.Sprintf("/api/models/providers/%d", p.Id), `{"kind":"openai"}`, 400)
+	h.do("POST", "/api/models/providers", fmt.Sprintf(`{"name":"x","kind":"gemini","base_url":%q,"api_key":"k"}`, srv.URL), 400)
+
+	m := h.model(p.Id, "claude-haiku-5-5", `,"price_input":0.1,"price_output":0.5,"price_cached":0.01`)
+	h.do("PUT", "/api/models/usd-inr", `{"usd_inr":90}`, 200)
+	c, err := h.svc.ClientFor(context.Background(), m.Id, "main")
+	if err != nil {
+		t.Fatal(err)
+	}
+	r := collect(c.Stream(context.Background(), llm.Request{Messages: []llm.Message{{Role: "user", Content: "hi"}}}, models.Call{}))
+	if r.err != nil || r.text != "hello" || gotKey != h.key || gotVersion == "" {
+		t.Fatalf("stream %+v key ok %v version %q", r, gotKey == h.key, gotVersion)
+	}
+	u := h.usage()
+	if want := (1000*0.1 + 100*0.5) / 1e6 * 90; len(u) != 1 || math.Abs(u[0].cost-want) > 1e-12 {
+		t.Fatalf("usage %+v, want ₹%v", u, want)
+	}
 }

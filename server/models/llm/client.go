@@ -1,6 +1,8 @@
-// Package llm is a minimal OpenAI-compatible chat client: streaming, tool
-// calls, provider-specific request extras and usage parsing. It works for
-// xAI, DeepSeek, OpenRouter and Gemini's OpenAI endpoint.
+// Package llm is a minimal chat client: streaming, tool calls,
+// provider-specific request extras and usage parsing. Client speaks the
+// OpenAI-compatible API (xAI, DeepSeek, OpenRouter, Sarvam, Gemini's OpenAI
+// endpoint); Anthropic speaks Claude's native Messages API behind the same
+// Backend interface. NewBackend picks one by provider kind.
 //
 // Ported from the owner's tin CLI (internal/llm). Left behind: llama-server
 // helpers (/props) and tin's hardcoded price tables; Erid prices requests
@@ -38,6 +40,12 @@ type Message struct {
 	Content    any        `json:"content"`
 	ToolCalls  []ToolCall `json:"tool_calls,omitempty"`
 	ToolCallID string     `json:"tool_call_id,omitempty"`
+
+	// Blocks are an assistant turn's native content blocks, from the Done
+	// event of a backend that sends them (Anthropic: thinking, text and
+	// tool_use, with signatures). Keep them on the assistant message so the
+	// next request sends them back unchanged; other backends ignore them.
+	Blocks []json.RawMessage `json:"-"`
 }
 
 // Tool describes a function the model may call.
@@ -169,8 +177,15 @@ func (e *HTTPError) Error() string {
 
 type Client struct {
 	BaseURL string // ends in /v1 (or the provider's equivalent)
-	APIKey  string // sent as a Bearer token when set
+	APIKey  string
 	HTTP    *http.Client
+
+	// KeyHeaders name the headers that carry the key: "Authorization" sends
+	// it as a Bearer token, any other name sends it as is. Empty means
+	// Authorization only.
+	KeyHeaders []string
+	// Header is sent with every request (e.g. anthropic-version).
+	Header http.Header
 }
 
 // New returns a client that never follows redirects, so a key is never
@@ -186,8 +201,22 @@ func New(baseURL, apiKey string) *Client {
 }
 
 func (c *Client) auth(req *http.Request) {
-	if c.APIKey != "" {
-		req.Header.Set("Authorization", "Bearer "+c.APIKey)
+	for k, v := range c.Header {
+		req.Header[k] = v
+	}
+	if c.APIKey == "" {
+		return
+	}
+	names := c.KeyHeaders
+	if len(names) == 0 {
+		names = []string{"Authorization"}
+	}
+	for _, h := range names {
+		if strings.EqualFold(h, "Authorization") {
+			req.Header.Set("Authorization", "Bearer "+c.APIKey)
+		} else {
+			req.Header.Set(h, c.APIKey)
+		}
 	}
 }
 
@@ -253,6 +282,9 @@ type Event struct {
 	ToolCalls []ToolCall // sent once, before Done, when the model calls tools
 	Err       error
 	Done      bool
+	// Blocks, on Done from the Anthropic backend: the assistant turn's
+	// native content, to keep on the assistant Message (Message.Blocks).
+	Blocks []json.RawMessage
 }
 
 // Stream sends req and delivers deltas on the returned channel, which is

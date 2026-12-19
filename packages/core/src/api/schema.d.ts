@@ -1077,6 +1077,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/models/usd-inr": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * @description Sets the USD→INR rate used to convert USD prices and provider-reported
+         *     USD costs from now on. Rows already logged keep their rupee cost.
+         */
+        put: operations["setModelUsdInr"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -1548,11 +1568,7 @@ export interface components {
             /** Format: int64 */
             id: number;
             name: string;
-            /**
-             * @description OpenAI-compatible.
-             * @enum {string}
-             */
-            kind: "openai";
+            kind: components["schemas"]["ModelProviderKind"];
             /** @description e.g. https://api.x.ai/v1 */
             base_url: string;
             has_key: boolean;
@@ -1562,8 +1578,17 @@ export interface components {
             updated_at: components["schemas"]["JournalTimestamp"];
             last_test?: components["schemas"]["ModelProviderTest"];
         };
+        /**
+         * @description openai: OpenAI-compatible chat completions (xAI, DeepSeek, OpenRouter, Gemini's
+         *     OpenAI endpoint). sarvam: the same, plus Sarvam's api-subscription-key header
+         *     (base https://api.sarvam.ai/v2). anthropic: Claude's native Messages API
+         *     (base https://api.anthropic.com/v1).
+         * @enum {string}
+         */
+        ModelProviderKind: "openai" | "sarvam" | "anthropic";
         ModelProviderInput: {
             name?: string;
+            kind?: components["schemas"]["ModelProviderKind"];
             /** @description HTTPS only (plain HTTP for loopback). */
             base_url?: string;
             api_key?: string;
@@ -1602,19 +1627,20 @@ export interface components {
             request: {
                 [key: string]: unknown;
             };
+            price_currency: components["schemas"]["ModelPriceCurrency"];
             /**
              * Format: double
-             * @description USD per million uncached input tokens.
+             * @description Per million uncached input tokens
              */
             price_input?: number;
             /**
              * Format: double
-             * @description USD per million output tokens.
+             * @description Per million output tokens
              */
             price_output?: number;
             /**
              * Format: double
-             * @description USD per million cached input tokens; absent means the input price.
+             * @description Per million cached input tokens
              */
             price_cached?: number;
             created_at: components["schemas"]["JournalTimestamp"];
@@ -1637,6 +1663,7 @@ export interface components {
             request?: {
                 [key: string]: unknown;
             };
+            price_currency?: components["schemas"]["ModelPriceCurrency"];
             /** Format: double */
             price_input?: number | null;
             /** Format: double */
@@ -1644,6 +1671,11 @@ export interface components {
             /** Format: double */
             price_cached?: number | null;
         };
+        /**
+         * @description What the provider bills in. Defaults to USD.
+         * @enum {string}
+         */
+        ModelPriceCurrency: "USD" | "INR";
         ModelDefault: {
             profile: components["schemas"]["ModelProfile"];
             /** Format: int64 */
@@ -1663,8 +1695,13 @@ export interface components {
             tokens_out: number;
             /** Format: int64 */
             tokens_cached: number;
-            /** Format: double */
-            cost_usd: number;
+            /**
+             * Format: double
+             * @description Rupees.
+             */
+            cost_inr: number;
+            /** @description Requests with a USD cost but no USD→INR rate set at the time; not in cost_inr. */
+            unconverted: number;
         };
         ModelUsageByModel: components["schemas"]["ModelUsageTotals"] & {
             /**
@@ -1681,14 +1718,19 @@ export interface components {
         ModelBudget: {
             /**
              * Format: double
-             * @description Absent when no budget is set.
+             * @description Rupees; absent when no budget is set.
              */
-            monthly_usd?: number;
+            monthly_inr?: number;
             /**
              * Format: double
-             * @description This month so far.
+             * @description This month so far
              */
-            spent_usd: number;
+            spent_inr: number;
+            /**
+             * Format: double
+             * @description The USD→INR rate in use; absent when none is set.
+             */
+            usd_inr?: number;
             /**
              * Format: double
              * @description spent / budget; absent without a positive budget.
@@ -3373,9 +3415,9 @@ export interface operations {
                 "application/json": {
                     /**
                      * Format: double
-                     * @description null removes the budget.
+                     * @description Rupees; null removes the budget.
                      */
-                    monthly_usd: number | null;
+                    monthly_inr: number | null;
                 };
             };
         };
@@ -3387,6 +3429,40 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ModelBudget"];
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    setModelUsdInr: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /**
+                     * Format: double
+                     * @description Rupees per US dollar.
+                     */
+                    usd_inr: number;
+                };
+            };
+        };
+        responses: {
+            /** @description The rate now in use. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: double */
+                        usd_inr: number;
+                    };
                 };
             };
             default: components["responses"]["Error"];
