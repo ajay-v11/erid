@@ -30,10 +30,12 @@ func (e DeviceStatus) Valid() bool {
 
 // Defines values for ErrorCode.
 const (
+	AlreadyExists        ErrorCode = "already_exists"
 	AlreadySetUp         ErrorCode = "already_set_up"
 	BadRequest           ErrorCode = "bad_request"
 	Busy                 ErrorCode = "busy"
 	ForbiddenOrigin      ErrorCode = "forbidden_origin"
+	InUse                ErrorCode = "in_use"
 	Internal             ErrorCode = "internal"
 	InvalidCode          ErrorCode = "invalid_code"
 	NoDevice             ErrorCode = "no_device"
@@ -58,6 +60,8 @@ const (
 // Valid indicates whether the value is a known member of the ErrorCode enum.
 func (e ErrorCode) Valid() bool {
 	switch e {
+	case AlreadyExists:
+		return true
 	case AlreadySetUp:
 		return true
 	case BadRequest:
@@ -65,6 +69,8 @@ func (e ErrorCode) Valid() bool {
 	case Busy:
 		return true
 	case ForbiddenOrigin:
+		return true
+	case InUse:
 		return true
 	case Internal:
 		return true
@@ -107,6 +113,108 @@ func (e ErrorCode) Valid() bool {
 	default:
 		return false
 	}
+}
+
+// Defines values for ModelProfile.
+const (
+	Main        ModelProfile = "main"
+	NightlyPlan ModelProfile = "nightly_plan"
+	Private     ModelProfile = "private"
+	Summaries   ModelProfile = "summaries"
+)
+
+// Valid indicates whether the value is a known member of the ModelProfile enum.
+func (e ModelProfile) Valid() bool {
+	switch e {
+	case Main:
+		return true
+	case NightlyPlan:
+		return true
+	case Private:
+		return true
+	case Summaries:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ModelProviderKind.
+const (
+	Openai ModelProviderKind = "openai"
+)
+
+// Valid indicates whether the value is a known member of the ModelProviderKind enum.
+func (e ModelProviderKind) Valid() bool {
+	switch e {
+	case Openai:
+		return true
+	default:
+		return false
+	}
+}
+
+// CatalogueModel defines model for CatalogueModel.
+type CatalogueModel struct {
+	// ContextWindow Tokens; 0 if unknown.
+	ContextWindow int `json:"context_window"`
+
+	// CreatedAt Unix seconds.
+	CreatedAt JournalTimestamp `json:"created_at"`
+	Id        int64            `json:"id"`
+
+	// MaxOutputTokens 0 leaves it to the provider.
+	MaxOutputTokens int `json:"max_output_tokens"`
+
+	// Model The provider's model ID
+	Model string `json:"model"`
+	Name  string `json:"name"`
+
+	// PriceCached USD per million cached input tokens; absent means the input price.
+	PriceCached *float64 `json:"price_cached,omitempty"`
+
+	// PriceInput USD per million uncached input tokens.
+	PriceInput *float64 `json:"price_input,omitempty"`
+
+	// PriceOutput USD per million output tokens.
+	PriceOutput *float64 `json:"price_output,omitempty"`
+
+	// Provider The provider's name.
+	Provider   string `json:"provider"`
+	ProviderId int64  `json:"provider_id"`
+
+	// Request Merged into every request, e.g. {"thinking": {"type": "disabled"}}.
+	Request map[string]any `json:"request"`
+
+	// Temperature Default temperature; absent leaves it to the provider.
+	Temperature *float64 `json:"temperature,omitempty"`
+	Tools       bool     `json:"tools"`
+
+	// UpdatedAt Unix seconds.
+	UpdatedAt JournalTimestamp `json:"updated_at"`
+	Vision    bool             `json:"vision"`
+}
+
+// CatalogueModelInput defines model for CatalogueModelInput.
+type CatalogueModelInput struct {
+	ContextWindow   *int    `json:"context_window,omitempty"`
+	MaxOutputTokens *int    `json:"max_output_tokens,omitempty"`
+	Model           *string `json:"model,omitempty"`
+
+	// Name Defaults to the model ID.
+	Name        *string  `json:"name,omitempty"`
+	PriceCached *float64 `json:"price_cached"`
+	PriceInput  *float64 `json:"price_input"`
+	PriceOutput *float64 `json:"price_output"`
+	ProviderId  *int64   `json:"provider_id,omitempty"`
+
+	// Request At most 8 KiB; can't set model, messages, stream, stream_options, tools or tool_choice.
+	Request     *map[string]any `json:"request,omitempty"`
+	Temperature *float64        `json:"temperature"`
+
+	// Tools Defaults to true.
+	Tools  *bool `json:"tools,omitempty"`
+	Vision *bool `json:"vision,omitempty"`
 }
 
 // CodeRequest defines model for CodeRequest.
@@ -292,6 +400,141 @@ type Methods struct {
 	TotpSetAt     *time.Time `json:"totpSetAt,omitempty"`
 }
 
+// ModelBudget defines model for ModelBudget.
+type ModelBudget struct {
+	// Fraction spent / budget; absent without a positive budget.
+	Fraction *float64 `json:"fraction,omitempty"`
+
+	// MonthlyUsd Absent when no budget is set.
+	MonthlyUsd *float64 `json:"monthly_usd,omitempty"`
+
+	// Over At 100% or more.
+	Over bool `json:"over"`
+
+	// SpentUsd This month so far.
+	SpentUsd float64 `json:"spent_usd"`
+
+	// Warn At 80% of the budget or more.
+	Warn bool `json:"warn"`
+}
+
+// ModelDefault defines model for ModelDefault.
+type ModelDefault struct {
+	FallbackId *int64       `json:"fallback_id,omitempty"`
+	ModelId    *int64       `json:"model_id,omitempty"`
+	Profile    ModelProfile `json:"profile"`
+}
+
+// ModelProfile defines model for ModelProfile.
+type ModelProfile string
+
+// ModelProvider defines model for ModelProvider.
+type ModelProvider struct {
+	// BaseUrl e.g. https://api.x.ai/v1
+	BaseUrl string `json:"base_url"`
+
+	// CreatedAt Unix seconds.
+	CreatedAt JournalTimestamp `json:"created_at"`
+	HasKey    bool             `json:"has_key"`
+	Id        int64            `json:"id"`
+
+	// KeyHint Masked, e.g. ••••a1b2. The key itself is never returned.
+	KeyHint string `json:"key_hint"`
+
+	// Kind OpenAI-compatible.
+	Kind     ModelProviderKind  `json:"kind"`
+	LastTest *ModelProviderTest `json:"last_test,omitempty"`
+	Name     string             `json:"name"`
+
+	// UpdatedAt Unix seconds.
+	UpdatedAt JournalTimestamp `json:"updated_at"`
+}
+
+// ModelProviderKind OpenAI-compatible.
+type ModelProviderKind string
+
+// ModelProviderInput defines model for ModelProviderInput.
+type ModelProviderInput struct {
+	ApiKey *string `json:"api_key,omitempty"`
+
+	// BaseUrl HTTPS only (plain HTTP for loopback).
+	BaseUrl *string `json:"base_url,omitempty"`
+	Name    *string `json:"name,omitempty"`
+}
+
+// ModelProviderTest defines model for ModelProviderTest.
+type ModelProviderTest struct {
+	// At Unix seconds.
+	At        JournalTimestamp `json:"at"`
+	Error     *string          `json:"error,omitempty"`
+	LatencyMs *int64           `json:"latency_ms,omitempty"`
+
+	// ModelsFound From the model list; absent after a chat test.
+	ModelsFound *int `json:"models_found,omitempty"`
+	Ok          bool `json:"ok"`
+}
+
+// ModelUsageByChat defines model for ModelUsageByChat.
+type ModelUsageByChat struct {
+	ChatId       string  `json:"chat_id"`
+	CostUsd      float64 `json:"cost_usd"`
+	Errors       int     `json:"errors"`
+	Requests     int     `json:"requests"`
+	TokensCached int64   `json:"tokens_cached"`
+
+	// TokensIn Whole prompts
+	TokensIn  int64 `json:"tokens_in"`
+	TokensOut int64 `json:"tokens_out"`
+}
+
+// ModelUsageByModel defines model for ModelUsageByModel.
+type ModelUsageByModel struct {
+	CostUsd float64 `json:"cost_usd"`
+	Errors  int     `json:"errors"`
+	Model   string  `json:"model"`
+
+	// ModelId Absent if not from the catalogue.
+	ModelId      *int64 `json:"model_id,omitempty"`
+	Provider     string `json:"provider"`
+	Requests     int    `json:"requests"`
+	TokensCached int64  `json:"tokens_cached"`
+
+	// TokensIn Whole prompts
+	TokensIn  int64 `json:"tokens_in"`
+	TokensOut int64 `json:"tokens_out"`
+}
+
+// ModelUsageSummary defines model for ModelUsageSummary.
+type ModelUsageSummary struct {
+	Budget ModelBudget `json:"budget"`
+
+	// Day Valid YYYY-MM-DD date in the owner's configured timezone.
+	Day JournalDate `json:"day"`
+
+	// Month YYYY-MM
+	Month string `json:"month"`
+
+	// PerModel This month, most expensive first.
+	PerModel  []ModelUsageByModel `json:"per_model"`
+	ThisMonth ModelUsageTotals    `json:"this_month"`
+	Today     ModelUsageTotals    `json:"today"`
+
+	// TopChats This month, most expensive first, up to 10. Private chats are never listed.
+	TopChats []ModelUsageByChat `json:"top_chats"`
+}
+
+// ModelUsageTotals defines model for ModelUsageTotals.
+type ModelUsageTotals struct {
+	CostUsd      float64 `json:"cost_usd"`
+	Errors       int     `json:"errors"`
+	Requests     int     `json:"requests"`
+	TokensCached int64   `json:"tokens_cached"`
+
+	// TokensIn Whole prompts
+	TokensIn  int64 `json:"tokens_in"`
+	TokensOut int64 `json:"tokens_out"`
+}
+
 // PairingCode defines model for PairingCode.
 type PairingCode struct {
 	// Code Six characters shown as `K7Q-4M2`.
@@ -374,6 +617,9 @@ type WebAuthnOptions struct {
 // JournalDayPath Valid YYYY-MM-DD date in the owner's configured timezone.
 type JournalDayPath = JournalDate
 
+// ModelsIdPath defines model for ModelsIdPath.
+type ModelsIdPath = int64
+
 // PublicKeyCredential Other members (authenticatorAttachment, clientExtensionResults) may be present.
 type PublicKeyCredential = PublicKeyCredentialJSON
 
@@ -397,6 +643,54 @@ type UploadJournalPhotoMultipartBody struct {
 // SearchJournalParams defines parameters for SearchJournal.
 type SearchJournalParams struct {
 	Q string `form:"q" json:"q"`
+}
+
+// SetModelBudgetJSONBody defines body for SetModelBudget for application/json ContentType.
+type SetModelBudgetJSONBody struct {
+	// MonthlyUsd null removes the budget.
+	MonthlyUsd *float64 `json:"monthly_usd"`
+}
+
+// CreateModelJSONBody defines body for CreateModel for application/json ContentType.
+type CreateModelJSONBody struct {
+	ContextWindow   *int   `json:"context_window,omitempty"`
+	MaxOutputTokens *int   `json:"max_output_tokens,omitempty"`
+	Model           string `json:"model"`
+
+	// Name Defaults to the model ID.
+	Name        *string  `json:"name,omitempty"`
+	PriceCached *float64 `json:"price_cached"`
+	PriceInput  *float64 `json:"price_input"`
+	PriceOutput *float64 `json:"price_output"`
+	ProviderId  int64    `json:"provider_id"`
+
+	// Request At most 8 KiB; can't set model, messages, stream, stream_options, tools or tool_choice.
+	Request     *map[string]any `json:"request,omitempty"`
+	Temperature *float64        `json:"temperature"`
+
+	// Tools Defaults to true.
+	Tools  *bool `json:"tools,omitempty"`
+	Vision *bool `json:"vision,omitempty"`
+}
+
+// SetModelDefaultJSONBody defines body for SetModelDefault for application/json ContentType.
+type SetModelDefaultJSONBody struct {
+	FallbackId *int64 `json:"fallback_id"`
+	ModelId    *int64 `json:"model_id"`
+}
+
+// CreateModelProviderJSONBody defines body for CreateModelProvider for application/json ContentType.
+type CreateModelProviderJSONBody struct {
+	ApiKey *string `json:"api_key,omitempty"`
+
+	// BaseUrl HTTPS only (plain HTTP for loopback).
+	BaseUrl string `json:"base_url"`
+	Name    string `json:"name"`
+}
+
+// TestModelProviderJSONBody defines body for TestModelProvider for application/json ContentType.
+type TestModelProviderJSONBody struct {
+	ModelId *int64 `json:"model_id,omitempty"`
 }
 
 // CreateDeviceJSONRequestBody defines body for CreateDevice for application/json ContentType.
@@ -464,3 +758,30 @@ type UpdateJournalMomentJSONRequestBody = JournalMomentInput
 
 // UploadJournalPhotoMultipartRequestBody defines body for UploadJournalPhoto for multipart/form-data ContentType.
 type UploadJournalPhotoMultipartRequestBody UploadJournalPhotoMultipartBody
+
+// SetModelBudgetJSONRequestBody defines body for SetModelBudget for application/json ContentType.
+type SetModelBudgetJSONRequestBody SetModelBudgetJSONBody
+
+// CreateModelJSONRequestBody defines body for CreateModel for application/json ContentType.
+type CreateModelJSONRequestBody CreateModelJSONBody
+
+// DeleteModelJSONRequestBody defines body for DeleteModel for application/json ContentType.
+type DeleteModelJSONRequestBody = Empty
+
+// UpdateModelJSONRequestBody defines body for UpdateModel for application/json ContentType.
+type UpdateModelJSONRequestBody = CatalogueModelInput
+
+// SetModelDefaultJSONRequestBody defines body for SetModelDefault for application/json ContentType.
+type SetModelDefaultJSONRequestBody SetModelDefaultJSONBody
+
+// CreateModelProviderJSONRequestBody defines body for CreateModelProvider for application/json ContentType.
+type CreateModelProviderJSONRequestBody CreateModelProviderJSONBody
+
+// DeleteModelProviderJSONRequestBody defines body for DeleteModelProvider for application/json ContentType.
+type DeleteModelProviderJSONRequestBody = Empty
+
+// UpdateModelProviderJSONRequestBody defines body for UpdateModelProvider for application/json ContentType.
+type UpdateModelProviderJSONRequestBody = ModelProviderInput
+
+// TestModelProviderJSONRequestBody defines body for TestModelProvider for application/json ContentType.
+type TestModelProviderJSONRequestBody TestModelProviderJSONBody

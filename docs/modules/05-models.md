@@ -1,6 +1,6 @@
 # 05 · AI models
 
-**Status:** planned · **Build step:** 4 · **Package:** `server/models` · **Depends on:** core
+**Status:** building · **Build step:** 4 · **Package:** `server/models` · **Depends on:** core
 
 ## Purpose
 One place to manage AI providers, API keys, the model catalogue, which model each feature uses, and what it all costs.
@@ -29,23 +29,52 @@ One place to manage AI providers, API keys, the model catalogue, which model eac
   - latency and errors
 - **Usage screen:** today, this month and per model, the most expensive chats, and a monthly budget warning at 80%.
 
+**Built (backend, 2026-12-19)**
+- `server/models`, optional: on only when `ERID_MASTER_KEY_FILE` holds a key; otherwise the server logs a warning and runs without it (`/api/models/*` is 404).
+- Keys sealed with `core.Box` (AES-256-GCM, purpose-bound), shown as `••••` plus the last 4 characters (nothing for keys under 16). Never in a response, log, test fixture or stored error; provider errors are scrubbed of the key.
+- Base URLs must be HTTPS (plain HTTP only for loopback). The client never follows redirects.
+- Connection test: without a model, `GET /models` (free); with a catalogue model, a tiny chat request (logged as profile `test`). OpenRouter lists models without checking the key, so test it with a model. The result is saved on the provider; a new URL or key clears it.
+- Client: catalogue temperature, max output tokens and `request` extras fill whatever the request leaves unset; tools are dropped for a model marked without tools. Fallback only when the first model fails before streaming anything. Reasoning deltas (`reasoning_content`, `reasoning`) are passed through.
+- Cost: the provider's reported cost (xAI `cost_in_usd_ticks`, OpenRouter `cost`), else the catalogue prices (cached tokens at the cached price, or the input price when unset), else 0 marked `none`. All money is USD.
+- Usage summary by the owner's calendar: today, this month, per model, top 10 chats. Budget: `warn` at 80%, `over` at 100%. Private Rocky's usage rows never store a chat ID.
+- Nothing is hardcoded: no default providers, models, prices or budget.
+
 **Later**
+- Screens (web-only), once designed.
+- DeepSeek's off-peak discount (tin had it as a hardcoded table); time-of-day prices if it matters.
 - Native adapters (Anthropic, Gemini native) behind the same interface.
 - Pulling a provider's model list automatically.
 - Price table updates from provider pages.
+
+## Build plan (step 4, backend first)
+Screens wait for their designs; the backend ships first.
+1. **Master key (core):** `core.Box`, AES-256-GCM with a key file at `ERID_MASTER_KEY_FILE` (default `/etc/erid/master.key`, root:erid 0640). `erid master-key init` writes a new one. No key file → the models module is off; the rest of the app runs.
+2. **Ported client (`server/models/llm`):** tin's `llm` package: OpenAI-compatible streaming, tool calls, `request` extras, usage parsing (cached tokens, xAI cost ticks, OpenRouter `cost`). Adds reasoning deltas, no redirects, key scrubbed from errors. Tin's hardcoded DeepSeek/Sarvam price tables are replaced by the catalogue's prices.
+3. **Store (`server/models`):** tables `providers`, `models`, `model_defaults`, `usage`, `model_budget`. Provider keys sealed with the master key, only a masked hint leaves the server.
+4. **Interface:** `Client(ctx, profile)` and `ClientFor(ctx, modelID, profile)` return a ready client with fallback; every request is recorded in `usage`. `Record(ctx, Usage)` for other callers. `Summary(ctx)` for today, month, per model, top chats and the budget flag.
+5. **API:** web-only management endpoints under `/api/models/` (providers + test, catalogue, defaults, usage, budget), in `api/openapi.yaml`, regenerated with `make gen` and `pnpm gen`.
+6. **Tests:** encryption round trip, key never in a response or log, client against a fake OpenAI-compatible server (stream, tools, usage, error → fallback), cost maths, summaries, budget flag.
+7. **Screens:** after their designs are approved.
 
 ## Screens
 Providers and keys, model catalogue, defaults, usage. **Web-only, not designed yet.**
 
 ## Data
-- `providers` (encrypted key), `models`, `model_defaults`, `usage` (one row per request).
+- `providers` (sealed key, masked hint, last test), `models`, `model_defaults` (profile → model and fallback), `usage` (one row per request; provider and model copied as text so deleting an entry keeps the log), `model_budget` (one row).
+- Deletes are refused (409 `in_use`) while a provider has models or a model is a profile's model or fallback.
 
 ## Interfaces
-- `models.Client(profile|modelID)`: a ready client for the agent engine.
-- `models.Record(usage)`.
+- `Client(ctx, profile)`: the profile's model with its fallback; `ErrNoModel` if unset. `ClientFor(ctx, modelID, profile)`: a per-chat model with the profile's fallback.
+- `(*Client).Stream(ctx, llm.Request, Call{ChatID})` → `<-chan Event` (text, reasoning, tool calls, usage, error; which model, and whether the fallback took over). Every request is logged. `(*Client).Model()` gives context window, tools and vision.
+- `Record(ctx, Usage)` for callers outside the client (image generation later). `Cost(model, usage)`. `Summary(ctx)`, `SetBudget(ctx, usd)`.
+- `server/models/llm`: the ported OpenAI-compatible client (types `Request`, `Message`, `Tool`, `ToolCall`, `Usage`, `Event`).
+- HTTP (web-only, signed in): `GET/POST /api/models/providers`, `PATCH/DELETE /api/models/providers/{id}`, `POST /api/models/providers/{id}/test`, `GET/POST /api/models/catalogue`, `PATCH/DELETE /api/models/catalogue/{id}`, `GET /api/models/defaults`, `PUT /api/models/defaults/{profile}`, `GET /api/models/usage`, `PUT /api/models/budget`.
 
 ## Open questions
 - Which providers to set up first, the default model for main Rocky, and the monthly budget.
+- Budget in USD (what providers bill) or INR?
+- Should the API-key screens ask for the passkey again (ARCHITECTURE §2)? Auth has no step-up check yet.
 
 ## Changelog
 - 2026-12-09 · Doc created.
+- 2026-12-19 · Building. Backend built: master key (`core.Box`), `server/models` with tables, ported tin `llm` client (`server/models/llm`), connection test, `Client`/`ClientFor` with fallback and usage logging, cost from provider or price table, usage summary and 80% budget flag, `/api/models/*` endpoints, tests. Screens wait for designs.

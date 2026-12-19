@@ -26,6 +26,9 @@ type Config struct {
 	// Either may be missing (dev): backups are then skipped with a warning.
 	BackupRecipientsFile string
 	BackupSecretsFile    string
+	// MasterKeyFile holds the key that seals API keys (see core.Box). When
+	// it is missing, the AI models module is off.
+	MasterKeyFile string
 }
 
 // LoadConfig reads the config from the environment, with defaults for
@@ -38,6 +41,7 @@ func LoadConfig() (Config, error) {
 
 		BackupRecipientsFile: env("ERID_BACKUP_RECIPIENTS_FILE", "/etc/erid/backup.agepub"),
 		BackupSecretsFile:    env("ERID_BACKUP_SECRETS_FILE", "/etc/erid/backup.env"),
+		MasterKeyFile:        env("ERID_MASTER_KEY_FILE", "/etc/erid/master.key"),
 	}
 	if c.Addr == "" || c.Origin == "" || c.DataDir == "" {
 		return c, fmt.Errorf("config: ERID_ADDR, ERID_ORIGIN and ERID_DATA_DIR must not be empty")

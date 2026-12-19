@@ -2,7 +2,11 @@ package main
 
 import (
 	"encoding/json"
+	"io"
+	"log/slog"
 	"net/http/httptest"
+	"path/filepath"
+	"strings"
 	"testing"
 	"time"
 
@@ -10,6 +14,7 @@ import (
 	"github.com/ajay-v11/erid/server/auth"
 	"github.com/ajay-v11/erid/server/core"
 	"github.com/ajay-v11/erid/server/journal"
+	"github.com/ajay-v11/erid/server/models"
 )
 
 func TestJournalCSRFWiring(t *testing.T) {
@@ -31,7 +36,7 @@ func TestJournalCSRFWiring(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	handler := newHandler(a, j)
+	handler := newHandler(a, j, nil)
 	const (
 		photos    = "/api/journal/photos"
 		entry     = "/api/journal/days/2026-12-11/entry"
@@ -72,6 +77,71 @@ func TestJournalCSRFWiring(t *testing.T) {
 			}
 			if rec.Code != tc.status || got.Error != tc.code || got.Message == "" || rec.Header().Get("Content-Type") != jsonType {
 				t.Fatalf("got %d %+v, want %d %s", rec.Code, got, tc.status, tc.code)
+			}
+		})
+	}
+}
+
+func TestModelsWiring(t *testing.T) {
+	const origin = "https://erid.test"
+	dir := t.TempDir()
+	db, err := core.OpenDB(dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer db.Close()
+	if err := core.Migrate(t.Context(), db, auth.Migrations(), journal.Migrations(), models.Migrations()); err != nil {
+		t.Fatal(err)
+	}
+	a, err := auth.New(db, auth.Options{Origin: origin})
+	if err != nil {
+		t.Fatal(err)
+	}
+	j, err := journal.New(db, journal.Options{DataDir: dir, Timezone: time.UTC})
+	if err != nil {
+		t.Fatal(err)
+	}
+	cfg := core.Config{MasterKeyFile: filepath.Join(dir, "master.key"), Timezone: time.UTC}
+	log := slog.New(slog.NewTextHandler(io.Discard, nil))
+	if openModels(cfg, db, log) != nil {
+		t.Fatal("models on without a master key")
+	}
+	if err := core.WriteMasterKey(cfg.MasterKeyFile); err != nil {
+		t.Fatal(err)
+	}
+	m := openModels(cfg, db, log)
+	if m == nil {
+		t.Fatal("models off with a master key")
+	}
+	for _, tc := range []struct {
+		name    string
+		svc     *models.Service
+		method  string
+		origins []string
+		status  int
+		code    api.ErrorCode
+	}{
+		{"off", nil, "GET", nil, 404, ""},
+		{"read needs a session", m, "GET", nil, 401, api.Unauthorized},
+		{"write needs the origin", m, "POST", nil, 403, api.ForbiddenOrigin},
+		{"write needs a session", m, "POST", []string{origin}, 401, api.Unauthorized},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			req := httptest.NewRequest(tc.method, origin+"/api/models/providers", strings.NewReader(`{}`))
+			req.Header.Set("Content-Type", "application/json")
+			for _, o := range tc.origins {
+				req.Header.Add("Origin", o)
+			}
+			rec := httptest.NewRecorder()
+			newHandler(a, j, tc.svc).ServeHTTP(rec, req)
+			if rec.Code != tc.status {
+				t.Fatalf("got %d %s, want %d", rec.Code, rec.Body, tc.status)
+			}
+			if tc.code != "" {
+				var got api.Error
+				if json.Unmarshal(rec.Body.Bytes(), &got) != nil || got.Error != tc.code {
+					t.Fatalf("got %s, want %s", rec.Body, tc.code)
+				}
 			}
 		})
 	}

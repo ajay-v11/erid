@@ -38,7 +38,7 @@ web-test:
 dev:
 	scripts/dev.sh
 
-DEV_ENV = ERID_ORIGIN=http://localhost:5173 ERID_DATA_DIR=$(CURDIR)/.dev-data ERID_BACKUP_SECRETS_FILE=/dev/null
+DEV_ENV = ERID_ORIGIN=http://localhost:5173 ERID_DATA_DIR=$(CURDIR)/.dev-data ERID_BACKUP_SECRETS_FILE=/dev/null ERID_MASTER_KEY_FILE=$(CURDIR)/.dev-data/master.key
 
 # make dev-pair CODE=K7Q-4M2   approve the browser showing that code (local only)
 dev-pair:

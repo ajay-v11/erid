@@ -51,6 +51,7 @@ Erid is a personal growth app for one user (the owner): journal, planning (phase
   - `make run`: the server on `127.0.0.1:8080` (config from `ERID_*` env vars, see `deploy/erid.env.example`).
   - `make gen`: regenerate Go types (`server/api/api.gen.go`) from `api/openapi.yaml` with oapi-codegen; commit the result.
   - `erid auth add-device <code> | devices | remove-device <id> | setup | reset-signin --keep <id>`: auth admin, run on the server with the same `ERID_*` env as the service (`erid help` lists them).
+  - `erid master-key init`: create the master key file that seals API keys (`ERID_MASTER_KEY_FILE`); refuses to overwrite. Without it the AI models module is off.
   - `erid backup now | status`: take an encrypted backup now; show the last runs and each destination's last success. Restore runs on the Mac: `deploy/restore.md`, `deploy/restore-latest.sh`.
   - `make dev`: the whole app locally in one command (Go server + Vite) at http://localhost:5173, on its own database in `.dev-data/` (never the real one, never backed up). Pair the browser with `make dev-pair CODE=<code>`, get a setup code with `make dev-setup`, run other commands with `make dev-erid ARGS="auth devices"`, start over with `make dev-reset`. Test here before deploying.
   - `make deploy HOST=erid.tailf67c00.ts.net`: ships only a clean, pushed commit. It refuses uncommitted changes or a HEAD that isn't on GitHub, builds from a fresh checkout of that commit for the VM's architecture, and installs it. So: commit → push → deploy. One-time VM setup is `deploy/setup.sh`.
