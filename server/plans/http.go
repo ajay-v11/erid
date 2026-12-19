@@ -113,6 +113,8 @@ func (s *Service) Routes(mux *http.ServeMux, a *auth.Service) {
 	route("POST", "/phases", 201, createPhase)
 	route("GET", "/phases/current", 200, getCurrentPhase)
 	route("GET", "/phases/{id}", 200, getPhase)
+	route("PUT", "/phases/{id}", 200, updatePhase)
+	route("DELETE", "/phases/{id}", 204, cancelPhase)
 	route("PUT", "/phases/{id}/close", 200, closePhase)
 	route("GET", "/rituals/{kind}/{period}", 200, getRitual)
 	route("POST", "/rituals/{kind}/{period}", 200, saveRitual)

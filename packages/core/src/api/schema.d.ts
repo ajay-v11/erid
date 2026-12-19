@@ -811,7 +811,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Set a fixed phase */
+        /** Set a phase; it can change or be cancelled until its first day, then it is fixed */
         post: operations["plansCreatePhase"];
         delete?: never;
         options?: never;
@@ -847,9 +847,11 @@ export interface paths {
         };
         /** Read a phase, including a closed phase */
         get: operations["plansGetPhase"];
-        put?: never;
+        /** Change a phase before its first owner-local day; a started phase is fixed (409) */
+        put: operations["plansUpdatePhase"];
         post?: never;
-        delete?: never;
+        /** Cancel a phase before its first owner-local day; a started phase is fixed (409) */
+        delete: operations["plansCancelPhase"];
         options?: never;
         head?: never;
         patch?: never;
@@ -2651,6 +2653,46 @@ export interface operations {
         requestBody?: never;
         responses: {
             200: components["responses"]["PlansPhase"];
+            default: components["responses"]["Error"];
+        };
+    };
+    plansUpdatePhase: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["PlansID"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PlansPhaseInput"];
+            };
+        };
+        responses: {
+            200: components["responses"]["PlansPhase"];
+            default: components["responses"]["Error"];
+        };
+    };
+    plansCancelPhase: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["PlansID"];
+            };
+            cookie?: never;
+        };
+        requestBody: components["requestBodies"]["Empty"];
+        responses: {
+            /** @description Cancelled. */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
             default: components["responses"]["Error"];
         };
     };

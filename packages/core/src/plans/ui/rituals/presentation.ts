@@ -285,6 +285,26 @@ export function phaseTargets(goals: Goal[], selected: number[], weeks: number): 
   });
 }
 
+/** The phase form, prefilled from a waiting phase when changing it. */
+export interface PhaseDraft { name: string; start: string; weeks: number; selected: number[] }
+
+export function phaseDraft(phase: Schemas['PlansPhase']): PhaseDraft {
+  return { name: phase.name, start: phase.start, weeks: phase.weeks, selected: [...new Set(phase.targets.map((t) => t.target.goal_id))] };
+}
+
+/**
+ * Targets for a phase write. A change that keeps the same goals and length
+ * keeps the phase's targets as they were; otherwise they are drawn again.
+ */
+export function phaseFormTargets(goals: Goal[], selected: number[], weeks: number, original?: Schemas['PlansPhase']): Target[] {
+  if (original) {
+    const was = phaseDraft(original);
+    const same = was.weeks === weeks && was.selected.length === selected.length && selected.every((id) => was.selected.includes(id));
+    if (same) return original.targets.map((t) => t.target);
+  }
+  return phaseTargets(goals, selected, weeks);
+}
+
 export function dayLetter(date: string) {
   return 'MTWTFSS'[weekdayIndex(date)];
 }

@@ -1,8 +1,9 @@
 import { useRef, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
 import {
-  formatDayMonth, formatDayShort, goalSummary, isCivilDate, goalTargets, countWord, phaseEnd, phaseTargets, phaseWeeks, useCreatePlansPhase,
-  useFinishPhase, useOptionalRitual, usePlansGoals, usePlansPhase, usePlansToday, useRitualAction, weekRange,
+  formatDayMonth, formatDayShort, goalSummary, isCivilDate, goalTargets, countWord, phaseDraft, phaseEnd, phaseFormTargets, phaseWeeks,
+  useCreatePlansPhase, useFinishPhase, useOptionalRitual, usePlansGoals, usePlansPhase, usePlansToday, useRitualAction,
+  useUpdatePlansPhase, weekRange,
   type Goal, type Ritual, type Schemas,
 } from '@erid/core';
 import { Alert } from '../../ui/parts';
@@ -25,27 +26,46 @@ export function PhaseCreate() {
   return <PhaseForm today={today.data.day.day} goals={today.data.goals} />;
 }
 
-function PhaseForm({ today, goals }: { today: string; goals: Goal[] }) {
+/** Phase create, prefilled, for a phase that hasn't reached its first day. */
+export function PhaseChange() {
+  const { id = '' } = useParams();
+  const today = usePlansToday();
+  if (!today.data) return <Pending label="the phase" error={today.isError} retry={() => void today.refetch()} />;
+  const phase = today.data.phase;
+  if (!phase || String(phase.id) !== id || phase.start <= today.data.day.day) return <Frame action={<Primary to="/plans">Back to Plans</Primary>}>
+    <Header title="Change phase" />
+    {phase && String(phase.id) === id ? <>
+      <Heading lead={phase.name} rest="has started." />
+      <p className="ritual-sub">A phase is fixed from its first day. It ends {formatDayShort(phase.end)}.</p>
+    </> : <Heading lead="No phase" rest="to change." />}
+  </Frame>;
+  return <PhaseForm key={phase.id} today={today.data.day.day} goals={today.data.goals} original={phase} />;
+}
+
+function PhaseForm({ today, goals, original }: { today: string; goals: Goal[]; original?: Schemas['PlansPhase'] }) {
   const [params] = useSearchParams();
-  const [name, setName] = useState('');
-  const [start, setStart] = useState(today);
+  const [draft] = useState(() => original && phaseDraft(original));
+  const [name, setName] = useState(draft?.name ?? '');
+  const [start, setStart] = useState(draft?.start ?? today);
   const picker = useRef<HTMLInputElement>(null);
-  const [weeks, setWeeks] = useState(() => phaseWeeks(params.get('weeks')));
+  const [weeks, setWeeks] = useState(() => draft?.weeks ?? phaseWeeks(params.get('weeks')));
   const [custom, setCustom] = useState(() => ![4, 8, 12].includes(weeks));
-  const [selected, setSelected] = useState<number[]>([]);
-  const phase = useCreatePlansPhase();
+  const [selected, setSelected] = useState<number[]>(draft?.selected ?? []);
+  const create = useCreatePlansPhase();
+  const update = useUpdatePlansPhase(original?.id ?? 0);
   const action = useRitualAction();
   const navigate = useNavigate();
   const end = phaseEnd(start, weeks * 7);
-  const targets = phaseTargets(goals, selected, weeks);
+  const targets = phaseFormTargets(goals, selected, weeks, original);
   return <Frame className="ritual-phase-create" action={<>
     {action.error && <Alert>{action.error}</Alert>}
     <Primary busy={action.busy} disabled={!name.trim() || targets.length > 100} onClick={() => void action.run(async () => {
-      await phase.mutateAsync({ name: name.trim(), start, weeks, targets });
+      const input = { name: name.trim(), start, weeks, targets };
+      await (original ? update.mutateAsync(input) : create.mutateAsync(input));
       void navigate('/plans');
-    })}>Start phase</Primary>
+    })}>{original ? 'Save phase' : 'Start phase'}</Primary>
   </>}>
-    <Header title="New phase" />
+    <Header title={original ? 'Change phase' : 'New phase'} />
     <Heading lead="Shape a" rest="season" />
     <p className="ritual-valery" lang="fr">Le vent se lève, il faut tenter de vivre.</p>
     <p className="ritual-translation">The wind is rising. We must try to live. · Paul Valéry</p>

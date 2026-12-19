@@ -141,7 +141,7 @@ func TestAllRoutesRequireSession(t *testing.T) {
 		{"GET", "/days/2026-12-08"}, {"PUT", "/days/2026-12-08/order"},
 		{"GET", "/weeks/2026-W50"}, {"PUT", "/weeks/2026-W50"},
 		{"GET", "/months/2026-12"}, {"PUT", "/months/2026-12"},
-		{"POST", "/phases"}, {"GET", "/phases/current"}, {"GET", "/phases/1"}, {"PUT", "/phases/1/close"},
+		{"POST", "/phases"}, {"GET", "/phases/current"}, {"GET", "/phases/1"}, {"PUT", "/phases/1"}, {"DELETE", "/phases/1"}, {"PUT", "/phases/1/close"},
 		{"GET", "/rituals/evening/2026-12-08"}, {"POST", "/rituals/evening/2026-12-08"},
 		{"GET", "/history"},
 	} {

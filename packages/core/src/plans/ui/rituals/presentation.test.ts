@@ -3,7 +3,7 @@ import type { Schemas } from '../../../api/client';
 import {
   appendEveningNote, arrangeTomorrow, checkinMoves, countTarget, goalResults, goalSummary, goalTargets, monthSetSections,
   monthTargets, moveTomorrowRow, moveTomorrowRowBefore, nextMonthKey, openReviewTasks, openRoadmapSections, openTasks,
-  phaseTargets,
+  phaseDraft, phaseFormTargets, phaseTargets,
   phaseWeeks, plannedThings, quickTomorrow, sortTomorrowRows, storedChoices, storedTaskIds, targetCountTotal,
   taskMatchesTarget, toggleChoice, tomorrowRows, weekPlanDrafts, weekPlanRequest,
   type Choice, type Goal, type Task, type TomorrowRow,
@@ -239,6 +239,20 @@ describe('week targets', () => {
       { goal_id: 2, title: 'Life', roadmap_item_id: undefined, count: 1, metric: 'roadmap_items' },
     ]);
     expect(phaseTargets([other], [], 4)).toEqual([]);
+  });
+
+  it('prefills a waiting phase and keeps its targets unless goals or length change', () => {
+    const kept = { goal_id: 1, title: 'Graphs', roadmap_item_id: 10, count: 5, metric: 'tasks' as const };
+    const score = { committed: 5, achieved: 0, percent: 0 };
+    const phase: Schemas['PlansPhase'] = {
+      id: 7, name: 'Winter', start: '2026-12-28', end: '2027-01-24', weeks: 4, day: 0, total_days: 28, score,
+      targets: [{ target: kept, score }, { target: { ...kept, roadmap_item_id: 11, title: 'BFS' }, score }],
+    };
+    expect(phaseDraft(phase)).toEqual({ name: 'Winter', start: '2026-12-28', weeks: 4, selected: [1] });
+    expect(phaseFormTargets([goal, other], [1], 4, phase)).toEqual([kept, { ...kept, roadmap_item_id: 11, title: 'BFS' }]);
+    expect(phaseFormTargets([goal, other], [1], 8, phase)).toEqual(phaseTargets([goal, other], [1], 8));
+    expect(phaseFormTargets([goal, other], [1, 2], 4, phase)).toEqual(phaseTargets([goal, other], [1, 2], 4));
+    expect(phaseFormTargets([goal], [1], 4)).toEqual(phaseTargets([goal], [1], 4));
   });
 });
 

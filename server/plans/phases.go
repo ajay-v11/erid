@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"errors"
 	"net/http"
+	"strconv"
 	"strings"
 	"time"
 
@@ -80,24 +81,43 @@ func getPhase(w work, r *http.Request) (any, error) {
 	return w.phaseView(p)
 }
 
+// phaseFields validates a phase write and returns its end day and targets.
+func phaseFields(in *api.PlansPhaseInput) (time.Time, []byte, error) {
+	start, err := parseDay(in.Start)
+	if err != nil {
+		return time.Time{}, nil, err
+	}
+	in.Name = strings.TrimSpace(in.Name)
+	if in.Name == "" || !textOK(in.Name, 120) || in.Weeks < 1 || in.Weeks > 52 {
+		return time.Time{}, nil, invalid("phase requires a name and length of 1–52 weeks")
+	}
+	end := start.AddDate(0, 0, in.Weeks*7-1)
+	if end.Year() > 9999 {
+		return time.Time{}, nil, invalid("phase end is outside the supported date range")
+	}
+	targets, err := normalizeTargets(value(in.Targets, []api.PlansTargetInput{}))
+	return end, targets, err
+}
+
+// checkPhaseDates rejects dates that overlap another phase, and unknown target references.
+func (w work) checkPhaseDates(id int64, start string, end time.Time, targets []byte) error {
+	var overlaps bool
+	if err := w.row(`SELECT EXISTS (SELECT 1 FROM plans_phases WHERE id != ? AND start <= ? AND end >= ?)`,
+		id, dayKey(end), start).Scan(&overlaps); err != nil {
+		return err
+	}
+	if overlaps {
+		return conflict("phase dates overlap an existing phase")
+	}
+	return w.validateTargetRefs(targets, nil)
+}
+
 func createPhase(w work, r *http.Request) (any, error) {
 	in, err := body[api.PlansPhaseInput](r)
 	if err != nil {
 		return nil, err
 	}
-	start, err := parseDay(in.Start)
-	if err != nil {
-		return nil, err
-	}
-	in.Name = strings.TrimSpace(in.Name)
-	if in.Name == "" || !textOK(in.Name, 120) || in.Weeks < 1 || in.Weeks > 52 {
-		return nil, invalid("phase requires a name and length of 1–52 weeks")
-	}
-	end := start.AddDate(0, 0, in.Weeks*7-1)
-	if end.Year() > 9999 {
-		return nil, invalid("phase end is outside the supported date range")
-	}
-	targets, err := normalizeTargets(value(in.Targets, []api.PlansTargetInput{}))
+	end, targets, err := phaseFields(&in)
 	if err != nil {
 		return nil, err
 	}
@@ -111,15 +131,7 @@ func createPhase(w work, r *http.Request) (any, error) {
 		}
 		return nil, conflict("the open phase is locked")
 	}
-	var overlaps bool
-	if err := w.row(`SELECT EXISTS (SELECT 1 FROM plans_phases WHERE start <= ? AND end >= ?)`,
-		dayKey(end), in.Start).Scan(&overlaps); err != nil {
-		return nil, err
-	}
-	if overlaps {
-		return nil, conflict("phase dates overlap an existing phase")
-	}
-	if err := w.validateTargetRefs(targets, nil); err != nil {
+	if err := w.checkPhaseDates(0, in.Start, end, targets); err != nil {
 		return nil, err
 	}
 	created, err := scanPhase(w.row(`INSERT INTO plans_phases (name, start, end, weeks, targets)
@@ -128,6 +140,61 @@ func createPhase(w work, r *http.Request) (any, error) {
 		return nil, err
 	}
 	return w.phaseView(created)
+}
+
+// waitingPhase loads a phase that may still change: open and not yet at its
+// first owner-local day.
+func (w work) waitingPhase(r *http.Request) (phase, error) {
+	id, err := parseID(r.PathValue("id"))
+	if err != nil {
+		return phase{}, err
+	}
+	p, err := scanPhase(w.row(`SELECT `+phaseColumns+` FROM plans_phases WHERE id = ?`, id))
+	if err != nil {
+		return p, err
+	}
+	if p.ClosedAt != nil || dayKey(w.now) >= p.Start {
+		return p, conflict("the phase has started and is fixed")
+	}
+	return p, nil
+}
+
+func updatePhase(w work, r *http.Request) (any, error) {
+	p, err := w.waitingPhase(r)
+	if err != nil {
+		return nil, err
+	}
+	in, err := body[api.PlansPhaseInput](r)
+	if err != nil {
+		return nil, err
+	}
+	end, targets, err := phaseFields(&in)
+	if err != nil {
+		return nil, err
+	}
+	if err := w.checkPhaseDates(p.Id, in.Start, end, targets); err != nil {
+		return nil, err
+	}
+	updated, err := scanPhase(w.row(`UPDATE plans_phases SET name = ?, start = ?, end = ?, weeks = ?, targets = ?
+		WHERE id = ? RETURNING `+phaseColumns, in.Name, in.Start, dayKey(end), in.Weeks, string(targets), p.Id))
+	if err != nil {
+		return nil, err
+	}
+	return w.phaseView(updated)
+}
+
+func cancelPhase(w work, r *http.Request) (any, error) {
+	p, err := w.waitingPhase(r)
+	if err != nil {
+		return nil, err
+	}
+	if _, err := body[api.Empty](r); err != nil {
+		return nil, err
+	}
+	if err := w.exec(`DELETE FROM plans_rituals WHERE kind = 'phase-end' AND period = ?`, strconv.FormatInt(p.Id, 10)); err != nil {
+		return nil, err
+	}
+	return nil, w.exec(`DELETE FROM plans_phases WHERE id = ?`, p.Id)
 }
 
 func closePhase(w work, r *http.Request) (any, error) {

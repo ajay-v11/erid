@@ -74,6 +74,11 @@
 }
 .p-hero-row.fixed { position: relative; height: 64px; box-sizing: border-box; }
 .p-hero-action { min-height: 64px; }
+.p-hero-edit { flex-direction: column; align-items: stretch; gap: 4px; }
+.p-hero-edit-actions { display: flex; gap: 20px; }
+.p-hero-text { display: inline-flex; align-items: center; min-height: 32px; padding: 0; line-height: 20px; border: 0; background: none; color: var(--ink2); font-size: 15px; font-weight: 500; text-decoration: none; }
+.p-hero-text[aria-pressed="true"] { color: var(--ink); }
+.p-hero-text:disabled { opacity: .55; cursor: default; }
 .p-hero-name { font-size: 16px; line-height: 20px; font-weight: 500; }
 .p-hero-meta { display: flex; align-items: center; gap: 6px; min-width: 0; font-size: 13px; line-height: 18px; color: var(--muted); }
 .p-hero-meta-text { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }

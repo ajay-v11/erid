@@ -264,6 +264,41 @@ try {
   await page.getByText('starts in 10 days', { exact: false }).first().waitFor();
   step('phase create started Winter Build in ten days with DSA targets; Plans says when it starts');
 
+  // 6. A phase that hasn't started can change and be cancelled from Plans.
+  const hero = page.getByRole('region', { name: 'Phase: Winter Build, overall progress' });
+  assert.equal(await hero.getByRole('img', { name: 'Phase is fixed' }).count(), 0);
+  await hero.getByRole('link', { name: 'Change' }).click();
+  await page.waitForURL(`**/rituals/phase/${current.phase.id}/change`);
+  assert.equal(await page.locator('#ritual-phase-name').inputValue(), 'Winter Build');
+  assert.equal(await page.getByRole('button', { name: '4 weeks' }).getAttribute('aria-pressed'), 'true');
+  assert.equal(await page.getByRole('checkbox', { name: /DSA/ }).getAttribute('aria-checked'), 'true');
+  await dates.getByText(short(later), { exact: true }).waitFor();
+  await page.locator('#ritual-phase-name').fill('Deep Winter');
+  await page.getByRole('button', { name: '8 weeks' }).click();
+  const sooner = addDays(day, 3);
+  await page.locator('.ritual-date-input').fill(sooner, { force: true });
+  await page.getByRole('button', { name: 'Save phase' }).click();
+  await page.waitForURL('**/plans');
+  const changed = (await api('/api/plans/phases/current')).phase;
+  assert.equal(changed.id, current.phase.id);
+  assert.equal(changed.name, 'Deep Winter');
+  assert.equal(changed.start, sooner);
+  assert.equal(changed.end, addDays(sooner, 55));
+  assert.equal(changed.weeks, 8);
+  await page.getByText('starts in 3 days', { exact: false }).first().waitFor();
+  step('Change reopened the phase prefilled and saved a new name, start and length');
+
+  const waiting = page.getByRole('region', { name: 'Phase: Deep Winter, overall progress' });
+  await waiting.getByRole('button', { name: 'Cancel phase' }).click();
+  await waiting.getByText('Its targets go too. Weeks and months stay.').waitFor();
+  await waiting.getByRole('button', { name: 'Keep it' }).click();
+  await waiting.getByRole('button', { name: 'Cancel phase' }).click();
+  assert.equal((await api('/api/plans/phases/current')).phase?.id, changed.id, 'one tap keeps the phase');
+  await waiting.getByRole('button', { name: 'Yes, cancel it' }).click();
+  await page.getByText('Start a phase').waitFor();
+  assert.equal((await api('/api/plans/phases/current')).phase, undefined);
+  step('Cancel phase asks for a second tap, then removes the waiting phase');
+
   ok = true;
 } catch (error) {
   console.error('FAILED:', error);

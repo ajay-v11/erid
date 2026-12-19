@@ -183,7 +183,7 @@ function TaskBody({ task, today, onClose, closeAction }: {
 
       <button type="button" className="h-skip press" aria-pressed={view.skipped} disabled={busy} onClick={() => skip.mutate({ id: task.id, skipped: !view.skipped })}>
         <span>{view.skipped ? 'Skipped for this week' : 'Skip this week'}</span>
-        <small>{view.skipped ? "It'll be waiting next week. Tap to undo" : "No worries, it'll be here next week"}</small>
+        <small>{view.skipped ? 'It stays on this day, marked skipped. Tap to undo' : 'It stays on this day, marked skipped'}</small>
       </button>
 
       {error && <Alert>Couldn't save that change. Check the connection and try again.</Alert>}

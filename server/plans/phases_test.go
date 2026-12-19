@@ -39,3 +39,54 @@ func TestFuturePhaseStart(t *testing.T) {
 		t.Fatalf("phase on its first day: %+v", started)
 	}
 }
+
+// A phase that has not started can change and be cancelled; from its first
+// owner-local day it is fixed.
+func TestWaitingPhaseChangeAndCancel(t *testing.T) {
+	h := newHarness(t, true)
+	life := h.goal("Life")
+	p := decode[api.PlansPhase](t, h.do("POST", "/phases", `{"name":"Winter","start":"2026-12-14","weeks":2}`, 201))
+	path := fmt.Sprintf("/phases/%d", p.Id)
+
+	in := fmt.Sprintf(`{"name":" Deep Winter ","start":"2026-12-21","weeks":4,"targets":[{"goal_id":%d,"title":"Reading","count":4}]}`, life.Id)
+	changed := decode[api.PlansPhase](t, h.do("PUT", path, in, 200))
+	if changed.Id != p.Id || changed.Name != "Deep Winter" || changed.Start != "2026-12-21" || changed.End != "2027-01-17" ||
+		changed.Weeks != 4 || changed.TotalDays != 28 || len(changed.Targets) != 1 || changed.Day != 0 {
+		t.Fatalf("changed phase: %+v", changed)
+	}
+	// The same validation as create.
+	h.do("PUT", path, `{"name":"","start":"2026-12-21","weeks":4}`, 400)
+	h.do("PUT", path, `{"name":"X","start":"2026-12-21","weeks":53}`, 400)
+	h.do("PUT", "/phases/999", `{"name":"X","start":"2026-12-21","weeks":1}`, 404)
+	// A change may move the start to today; the phase then starts and is fixed.
+	h.do("PUT", path, `{"name":"Now","start":"2026-12-08","weeks":1}`, 200)
+	h.do("PUT", path, `{"name":"Later","start":"2026-12-21","weeks":1}`, 409)
+	h.do("DELETE", path, `{}`, 409)
+
+	// A waiting phase can be cancelled, and a new one set in its place.
+	h.do("POST", "/phases", `{"name":"Spring","start":"2026-12-21","weeks":1}`, 409)
+	h.now = time.Date(2026, 12, 15, 10, 0, 0, 0, time.UTC) // the 1-week phase has ended
+	h.do("PUT", path+"/close", `{}`, 200)
+	spring := decode[api.PlansPhase](t, h.do("POST", "/phases", `{"name":"Spring","start":"2026-12-21","weeks":1}`, 201))
+	springPath := fmt.Sprintf("/phases/%d", spring.Id)
+	// A closed phase stays fixed.
+	h.do("PUT", path, `{"name":"Again","start":"2026-12-29","weeks":1}`, 409)
+	h.do("DELETE", path, `{}`, 409)
+	// A change cannot overlap a closed phase.
+	h.do("PUT", springPath, `{"name":"Spring","start":"2026-12-05","weeks":1}`, 409)
+	h.do("DELETE", springPath, `{}`, 204)
+	h.do("GET", springPath, "", 404)
+	if cur := decode[api.PlansCurrentPhase](t, h.do("GET", "/phases/current", "", 200)); cur.Phase != nil {
+		t.Fatalf("cancelled phase still current: %+v", cur.Phase)
+	}
+	h.do("POST", "/phases", `{"name":"Summer","start":"2026-12-28","weeks":2}`, 201)
+
+	// Owner-local: at 23:00 IST the day before, it still waits; at 00:00 IST it is fixed.
+	summer := decode[api.PlansCurrentPhase](t, h.do("GET", "/phases/current", "", 200)).Phase
+	summerPath := fmt.Sprintf("/phases/%d", summer.Id)
+	h.now = time.Date(2026, 12, 27, 17, 30, 0, 0, time.UTC)
+	h.do("PUT", summerPath, `{"name":"Summer","start":"2026-12-28","weeks":3}`, 200)
+	h.now = time.Date(2026, 12, 27, 18, 30, 0, 0, time.UTC)
+	h.do("PUT", summerPath, `{"name":"Summer","start":"2026-12-28","weeks":2}`, 409)
+	h.do("DELETE", summerPath, `{}`, 409)
+}

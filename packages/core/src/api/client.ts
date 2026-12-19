@@ -174,6 +174,10 @@ export function createPlansApi(opts: ApiOptions = {}) {
     phase: (id: number) => unwrap(c.GET('/api/plans/phases/{id}', { params: { path: { id } } })),
     currentPhase: () => unwrap(c.GET('/api/plans/phases/current')),
     createPhase: (body: Schemas['PlansPhaseInput']) => unwrap(c.POST('/api/plans/phases', { body })),
+    updatePhase: (id: number, body: Schemas['PlansPhaseInput']) =>
+      unwrap(c.PUT('/api/plans/phases/{id}', { params: { path: { id } }, body })),
+    cancelPhase: (id: number) =>
+      unwrap(c.DELETE('/api/plans/phases/{id}', { params: { path: { id } }, body: empty })),
     closePhase: (id: number, body: Schemas['PlansClosePhaseInput']) =>
       unwrap(c.PUT('/api/plans/phases/{id}/close', { params: { path: { id } }, body })),
     ritual: (kind: Schemas['PlansRitualKind'], period: string) =>

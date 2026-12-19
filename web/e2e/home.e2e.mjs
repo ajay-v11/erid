@@ -179,6 +179,7 @@ try {
   assert.equal(await page.locator('.h-flights:popover-open').count(), 0);
   await task.getByRole('button', { name: 'Done. Nicely done' }).click();
   await task.getByRole('button', { name: 'Skip this week' }).click();
+  await task.getByText('It stays on this day, marked skipped. Tap to undo').waitFor();
   await task.getByRole('button', { name: /^Skipped for this week/ }).click();
   await task.getByRole('textbox', { name: 'Notes' }).fill('Keep the first set light.');
   await page.keyboard.press('Escape');

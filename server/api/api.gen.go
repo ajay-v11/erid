@@ -971,6 +971,12 @@ type PlansSetMonthJSONRequestBody = PlansTargetsInput
 // PlansCreatePhaseJSONRequestBody defines body for PlansCreatePhase for application/json ContentType.
 type PlansCreatePhaseJSONRequestBody = PlansPhaseInput
 
+// PlansCancelPhaseJSONRequestBody defines body for PlansCancelPhase for application/json ContentType.
+type PlansCancelPhaseJSONRequestBody = Empty
+
+// PlansUpdatePhaseJSONRequestBody defines body for PlansUpdatePhase for application/json ContentType.
+type PlansUpdatePhaseJSONRequestBody = PlansPhaseInput
+
 // PlansClosePhaseJSONRequestBody defines body for PlansClosePhase for application/json ContentType.
 type PlansClosePhaseJSONRequestBody = PlansClosePhaseInput
 

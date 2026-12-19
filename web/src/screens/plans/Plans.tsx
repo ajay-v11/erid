@@ -1,6 +1,7 @@
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { Link, Navigate } from 'react-router';
-import { phaseMainGoal, plansOverview, usePlansToday, type TargetRow } from '@erid/core';
+import { isApiError, phaseMainGoal, plansOverview, useCancelPlansPhase, usePlansToday, type TargetRow } from '@erid/core';
+import { Alert } from '../../ui/parts';
 import { Mark } from '../../ui/icons';
 import { Bar, Chevron, Dot, GoalTile, Hero, LockIcon, Pending, PlansNav, PlusIcon, colourStyle } from './parts';
 
@@ -34,6 +35,27 @@ function TargetLine({ row, marker }: { row: TargetRow; marker?: number }) {
   );
 }
 
+/** A phase before its first day can still change or be cancelled; cancelling asks for a second tap. */
+function WaitingPhase({ id, changeTo }: { id: number; changeTo: string }) {
+  const cancel = useCancelPlansPhase();
+  const [armed, setArmed] = useState(false);
+  const error = cancel.error && (isApiError(cancel.error) && cancel.error.status < 500
+    ? cancel.error.message : 'Couldn’t cancel the phase. Try again.');
+  return (
+    <div className="p-hero-row p-hero-edit">
+      <div className="p-hero-edit-actions">
+        <Link to={changeTo} className="p-hero-text press">Change</Link>
+        <button type="button" className="p-hero-text press" aria-pressed={armed} disabled={cancel.isPending}
+          onClick={() => armed ? cancel.mutate(id) : setArmed(true)}>{armed ? 'Yes, cancel it' : 'Cancel phase'}</button>
+        {armed && !cancel.isPending && <button type="button" className="p-hero-text press" onClick={() => setArmed(false)}>Keep it</button>}
+      </div>
+      <div className="p-hero-meta" aria-live="polite">{cancel.isPending ? 'Cancelling…'
+        : armed ? 'Its targets go too. Weeks and months stay.' : 'You can change it until it starts.'}</div>
+      {error && <Alert>{error}</Alert>}
+    </div>
+  );
+}
+
 export function PlansScreen() {
   const query = usePlansToday();
   const data = query.data;
@@ -62,9 +84,10 @@ export function PlansScreen() {
                     <div className="p-hero-name">{view.hero.phase.name}</div>
                     <div className="mono p-hero-range">{view.hero.phase.range}</div>
                   </div>
-                  <span className="p-muted" role="img" aria-label="Phase is fixed"><LockIcon /></span>
+                  {!view.hero.phase.changeTo && <span className="p-muted" role="img" aria-label="Phase is fixed"><LockIcon /></span>}
                 </div>
               )}
+              {view.hero.phase?.changeTo && <WaitingPhase id={view.hero.phase.id} changeTo={view.hero.phase.changeTo} />}
               {view.hero.action && (
                 <Link to={view.hero.action.to} className="p-hero-row p-hero-action press">
                   <div className="p-grow">

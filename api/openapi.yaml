@@ -819,7 +819,7 @@ paths:
     post:
       tags: [plans]
       operationId: plansCreatePhase
-      summary: Set a fixed phase
+      summary: Set a phase; it can change or be cancelled until its first day, then it is fixed
       security: [{ PlansSession: [] }]
       requestBody:
         required: true
@@ -851,6 +851,28 @@ paths:
       security: [{ PlansSession: [] }]
       responses:
         "200": { $ref: "#/components/responses/PlansPhase" }
+        default: { $ref: "#/components/responses/Error" }
+    put:
+      tags: [plans]
+      operationId: plansUpdatePhase
+      summary: Change a phase before its first owner-local day; a started phase is fixed (409)
+      security: [{ PlansSession: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/PlansPhaseInput" }
+      responses:
+        "200": { $ref: "#/components/responses/PlansPhase" }
+        default: { $ref: "#/components/responses/Error" }
+    delete:
+      tags: [plans]
+      operationId: plansCancelPhase
+      summary: Cancel a phase before its first owner-local day; a started phase is fixed (409)
+      security: [{ PlansSession: [] }]
+      requestBody: { $ref: "#/components/requestBodies/Empty" }
+      responses:
+        "204": { description: Cancelled. }
         default: { $ref: "#/components/responses/Error" }
   /api/plans/phases/{id}/close:
     parameters: [{ $ref: "#/components/parameters/PlansID" }]

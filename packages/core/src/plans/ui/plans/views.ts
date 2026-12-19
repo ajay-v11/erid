@@ -93,7 +93,11 @@ export interface PlansOverview {
     caption: string;
     line: string;
     /** The row under the texture: the phase, or the way to start one. */
-    phase?: { name: string; range: string };
+    phase?: {
+      id: number; name: string; range: string;
+      /** Set while the phase hasn't reached its first day: it can still change or be cancelled. */
+      changeTo?: string;
+    };
     action?: { label: string; meta: string; to: string };
   };
   goals: { title: [string, string]; sub: string; rows: ProgressRow[] };
@@ -188,7 +192,10 @@ export function plansOverview(today: Today): PlansOverview {
       badge: waiting ? `Starts ${formatDayMonth(phase.start)}` : `Week ${phaseWeek(phase)} of ${phase.weeks}`,
       percent: phase.score.percent, caption: 'overall',
       line: waiting ? `Not started yet; it ${phaseStartsIn(phase.start, date)}` : clockLine(phase.score.percent, phaseClock),
-      phase: { name: phase.name, range: phaseRangeLabel(phase, date) },
+      phase: {
+        id: phase.id, name: phase.name, range: phaseRangeLabel(phase, date),
+        ...(date < phase.start && { changeTo: `/rituals/phase/${phase.id}/change` }),
+      },
       ...(ended && { action: { label: 'Close the phase', meta: `${phase.name} ended ${formatDayMonth(phase.end)}`, to: `/rituals/phase/${phase.id}/end` } }),
     };
   } else {
@@ -201,7 +208,9 @@ export function plansOverview(today: Today): PlansOverview {
   }
 
   const goalsSection: PlansOverview['goals'] = phase && phase.targets.length
-    ? { title: ['Phase', 'goals'], sub: `${phase.name} · fixed for ${phase.weeks} ${phase.weeks === 1 ? 'week' : 'weeks'}`, rows: phaseGoalRows(phase, goals) }
+    ? { title: ['Phase', 'goals'], sub: date < phase.start
+      ? `${phase.name} · ${phase.weeks} ${phase.weeks === 1 ? 'week' : 'weeks'}, fixed once it starts`
+      : `${phase.name} · fixed for ${phase.weeks} ${phase.weeks === 1 ? 'week' : 'weeks'}`, rows: phaseGoalRows(phase, goals) }
     : { title: ['Your', 'goals'], sub: goals.length ? `${goals.length} ${goals.length === 1 ? 'goal' : 'goals'} · roadmap progress` : 'Nothing yet', rows: goals.map(goalRow) };
 
   const setDay = month.set_at !== undefined ? localClock(new Date(month.set_at * 1000), today.timezone).date : undefined;

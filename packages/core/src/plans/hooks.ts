@@ -161,6 +161,16 @@ export function useCreatePlansPhase() {
   return usePlansMutation((plans, input: Schemas['PlansPhaseInput']) => plans.createPhase(input));
 }
 
+/** Changes a phase that hasn't reached its first day; the server answers 409 once it has. */
+export function useUpdatePlansPhase(id: number) {
+  return usePlansMutation((plans, input: Schemas['PlansPhaseInput']) => plans.updatePhase(id, input));
+}
+
+/** Cancels a phase that hasn't reached its first day; the server answers 409 once it has. */
+export function useCancelPlansPhase() {
+  return usePlansMutation((plans, id: number) => plans.cancelPhase(id));
+}
+
 export function useClosePlansPhase(id: number) {
   return usePlansMutation((plans, input: Schemas['PlansClosePhaseInput']) => plans.closePhase(id, input));
 }

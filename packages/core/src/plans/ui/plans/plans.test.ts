@@ -166,7 +166,7 @@ describe('plans overview', () => {
     const o = plansOverview(t);
     expect(o.subtitle).toBe('Tue 8 Dec · the big picture, kept simple.');
     expect(o.hero).toMatchObject({ badge: 'Week 6 of 12', percent: 54, line: 'Ahead of the clock, which sits at 43%' });
-    expect(o.hero.phase).toEqual({ name: 'DSA Sprint', range: '3 Nov → 25 Jan · day 36 of 84' });
+    expect(o.hero.phase).toEqual({ id: 9, name: 'DSA Sprint', range: '3 Nov → 25 Jan · day 36 of 84' });
     expect(o.goals.title).toEqual(['Phase', 'goals']);
     expect(o.goals.rows[0]).toMatchObject({ name: 'DSA roadmap', value: '40%', meta: 'Graphs · next up Dijkstra', goalId: 1 });
     expect(o.goals.rows[1]).toMatchObject({ name: 'Fitness', goalId: 2 }); // goals outside the phase still show
@@ -210,6 +210,9 @@ describe('plans overview', () => {
     const o = plansOverview(t);
     expect(o.hero).toMatchObject({ badge: 'Starts 20 Dec', percent: 0, line: 'Not started yet; it starts in 12 days' });
     expect(o.hero.phase?.range).toBe('20 Dec → 16 Jan · in 12 days');
+    expect(o.hero.phase?.changeTo).toBe('/rituals/phase/9/change');
+    expect(o.goals.sub).toBe('Winter Build · 4 weeks, fixed once it starts');
+    expect(plansOverview(today({ goals: [dsa()], phase: { ...phase, start: '2026-12-08', day: 1 } })).hero.phase?.changeTo).toBeUndefined();
     expect(o.hero.action).toBeUndefined();
     expect(phaseRangeLabel(phase, '2026-12-19')).toBe('20 Dec → 16 Jan · tomorrow');
     expect(phaseStartsIn('2026-12-08', '2026-12-08')).toBe('starts today');
