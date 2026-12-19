@@ -119,7 +119,7 @@ Per-module detail lives in [`docs/modules/`](docs/modules/); the docs index is [
 1. ~~Web framework~~ → decided: React + Vite (keeps the React Native fallback cheap).
 2. ~~Domain~~ → decided: `erid.ajay-v11.tech`.
 3. Vault sync: Obsidian Sync, Syncthing or git.
-4. First providers, the default model for main Rocky, and a monthly budget.
+4. ~~First providers, default model, budget~~ → decided 2026-12-19: money is INR (USD prices and costs convert at an owner-set rate); budget ₹500/month; main Rocky on Sarvam's `deepseekv4.1-flash-1214`, falling back to DeepSeek `deepseek-v4-flash`; xAI Grok and Claude also set up. See `docs/modules/05-models.md`.
 5. Keep tin as a CLI against Erid's API, or retire it?
 6. Screens not yet designed: first-time sign-in setup (next), AI models and keys, usage, private space, private chat. Design each before its module is built.
 7. Oracle idle reclaim: upgrade to Pay As You Go, or keep usage up some other way. Owner deciding.

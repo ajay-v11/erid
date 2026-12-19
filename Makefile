@@ -1,4 +1,4 @@
-.PHONY: test vet run build gen deploy dev dev-pair dev-setup dev-erid dev-reset web web-test
+.PHONY: test vet run build gen deploy dev dev-pair dev-setup dev-erid dev-models dev-reset web web-test
 
 test:
 	cd server && go test ./...
@@ -51,6 +51,10 @@ dev-setup:
 # any other command against the local database, e.g. make dev-erid ARGS="auth devices"
 dev-erid:
 	cd server && $(DEV_ENV) go run ./cmd/erid $(ARGS)
+
+# AI providers (keys from this shell's env), catalogue, defaults, budget, rate
+dev-models:
+	deploy/seed-models.sh --dev
 
 # wipe the local database and photos (start over)
 dev-reset:

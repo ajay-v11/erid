@@ -36,6 +36,8 @@ const usage = `usage:
   erid backup status                      last runs and each destination's last success
   erid master-key init                    create the master key file that seals API keys
                                           (ERID_MASTER_KEY_FILE); never overwrites one
+  erid models <command>                   AI providers, keys (from stdin), catalogue, defaults,
+                                          budget, USD→INR rate, usage; see erid models help
 `
 
 func main() {
@@ -56,6 +58,8 @@ func main() {
 		err = backupCommand(os.Args[2:])
 	case "master-key":
 		err = masterKeyCommand(os.Args[2:])
+	case "models":
+		err = modelsCommand(os.Args[2:])
 	case "help", "-h", "--help":
 		fmt.Print(usage)
 	default:
@@ -63,7 +67,7 @@ func main() {
 		os.Exit(2)
 	}
 	if err != nil {
-		if cmd == "auth" || cmd == "backup" || cmd == "master-key" {
+		if cmd == "auth" || cmd == "backup" || cmd == "master-key" || cmd == "models" {
 			fmt.Fprintln(os.Stderr, "erid:", err)
 		} else {
 			log.Error("exit", "err", err)
