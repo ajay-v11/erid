@@ -1,10 +1,11 @@
 import { Link, Outlet, useLocation } from 'react-router';
 import { Book, Mark, PlansIcon, SettingsIcon, TodayIcon } from '../ui/icons';
 
-type Section = 'today' | 'memories' | 'settings';
+type Section = 'today' | 'plans' | 'memories' | 'settings';
 
 function sectionFor(path: string): Section | undefined {
-  if (path === '/' || path.startsWith('/day/')) return 'today';
+  if (path === '/' || path === '/journal' || path.startsWith('/day/') || path.startsWith('/task/')) return 'today';
+  if (path === '/plans' || path.startsWith('/plans/') || path.startsWith('/welcome/')) return 'plans';
   if (path.startsWith('/days') || path.startsWith('/search')) return 'memories';
   if (path.startsWith('/settings')) return 'settings';
   return undefined;
@@ -22,7 +23,7 @@ export function AppShell() {
       <nav className="side-nav" aria-label="Main">
         <span className="side-nav-mark" aria-hidden="true"><Mark size={22} /></span>
         <Link to="/" aria-current={here('today')}><TodayIcon />Today</Link>
-        <span role="link" aria-disabled="true"><PlansIcon />Plans</span>
+        <Link to="/plans" aria-current={here('plans')}><PlansIcon />Plans</Link>
         <Link to="/days" aria-current={here('memories')}><Book />Memories</Link>
         <Link to="/settings/devices" className="side-nav-end" aria-current={here('settings')}><SettingsIcon />Settings</Link>
       </nav>

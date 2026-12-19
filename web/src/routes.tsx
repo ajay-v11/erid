@@ -47,7 +47,7 @@ export const router = createBrowserRouter([
   {
     element: <Gate allow={['signedIn']}><AppShell /></Gate>,
     children: [
-      { path: '/', element: <JournalToday /> },
+      { path: '/journal', element: <JournalToday /> },
       { path: '/day/:date', element: <JournalDay /> },
       { path: '/days', element: <JournalDays /> },
       { path: '/search', element: <JournalSearch /> },

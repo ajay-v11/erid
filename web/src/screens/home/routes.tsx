@@ -1,4 +1,7 @@
 import type { RouteObject } from 'react-router';
+import { Home } from './Home';
 
-/** Signed-in routes for the home screens. Owned by the home builder; routes.tsx only spreads this list. */
-export const homeRoutes: RouteObject[] = [];
+export const homeRoutes: RouteObject[] = [
+  { path: '/', element: <Home /> },
+  { path: '/task/:id', element: <Home /> },
+];

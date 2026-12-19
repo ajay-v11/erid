@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { countLabel, parseQuickAdd, type QuickAddGoal } from './quickAdd';
+import { countLabel, parseQuickAdd, quickAddAmount, type QuickAddGoal } from './quickAdd';
 
 // Saturday 12 Dec 2026, 10:00 in Bengaluru.
 const now = new Date('2026-12-12T04:30:00Z');
@@ -254,5 +254,21 @@ describe('parseQuickAdd: title and notes', () => {
   });
   it('is deterministic', () => {
     expect(parse('dijkstra tomorrow morning, 2 problems')).toEqual(parse('dijkstra tomorrow morning, 2 problems'));
+  });
+});
+
+describe('quickAddAmount', () => {
+  it('turns minutes and hours into a duration only', () => {
+    expect(quickAddAmount('min', 45)).toEqual({ duration: 45 });
+    expect(quickAddAmount('hours', 2)).toEqual({ duration: 120 });
+    expect(quickAddAmount('min', 2000)).toEqual({ duration: 1440 });
+  });
+  it('turns any other unit into units only', () => {
+    expect(quickAddAmount('problems', 3)).toEqual({ units: 3 });
+    expect(quickAddAmount('pages', 20000)).toEqual({ units: 10000 });
+  });
+  it('adds nothing without an amount or a unit', () => {
+    expect(quickAddAmount('problems', undefined)).toEqual({});
+    expect(quickAddAmount(undefined, 3)).toEqual({});
   });
 });

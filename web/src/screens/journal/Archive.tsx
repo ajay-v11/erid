@@ -93,7 +93,7 @@ export function JournalDays() {
     <JournalFrame current="memories">
       <div className="j-archive-head">
         <header className="j-archive-back">
-          <Link className="j-icon j-back" to="/" aria-label="Back to Today"><ChevronLeft /></Link>
+          <Link className="j-icon j-back" to="/journal" aria-label="Back to Today"><ChevronLeft /></Link>
           {archive.data && <span className="mono j-meta">{journalDayCount(archive.data.length)}</span>}
         </header>
         <Title lead="Your" rest="days" />

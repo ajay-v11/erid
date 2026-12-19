@@ -95,6 +95,21 @@ for (const [singular, plural, ...more] of [
   for (const spelling of [singular!, plural!, ...more]) UNITS[spelling] = [singular!, plural!];
 }
 
+/** Time units on quick add, in minutes per unit. */
+export const quickAddTimeUnits: Record<string, number> = { min: 1, hours: 60 };
+
+/**
+ * How a quick-add amount lands on a task: minutes and hours become a duration,
+ * any other unit becomes the task's units. Never both, so "20 pages" is not
+ * also 20 minutes of work.
+ */
+export function quickAddAmount(unit: string | undefined, amount: number | undefined): { duration?: number; units?: number } {
+  if (amount === undefined || !unit) return {};
+  const perUnit = quickAddTimeUnits[unit];
+  if (perUnit) return { duration: Math.min(1440, amount * perUnit) };
+  return { units: Math.min(10000, amount) };
+}
+
 /** '2 problems', '1 set', '15 min'. */
 export function countLabel(count: number, unit: string): string {
   const entry = UNITS[unit];

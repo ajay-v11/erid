@@ -7,7 +7,7 @@ import { JournalFrame, JournalMarkdown, Moments } from './parts';
 const marks = [[25, 180], [68.9, 73.9], [175, 30], [281.1, 73.9], [325, 180]] as const;
 const tags = ['Tired', 'Proud', 'Restless', 'Calm'];
 
-function Dial({ value, onChange }: { value: number; onChange: (value: number) => void }) {
+export function MoodDial({ value, onChange }: { value: number; onChange: (value: number) => void }) {
   const mood = journalMoods[value];
   return (
     <div className="j-dial" role="group" aria-label="Mood dial">
@@ -81,7 +81,7 @@ export function JournalRitual({ day, standalone, onClose }: { day: Schemas['Jour
       {step === 2 && <>
         <Title headingRef={heading} lead="How are you," rest="really?" />
         <p className="sub">Tap a mark on the dial.</p>
-        <Dial value={ritual.mood} onChange={ritual.setMood} />
+        <MoodDial value={ritual.mood} onChange={ritual.setMood} />
         {standalone && notePanel}
       </>}
       {step === 3 && <><Title headingRef={heading} lead="One line" rest="about today." />{notePanel}</>}

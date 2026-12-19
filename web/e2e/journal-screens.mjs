@@ -55,7 +55,7 @@ export async function shootJournal(page, origin, shoot) {
   }
 
   await page.clock.setFixedTime(new Date(`${eight}T16:11:00Z`));
-  await page.goto(origin + '/');
+  await page.goto(origin + '/journal');
   await page.getByRole('link', { name: 'Keep writing' }).waitFor();
   await shoot(page, 'JournalToday');
   await page.getByRole('button', { name: 'Start' }).click();
@@ -104,7 +104,7 @@ export async function shootJournal(page, origin, shoot) {
   await page.getByText('about that yet', { exact: false }).waitFor();
   await shoot(page, 'JournalSearch__no-results');
   await page.clock.setFixedTime(new Date('2026-12-12T01:35:00Z'));
-  await page.goto(origin + '/');
+  await page.goto(origin + '/journal');
   await page.getByRole('link', { name: 'Write', exact: true }).waitFor();
   await shoot(page, 'JournalToday__morning');
 }
