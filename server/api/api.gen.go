@@ -1165,6 +1165,9 @@ type ListJournalDaysParams struct {
 
 // SaveJournalEntryJSONBody defines body for SaveJournalEntry for application/json ContentType.
 type SaveJournalEntryJSONBody struct {
+	// BaseUpdatedAt updated_at of the entry this text started from; 0 when there was none.
+	BaseUpdatedAt *int64 `json:"base_updated_at,omitempty"`
+
 	// Text Markdown. JSON body limit is 1 MiB.
 	Text string `json:"text"`
 }

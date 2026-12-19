@@ -50,10 +50,10 @@ func (s *Service) respondError(w http.ResponseWriter, r *http.Request, err error
 	writeJSON(w, e.status, api.Error{Error: e.code, Message: e.msg})
 }
 
-type handler func(work, *http.Request) (any, error)
+type handler func(*Service, *http.Request) (any, error)
 
 // Routes registers all Planning endpoints behind auth on the globally
-// CSRF-wrapped mux.
+// CSRF-wrapped mux. Handlers only decode, call a typed method and encode.
 func (s *Service) Routes(mux *http.ServeMux, a *auth.Service) {
 	route := func(method, path string, status int, handle handler) {
 		mux.Handle(method+" /api/plans"+path, a.RequireSession(http.HandlerFunc(func(rw http.ResponseWriter, r *http.Request) {
@@ -68,18 +68,7 @@ func (s *Service) Routes(mux *http.ServeMux, a *auth.Service) {
 			}
 			// Buffer writes before taking SQLite's single connection.
 			r.Body = io.NopCloser(bytes.NewReader(payload))
-			ctx := r.Context()
-			tx, err := s.db.BeginTx(ctx, nil)
-			if err != nil {
-				s.respondError(rw, r, err)
-				return
-			}
-			defer tx.Rollback()
-			req := work{ctx, tx, s.opts.Now().In(s.opts.Timezone)}
-			out, err := handle(req, r)
-			if err == nil {
-				err = tx.Commit()
-			}
+			out, err := handle(s, r)
 			if err != nil {
 				s.respondError(rw, r, err)
 				return

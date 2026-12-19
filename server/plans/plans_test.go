@@ -30,6 +30,7 @@ type harness struct {
 	now     time.Time
 	handler http.Handler
 	cookies map[string]*http.Cookie
+	svc     *plans.Service
 }
 
 func newHarness(t *testing.T, signIn bool) *harness {
@@ -55,6 +56,7 @@ func newHarness(t *testing.T, signIn bool) *harness {
 	if err != nil {
 		t.Fatal(err)
 	}
+	h.svc = p
 	mux := http.NewServeMux()
 	a.Routes(mux)
 	p.Routes(mux, a)

@@ -1,6 +1,7 @@
 package plans
 
 import (
+	"context"
 	"database/sql"
 	"encoding/json"
 	"errors"
@@ -60,25 +61,44 @@ func (w work) openPhase() (*phase, error) {
 	return &p, err
 }
 
-func getCurrentPhase(w work, _ *http.Request) (any, error) {
-	p, err := w.openPhase()
-	if err != nil || p == nil {
-		return api.PlansCurrentPhase{}, err
-	}
-	out, err := w.phaseView(*p)
-	return api.PlansCurrentPhase{Phase: &out}, err
+// CurrentPhase returns the unfinished phase, or nil when there is none.
+func (s *Service) CurrentPhase(ctx context.Context) (*api.PlansPhase, error) {
+	return run(s, ctx, func(w work) (*api.PlansPhase, error) {
+		p, err := w.openPhase()
+		if err != nil || p == nil {
+			return nil, err
+		}
+		out, err := w.phaseView(*p)
+		return &out, err
+	})
 }
 
-func getPhase(w work, r *http.Request) (any, error) {
+func getCurrentPhase(s *Service, r *http.Request) (any, error) {
+	p, err := s.CurrentPhase(r.Context())
+	return api.PlansCurrentPhase{Phase: p}, err
+}
+
+func (w work) phaseByID(id int64) (phase, error) {
+	return scanPhase(w.row(`SELECT `+phaseColumns+` FROM plans_phases WHERE id = ?`, id))
+}
+
+// Phase returns any phase, open or closed, with its scores.
+func (s *Service) Phase(ctx context.Context, id int64) (api.PlansPhase, error) {
+	return run(s, ctx, func(w work) (api.PlansPhase, error) {
+		p, err := w.phaseByID(id)
+		if err != nil {
+			return api.PlansPhase{}, err
+		}
+		return w.phaseView(p)
+	})
+}
+
+func getPhase(s *Service, r *http.Request) (any, error) {
 	id, err := parseID(r.PathValue("id"))
 	if err != nil {
 		return nil, err
 	}
-	p, err := scanPhase(w.row(`SELECT `+phaseColumns+` FROM plans_phases WHERE id = ?`, id))
-	if err != nil {
-		return nil, err
-	}
-	return w.phaseView(p)
+	return s.Phase(r.Context(), id)
 }
 
 // phaseFields validates a phase write and returns its end day and targets.
@@ -112,44 +132,46 @@ func (w work) checkPhaseDates(id int64, start string, end time.Time, targets []b
 	return w.validateTargetRefs(targets, nil)
 }
 
-func createPhase(w work, r *http.Request) (any, error) {
-	in, err := body[api.PlansPhaseInput](r)
-	if err != nil {
-		return nil, err
-	}
+func (w work) createPhase(in api.PlansPhaseInput) (api.PlansPhase, error) {
 	end, targets, err := phaseFields(&in)
 	if err != nil {
-		return nil, err
+		return api.PlansPhase{}, err
 	}
 	p, err := w.openPhase()
 	if err != nil {
-		return nil, err
+		return api.PlansPhase{}, err
 	}
 	if p != nil {
 		if p.Name == in.Name && p.Start == in.Start && p.Weeks == in.Weeks && p.rawTargets == string(targets) {
 			return w.phaseView(*p)
 		}
-		return nil, conflict("the open phase is locked")
+		return api.PlansPhase{}, conflict("the open phase is locked")
 	}
 	if err := w.checkPhaseDates(0, in.Start, end, targets); err != nil {
-		return nil, err
+		return api.PlansPhase{}, err
 	}
+	w.rec.touch("phases", "")
 	created, err := scanPhase(w.row(`INSERT INTO plans_phases (name, start, end, weeks, targets)
 		VALUES (?, ?, ?, ?, ?) RETURNING `+phaseColumns, in.Name, in.Start, dayKey(end), in.Weeks, string(targets)))
 	if err != nil {
+		return api.PlansPhase{}, err
+	}
+	w.rec.created("phase", created.Id)
+	return w.phaseView(created)
+}
+
+func createPhase(s *Service, r *http.Request) (any, error) {
+	in, err := body[api.PlansPhaseInput](r)
+	if err != nil {
 		return nil, err
 	}
-	return w.phaseView(created)
+	return run(s, r.Context(), func(w work) (api.PlansPhase, error) { return w.createPhase(in) })
 }
 
 // waitingPhase loads a phase that may still change: open and not yet at its
 // first owner-local day.
-func (w work) waitingPhase(r *http.Request) (phase, error) {
-	id, err := parseID(r.PathValue("id"))
-	if err != nil {
-		return phase{}, err
-	}
-	p, err := scanPhase(w.row(`SELECT `+phaseColumns+` FROM plans_phases WHERE id = ?`, id))
+func (w work) waitingPhase(id int64) (phase, error) {
+	p, err := w.phaseByID(id)
 	if err != nil {
 		return p, err
 	}
@@ -159,45 +181,57 @@ func (w work) waitingPhase(r *http.Request) (phase, error) {
 	return p, nil
 }
 
-func updatePhase(w work, r *http.Request) (any, error) {
-	p, err := w.waitingPhase(r)
+func updatePhase(s *Service, r *http.Request) (any, error) {
+	id, err := parseID(r.PathValue("id"))
 	if err != nil {
 		return nil, err
 	}
-	in, err := body[api.PlansPhaseInput](r)
-	if err != nil {
-		return nil, err
-	}
-	end, targets, err := phaseFields(&in)
-	if err != nil {
-		return nil, err
-	}
-	if err := w.checkPhaseDates(p.Id, in.Start, end, targets); err != nil {
-		return nil, err
-	}
-	updated, err := scanPhase(w.row(`UPDATE plans_phases SET name = ?, start = ?, end = ?, weeks = ?, targets = ?
-		WHERE id = ? RETURNING `+phaseColumns, in.Name, in.Start, dayKey(end), in.Weeks, string(targets), p.Id))
-	if err != nil {
-		return nil, err
-	}
-	return w.phaseView(updated)
+	return run(s, r.Context(), func(w work) (api.PlansPhase, error) {
+		p, err := w.waitingPhase(id)
+		if err != nil {
+			return api.PlansPhase{}, err
+		}
+		in, err := body[api.PlansPhaseInput](r)
+		if err != nil {
+			return api.PlansPhase{}, err
+		}
+		end, targets, err := phaseFields(&in)
+		if err != nil {
+			return api.PlansPhase{}, err
+		}
+		if err := w.checkPhaseDates(p.Id, in.Start, end, targets); err != nil {
+			return api.PlansPhase{}, err
+		}
+		updated, err := scanPhase(w.row(`UPDATE plans_phases SET name = ?, start = ?, end = ?, weeks = ?, targets = ?
+			WHERE id = ? RETURNING `+phaseColumns, in.Name, in.Start, dayKey(end), in.Weeks, string(targets), p.Id))
+		if err != nil {
+			return api.PlansPhase{}, err
+		}
+		return w.phaseView(updated)
+	})
 }
 
-func cancelPhase(w work, r *http.Request) (any, error) {
-	p, err := w.waitingPhase(r)
+func cancelPhase(s *Service, r *http.Request) (any, error) {
+	id, err := parseID(r.PathValue("id"))
 	if err != nil {
 		return nil, err
 	}
-	if _, err := body[api.Empty](r); err != nil {
-		return nil, err
-	}
-	if err := w.exec(`DELETE FROM plans_rituals WHERE kind = 'phase-end' AND period = ?`, strconv.FormatInt(p.Id, 10)); err != nil {
-		return nil, err
-	}
-	return nil, w.exec(`DELETE FROM plans_phases WHERE id = ?`, p.Id)
+	return run(s, r.Context(), func(w work) (any, error) {
+		p, err := w.waitingPhase(id)
+		if err != nil {
+			return nil, err
+		}
+		if _, err := body[api.Empty](r); err != nil {
+			return nil, err
+		}
+		if err := w.exec(`DELETE FROM plans_rituals WHERE kind = 'phase-end' AND period = ?`, strconv.FormatInt(p.Id, 10)); err != nil {
+			return nil, err
+		}
+		return nil, w.exec(`DELETE FROM plans_phases WHERE id = ?`, p.Id)
+	})
 }
 
-func closePhase(w work, r *http.Request) (any, error) {
+func closePhase(s *Service, r *http.Request) (any, error) {
 	id, err := parseID(r.PathValue("id"))
 	if err != nil {
 		return nil, err
@@ -210,24 +244,26 @@ func closePhase(w work, r *http.Request) (any, error) {
 	if !textOK(note, 8000) {
 		return nil, invalid("invalid end note")
 	}
-	p, err := scanPhase(w.row(`SELECT `+phaseColumns+` FROM plans_phases WHERE id = ?`, id))
-	if err != nil {
-		return nil, err
-	}
-	if p.ClosedAt != nil {
-		if note != value(p.EndNote, "") {
-			return nil, conflict("phase is already closed")
+	return run(s, r.Context(), func(w work) (api.PlansPhase, error) {
+		p, err := w.phaseByID(id)
+		if err != nil {
+			return api.PlansPhase{}, err
 		}
-		return w.phaseView(p)
-	}
-	if dayKey(w.now) < p.End {
-		return nil, conflict("phase cannot close before its last day")
-	}
-	closed, err := scanPhase(w.row(`UPDATE plans_phases SET closed_at = ?, end_note = nullif(?, '') WHERE id = ?
-		RETURNING `+phaseColumns, w.now.Unix(), note, id))
-	if err != nil {
-		return nil, err
-	}
-	// Queue plans.phase_closed for publication after commit.
-	return w.phaseView(closed)
+		if p.ClosedAt != nil {
+			if note != value(p.EndNote, "") {
+				return api.PlansPhase{}, conflict("phase is already closed")
+			}
+			return w.phaseView(p)
+		}
+		if dayKey(w.now) < p.End {
+			return api.PlansPhase{}, conflict("phase cannot close before its last day")
+		}
+		closed, err := scanPhase(w.row(`UPDATE plans_phases SET closed_at = ?, end_note = nullif(?, '') WHERE id = ?
+			RETURNING `+phaseColumns, w.now.Unix(), note, id))
+		if err != nil {
+			return api.PlansPhase{}, err
+		}
+		// Queue plans.phase_closed for publication after commit.
+		return w.phaseView(closed)
+	})
 }

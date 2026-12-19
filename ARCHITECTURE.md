@@ -71,6 +71,8 @@ Per-module detail lives in [`docs/modules/`](docs/modules/); the docs index is [
 
 **Rocky's tools (2026-12-19):** a module never imports the agent engine. A tool pack (`server/plans/planstools`, `server/journal/journaltools`) wraps the module's typed methods as tools and gives the engine an `Applier` (`Preview`, `Apply`, `Undo` over the module's own JSON ops). Reads answer the model; logs apply at once with a receipt and Undo; proposals wait for a tap. The engine holds no database transaction while it waits on a model or a tool (the server has one SQLite connection).
 
+**Proposal consistency:** Each batch belongs to one module. Preview rolls back and returns a fingerprint of the affected state. Apply checks that fingerprint and commits the whole batch or nothing. Undo takes only the stored inverse and post-apply fingerprint. A stale proposal needs a fresh preview; never retry it blindly. The model cannot supply restore operations.
+
 **Source of truth:** SQLite. The Obsidian vault is a mirror with two-way edits (details in the vault doc).
 
 ## 4. Build order

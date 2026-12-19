@@ -105,20 +105,22 @@ export function journalEntryStatus(
 
 export function useJournalEntryEditor(day: string, timezone: string, entry?: Schemas['JournalEntry']) {
   const { platform: { storage, now = Date.now } } = useCore();
-  const [draft, setDraft] = useState(() => restoreJournalDraft(storage, day, entry)?.text);
+  const [restored] = useState(() => restoreJournalDraft(storage, day, entry));
+  const [draft, setDraft] = useState(restored?.text);
   const [status, setStatus] = useState<EntryStatus | undefined>(draft === undefined ? undefined : 'failed');
   const [savedAt, setSavedAt] = useState<number>();
-  const latest = useRef<{ text: string; result?: Promise<boolean> } | undefined>(draft === undefined ? undefined : { text: draft });
+  const latest = useRef<{ text: string; base: number; result?: Promise<boolean> } | undefined>(
+    restored && { text: restored.text, base: restored.base ?? 0 });
   const { save, flush } = useSaveEntry(day);
   const text = draft ?? entry?.text ?? '';
 
-  const change = useCallback((value: string) => {
-    const clearDraft = persistJournalDraft(storage, day, { text: value, editedAt: now() });
-    const edit: NonNullable<typeof latest.current> = { text: value };
+  const saveDraft = useCallback((value: string, base: number) => {
+    const clearDraft = persistJournalDraft(storage, day, { text: value, editedAt: now(), base });
+    const edit: NonNullable<typeof latest.current> = { text: value, base };
     latest.current = edit;
     setDraft(value);
     setStatus('saving');
-    edit.result = save(value).then((saved) => {
+    edit.result = save(value, base).then((saved) => {
       clearDraft();
       if (latest.current === edit) {
         latest.current = undefined;
@@ -135,13 +137,17 @@ export function useJournalEntryEditor(day: string, timezone: string, entry?: Sch
     return edit.result;
   }, [day, now, save, storage]);
 
+  // A refetch or earlier queued save may include text this draft hasn't seen.
+  const change = useCallback((value: string) =>
+    saveDraft(value, latest.current?.base ?? entry?.updated_at ?? 0), [saveDraft, entry?.updated_at]);
+
   const finish = useCallback(async () => {
     const edit = latest.current;
     if (!edit) return true;
-    const result = edit.result ?? change(edit.text);
+    const result = edit.result ?? saveDraft(edit.text, edit.base);
     void flush().catch(() => {}); // The edit's result reports the write failure.
     return await result && latest.current === undefined;
-  }, [change, flush]);
+  }, [saveDraft, flush]);
 
   return { text, change, flush, finish, status, ...journalEntryStatus(text, status, timezone, entry?.updated_at, savedAt) };
 }

@@ -6,6 +6,7 @@
 Goals, roadmaps and the time model: phase → month → week → day, with the rituals that set and review each horizon.
 
 ## Features
+- Proposal previews show task changes, target changes and pace before committing. A locked month or a phase starting today or earlier cannot be undone.
 **v1**
 - **Goals:** name, colour, icon, order and archive status; archiving preserves history. A roadmap is a pasted list with optional section hierarchy, notes, work units and suggested weekly counts. Matching titles retain IDs and completion on replacement; removed rows are hidden from the roadmap but kept for existing task and target references. Goal activity returns recent tasks and weekly session/unit counts in one query.
 - **Phase** (optional): name, start, length and targets. The start is chosen on phase create (today by default, a future day allowed) and the end follows from start + length; the last day is inclusive. Until its first owner-local day a phase can be changed (name, start, length, goals) or cancelled, from "Change" and "Cancel phase" on the Plans hero (cancel takes a second tap); from its first day it is fixed and the server answers 409. Before its first day a phase is day 0, credits no work and reads as "starts in N days" on Plans and the goal screens, and on the desktop Home line. There is one unfinished phase at a time; close it on or after its last local day, with an optional end note. Closed phases remain readable by ID.
@@ -40,8 +41,10 @@ Home (×6), Plans, GoalDSA, GoalFitness, RoadmapEdit, QuickAdd, TaskSheet, the e
 - `plans_rituals`: keyed by kind and local day, ISO week, month or phase ID, with completion and update timestamps.
 - Scores are calculated on read. The signed-in OpenAPI contract lives in [`api/openapi.yaml`](../../api/openapi.yaml); core exposes `api.plans` and the hooks in `packages/core/src/plans/hooks.ts`. Task completion, movement and order are optimistic in cached task views; the server refreshes aggregate scores after edits.
 
-## Tools for Rocky
-- `plans.today`, `plans.week`, `plans.move(task, day)`, `plans.log("did legs and 3 graph problems")`, `plans.propose_reschedule`.
+## Interfaces for Rocky
+- HTTP and Go callers share `Today`, `Day`, `Week`, `Month`, `CurrentPhase`, `Phase`, `Goals`, `Goal`, `GoalActivity`, `History`, `Task` and `Ritual`.
+- `Preview(ctx, ops)` runs and rolls back a batch. `Apply(ctx, ops, base)` checks the affected rows and returns IDs, undo operations when allowed, and the resulting fingerprint. `Undo(ctx, undo, after)` rejects changed rows with `ErrStale`.
+- Operations: `task.create/update/move/done/skip`, `day.reorder`, `week.set`, `month.set`, `phase.create`, `goal.create`, `roadmap.replace/done`. In `{"op":"task.move","task":"run","day":"2026-12-20"}`, `"run"` names an earlier create's `ref`. Existing objects use numeric IDs.
 
 ## Build plan (2026-12-12, approved by the owner)
 - Stage A (parallel): GPT-6.2 Sol builds the API contract, `server/plans` and the core client; a Claude agent builds the pure logic in `packages/core` (quick-add parser, sun times → sky variant, week/score maths) and the desktop shell (sidebar nav from DesktopHome).
@@ -58,6 +61,7 @@ Home (×6), Plans, GoalDSA, GoalFitness, RoadmapEdit, QuickAdd, TaskSheet, the e
 - None.
 
 ## Changelog
+- 2026-12-19 · Shared typed reads with HTTP and added transactional preview, apply and undo for Rocky.
 - 2026-12-09 · Doc created; build step 3.
 - 2026-12-10 · Summer-wind pass: a distant Caproni added to dawn, midday (replacing the jet and balloon) and desktop Home; one plane per sky, real wind drives Home motion, and a done task folds into a paper plane and flies off.
 - 2026-12-12 · core logic + desktop shell: quick-add parser, NOAA sun times → sky variant and day arc, ISO week and score maths, Home copy helpers (`packages/core/src/plans/logic`); side-rail nav at ≥1024px; nav focus ring only for keyboard.

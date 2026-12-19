@@ -49,11 +49,38 @@ func New(db *sql.DB, opts Options) (*Service, error) {
 }
 
 // All operations use one transaction, so composite views and writes see a
-// consistent snapshot. now is captured once in the owner's timezone.
+// consistent snapshot. now is captured once in the owner's timezone. rec is
+// set only while ops are applied, to record which rows they touch.
 type work struct {
 	ctx context.Context
 	tx  *sql.Tx
 	now time.Time
+	rec *recorder
+}
+
+// run holds SQLite's single connection only for fn, and commits when fn
+// succeeds.
+func run[T any](s *Service, ctx context.Context, fn func(work) (T, error)) (T, error) {
+	return runTx(s, ctx, true, fn)
+}
+
+func runTx[T any](s *Service, ctx context.Context, commit bool, fn func(work) (T, error)) (T, error) {
+	var zero T
+	tx, err := s.db.BeginTx(ctx, nil)
+	if err != nil {
+		return zero, err
+	}
+	defer tx.Rollback()
+	out, err := fn(work{ctx: ctx, tx: tx, now: s.opts.Now().In(s.opts.Timezone)})
+	if err != nil {
+		return zero, err
+	}
+	if commit {
+		if err := tx.Commit(); err != nil {
+			return zero, err
+		}
+	}
+	return out, nil
 }
 
 type scanner interface{ Scan(...any) error }

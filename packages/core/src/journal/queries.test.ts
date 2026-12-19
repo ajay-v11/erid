@@ -3,6 +3,21 @@ import { expect, it, vi } from 'vitest';
 import { createJournalApi, type Schemas } from '../api/client';
 import { entryAutosave, journalKeys } from './queries';
 
+it('sends the draft base even after a refetch and displays the merged entry', async () => {
+  const client = new QueryClient();
+  const day = '2026-12-19';
+  const key = journalKeys.day(day);
+  const journal = createJournalApi();
+  const text = 'Edited\n\nAppended';
+  const save = vi.spyOn(journal, 'saveEntry').mockResolvedValue({ updated_at: 3, text });
+  const queue = entryAutosave(client, journal, day);
+  queue.schedule('Edited', 1);
+  client.setQueryData(key, { day, entry: { updated_at: 2, text: 'Appended' } });
+  await queue.flush();
+  expect(save).toHaveBeenCalledWith(day, 'Edited', 1);
+  expect(client.getQueryData(key)).toMatchObject({ entry: { text, updated_at: 3 } });
+});
+
 it('an in-flight day refetch cannot overwrite the saved entry', async () => {
   const client = new QueryClient();
   const day = '2026-12-11';

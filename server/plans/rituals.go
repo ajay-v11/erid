@@ -1,6 +1,7 @@
 package plans
 
 import (
+	"context"
 	"database/sql"
 	"encoding/json"
 	"errors"
@@ -36,9 +37,7 @@ func (w work) optionalRitual(kind api.PlansRitualKind, key string) (*api.PlansRi
 	return &out, err
 }
 
-func ritualKey(r *http.Request) (api.PlansRitualKind, string, error) {
-	kind := api.PlansRitualKind(r.PathValue("kind"))
-	key := r.PathValue("period")
+func ritualKey(kind api.PlansRitualKind, key string) error {
 	var err error
 	switch kind {
 	case "evening":
@@ -52,20 +51,26 @@ func ritualKey(r *http.Request) (api.PlansRitualKind, string, error) {
 	default:
 		err = invalid("unknown ritual kind")
 	}
-	return kind, key, err
+	return err
 }
 
-func getRitual(w work, r *http.Request) (any, error) {
-	kind, key, err := ritualKey(r)
-	if err != nil {
-		return nil, err
+// Ritual returns a saved ritual: kind is evening (period YYYY-MM-DD),
+// week-checkin or week-review (YYYY-Www), month-review (YYYY-MM) or
+// phase-end (phase ID).
+func (s *Service) Ritual(ctx context.Context, kind api.PlansRitualKind, period string) (api.PlansRitual, error) {
+	if err := ritualKey(kind, period); err != nil {
+		return api.PlansRitual{}, err
 	}
-	return w.ritual(kind, key)
+	return run(s, ctx, func(w work) (api.PlansRitual, error) { return w.ritual(kind, period) })
 }
 
-func saveRitual(w work, r *http.Request) (any, error) {
-	kind, key, err := ritualKey(r)
-	if err != nil {
+func getRitual(s *Service, r *http.Request) (any, error) {
+	return s.Ritual(r.Context(), api.PlansRitualKind(r.PathValue("kind")), r.PathValue("period"))
+}
+
+func saveRitual(s *Service, r *http.Request) (any, error) {
+	kind, key := api.PlansRitualKind(r.PathValue("kind")), r.PathValue("period")
+	if err := ritualKey(kind, key); err != nil {
 		return nil, err
 	}
 	in, err := body[api.PlansRitualInput](r)
@@ -75,20 +80,24 @@ func saveRitual(w work, r *http.Request) (any, error) {
 	if in.Answers == nil || !textOK(value(in.Note, ""), 8000) || !textOK(value(in.Choice, ""), 120) {
 		return nil, invalid("valid ritual answers, note and choice are required")
 	}
+	return run(s, r.Context(), func(w work) (api.PlansRitual, error) { return w.saveRitual(kind, key, in) })
+}
+
+func (w work) saveRitual(kind api.PlansRitualKind, key string, in api.PlansRitualInput) (api.PlansRitual, error) {
 	if kind == "phase-end" {
 		var end string
 		if err := w.row(`SELECT end FROM plans_phases WHERE id = ?`, key).Scan(&end); err != nil {
-			return nil, err
+			return api.PlansRitual{}, err
 		}
 		if value(in.Completed, true) && dayKey(w.now) < end {
-			return nil, conflict("phase end cannot complete before the last day")
+			return api.PlansRitual{}, conflict("phase end cannot complete before the last day")
 		}
 	}
 	// Use the original JSON values in storage; nested objects, arrays and
 	// exact JSON numbers survive round trips.
 	answers, err := json.Marshal(in.Answers)
 	if err != nil {
-		return nil, err
+		return api.PlansRitual{}, err
 	}
 	out, err := scanRitual(w.row(`INSERT INTO plans_rituals (kind, period, answers, choice, note, updated_at, completed_at)
 		VALUES (?1, ?2, ?3, ?4, ?5, ?6, CASE WHEN ?7 THEN ?6 END)

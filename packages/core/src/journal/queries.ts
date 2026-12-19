@@ -37,8 +37,9 @@ export function entryAutosave(qc: QueryClient, journal: JournalApi, day: string)
   }
   let autosave = days.get(day);
   if (!autosave) {
-    autosave = createEntryAutosave(async (text) => {
-      const saved = await journal.saveEntry(day, text);
+    autosave = createEntryAutosave(async (text, base) => {
+      const saved = await journal.saveEntry(day, text, base);
+      text = saved.text ?? text;
       const queryKey = journalKeys.day(day);
       await qc.cancelQueries({ queryKey });
       qc.setQueryData<Schemas['JournalDay']>(queryKey, (current) => {

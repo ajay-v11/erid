@@ -1,5 +1,6 @@
 type Batch<T> = {
   text: string;
+  base: number | undefined;
   result: Promise<T>;
   resolve: (value: T) => void;
   reject: (error: unknown) => void;
@@ -9,7 +10,7 @@ type Batch<T> = {
  * Debounce an entry's writes and serialize requests. Calls coalesced into a
  * batch share its result. A newer edit still runs if the previous save fails.
  */
-export function createEntryAutosave<T>(write: (text: string) => Promise<T>, delay = 400) {
+export function createEntryAutosave<T>(write: (text: string, base?: number) => Promise<T>, delay = 400) {
   let timer: ReturnType<typeof setTimeout> | undefined;
   let pending: Batch<T> | undefined;
   let active: Promise<T> | undefined;
@@ -19,7 +20,8 @@ export function createEntryAutosave<T>(write: (text: string) => Promise<T>, dela
     const batch = pending;
     pending = undefined;
     active = batch.result;
-    void Promise.resolve().then(() => write(batch.text)).then(batch.resolve, batch.reject).then(() => {
+    void Promise.resolve().then(() => batch.base === undefined
+      ? write(batch.text) : write(batch.text, batch.base)).then(batch.resolve, batch.reject).then(() => {
       active = undefined;
       start();
     });
@@ -31,7 +33,7 @@ export function createEntryAutosave<T>(write: (text: string) => Promise<T>, dela
   }
 
   return {
-    schedule(text: string): Promise<T> {
+    schedule(text: string, base?: number): Promise<T> {
       if (!pending) {
         let resolve!: Batch<T>['resolve'];
         let reject!: Batch<T>['reject'];
@@ -39,9 +41,10 @@ export function createEntryAutosave<T>(write: (text: string) => Promise<T>, dela
           resolve = ok;
           reject = fail;
         });
-        pending = { text, result, resolve, reject };
+        pending = { text, base, result, resolve, reject };
       }
       pending.text = text;
+      pending.base = base;
       clearTimer();
       timer = setTimeout(() => {
         timer = undefined;

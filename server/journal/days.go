@@ -17,33 +17,22 @@ func (s *Service) handleEntry(w http.ResponseWriter, r *http.Request) {
 	}
 	var in struct {
 		Text *string `json:"text"`
+		Base *int64  `json:"base_updated_at"`
 	}
 	if !decodeLimitedJSON(w, r, &in, 1<<20, "1 MiB") {
 		return
 	}
-	if in.Text == nil || !validText(*in.Text) {
+	if in.Text == nil {
 		s.respondErr(w, "save entry", invalid("valid text is required"))
 		return
 	}
-	ctx := r.Context()
-	updatedAt := s.now().Unix()
-	var err error
-	if strings.TrimSpace(*in.Text) == "" {
-		_, err = s.db.ExecContext(ctx, `DELETE FROM journal_entries WHERE day = ?`, day)
-	} else {
-		err = s.db.QueryRowContext(ctx, `
-			INSERT INTO journal_entries (day, text, created_at, updated_at) VALUES (?, ?, ?, ?)
-			ON CONFLICT (day) DO UPDATE SET
-				updated_at = CASE WHEN text = excluded.text THEN updated_at ELSE excluded.updated_at END,
-				text = excluded.text
-			RETURNING updated_at`, day, *in.Text, updatedAt, updatedAt).Scan(&updatedAt)
-	}
+	saved, err := s.SetEntry(r.Context(), day, *in.Text, in.Base)
 	if err != nil {
 		s.respondErr(w, "save entry", err)
 		return
 	}
 	// Publish journal.entry_saved here when there are subscribers.
-	writeJSON(w, http.StatusOK, map[string]int64{"updated_at": updatedAt})
+	writeJSON(w, http.StatusOK, saved)
 }
 
 func (s *Service) handleMood(w http.ResponseWriter, r *http.Request) {
@@ -58,15 +47,11 @@ func (s *Service) handleMood(w http.ResponseWriter, r *http.Request) {
 	if !decodeJSON(w, r, &in) {
 		return
 	}
-	if in.Value == nil || *in.Value < 0 || *in.Value > 4 || !validText(in.Word) || utf8.RuneCountInString(in.Word) > 500 {
+	if in.Value == nil {
 		s.respondErr(w, "save mood", invalid("mood must be 0–4 and the note at most 500 characters"))
 		return
 	}
-	m := api.JournalMood{Day: day, Value: *in.Value, Word: in.Word, UpdatedAt: s.now().Unix()}
-	_, err := s.db.ExecContext(r.Context(), `
-		INSERT INTO moods (day, value, word, updated_at) VALUES (?, ?, ?, ?)
-		ON CONFLICT (day) DO UPDATE SET value = excluded.value, word = excluded.word, updated_at = excluded.updated_at`,
-		m.Day, m.Value, m.Word, m.UpdatedAt)
+	m, err := s.SetMood(r.Context(), day, *in.Value, in.Word)
 	if err != nil {
 		s.respondErr(w, "save mood", err)
 		return
@@ -96,14 +81,10 @@ func (s *Service) handleDay(w http.ResponseWriter, r *http.Request) {
 	if !ok {
 		return
 	}
-	days, err := s.readDays(r.Context(), day, day)
+	out, err := s.Day(r.Context(), day)
 	if err != nil {
 		s.respondErr(w, "read day", err)
 		return
-	}
-	out := days[day]
-	if out == nil {
-		out = s.emptyDay(day)
 	}
 	writeJSON(w, http.StatusOK, out)
 }
@@ -181,12 +162,7 @@ func eachRow(rows *sql.Rows, scan func() error) error {
 
 func (s *Service) handleDays(w http.ResponseWriter, r *http.Request) {
 	q := r.URL.Query()
-	from, to := q.Get("from"), q.Get("to")
-	if !validDay(from) || !validDay(to) || from > to {
-		s.respondErr(w, "list days", invalid("from and to must be valid YYYY-MM-DD dates in order"))
-		return
-	}
-	out, err := s.summaries(r.Context(), from, to)
+	out, err := s.Days(r.Context(), q.Get("from"), q.Get("to"))
 	if err != nil {
 		s.respondErr(w, "list days", err)
 		return
@@ -241,22 +217,22 @@ func (s *Service) summaries(ctx context.Context, from, to string) ([]api.Journal
 }
 
 func (s *Service) handleSearch(w http.ResponseWriter, r *http.Request) {
-	query := strings.TrimSpace(r.URL.Query().Get("q"))
-	if !utf8.ValidString(query) || !validText(query) || utf8.RuneCountInString(query) > 200 {
-		s.respondErr(w, "search", invalid("q must be valid text of at most 200 characters"))
+	out, err := s.Search(r.Context(), r.URL.Query().Get("q"))
+	if err != nil {
+		s.respondErr(w, "search", err)
 		return
 	}
+	writeJSON(w, http.StatusOK, out)
+}
+
+func (s *Service) search(ctx context.Context, query string) ([]api.JournalSearchHit, error) {
 	out := []api.JournalSearchHit{}
-	if query == "" {
-		writeJSON(w, http.StatusOK, out)
-		return
-	}
 	// Quote each word so input can never introduce FTS operators.
 	words := strings.Fields(query)
 	for i, word := range words {
 		words[i] = `"` + strings.ReplaceAll(word, `"`, `""`) + `"*`
 	}
-	rows, err := s.db.QueryContext(r.Context(), `
+	rows, err := s.db.QueryContext(ctx, `
 		WITH matches AS MATERIALIZED (
 			SELECT rowid, day, rank, snippet(journal_fts, 3, char(1), char(2), '…', 18) AS excerpt
 			FROM journal_fts WHERE journal_fts MATCH ?
@@ -265,8 +241,7 @@ func (s *Service) handleSearch(w http.ResponseWriter, r *http.Request) {
 		)
 		SELECT day, excerpt FROM ranked WHERE best = 1 ORDER BY rank, day DESC LIMIT 30`, strings.Join(words, " AND "))
 	if err != nil {
-		s.respondErr(w, "search", err)
-		return
+		return nil, err
 	}
 	err = eachRow(rows, func() error {
 		var hit api.JournalSearchHit
@@ -278,11 +253,7 @@ func (s *Service) handleSearch(w http.ResponseWriter, r *http.Request) {
 		out = append(out, hit)
 		return nil
 	})
-	if err != nil {
-		s.respondErr(w, "search", err)
-		return
-	}
-	writeJSON(w, http.StatusOK, out)
+	return out, err
 }
 
 func snippetParts(excerpt string) []api.JournalSnippetPart {

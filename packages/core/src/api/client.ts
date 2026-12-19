@@ -98,8 +98,8 @@ export function createJournalApi(opts: ApiOptions = {}) {
   });
   return {
     day: (day: string) => unwrap(c.GET('/api/journal/days/{day}', { params: { path: { day } } })),
-    saveEntry: (day: string, text: string) =>
-      unwrap(c.PUT('/api/journal/days/{day}/entry', { params: { path: { day } }, body: { text } })),
+    saveEntry: (day: string, text: string, base_updated_at?: number) =>
+      unwrap(c.PUT('/api/journal/days/{day}/entry', { params: { path: { day } }, body: { text, base_updated_at } })),
     saveMood: (day: string, body: Schemas['JournalMoodInput']) =>
       unwrap(c.PUT('/api/journal/days/{day}/mood', { params: { path: { day } }, body })),
     deleteMood: (day: string) =>

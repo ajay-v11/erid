@@ -370,7 +370,7 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
-        /** @description Last write wins. Identical text keeps its timestamp; empty or whitespace-only text deletes the entry. */
+        /** @description Last write wins, except for text Rocky appended: with base_updated_at, appended paragraphs newer than the base and missing from text are added back, and the merged text is returned. Identical text keeps its timestamp; empty or whitespace-only text deletes the entry. */
         put: operations["saveJournalEntry"];
         post?: never;
         delete?: never;
@@ -2329,6 +2329,11 @@ export interface operations {
                 "application/json": {
                     /** @description Markdown. JSON body limit is 1 MiB. */
                     text: string;
+                    /**
+                     * Format: int64
+                     * @description updated_at of the entry this text started from; 0 when there was none.
+                     */
+                    base_updated_at?: number;
                 };
             };
         };
@@ -2341,6 +2346,8 @@ export interface operations {
                 content: {
                     "application/json": {
                         updated_at: components["schemas"]["JournalTimestamp"];
+                        /** @description The saved text */
+                        text?: string;
                     };
                 };
             };

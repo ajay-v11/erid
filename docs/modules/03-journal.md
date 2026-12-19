@@ -6,6 +6,7 @@
 The daily diary: how the day went, mood, small moments. Usable on its own before planning or Rocky exist.
 
 ## Features
+- Journal drafts keep their original entry timestamp across queued saves. The editor and evening note send `base_updated_at` (0 for a new entry). If an unseen append is missing, the server returns merged text for the cache. Older clients without a base still use last write wins.
 **Server API and shared client**
 - One Markdown entry per day, editable on any day. Empty or whitespace-only text deletes it. Entry writes allow 1 MiB of JSON; other JSON writes allow 64 KiB. Shared client debounces and serializes autosaves and updates the saved entry in cache without refetching the day.
 - Mood check: zero-based dial positions `0–4` (Heavy, Low, Okay, Good, Bright), with an optional word or line.
@@ -37,13 +38,15 @@ The daily diary: how the day went, mood, small moments. Usable on its own before
 - Dates are `YYYY-MM-DD` in the owner's `ERID_TZ` (default `Asia/Kolkata`); timestamps are Unix seconds.
 - SQLite is the source of truth. The Obsidian module mirrors entries into `Daily/` when it's on.
 
-## Tools for Rocky (when the agent exists)
-- `journal.read(date|range)`, `journal.append(date, text)`, `journal.mood(range)`.
+## Interfaces for Rocky
+- `Day`, `Days` (summaries), `Search`, `AppendEntry`, `SetEntry` and `SetMood` are Go service methods. `journal_appends` tracks paragraph text and entry timestamps; appends prune records older than 30 days.
+- `Preview(ctx, ops)`, `Apply(ctx, ops, base)` and `Undo(ctx, undo, after)` support `entry.append`, `entry.set` and `mood.set`. Changed day state returns `ErrStale`. Chat tools come later.
 
 ## Open questions
 - ~~Photo storage from day one?~~ On the server disk under `ERID_DATA_DIR/photos/`, in backups alongside SQLite. Encrypted hourly backups include them (2026-12-11, see 01-core); the Journal ZIP includes attached photos too.
 
 ## Changelog
+- 2026-12-19 · Added typed reads and writes, proposal preview, apply and undo, and preserved concurrent appends during autosave.
 - 2026-12-09 · Doc created; moved to build step 2 at the owner's request.
 - 2026-12-11 · Added the signed-in Journal API, SQLite and photo storage, FTS5, ZIP export, and shared client and autosave hooks.
 - 2026-12-11 · review fixes: transfer deadlines, upload formats and expiry, entry deletion and limits, prefix search, autosave cache updates, global CSRF, JSON 404s, server timezone and `createApi`.

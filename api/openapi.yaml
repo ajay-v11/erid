@@ -369,7 +369,10 @@ paths:
       tags: [journal]
       security: [{ JournalSession: [] }]
       operationId: saveJournalEntry
-      description: Last write wins. Identical text keeps its timestamp; empty or whitespace-only text deletes the entry.
+      description: >-
+        Last write wins, except for text Rocky appended: with base_updated_at, appended paragraphs newer than the base
+        and missing from text are added back, and the merged text is returned. Identical text keeps its timestamp;
+        empty or whitespace-only text deletes the entry.
       requestBody:
         required: true
         content:
@@ -379,6 +382,10 @@ paths:
               required: [text]
               properties:
                 text: { type: string, description: Markdown. JSON body limit is 1 MiB. }
+                base_updated_at:
+                  type: integer
+                  format: int64
+                  description: updated_at of the entry this text started from; 0 when there was none.
       responses:
         "200":
           description: When the entry was saved or deleted.
@@ -389,6 +396,7 @@ paths:
                 required: [updated_at]
                 properties:
                   updated_at: { $ref: "#/components/schemas/JournalTimestamp" }
+                  text: { type: string, description: The saved text, present only when appended text was added back. }
         default: { $ref: "#/components/responses/Error" }
   /api/journal/days/{day}/mood:
     parameters:

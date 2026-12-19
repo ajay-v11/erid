@@ -68,7 +68,7 @@ export function useSaveEveningNote(day: string) {
     const entry = current.entry?.text ?? '';
     const text = appendEveningNote(entry, input.note);
     await journal.saveMood(day, { value: input.mood, word: current.mood?.word });
-    if (entry !== text) await journal.saveEntry(day, text);
+    if (entry !== text) await journal.saveEntry(day, text, current.entry?.updated_at ?? 0);
     return plans.saveRitual('evening', day, {
       completed: false, note: input.note.trim(), answers: { ...input.ritual.answers, reviewSaved: true },
     });

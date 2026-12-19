@@ -1,6 +1,7 @@
 package plans
 
 import (
+	"context"
 	"math"
 	"net/http"
 	"sort"
@@ -111,13 +112,16 @@ func (w work) day(date time.Time) (api.PlansDay, error) {
 	return c.day(date), err
 }
 
-func getDay(w work, r *http.Request) (any, error) {
-	day, err := parseDay(r.PathValue("day"))
+// Day returns one day's ordered tasks and score (YYYY-MM-DD).
+func (s *Service) Day(ctx context.Context, day string) (api.PlansDay, error) {
+	date, err := parseDay(day)
 	if err != nil {
-		return nil, err
+		return api.PlansDay{}, err
 	}
-	return w.day(day)
+	return run(s, ctx, func(w work) (api.PlansDay, error) { return w.day(date) })
 }
+
+func getDay(s *Service, r *http.Request) (any, error) { return s.Day(r.Context(), r.PathValue("day")) }
 
 func (c calendar) matchesItem(item, scope int64) bool {
 	if scope == 0 {

@@ -25,8 +25,8 @@ export function useJournalSearch(query: string) {
 export function useSaveEntry(day: string) {
   const { api: { journal } } = useCore();
   const qc = useQueryClient();
-  const save = useCallback((text: string) => {
-    const result = entryAutosave(qc, journal, day).schedule(text);
+  const save = useCallback((text: string, base?: number) => {
+    const result = entryAutosave(qc, journal, day).schedule(text, base);
     // Callers may handle the returned error, including when a background flush fails.
     void result.catch(() => {});
     return result;

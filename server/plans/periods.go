@@ -1,6 +1,7 @@
 package plans
 
 import (
+	"context"
 	"database/sql"
 	"encoding/json"
 	"errors"
@@ -208,59 +209,77 @@ func (w work) week(start time.Time, c calendar) (api.PlansWeek, error) {
 	return c.week(p, places[key]), nil
 }
 
-func getWeek(w work, r *http.Request) (any, error) {
-	start, err := parseWeek(r.PathValue("week"))
-	if err != nil {
-		return nil, err
-	}
+func (w work) getWeek(start time.Time) (api.PlansWeek, error) {
 	c, err := w.calendar(monthStart(start), weekPeriod(start).end, true)
 	if err != nil {
-		return nil, err
+		return api.PlansWeek{}, err
 	}
 	return w.week(start, c)
 }
 
-func setWeek(w work, r *http.Request) (any, error) {
-	key := r.PathValue("week")
+// Week returns an ISO week (YYYY-Www): targets with scores, placements and
+// its seven days.
+func (s *Service) Week(ctx context.Context, week string) (api.PlansWeek, error) {
+	start, err := parseWeek(week)
+	if err != nil {
+		return api.PlansWeek{}, err
+	}
+	return run(s, ctx, func(w work) (api.PlansWeek, error) { return w.getWeek(start) })
+}
+
+func getWeek(s *Service, r *http.Request) (any, error) {
+	return s.Week(r.Context(), r.PathValue("week"))
+}
+
+func (w work) setWeek(key string, in api.PlansWeekInput) (api.PlansWeek, error) {
 	start, err := parseWeek(key)
 	if err != nil {
+		return api.PlansWeek{}, err
+	}
+	encoded, err := normalizeTargets(in.Targets)
+	if err != nil {
+		return api.PlansWeek{}, err
+	}
+	before, err := w.weeks(key, key)
+	if err != nil {
+		return api.PlansWeek{}, err
+	}
+	if err := w.validateTargetRefs(encoded, before[key].targets); err != nil {
+		return api.PlansWeek{}, err
+	}
+	p := weekPeriod(start)
+	places, err := w.weekAssignments(key, before[key].targets, in)
+	if err != nil {
+		return api.PlansWeek{}, err
+	}
+	w.rec.touch("week", key)
+	if err := w.exec(`INSERT INTO plans_weeks (week, set_at) VALUES (?, ?) ON CONFLICT DO NOTHING`,
+		key, w.now.Unix()); err != nil {
+		return api.PlansWeek{}, err
+	}
+	if err := w.exec(`DELETE FROM plans_week_targets WHERE week = ?`, key); err != nil {
+		return api.PlansWeek{}, err
+	}
+	if err := w.exec(`INSERT INTO plans_week_targets (week, position, target)
+		SELECT ?, j.key, j.value FROM json_each(?) j`, key, string(encoded)); err != nil {
+		return api.PlansWeek{}, err
+	}
+	if err := w.placeWeekTasks(p, key, in.Targets, places); err != nil {
+		return api.PlansWeek{}, err
+	}
+	return w.getWeek(start)
+}
+
+func setWeek(s *Service, r *http.Request) (any, error) {
+	key := r.PathValue("week")
+	if _, err := parseWeek(key); err != nil {
 		return nil, err
 	}
 	in, err := weekInput(r)
 	if err != nil {
 		return nil, err
 	}
-	encoded, err := normalizeTargets(in.Targets)
-	if err != nil {
-		return nil, err
-	}
-	before, err := w.weeks(key, key)
-	if err != nil {
-		return nil, err
-	}
-	if err := w.validateTargetRefs(encoded, before[key].targets); err != nil {
-		return nil, err
-	}
-	p := weekPeriod(start)
-	places, err := w.weekAssignments(key, before[key].targets, in)
-	if err != nil {
-		return nil, err
-	}
-	if err := w.exec(`INSERT INTO plans_weeks (week, set_at) VALUES (?, ?) ON CONFLICT DO NOTHING`,
-		key, w.now.Unix()); err != nil {
-		return nil, err
-	}
-	if err := w.exec(`DELETE FROM plans_week_targets WHERE week = ?`, key); err != nil {
-		return nil, err
-	}
-	if err := w.exec(`INSERT INTO plans_week_targets (week, position, target)
-		SELECT ?, j.key, j.value FROM json_each(?) j`, key, string(encoded)); err != nil {
-		return nil, err
-	}
-	if err := w.placeWeekTasks(p, key, in.Targets, places); err != nil {
-		return nil, err
-	}
-	return getWeek(w, r)
+	return run(s, r.Context(), func(w work) (api.PlansWeek, error) { return w.setWeek(key, in) })
 }
 
 func weekInput(r *http.Request) (api.PlansWeekInput, error) {
@@ -338,6 +357,7 @@ func (w work) placeWeekTasks(p period, key string, targets []api.PlansTargetInpu
 			return invalid("placements must use distinct existing tasks, targets and days in this week")
 		}
 		delete(tasks, place.TaskId)
+		w.rec.touch("task", t.Id)
 		target := targets[place.TargetIndex]
 		if value(t.GoalId, 0) != target.GoalId || targetMetric(target) != api.Tasks ||
 			!c.matchesItem(value(t.RoadmapItemId, 0), value(target.RoadmapItemId, 0)) {
@@ -368,19 +388,58 @@ func (w work) month(start time.Time, c calendar) (api.PlansMonth, error) {
 		Targets: targets, Score: total, Review: review}, err
 }
 
-func getMonth(w work, r *http.Request) (any, error) {
-	start, err := parseMonth(r.PathValue("month"))
-	if err != nil {
-		return nil, err
-	}
+func (w work) getMonth(start time.Time) (api.PlansMonth, error) {
 	c, err := w.calendar(start, monthPeriod(start).end, true)
 	if err != nil {
-		return nil, err
+		return api.PlansMonth{}, err
 	}
 	return w.month(start, c)
 }
 
-func setMonth(w work, r *http.Request) (any, error) {
+// Month returns a month (YYYY-MM): its locked targets with scores and its review.
+func (s *Service) Month(ctx context.Context, month string) (api.PlansMonth, error) {
+	start, err := parseMonth(month)
+	if err != nil {
+		return api.PlansMonth{}, err
+	}
+	return run(s, ctx, func(w work) (api.PlansMonth, error) { return w.getMonth(start) })
+}
+
+func getMonth(s *Service, r *http.Request) (any, error) {
+	return s.Month(r.Context(), r.PathValue("month"))
+}
+
+func (w work) setMonth(key string, targets []api.PlansTargetInput) (api.PlansMonth, error) {
+	start, err := parseMonth(key)
+	if err != nil {
+		return api.PlansMonth{}, err
+	}
+	encoded, err := normalizeTargets(targets)
+	if err != nil {
+		return api.PlansMonth{}, err
+	}
+	var old string
+	switch err := w.row(`SELECT targets FROM plans_months WHERE month = ?`, key).Scan(&old); {
+	case err == nil:
+		if old != string(encoded) {
+			return api.PlansMonth{}, conflict("month targets are locked")
+		}
+	case errors.Is(err, sql.ErrNoRows):
+		if err := w.validateTargetRefs(encoded, nil); err != nil {
+			return api.PlansMonth{}, err
+		}
+		w.rec.touch("month", key)
+		if err := w.exec(`INSERT INTO plans_months (month, set_at, targets) VALUES (?, ?, ?)`,
+			key, w.now.Unix(), string(encoded)); err != nil {
+			return api.PlansMonth{}, err
+		}
+	default:
+		return api.PlansMonth{}, err
+	}
+	return w.getMonth(start)
+}
+
+func setMonth(s *Service, r *http.Request) (any, error) {
 	key := r.PathValue("month")
 	if _, err := parseMonth(key); err != nil {
 		return nil, err
@@ -389,26 +448,5 @@ func setMonth(w work, r *http.Request) (any, error) {
 	if err != nil {
 		return nil, err
 	}
-	encoded, err := normalizeTargets(in.Targets)
-	if err != nil {
-		return nil, err
-	}
-	var old string
-	switch err := w.row(`SELECT targets FROM plans_months WHERE month = ?`, key).Scan(&old); {
-	case err == nil:
-		if old != string(encoded) {
-			return nil, conflict("month targets are locked")
-		}
-	case errors.Is(err, sql.ErrNoRows):
-		if err := w.validateTargetRefs(encoded, nil); err != nil {
-			return nil, err
-		}
-		if err := w.exec(`INSERT INTO plans_months (month, set_at, targets) VALUES (?, ?, ?)`,
-			key, w.now.Unix(), string(encoded)); err != nil {
-			return nil, err
-		}
-	default:
-		return nil, err
-	}
-	return getMonth(w, r)
+	return run(s, r.Context(), func(w work) (api.PlansMonth, error) { return w.setMonth(key, in.Targets) })
 }

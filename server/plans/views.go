@@ -1,6 +1,7 @@
 package plans
 
 import (
+	"context"
 	"net/http"
 	"strconv"
 	"time"
@@ -8,7 +9,15 @@ import (
 	"github.com/ajay-v11/erid/server/api"
 )
 
-func getToday(w work, _ *http.Request) (any, error) {
+// Today returns Home: today, tomorrow, goals, this week, month and phase,
+// and tonight's evening ritual.
+func (s *Service) Today(ctx context.Context) (api.PlansToday, error) {
+	return run(s, ctx, func(w work) (api.PlansToday, error) { return w.today() })
+}
+
+func getToday(s *Service, r *http.Request) (any, error) { return s.Today(r.Context()) }
+
+func (w work) today() (api.PlansToday, error) {
 	today, _ := parseDay(dayKey(w.now))
 	tomorrow := today.AddDate(0, 0, 1)
 	week := weekPeriod(monday(today))
@@ -16,28 +25,28 @@ func getToday(w work, _ *http.Request) (any, error) {
 	start, end := earlier(monthStart(week.start), month.start), later(month.end, later(week.end, tomorrow))
 	p, err := w.openPhase()
 	if err != nil {
-		return nil, err
+		return api.PlansToday{}, err
 	}
 	if p != nil {
 		start, end = earlier(start, p.start), later(end, p.end)
 	}
 	c, err := w.calendar(start, end, true)
 	if err != nil {
-		return nil, err
+		return api.PlansToday{}, err
 	}
 	out := api.PlansToday{Timezone: w.now.Location().String(), Day: c.day(today), Tomorrow: c.day(tomorrow)}
 	out.UpNext = upNext(out.Day.Tasks, w.now.Format("15:04"))
 	out.Goals, err = w.goals(0)
 	if err != nil {
-		return nil, err
+		return api.PlansToday{}, err
 	}
 	out.Week, err = w.week(week.start, c)
 	if err != nil {
-		return nil, err
+		return api.PlansToday{}, err
 	}
 	out.Month, err = w.month(month.start, c)
 	if err != nil {
-		return nil, err
+		return api.PlansToday{}, err
 	}
 	if p != nil {
 		out.Phase = ptr(c.phase(*p, today))
@@ -60,11 +69,22 @@ func later(a, b time.Time) time.Time {
 	return b
 }
 
-func getHistory(w work, r *http.Request) (any, error) {
-	from, to, err := dateWindow(r)
+// History returns day, week, month and phase scores for periods that overlap
+// from–to (YYYY-MM-DD, inclusive, at most 366 days).
+func (s *Service) History(ctx context.Context, from, to string) ([]api.PlansHistoryScore, error) {
+	start, end, err := dateWindow(from, to)
 	if err != nil {
 		return nil, err
 	}
+	return run(s, ctx, func(w work) ([]api.PlansHistoryScore, error) { return w.history(start, end) })
+}
+
+func getHistory(s *Service, r *http.Request) (any, error) {
+	q := r.URL.Query()
+	return s.History(r.Context(), q.Get("from"), q.Get("to"))
+}
+
+func (w work) history(from, to time.Time) ([]api.PlansHistoryScore, error) {
 	rows, err := w.rows(`SELECT `+phaseColumns+` FROM plans_phases WHERE start <= ? AND end >= ? ORDER BY start, id`,
 		dayKey(to), dayKey(from))
 	phases, err := collect(rows, err, scanPhase)
@@ -121,13 +141,12 @@ func getHistory(w work, r *http.Request) (any, error) {
 	return out, nil
 }
 
-func dateWindow(r *http.Request) (time.Time, time.Time, error) {
-	q := r.URL.Query()
-	from, err := parseDay(q.Get("from"))
+func dateWindow(fromKey, toKey string) (time.Time, time.Time, error) {
+	from, err := parseDay(fromKey)
 	if err != nil {
 		return time.Time{}, time.Time{}, err
 	}
-	to, err := parseDay(q.Get("to"))
+	to, err := parseDay(toKey)
 	if err != nil {
 		return time.Time{}, time.Time{}, err
 	}
@@ -137,23 +156,34 @@ func dateWindow(r *http.Request) (time.Time, time.Time, error) {
 	return from, to, nil
 }
 
-func getGoalActivity(w work, r *http.Request) (any, error) {
+// GoalActivity returns a goal's tasks in from–to and its done sessions and
+// units per ISO week.
+func (s *Service) GoalActivity(ctx context.Context, id int64, from, to string) (api.PlansGoalActivity, error) {
+	start, end, err := dateWindow(from, to)
+	if err != nil {
+		return api.PlansGoalActivity{}, err
+	}
+	return run(s, ctx, func(w work) (api.PlansGoalActivity, error) { return w.goalActivity(id, start, end) })
+}
+
+func getGoalActivity(s *Service, r *http.Request) (any, error) {
 	id, err := parseID(r.PathValue("id"))
 	if err != nil {
 		return nil, err
 	}
-	from, to, err := dateWindow(r)
-	if err != nil {
-		return nil, err
-	}
+	q := r.URL.Query()
+	return s.GoalActivity(r.Context(), id, q.Get("from"), q.Get("to"))
+}
+
+func (w work) goalActivity(id int64, from, to time.Time) (api.PlansGoalActivity, error) {
 	if err := w.row(`SELECT id FROM plans_goals WHERE id = ?`, id).Scan(&id); err != nil {
-		return nil, err
+		return api.PlansGoalActivity{}, err
 	}
 	rows, err := w.rows(`SELECT `+taskColumns+` FROM plans_tasks WHERE goal_id = ? AND day BETWEEN ? AND ?
 		ORDER BY day DESC, position, id`, id, dayKey(from), dayKey(to))
 	tasks, err := collect(rows, err, scanTask)
 	if err != nil {
-		return nil, err
+		return api.PlansGoalActivity{}, err
 	}
 	out := api.PlansGoalActivity{Tasks: tasks, Weeks: []api.PlansActivityWeek{}}
 	weekIndex := make(map[string]int)
