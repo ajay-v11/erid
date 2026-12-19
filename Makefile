@@ -1,4 +1,4 @@
-.PHONY: test vet run build gen deploy dev dev-pair dev-setup dev-erid dev-reset web web-test
+.PHONY: test vet run build gen deploy dev dev-pair dev-setup dev-erid dev-models dev-reset web web-test
 
 test:
 	cd server && go test ./...
@@ -38,7 +38,7 @@ web-test:
 dev:
 	scripts/dev.sh
 
-DEV_ENV = ERID_ORIGIN=http://localhost:5173 ERID_DATA_DIR=$(CURDIR)/.dev-data ERID_BACKUP_SECRETS_FILE=/dev/null
+DEV_ENV = ERID_ORIGIN=http://localhost:5173 ERID_DATA_DIR=$(CURDIR)/.dev-data ERID_BACKUP_SECRETS_FILE=/dev/null ERID_MASTER_KEY_FILE=$(CURDIR)/.dev-data/master.key
 
 # make dev-pair CODE=K7Q-4M2   approve the browser showing that code (local only)
 dev-pair:
@@ -51,6 +51,10 @@ dev-setup:
 # any other command against the local database, e.g. make dev-erid ARGS="auth devices"
 dev-erid:
 	cd server && $(DEV_ENV) go run ./cmd/erid $(ARGS)
+
+# AI providers (keys from this shell's env), catalogue, defaults, budget, rate
+dev-models:
+	deploy/seed-models.sh --dev
 
 # wipe the local database and photos (start over)
 dev-reset:

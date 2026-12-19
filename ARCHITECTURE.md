@@ -87,6 +87,7 @@ Per-module detail lives in [`docs/modules/`](docs/modules/); the docs index is [
 - **Login:** single user. Passkeys, plus a password and TOTP as fallback. Devices are registered once. Secure httpOnly session cookies.
 - **CSRF:** global middleware checks the exact Origin on writes before any session lookup. Writes require JSON; `POST /api/journal/photos` requires multipart form data.
 - **Secrets:** API keys are encrypted with a server master key and never returned to the browser.
+  - **Built (2026-12-19):** `core.Box`, AES-256-GCM, key file `ERID_MASTER_KEY_FILE` (default `/etc/erid/master.key`, root:erid 0640, copy in the break-glass kit). Without the file the AI models module is off and everything else runs. Backups hold only sealed keys.
 - **Private space:** its own passphrase-derived key, auto-lock, never in the vault or in main Rocky's context.
 - **Devices:** every device is paired first, approved only on the server (`erid auth add-device`). This is the main wall: the internet can't reach sign-in without an approved device.
 - **Server:** SSH only over Tailscale (port 22 closed to the internet); firewall open for 80/443 only; Go listens on 127.0.0.1 behind Caddy; automatic OS updates with reboots; the Go binary is rebuilt about monthly with `govulncheck`.
@@ -118,7 +119,7 @@ Per-module detail lives in [`docs/modules/`](docs/modules/); the docs index is [
 1. ~~Web framework~~ → decided: React + Vite (keeps the React Native fallback cheap).
 2. ~~Domain~~ → decided: `erid.ajay-v11.tech`.
 3. Vault sync: Obsidian Sync, Syncthing or git.
-4. First providers, the default model for main Rocky, and a monthly budget.
+4. ~~First providers, default model, budget~~ → decided 2026-12-19: money is INR (USD prices and costs convert at an owner-set rate); budget ₹500/month; main Rocky on Sarvam's `deepseekv4.1-flash-1214`, falling back to DeepSeek `deepseek-v4-flash`; xAI Grok and Claude also set up. See `docs/modules/05-models.md`.
 5. Keep tin as a CLI against Erid's API, or retire it?
 6. Screens not yet designed: first-time sign-in setup (next), AI models and keys, usage, private space, private chat. Design each before its module is built.
 7. Oracle idle reclaim: upgrade to Pay As You Go, or keep usage up some other way. Owner deciding.

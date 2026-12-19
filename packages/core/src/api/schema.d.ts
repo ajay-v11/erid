@@ -915,6 +915,190 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/models/providers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listModelProviders"];
+        put?: never;
+        post: operations["createModelProvider"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/models/providers/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["ModelsIdPath"];
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** @description 409 `in_use` while catalogue entries use it. */
+        delete: operations["deleteModelProvider"];
+        options?: never;
+        head?: never;
+        /** @description Omitted fields stay unchanged. A new base URL or key clears the last test. */
+        patch: operations["updateModelProvider"];
+        trace?: never;
+    };
+    "/api/models/providers/{id}/test": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["ModelsIdPath"];
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * @description Without `model_id`, lists the provider's models (free). With a
+         *     catalogue `model_id` of this provider, sends a tiny chat request
+         *     (a few tokens, logged under profile `test`). OpenRouter lists models
+         *     without checking the key, so test it with a model. A failed check is
+         *     200 with `ok: false`.
+         */
+        post: operations["testModelProvider"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/models/catalogue": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listModels"];
+        put?: never;
+        post: operations["createModel"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/models/catalogue/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["ModelsIdPath"];
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** @description 409 `in_use` while a profile uses it as its model or fallback. */
+        delete: operations["deleteModel"];
+        options?: never;
+        head?: never;
+        /** @description Omitted fields stay unchanged; null clears temperature or a price. The provider can't change. */
+        patch: operations["updateModel"];
+        trace?: never;
+    };
+    "/api/models/defaults": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listModelDefaults"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/models/defaults/{profile}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                profile: components["schemas"]["ModelProfile"];
+            };
+            cookie?: never;
+        };
+        get?: never;
+        /** @description Replaces both; null clears. A fallback needs a model and must differ from it. */
+        put: operations["setModelDefault"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/models/usage": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getModelUsage"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/models/budget": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["setModelBudget"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/models/usd-inr": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * @description Sets the USD→INR rate used to convert USD prices and provider-reported
+         *     USD costs from now on. Rows already logged keep their rupee cost.
+         */
+        put: operations["setModelUsdInr"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -1188,7 +1372,7 @@ export interface components {
             retryAfterSeconds?: number;
         };
         /** @enum {string} */
-        ErrorCode: "bad_request" | "forbidden_origin" | "unsupported_media_type" | "unsupported_type" | "payload_too_large" | "photo_in_use" | "no_device" | "not_paired" | "too_many_pending" | "rate_limited" | "unauthorized" | "setup_needed" | "already_set_up" | "no_setup" | "invalid_code" | "weak_password" | "step_missing" | "wrong" | "paused" | "passkey_failed" | "busy" | "not_found" | "conflict" | "internal";
+        ErrorCode: "bad_request" | "forbidden_origin" | "unsupported_media_type" | "unsupported_type" | "payload_too_large" | "photo_in_use" | "no_device" | "not_paired" | "too_many_pending" | "rate_limited" | "unauthorized" | "setup_needed" | "already_set_up" | "no_setup" | "invalid_code" | "weak_password" | "step_missing" | "wrong" | "paused" | "passkey_failed" | "busy" | "not_found" | "conflict" | "in_use" | "already_exists" | "internal";
         /**
          * @description pending: waiting for `erid auth add-device`, `pairing` holds the code.
          *     expired: the code ran out; POST /api/auth/device for a new one.
@@ -1380,6 +1564,197 @@ export interface components {
             text: string;
             highlighted: boolean;
         };
+        /** @enum {string} */
+        ModelProfile: "main" | "private" | "nightly_plan" | "summaries";
+        ModelProvider: {
+            /** Format: int64 */
+            id: number;
+            name: string;
+            kind: components["schemas"]["ModelProviderKind"];
+            /** @description e.g. https://api.x.ai/v1 */
+            base_url: string;
+            has_key: boolean;
+            /** @description Masked, e.g. ••••a1b2. The key itself is never returned. */
+            key_hint: string;
+            created_at: components["schemas"]["JournalTimestamp"];
+            updated_at: components["schemas"]["JournalTimestamp"];
+            last_test?: components["schemas"]["ModelProviderTest"];
+        };
+        /**
+         * @description openai: OpenAI-compatible chat completions (xAI, DeepSeek, OpenRouter, Gemini's
+         *     OpenAI endpoint). sarvam: the same, plus Sarvam's api-subscription-key header
+         *     (base https://api.sarvam.ai/v2). anthropic: Claude's native Messages API
+         *     (base https://api.anthropic.com/v1).
+         * @enum {string}
+         */
+        ModelProviderKind: "openai" | "sarvam" | "anthropic";
+        ModelProviderInput: {
+            name?: string;
+            kind?: components["schemas"]["ModelProviderKind"];
+            /** @description HTTPS only (plain HTTP for loopback). */
+            base_url?: string;
+            api_key?: string;
+        };
+        ModelProviderTest: {
+            ok: boolean;
+            error?: string;
+            at: components["schemas"]["JournalTimestamp"];
+            /** Format: int64 */
+            latency_ms?: number;
+            /** @description From the model list; absent after a chat test. */
+            models_found?: number;
+        };
+        CatalogueModel: {
+            /** Format: int64 */
+            id: number;
+            /** Format: int64 */
+            provider_id: number;
+            /** @description The provider's name. */
+            provider: string;
+            /** @description The provider's model ID */
+            model: string;
+            name: string;
+            /** @description Tokens; 0 if unknown. */
+            context_window: number;
+            /** @description 0 leaves it to the provider. */
+            max_output_tokens: number;
+            /**
+             * Format: double
+             * @description Default temperature; absent leaves it to the provider.
+             */
+            temperature?: number;
+            tools: boolean;
+            vision: boolean;
+            /** @description Merged into every request, e.g. {"thinking": {"type": "disabled"}}. */
+            request: {
+                [key: string]: unknown;
+            };
+            price_currency: components["schemas"]["ModelPriceCurrency"];
+            /**
+             * Format: double
+             * @description Per million uncached input tokens
+             */
+            price_input?: number;
+            /**
+             * Format: double
+             * @description Per million output tokens
+             */
+            price_output?: number;
+            /**
+             * Format: double
+             * @description Per million cached input tokens
+             */
+            price_cached?: number;
+            created_at: components["schemas"]["JournalTimestamp"];
+            updated_at: components["schemas"]["JournalTimestamp"];
+        };
+        CatalogueModelInput: {
+            /** Format: int64 */
+            provider_id?: number;
+            model?: string;
+            /** @description Defaults to the model ID. */
+            name?: string;
+            context_window?: number;
+            max_output_tokens?: number;
+            /** Format: double */
+            temperature?: number | null;
+            /** @description Defaults to true. */
+            tools?: boolean;
+            vision?: boolean;
+            /** @description At most 8 KiB; can't set model, messages, stream, stream_options, tools or tool_choice. */
+            request?: {
+                [key: string]: unknown;
+            };
+            price_currency?: components["schemas"]["ModelPriceCurrency"];
+            /** Format: double */
+            price_input?: number | null;
+            /** Format: double */
+            price_output?: number | null;
+            /** Format: double */
+            price_cached?: number | null;
+        };
+        /**
+         * @description What the provider bills in. Defaults to USD.
+         * @enum {string}
+         */
+        ModelPriceCurrency: "USD" | "INR";
+        ModelDefault: {
+            profile: components["schemas"]["ModelProfile"];
+            /** Format: int64 */
+            model_id?: number;
+            /** Format: int64 */
+            fallback_id?: number;
+        };
+        ModelUsageTotals: {
+            requests: number;
+            errors: number;
+            /**
+             * Format: int64
+             * @description Whole prompts
+             */
+            tokens_in: number;
+            /** Format: int64 */
+            tokens_out: number;
+            /** Format: int64 */
+            tokens_cached: number;
+            /**
+             * Format: double
+             * @description Rupees.
+             */
+            cost_inr: number;
+            /** @description Requests with a USD cost but no USD→INR rate set at the time; not in cost_inr. */
+            unconverted: number;
+        };
+        ModelUsageByModel: components["schemas"]["ModelUsageTotals"] & {
+            /**
+             * Format: int64
+             * @description Absent if not from the catalogue.
+             */
+            model_id?: number;
+            provider: string;
+            model: string;
+        };
+        ModelUsageByChat: components["schemas"]["ModelUsageTotals"] & {
+            chat_id: string;
+        };
+        ModelBudget: {
+            /**
+             * Format: double
+             * @description Rupees; absent when no budget is set.
+             */
+            monthly_inr?: number;
+            /**
+             * Format: double
+             * @description This month so far
+             */
+            spent_inr: number;
+            /**
+             * Format: double
+             * @description The USD→INR rate in use; absent when none is set.
+             */
+            usd_inr?: number;
+            /**
+             * Format: double
+             * @description spent / budget; absent without a positive budget.
+             */
+            fraction?: number;
+            /** @description At 80% of the budget or more. */
+            warn: boolean;
+            /** @description At 100% or more. */
+            over: boolean;
+        };
+        ModelUsageSummary: {
+            day: components["schemas"]["JournalDate"];
+            /** @description YYYY-MM */
+            month: string;
+            today: components["schemas"]["ModelUsageTotals"];
+            this_month: components["schemas"]["ModelUsageTotals"];
+            /** @description This month, most expensive first. */
+            per_model: components["schemas"]["ModelUsageByModel"][];
+            /** @description This month, most expensive first, up to 10. Private chats are never listed. */
+            top_chats: components["schemas"]["ModelUsageByChat"][];
+            budget: components["schemas"]["ModelBudget"];
+        };
     };
     responses: {
         /** @description Goal and roadmap. */
@@ -1470,6 +1845,7 @@ export interface components {
         PlansWeek: components["schemas"]["PlansWeekKey"];
         PlansMonth: components["schemas"]["PlansMonthKey"];
         JournalDayPath: components["schemas"]["JournalDate"];
+        ModelsIdPath: number;
     };
     requestBodies: {
         PlansGoal: {
@@ -2772,6 +3148,363 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PlansHistoryScore"][];
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    listModelProviders: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Every provider, by name. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ModelProvider"][];
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    createModelProvider: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ModelProviderInput"] & unknown;
+            };
+        };
+        responses: {
+            /** @description The new provider. */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ModelProvider"];
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    deleteModelProvider: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["ModelsIdPath"];
+            };
+            cookie?: never;
+        };
+        requestBody: components["requestBodies"]["Empty"];
+        responses: {
+            /** @description Deleted */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    updateModelProvider: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["ModelsIdPath"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ModelProviderInput"];
+            };
+        };
+        responses: {
+            /** @description The updated provider. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ModelProvider"];
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    testModelProvider: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["ModelsIdPath"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** Format: int64 */
+                    model_id?: number;
+                };
+            };
+        };
+        responses: {
+            /** @description The test result, also saved on the provider. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ModelProviderTest"];
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    listModels: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Every catalogue entry, by provider then name. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CatalogueModel"][];
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    createModel: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CatalogueModelInput"] & unknown;
+            };
+        };
+        responses: {
+            /** @description The new entry. 409 `already_exists` if this provider already has the model. */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CatalogueModel"];
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    deleteModel: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["ModelsIdPath"];
+            };
+            cookie?: never;
+        };
+        requestBody: components["requestBodies"]["Empty"];
+        responses: {
+            /** @description Deleted. Its usage rows stay. */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    updateModel: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["ModelsIdPath"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CatalogueModelInput"];
+            };
+        };
+        responses: {
+            /** @description The updated entry. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CatalogueModel"];
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    listModelDefaults: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Every profile, set or not. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ModelDefault"][];
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    setModelDefault: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                profile: components["schemas"]["ModelProfile"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** Format: int64 */
+                    model_id: number | null;
+                    /** Format: int64 */
+                    fallback_id: number | null;
+                };
+            };
+        };
+        responses: {
+            /** @description The saved default. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ModelDefault"];
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    getModelUsage: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Today, this month, per model, the top chats and the budget, by the owner's calendar. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ModelUsageSummary"];
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    setModelBudget: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /**
+                     * Format: double
+                     * @description Rupees; null removes the budget.
+                     */
+                    monthly_inr: number | null;
+                };
+            };
+        };
+        responses: {
+            /** @description The budget against this month's spend. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ModelBudget"];
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    setModelUsdInr: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /**
+                     * Format: double
+                     * @description Rupees per US dollar.
+                     */
+                    usd_inr: number;
+                };
+            };
+        };
+        responses: {
+            /** @description The rate now in use. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: double */
+                        usd_inr: number;
+                    };
                 };
             };
             default: components["responses"]["Error"];

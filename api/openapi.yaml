@@ -34,6 +34,13 @@ tags:
     description: Owner-local journal entries, mood, moments and photos.
   - name: plans
     description: Owner-local planning, progress and rituals.
+  - name: models
+    description: |
+      AI providers and keys, the model catalogue, each profile's model and
+      fallback, usage and the monthly budget. Web-only. Absent (404) when the
+      server has no master key. API keys are write-only: responses carry a
+      masked hint, never the key. Money is INR: USD costs and prices convert at
+      the owner-set USD→INR rate when a request is logged.
 
 paths:
   /api/auth/device:
@@ -938,6 +945,262 @@ paths:
               schema: { type: array, items: { $ref: "#/components/schemas/PlansHistoryScore" } }
         default: { $ref: "#/components/responses/Error" }
 
+  /api/models/providers:
+    get:
+      tags: [models]
+      security: [{ JournalSession: [] }]
+      operationId: listModelProviders
+      responses:
+        "200":
+          description: Every provider, by name.
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/ModelProvider" }
+        default: { $ref: "#/components/responses/Error" }
+    post:
+      tags: [models]
+      security: [{ JournalSession: [] }]
+      operationId: createModelProvider
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: "#/components/schemas/ModelProviderInput"
+                - required: [name, base_url, api_key]
+      responses:
+        "201":
+          description: The new provider.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ModelProvider" }
+        default: { $ref: "#/components/responses/Error" }
+  /api/models/providers/{id}:
+    parameters:
+      - $ref: "#/components/parameters/ModelsIdPath"
+    patch:
+      tags: [models]
+      security: [{ JournalSession: [] }]
+      operationId: updateModelProvider
+      description: Omitted fields stay unchanged. A new base URL or key clears the last test.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ModelProviderInput" }
+      responses:
+        "200":
+          description: The updated provider.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ModelProvider" }
+        default: { $ref: "#/components/responses/Error" }
+    delete:
+      tags: [models]
+      security: [{ JournalSession: [] }]
+      operationId: deleteModelProvider
+      description: 409 `in_use` while catalogue entries use it.
+      requestBody: { $ref: "#/components/requestBodies/Empty" }
+      responses:
+        "204": { description: Deleted, with its sealed key. }
+        default: { $ref: "#/components/responses/Error" }
+  /api/models/providers/{id}/test:
+    parameters:
+      - $ref: "#/components/parameters/ModelsIdPath"
+    post:
+      tags: [models]
+      security: [{ JournalSession: [] }]
+      operationId: testModelProvider
+      description: |
+        Without `model_id`, lists the provider's models (free). With a
+        catalogue `model_id` of this provider, sends a tiny chat request
+        (a few tokens, logged under profile `test`). OpenRouter lists models
+        without checking the key, so test it with a model. A failed check is
+        200 with `ok: false`.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                model_id: { type: integer, format: int64 }
+      responses:
+        "200":
+          description: The test result, also saved on the provider.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ModelProviderTest" }
+        default: { $ref: "#/components/responses/Error" }
+  /api/models/catalogue:
+    get:
+      tags: [models]
+      security: [{ JournalSession: [] }]
+      operationId: listModels
+      responses:
+        "200":
+          description: Every catalogue entry, by provider then name.
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/CatalogueModel" }
+        default: { $ref: "#/components/responses/Error" }
+    post:
+      tags: [models]
+      security: [{ JournalSession: [] }]
+      operationId: createModel
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: "#/components/schemas/CatalogueModelInput"
+                - required: [provider_id, model]
+      responses:
+        "201":
+          description: The new entry. 409 `already_exists` if this provider already has the model.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/CatalogueModel" }
+        default: { $ref: "#/components/responses/Error" }
+  /api/models/catalogue/{id}:
+    parameters:
+      - $ref: "#/components/parameters/ModelsIdPath"
+    patch:
+      tags: [models]
+      security: [{ JournalSession: [] }]
+      operationId: updateModel
+      description: Omitted fields stay unchanged; null clears temperature or a price. The provider can't change.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/CatalogueModelInput" }
+      responses:
+        "200":
+          description: The updated entry.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/CatalogueModel" }
+        default: { $ref: "#/components/responses/Error" }
+    delete:
+      tags: [models]
+      security: [{ JournalSession: [] }]
+      operationId: deleteModel
+      description: 409 `in_use` while a profile uses it as its model or fallback.
+      requestBody: { $ref: "#/components/requestBodies/Empty" }
+      responses:
+        "204": { description: Deleted. Its usage rows stay. }
+        default: { $ref: "#/components/responses/Error" }
+  /api/models/defaults:
+    get:
+      tags: [models]
+      security: [{ JournalSession: [] }]
+      operationId: listModelDefaults
+      responses:
+        "200":
+          description: Every profile, set or not.
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/ModelDefault" }
+        default: { $ref: "#/components/responses/Error" }
+  /api/models/defaults/{profile}:
+    parameters:
+      - name: profile
+        in: path
+        required: true
+        schema: { $ref: "#/components/schemas/ModelProfile" }
+    put:
+      tags: [models]
+      security: [{ JournalSession: [] }]
+      operationId: setModelDefault
+      description: Replaces both; null clears. A fallback needs a model and must differ from it.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [model_id, fallback_id]
+              properties:
+                model_id: { type: [integer, "null"], format: int64 }
+                fallback_id: { type: [integer, "null"], format: int64 }
+      responses:
+        "200":
+          description: The saved default.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ModelDefault" }
+        default: { $ref: "#/components/responses/Error" }
+  /api/models/usage:
+    get:
+      tags: [models]
+      security: [{ JournalSession: [] }]
+      operationId: getModelUsage
+      responses:
+        "200":
+          description: Today, this month, per model, the top chats and the budget, by the owner's calendar.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ModelUsageSummary" }
+        default: { $ref: "#/components/responses/Error" }
+  /api/models/budget:
+    put:
+      tags: [models]
+      security: [{ JournalSession: [] }]
+      operationId: setModelBudget
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [monthly_inr]
+              properties:
+                monthly_inr: { type: [number, "null"], format: double, minimum: 0, description: Rupees; null removes the budget. }
+      responses:
+        "200":
+          description: The budget against this month's spend.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ModelBudget" }
+        default: { $ref: "#/components/responses/Error" }
+  /api/models/usd-inr:
+    put:
+      tags: [models]
+      security: [{ JournalSession: [] }]
+      operationId: setModelUsdInr
+      description: |
+        Sets the USD→INR rate used to convert USD prices and provider-reported
+        USD costs from now on. Rows already logged keep their rupee cost.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [usd_inr]
+              properties:
+                usd_inr: { type: number, format: double, exclusiveMinimum: 0, maximum: 10000, description: Rupees per US dollar. }
+      responses:
+        "200":
+          description: The rate now in use.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [usd_inr]
+                properties:
+                  usd_inr: { type: number, format: double }
+        default: { $ref: "#/components/responses/Error" }
+
 components:
   securitySchemes:
     JournalSession:
@@ -958,6 +1221,11 @@ components:
       in: path
       required: true
       schema: { $ref: "#/components/schemas/JournalDate" }
+    ModelsIdPath:
+      name: id
+      in: path
+      required: true
+      schema: { type: integer, format: int64, minimum: 1 }
   requestBodies:
     PlansGoal:
       x-go-name: PlansGoalBody
@@ -1389,6 +1657,8 @@ components:
         - busy                   # too many password hashes queued; try again shortly
         - not_found
         - conflict               # a planning commitment is locked or a task order is stale
+        - in_use                 # a provider has models, or a model is a profile's default
+        - already_exists         # provider name, or provider + model, taken
         - internal
 
     DeviceStatus:
@@ -1667,3 +1937,149 @@ components:
       properties:
         text: { type: string }
         highlighted: { type: boolean }
+
+    ModelProfile:
+      type: string
+      enum: [main, private, nightly_plan, summaries]
+    ModelProvider:
+      type: object
+      required: [id, name, kind, base_url, has_key, key_hint, created_at, updated_at]
+      properties:
+        id: { type: integer, format: int64 }
+        name: { type: string }
+        kind: { $ref: "#/components/schemas/ModelProviderKind" }
+        base_url: { type: string, description: "e.g. https://api.x.ai/v1" }
+        has_key: { type: boolean }
+        key_hint: { type: string, description: "Masked, e.g. ••••a1b2. The key itself is never returned." }
+        created_at: { $ref: "#/components/schemas/JournalTimestamp" }
+        updated_at: { $ref: "#/components/schemas/JournalTimestamp" }
+        last_test: { $ref: "#/components/schemas/ModelProviderTest" }
+    ModelProviderKind:
+      type: string
+      enum: [openai, sarvam, anthropic]
+      description: |
+        openai: OpenAI-compatible chat completions (xAI, DeepSeek, OpenRouter, Gemini's
+        OpenAI endpoint). sarvam: the same, plus Sarvam's api-subscription-key header
+        (base https://api.sarvam.ai/v2). anthropic: Claude's native Messages API
+        (base https://api.anthropic.com/v1).
+    ModelProviderInput:
+      type: object
+      properties:
+        name: { type: string, maxLength: 60 }
+        kind: { $ref: "#/components/schemas/ModelProviderKind" }
+        base_url: { type: string, description: HTTPS only (plain HTTP for loopback). }
+        api_key: { type: string, writeOnly: true, maxLength: 512 }
+    ModelProviderTest:
+      type: object
+      required: [ok, at]
+      properties:
+        ok: { type: boolean }
+        error: { type: string }
+        at: { $ref: "#/components/schemas/JournalTimestamp" }
+        latency_ms: { type: integer, format: int64 }
+        models_found: { type: integer, description: From the model list; absent after a chat test. }
+    CatalogueModel:
+      type: object
+      required: [id, provider_id, provider, model, name, context_window, max_output_tokens, tools, vision, request, price_currency, created_at, updated_at]
+      properties:
+        id: { type: integer, format: int64 }
+        provider_id: { type: integer, format: int64 }
+        provider: { type: string, description: The provider's name. }
+        model: { type: string, description: The provider's model ID, sent in requests. }
+        name: { type: string }
+        context_window: { type: integer, description: Tokens; 0 if unknown. }
+        max_output_tokens: { type: integer, description: 0 leaves it to the provider. }
+        temperature: { type: number, format: double, description: Default temperature; absent leaves it to the provider. }
+        tools: { type: boolean }
+        vision: { type: boolean }
+        request:
+          type: object
+          additionalProperties: true
+          description: "Merged into every request, e.g. {\"thinking\": {\"type\": \"disabled\"}}."
+        price_currency: { $ref: "#/components/schemas/ModelPriceCurrency" }
+        price_input: { type: number, format: double, description: Per million uncached input tokens, in price_currency. }
+        price_output: { type: number, format: double, description: Per million output tokens, in price_currency. }
+        price_cached: { type: number, format: double, description: Per million cached input tokens, in price_currency; absent means the input price. }
+        created_at: { $ref: "#/components/schemas/JournalTimestamp" }
+        updated_at: { $ref: "#/components/schemas/JournalTimestamp" }
+    CatalogueModelInput:
+      type: object
+      properties:
+        provider_id: { type: integer, format: int64 }
+        model: { type: string, maxLength: 200 }
+        name: { type: string, maxLength: 80, description: Defaults to the model ID. }
+        context_window: { type: integer, minimum: 0 }
+        max_output_tokens: { type: integer, minimum: 0 }
+        temperature: { type: [number, "null"], format: double, minimum: 0, maximum: 2 }
+        tools: { type: boolean, description: Defaults to true. }
+        vision: { type: boolean }
+        request: { type: object, additionalProperties: true, description: "At most 8 KiB; can't set model, messages, stream, stream_options, tools or tool_choice." }
+        price_currency: { $ref: "#/components/schemas/ModelPriceCurrency" }
+        price_input: { type: [number, "null"], format: double, minimum: 0 }
+        price_output: { type: [number, "null"], format: double, minimum: 0 }
+        price_cached: { type: [number, "null"], format: double, minimum: 0 }
+    ModelPriceCurrency:
+      type: string
+      enum: [USD, INR]
+      description: What the provider bills in. Defaults to USD.
+    ModelDefault:
+      type: object
+      required: [profile]
+      properties:
+        profile: { $ref: "#/components/schemas/ModelProfile" }
+        model_id: { type: integer, format: int64 }
+        fallback_id: { type: integer, format: int64 }
+    ModelUsageTotals:
+      type: object
+      required: [requests, errors, tokens_in, tokens_out, tokens_cached, cost_inr, unconverted]
+      properties:
+        requests: { type: integer }
+        errors: { type: integer }
+        tokens_in: { type: integer, format: int64, description: Whole prompts, cached tokens included. }
+        tokens_out: { type: integer, format: int64 }
+        tokens_cached: { type: integer, format: int64 }
+        cost_inr: { type: number, format: double, description: Rupees. }
+        unconverted: { type: integer, description: Requests with a USD cost but no USD→INR rate set at the time; not in cost_inr. }
+    ModelUsageByModel:
+      allOf:
+        - $ref: "#/components/schemas/ModelUsageTotals"
+        - type: object
+          required: [provider, model]
+          properties:
+            model_id: { type: integer, format: int64, description: Absent if not from the catalogue. }
+            provider: { type: string }
+            model: { type: string }
+    ModelUsageByChat:
+      allOf:
+        - $ref: "#/components/schemas/ModelUsageTotals"
+        - type: object
+          required: [chat_id]
+          properties:
+            chat_id: { type: string }
+    ModelBudget:
+      type: object
+      required: [spent_inr, warn, over]
+      properties:
+        monthly_inr: { type: number, format: double, description: Rupees; absent when no budget is set. }
+        spent_inr: { type: number, format: double, description: This month so far, in rupees. }
+        usd_inr: { type: number, format: double, description: The USD→INR rate in use; absent when none is set. }
+        fraction: { type: number, format: double, description: spent / budget; absent without a positive budget. }
+        warn: { type: boolean, description: At 80% of the budget or more. }
+        over: { type: boolean, description: At 100% or more. }
+    ModelUsageSummary:
+      type: object
+      required: [day, month, today, this_month, per_model, top_chats, budget]
+      properties:
+        day: { $ref: "#/components/schemas/JournalDate" }
+        month: { type: string, description: YYYY-MM }
+        today: { $ref: "#/components/schemas/ModelUsageTotals" }
+        this_month: { $ref: "#/components/schemas/ModelUsageTotals" }
+        per_model:
+          type: array
+          description: This month, most expensive first.
+          items: { $ref: "#/components/schemas/ModelUsageByModel" }
+        top_chats:
+          type: array
+          description: This month, most expensive first, up to 10. Private chats are never listed.
+          items: { $ref: "#/components/schemas/ModelUsageByChat" }
+        budget: { $ref: "#/components/schemas/ModelBudget" }
