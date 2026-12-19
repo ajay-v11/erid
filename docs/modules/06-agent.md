@@ -1,9 +1,15 @@
 # 06 · Agent engine
 
-**Status:** planned · **Build step:** 5 · **Package:** `server/agent` · **Depends on:** models
+**Status:** building · **Build step:** 5 (stage 1B done) · **Package:** `server/agent` · **Depends on:** models (and core for migrations)
 
 ## Purpose
 The chat engine both Rockys run on. Adapted from the owner's `tin` CLI (`/Volumes/tests/gandu/prompt-studio`, Go).
+
+## Build plan
+Step 5 plan, approved by the owner 2026-12-19 with all defaults. This module's stages:
+- **0.** Live check of Sarvam tool calls: done, all pass (results in [05 · AI models](05-models.md)).
+- **1B.** The engine with a fake model: done. No HTTP, OpenAPI or Rocky prompts yet.
+- **2–4.** Rocky's API and streaming (SSE, `/live`, `/stop`), tool packs, proposals and receipts on screen, auto-compaction with the summaries model, trash purge on a timer, attachments in backups.
 
 ## Features
 **v1**
@@ -16,14 +22,54 @@ The chat engine both Rockys run on. Adapted from the owner's `tin` CLI (`/Volume
 - Debug: show the exact request sent (tin's `/debug`).
 - Temperature per chat, or saved as default.
 
-**Carried over from tin:** `llm` (client, tool calls, `request` extras, cost), `chat` (request building, sessions, trash), `attach`.
-**Left behind:** `server` (llama-server management) and the terminal UI.
+**Built (engine, 2026-12-19)**
+- **Ported from tin:**
+  - `chat`: `Message` with sent text vs shown text, hidden tool exchanges, receipts, model, context, speed and cost; `BuildRequest` (system prompt sent exactly as given, or not at all), `Budget`, `mergeRoles`, `ContextUsed`; trimming that never splits a tool exchange; compaction with show and undo; the exchange check (no dangling tool calls).
+  - `attach`: image downscale to a JPEG data URI (long side 1568 px by default), type sniffing by content. The macOS `sips` fallback is gone, so HEIC is refused.
+  - The turn logic from `ui/tools.go`, `stream.go` and `compact.go`, without the terminal UI.
+- **Turns:** run detached from the request; one per chat (`ErrBusy`); `Stop` keeps what arrived.
+  - Up to 6 tool rounds per message (configurable). Past the limit, or on a stop, each open call gets an error result, so history stays valid.
+  - A stopped or failed reply keeps its partial text. Nothing at all in the first round takes the owner's message back (event `restored`), attachments included.
+  - A turn that ends with only receipts or an error saves a visible note the model never sees.
+  - A tool exchange a crash left open is closed at the next message.
+  - **Fallback per round:** each model call goes through `models.Client.Stream`, so every round tries the main model first and falls back on its own.
+- **Context:** tool results older than the last two user turns go as a one-line stub. History cap 12k tokens (configurable). With a summarizer set, older turns are compacted automatically at 70% of the cap; a failure is reported and the turn goes on with trimming.
+- **Tools:** `Registry` of `Tool{Def, Kind, Module, Run}`. Kinds:
+  - `read`: the result goes to the model, cut at 6,000 bytes.
+  - `log`: applied at once through the module's `Applier`, with a receipt and Undo.
+  - `propose`: dry run only. It leaves a pending card; the model is told nothing changes until the owner applies it.
+  - Only tools offered this turn may run; any other call ends the turn with an error.
+- **Proposals:** `pending → applied → undone`, or `stale` (the data changed since the preview), `failed`, `dismissed`, `superseded` (a newer one of the same tool in the chat). Apply with edited ops (Tweak) previews them again first. A module may mark a change can't-undo.
+- **Events:** an in-memory log per chat (the current or last turn) with a global sequence number. `Subscribe(chat, afterSeq)` replays what a reconnecting client missed, then streams live. A reader that falls behind is dropped and resubscribes.
+- **Attachments:** images (PNG, JPEG, GIF, WebP) and text (txt, md, csv, tsv, json), 20 MB max, files named by random ID. Short text files (under 8 KB) go inline; longer ones as a note for `attachment_read`. A model without vision gets a note instead of the image.
+- **Trash:** `Trash`, `Restore`, `Delete`, `PurgeTrash` (older than 30 days), `CleanAttachments` (unsent after 24 h, orphaned, stray files). Callable now; the timer comes later.
+- **One SQLite connection:** every save is its own short transaction; nothing is held across a model call or a tool (tested).
+- **Debug:** `LastRequest(chat)` gives the last request sent, images shortened.
+
+**Carried over from tin:** `llm` (now `models/llm`), `chat`, `attach`. **Left behind:** `server` (llama-server management), the terminal UI, clipboard and Finder path handling, `sips`.
 
 ## Data
-- `chats`, `messages`, `attachments`, `trash`. Private chats live in the private store, not here.
+- `agent_chats`: profile, title, mode, per-chat model and temperature, `trashed_at`.
+- `agent_messages`: one row per message, ordered by `seq`: text, shown, hidden, partial, error, tool calls and call ID, native blocks, receipts, model, fallback, context, tokens, ms, cost and currency, compaction summary.
+- `agent_attachments`: `chat_id`, `message_id` (NULL until sent), kind, mime, name, size, sha256; bytes in `<data>/agent/attachments/<id>` (wired in stage 2).
+- `agent_proposals`: tool kind (log or propose), module, kind (the tool), title, ops, preview, fingerprint, undo, can-undo, status, error.
+- Private chats will live in the private store behind the same `Store` interface, encrypted.
+
+## Interfaces
+- `Migrations()`; `NewSQLiteStore(db, dir, now)`; `New(Options{Store, Registry, MaxRounds, HistoryCap, CompactAt, MaxImagePx, InlineText, MaxToolResult})`.
+- `Store` interface: chats, messages, attachments with their bytes, proposals. Each method is one short transaction.
+- `LLM` interface (`Stream`, `Model`); `*models.Client` satisfies it.
+- Chats: `NewChat`, `Trash`, `Restore`, `Delete`, `PurgeTrash`, `CleanAttachments`; settings through `Store().UpdateChat`.
+- Attachments: `Attach(chat, name, bytes)`, `ReadAttachment(chat, id)`; `Sniff`, `DataURI`.
+- Turns: `Start(ctx, chat, Input{Text, Shown, Attachments}, TurnConfig{LLM, System, Tools, Call, Temperature, MaxTokens, Extra, Summarize})`, `Stop`, `Running`, `Wait`, `Subscribe(chat, afterSeq)`, `Shutdown`, `LastRequest`.
+- Compaction: `Compact(chat, Summarizer)`, `Summary`, `UndoCompact`, `LLMSummarizer(llm, call)`.
+- Tools: `NewRegistry`, `Register(Tool)`, `SetApplier(module, Applier)`, `Defs(names)`. `Applier{Preview(ops) → Preview{Summary, Detail, Fingerprint, CanUndo}; Apply(ops, fingerprint) → Applied{Undo, CanUndo} or ErrStale; Undo(undo)}`.
+- Proposals: `Proposals(chat)`, `Apply(id, editedOps)`, `Dismiss(id)`, `Undo(id)` (logs too).
+- Request building: `BuildRequest`, `Budget`, `HistoryTokens`, `ContextUsed`, `CheckExchanges`, `DebugJSON`.
 
 ## Open questions
 - Should tin keep working as a CLI against Erid's API, or be retired?
 
 ## Changelog
 - 2026-12-09 · Doc created.
+- 2026-12-19 · Building. Stage 0: live Sarvam and xAI tool-call check passed; fallback is per round. Stage 1B: `server/agent` engine ported from tin (`chat`, `attach`, turn logic) plus store, tool registry with module appliers, proposals and logs with undo, resumable event log, auto-compaction, trash and attachment cleanup. Tests with a fake model. Adds `golang.org/x/image` (image scaling, WebP).

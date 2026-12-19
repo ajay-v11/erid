@@ -641,3 +641,24 @@ func TestProviderKinds(t *testing.T) {
 		t.Fatalf("usage %+v, want ₹%v", u, want)
 	}
 }
+
+// Fallback is per call: the agent calls Stream once per round, so every
+// round tries the primary first and falls back on its own.
+func TestFallbackIsPerCall(t *testing.T) {
+	h := newHarness(t)
+	f := newFakeProvider(t)
+	p := h.provider(f, "fake")
+	bad := h.model(p.Id, "fail", "")
+	good := h.model(p.Id, "ok", "")
+	h.do("PUT", "/api/models/defaults/main", fmt.Sprintf(`{"model_id":%d,"fallback_id":%d}`, bad.Id, good.Id), 200)
+	c, _ := h.svc.Client(context.Background(), "main")
+	for round := 1; round <= 2; round++ {
+		if r := collect(c.Stream(context.Background(), llm.Request{}, models.Call{ChatID: "c"})); r.err != nil || !r.fallback || r.text != "hi there" {
+			t.Fatalf("round %d: %+v", round, r)
+		}
+	}
+	u := h.usage()
+	if len(u) != 4 || u[0].model != "fail" || u[1].model != "ok" || u[2].model != "fail" || u[3].model != "ok" {
+		t.Fatalf("usage %+v", u)
+	}
+}
