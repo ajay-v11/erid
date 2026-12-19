@@ -48,6 +48,22 @@ One place to manage AI providers, API keys, the model catalogue, which model eac
 - `deploy/seed-models.sh <host>` or `--dev` (`make dev-models`): providers with keys from the Mac's env, catalogue, defaults, ₹500 budget, initial rate ₹92/USD. Reruns update.
 - Live check: `ERID_LIVE=1 go test -run TestLive -v ./models/llm` sends a tiny streaming tool-call round trip to each provider with a key in the env.
 
+**Live check for the agent (stage 0 of step 5, 2026-12-19)**
+`ERID_LIVE=1 go test -run 'TestLiveAgent|TestLiveCrossProvider' -v ./models/llm`. Sarvam runs with `reasoning_effort: "none"` on every request, tools included.
+
+| Feature | Sarvam `deepseekv4.1-flash-1214` | xAI `grok-4.20-0309-non-reasoning` |
+|---|---|---|
+| Two tool rounds, results fed back (second call needs the first result) | pass | pass |
+| Two tool calls in one turn, both results accepted | pass | pass |
+| Thinking off (`reasoning_effort: "none"`) with tools | pass | n/a |
+| Streamed argument fragments assembled into valid JSON | pass (13 fragments for 2 calls) | pass (one fragment per call) |
+| Tool call IDs present and unique | pass (`call-<uuid>`) | pass (`call-<uuid>-0`, `-1`) |
+| `cached_tokens` on a repeated ~7.5k prompt start | pass (7424 of 7479 on the 2nd try) | pass (7552 of 7575) |
+| Image input (64 px PNG data URI) | pass ("Red") | pass ("Red") |
+| Round 1 on Sarvam, round 2 on xAI with Sarvam's tool IDs | pass | pass |
+
+No client bugs found. **Fallback is per round:** the agent calls `Stream` once per model call, so each round of a turn falls back on its own if its model fails before sending anything; a round that fails after output keeps the partial text and ends the turn. Mixed history (Sarvam tool IDs sent to xAI) works.
+
 **Later**
 - Screens (web-only), once designed.
 - DeepSeek's off-peak discount (tin had it as a hardcoded table); time-of-day prices if it matters.
@@ -101,4 +117,5 @@ Providers and keys, model catalogue, defaults, usage. **Web-only, not designed y
 - 2026-12-09 · Doc created.
 - 2026-12-19 · Money in INR (catalogue price currency, USD→INR rate, rupee budget and usage); Sarvam and native Claude providers; `erid models` CLI; `deploy/seed-models.sh`; live check (xAI passed).
 - 2026-12-19 · Building. Backend built: master key (`core.Box`), `server/models` with tables, ported tin `llm` client (`server/models/llm`), connection test, `Client`/`ClientFor` with fallback and usage logging, cost from provider or price table, usage summary and 80% budget flag, `/api/models/*` endpoints, tests. Screens wait for designs.
+- 2026-12-19 · Live agent check (`TestLiveAgent`, `TestLiveCrossProvider`): Sarvam and xAI pass tool rounds, parallel calls, thinking off, fragments, IDs, caching and images; fallback is per round.
 - 2026-12-19 · `erid models remove-provider`; the seed falls back to Grok 4.20 (fast) when there is no DeepSeek key. Sarvam live as the default.
