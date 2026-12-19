@@ -14,7 +14,7 @@ export function JournalDay() {
   const { date } = useParams();
   if (!date || !isJournalDay(date)) {
     return <JournalFrame current="today"><div className="j-scroll j-page-padding">
-      <Alert>That’s not a journal date.</Alert><Link className="j-outline" to="/">Back to Today</Link>
+      <Alert>That’s not a journal date.</Alert><Link className="j-outline" to="/journal">Back to Today</Link>
     </div></JournalFrame>;
   }
   return <DayPage key={date} date={date} />;
@@ -24,7 +24,7 @@ function DayPage({ date }: { date: string }) {
   const query = useDay(date);
   return query.data ? <DayDetail day={query.data} />
     : <JournalFrame current="today"><div className="j-scroll j-page-padding">
-      <Link className="j-icon j-back" to="/" aria-label="Back to Today"><ChevronLeft /></Link>
+      <Link className="j-icon j-back" to="/journal" aria-label="Back to Today"><ChevronLeft /></Link>
       <JournalPending error={query.isError} label="the day" retry={() => void query.refetch()} />
     </div></JournalFrame>;
 }
@@ -100,7 +100,7 @@ function DayDetail({ day }: { day: Schemas['JournalDay'] }) {
     <JournalFrame current={writing ? undefined : 'today'}>
       <header className="j-day-head">
         <div className="j-day-tools">
-          <Link className="j-icon j-back" to="/" aria-label="Back to Today"><ChevronLeft /></Link>
+          <Link className="j-icon j-back" to="/journal" aria-label="Back to Today"><ChevronLeft /></Link>
           <div className="j-day-arrows">
             {previous ? <Link className="j-icon" to={previous} aria-label="Previous day"><ChevronLeft /></Link>
               : <button className="j-icon" disabled aria-label="Previous day"><ChevronLeft /></button>}

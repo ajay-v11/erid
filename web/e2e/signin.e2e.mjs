@@ -19,7 +19,7 @@ const step = (s) => {
   steps.push(s);
   console.log('·', s);
 };
-const home = (page) => page.getByRole('heading', { name: /^Good (morning|afternoon|evening)$/ });
+const home = (page) => page.getByRole('heading', { name: /^(Good (morning|afternoon|evening)|Winding down)$/ });
 
 try {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
@@ -130,6 +130,7 @@ try {
   await home(page).waitFor();
   step('signed in with password + code');
 
+  await page.goto(srv.origin + '/journal');
   const text = 'Graphs finally clicked. A **quiet** evening.';
   await page.getByRole('link', { name: 'Write', exact: true }).click();
   const dayURL = new URL(page.url());
@@ -300,7 +301,7 @@ try {
   // regardless of when this suite runs. The auth and Journal server stay on real time.
   const evening = new Date(`${dayURL.pathname.slice(5)}T15:30:00Z`);
   await page.clock.setFixedTime(evening);
-  await page.getByRole('link', { name: 'Today', exact: true }).click();
+  await page.goto(srv.origin + '/journal');
   await page.getByRole('button', { name: 'Start' }).click();
   await page.getByRole('heading', { name: 'How was today?' }).and(page.locator(':focus')).waitFor();
   await page.getByRole('button', { name: 'Continue to mood' }).click();

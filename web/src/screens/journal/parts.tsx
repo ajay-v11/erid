@@ -1,18 +1,12 @@
 import { Fragment, type ReactNode, type Ref } from 'react';
-import { Link } from 'react-router';
 import { formatJournalTime, journalMoods, journalPhotoPath, parseJournalMarkdown, type JournalRun, type Schemas } from '@erid/core';
-import { Book, ChevronRight, PlansIcon, Plus, RockyIcon, TodayIcon } from '../../ui/icons';
+import { ChevronRight, Plus } from '../../ui/icons';
 import { Alert } from '../../ui/parts';
+import { MainNav } from '../../ui/nav';
 
+/** Journal's frame uses the shared phone nav; `today` covers Home and the Journal. */
 export function JournalNav({ current }: { current: 'today' | 'memories' }) {
-  return (
-    <nav className="j-nav" aria-label="Main">
-      <Link to="/" aria-current={current === 'today' ? 'page' : undefined}><TodayIcon />Today</Link>
-      <span role="link" aria-disabled="true"><PlansIcon />Plans</span>
-      <span role="link" aria-disabled="true"><RockyIcon />Rocky</span>
-      <Link to="/days" aria-current={current === 'memories' ? 'page' : undefined}><Book />Memories</Link>
-    </nav>
-  );
+  return <MainNav current={current} />;
 }
 
 export function JournalPending({ error, label, retry }: { error?: boolean; label: string; retry: () => void }) {

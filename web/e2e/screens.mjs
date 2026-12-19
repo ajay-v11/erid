@@ -102,7 +102,7 @@ try {
   await page.getByText("You're").waitFor();
   await shoot(page, 'SetupDone');
   await page.getByRole('button', { name: 'Open Erid' }).click();
-  await page.getByRole('heading', { name: /^Good (morning|afternoon|evening)$/ }).waitFor();
+  await page.getByRole('heading', { name: /^(Good (morning|afternoon|evening)|Winding down)$/ }).waitFor();
   await shootJournal(page, srv.origin, shoot);
   await page.clock.setFixedTime(Date.now());
   await page.getByRole('link', { name: /Devices and sign-in/ }).click();

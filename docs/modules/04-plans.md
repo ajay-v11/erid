@@ -1,26 +1,28 @@
 # 04 · Planning
 
-**Status:** building · **Build step:** 3 · **Package:** `server/plans` · **Depends on:** core (journal for the full evening ritual)
+**Status:** done (2026-12-19) · **Build step:** 3 · **Package:** `server/plans` · **Depends on:** core (Journal supplies mood separately in the full evening ritual)
 
 ## Purpose
 Goals, roadmaps and the time model: phase → month → week → day, with the rituals that set and review each horizon.
 
 ## Features
 **v1**
-- **Goals:** each goal has a colour (DSA, fitness, life…) and a roadmap (an ordered list of topics, problems, workouts, milestones).
-- **Phase** (optional): name, length, goals, end date. Fixed once set.
-- **Month:** goals with targets. Fixed once set.
-- **Week:** targets placed across the days. Work can move between days and spill into next week.
-- **Day:** tasks pulled from roadmaps plus free tasks, tagged or untagged. Tick off, move, skip.
-- **Home:** today's tasks under the living sky, with the time-of-day variants.
+- **Goals:** name, colour, icon, order and archive status; archiving preserves history. A roadmap is a pasted list with optional section hierarchy, notes, work units and suggested weekly counts. Matching titles retain IDs and completion on replacement; removed rows are hidden from the roadmap but kept for existing task and target references. Goal activity returns recent tasks and weekly session/unit counts in one query.
+- **Phase** (optional): name, start, length and targets, fixed once set. The start is chosen on phase create (today by default, a future day allowed) and the end follows from start + length; the last day is inclusive. Before its first day a phase is day 0, credits no work and reads as "starts in N days" on Plans and the goal screens, and on the desktop Home line. There is one unfinished phase at a time; close it on or after its last local day, with an optional end note. Closed phases remain readable by ID.
+- **Month:** targets lock on the first successful set. A retry with identical targets is safe; the month review is saved separately and returned with the month.
+- **Week:** ISO Monday–Sunday, with editable targets. Create tasks first, then optionally assign their IDs to zero-based target indexes and place them on days in one week write. Omit placements to retain matching assignments; send `[]` to clear them. Work can move within the week or spill; a cross-week move clears the old assignment without changing the old target.
+- **Day:** ordered tasks from roadmaps or free-form; optional goal, time, duration, short arc caption and notes. Tick off, undo, move, skip or reorder. Move history is returned on task detail. Reordering takes all current task IDs for the day.
+- **Home:** `/` shows today's tasks and a sky that follows local sun times, with a week panel on desktop. First run leads to goals, and the evening card opens the ritual (Later snoozes it to the board's nudge with Undo). Quick Add previews editable day, time, goal and amount chips. A Today's page card says honestly whether today's journal entry is written and opens `/journal`. `/task/:id` opens notes, history, done, move and skip, and closes back where it was opened. Task completion folds into a paper plane unless reduced motion is on. Home reloads at local midnight. The former Today journal screen is at `/journal`.
 - **Rituals:**
   - evening: today's review, mood (from Journal), plan tomorrow
   - week check-in, review and plan
   - month review and set
   - phase create, and phase end (the Astrophage tribute)
-- **Scores:** committed vs. achieved, a plain percentage per horizon. No extensions.
+  - the week check-in and the month review have no screen that opens them on the locked boards; entry is deferred to notifications
+- **Scores:** days count tasks (a skip remains committed); week, month and phase count target work units or roadmap completions. Tasks count on their assigned day, so moving one can change period scores; roadmap completion counts on its owner-local completion day. An explicit weekly assignment takes priority; otherwise work credits the most specific matching target once. Weeks average target percentages; months and phases average goal percentages. Percentages are capped at 100; raw counts remain visible and an empty commitment has `committed: 0`. History returns full scores for periods overlapping the requested range. A day can be marked best for its weekday when it beats earlier scored occurrences that month.
 - **Without Rocky:** you place the week targets on days by hand. Rocky takes this over once the agent exists.
-- Publishes events: `plans.task_done`, `plans.day_closed`, `plans.week_closed`, `plans.month_closed`, `plans.phase_closed`.
+- Rituals support drafts (`completed: false`) and save typed choice/note fields alongside screen-specific JSON answers. Save phase-end answers and close the phase as separate operations.
+- Future events have publication points in the server: `plans.task_done`, `plans.day_closed`, `plans.week_closed`, `plans.month_closed`, `plans.phase_closed`.
 
 **Later**
 - Rescheduling suggestions (missed a day, weekend pile-up). Needs Rocky.
@@ -31,7 +33,12 @@ Goals, roadmaps and the time model: phase → month → week → day, with the r
 Home (×6), Plans, GoalDSA, GoalFitness, RoadmapEdit, QuickAdd, TaskSheet, the evening ritual screens, WeekCheckin, WeekReview, WeekPlan, MonthReview, MonthSet, PhaseCreate, PhaseEnd.
 
 ## Data
-- `goals`, `roadmap_items`, `phases`, `months`, `weeks`, `week_targets`, `tasks`, `scores`.
+- `plans_goals`, `plans_roadmap_items`: editable goal and roadmap data.
+- `plans_phases`, `plans_months`: fixed date horizons and target definitions.
+- `plans_weeks`, `plans_week_targets`, `plans_week_placements`: editable targets and task assignments. A placement uses its task's day.
+- `plans_tasks`, `plans_task_moves`: ordered daily work and moves.
+- `plans_rituals`: keyed by kind and local day, ISO week, month or phase ID, with completion and update timestamps.
+- Scores are calculated on read. The signed-in OpenAPI contract lives in [`api/openapi.yaml`](../../api/openapi.yaml); core exposes `api.plans` and the hooks in `packages/core/src/plans/hooks.ts`. Task completion, movement and order are optimistic in cached task views; the server refreshes aggregate scores after edits.
 
 ## Tools for Rocky
 - `plans.today`, `plans.week`, `plans.move(task, day)`, `plans.log("did legs and 3 graph problems")`, `plans.propose_reschedule`.
@@ -53,3 +60,14 @@ Home (×6), Plans, GoalDSA, GoalFitness, RoadmapEdit, QuickAdd, TaskSheet, the e
 ## Changelog
 - 2026-12-09 · Doc created; build step 3.
 - 2026-12-10 · Summer-wind pass: a distant Caproni added to dawn, midday (replacing the jet and balloon) and desktop Home; one plane per sky, real wind drives Home motion, and a done task folds into a paper plane and flies off.
+- 2026-12-12 · core logic + desktop shell: quick-add parser, NOAA sun times → sky variant and day arc, ISO week and score maths, Home copy helpers (`packages/core/src/plans/logic`); side-rail nav at ≥1024px; nav focus ring only for keyboard.
+- 2026-12-12 · server built: Planning migrations, authenticated API, owner-local period scoring, rituals, generated client and optimistic task hooks.
+- 2026-12-12 · plans screens: Plans overview (phase, month and week targets), goal detail in roadmap and sessions flavours, the roadmap/split editor with paste import, the new-goal form and FirstGoals. Rocky-only notes stay hidden; the week panel's "See the week on days" link is the manual path for what Rocky would draft.
+- 2026-12-12 · Home screens, Quick Add, task sheet, desktop week pace and paper-plane completion wired to Planning; Journal Today moved to `/journal`.
+- 2026-12-12 · Home fixes: one shared phone nav on every mobile screen (Today, Plans, Rocky disabled, Memories); up-next uses the goal's stored icon; saves in the task sheet chain instead of dropping (and notes always save on close); the task sheet closes back where it opened; "Skip this week" copy; evening Later with Undo; the States board's sync copy; a "Today's page" card opening the Journal; midnight rollover; Home e2e builds once for the whole suite.
+- 2026-12-12 · rituals screens: the evening review (done / carry / let go, the score card, the journal mood dial and a note appended to the journal entry), tomorrow's plan with carried tasks, quick additions, drag reorder and undo; the week check-in (weekend or spill), week review and manual week plan; the month review and the locking month set; phase create with the Valéry line, and the Astrophage phase end with motes, breathing scene and result. Rocky-only notes, forecasts, leans and the phase-end tribute card are hidden until step 5. Presentation helpers and Vitest tests in `packages/core/src/plans/ui/rituals`, plus `web/e2e/rituals.e2e.mjs`.
+- 2026-12-12 · plans and rituals review fixes: the month locks only with targets and gives a sessions goal a count (roadmap goals keep their chips); the phase length follows `?weeks=` (eight by default); quick add puts minutes and hours in the duration and counts in the units; a phase closes on its last day; the evening review keeps a just-done task out of "Not yet" and a second tap clears a choice; a week plan opens locked and its steppers rest; FirstGoals skips goals that already exist; goal dots use the shared goal colours; the roadmap editor moves rows up and down with honest labels; week check-in radios take arrow keys; the week-plan and month target maths now live in `packages/core` with tests.
+- 2026-12-12 · board-comparison fixes: a session goal's hero row names the session's section ("Chest, shoulders") instead of the task's notes, on one truncated line; the month set and phase create show only open top-level sections (the first three on a phase goal row) via `openRoadmapSections` and `goalSummary` in `packages/core`.
+- 2026-12-19 · phase start date: phase create picks the start day (future allowed) from the date band and recalculates the end; a not-yet-started phase reads honestly on Plans, goal detail, desktop Home and New phase, and sessions pace ignores it. Server and API unchanged (they already accepted any start); Go, Vitest and e2e coverage added.
+- 2026-12-19 · review fixes: a month section target counts the section's own completion, not each finished topic inside it (it read 100% after one topic); on goal detail, unticking a topic reopens its auto-completed section, a failed section tick shows an error, and a failed "Add … to tomorrow" or Undo shows an alert. Step 3 complete.
+- 2026-12-19 · visual pass against the boards: Plans month and week panels get the 12px gap under their headings, phase goal rows put the bar under the dot and the meta on its own 16px line; goal detail's "Add … to tomorrow" is accent green and the eight-weeks panel is spaced like the others; long current-section names truncate in the roadmap editor; ritual goal dots get their gap; month review rows follow the board's rhythm; week and month review buttons lose the extra chevron; week plan drops a meta line that repeats the title; week review says "3 of 10 done" instead of "units complete".

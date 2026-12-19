@@ -8,7 +8,9 @@
     "build": "tsc --noEmit && vite build",
     "typecheck": "tsc --noEmit",
     "preview": "vite preview",
-    "e2e": "node e2e/signin.e2e.mjs",
+    "e2e": "node e2e/all.mjs",
+    "e2e:home": "node e2e/home.e2e.mjs",
+    "e2e:plans": "node e2e/plans.e2e.mjs",
     "screens": "node e2e/screens.mjs"
   },
   "dependencies": {

@@ -61,6 +61,7 @@ export function createApi(opts: ApiOptions = {}) {
   });
   return {
     journal: createJournalApi(opts),
+    plans: createPlansApi(opts),
     getDevice: () => unwrap(c.GET('/api/auth/device')),
     createDevice: () => unwrap(c.POST('/api/auth/device', { body: empty })),
 
@@ -127,3 +128,61 @@ export function createJournalApi(opts: ApiOptions = {}) {
 }
 
 export type JournalApi = ReturnType<typeof createJournalApi>;
+
+export function createPlansApi(opts: ApiOptions = {}) {
+  const c = createClient<paths>({
+    baseUrl: opts.baseUrl ?? '',
+    fetch: opts.fetch,
+    credentials: 'same-origin',
+  });
+  return {
+    today: () => unwrap(c.GET('/api/plans/today')),
+    goals: () => unwrap(c.GET('/api/plans/goals')),
+    goal: (id: number) => unwrap(c.GET('/api/plans/goals/{id}', { params: { path: { id } } })),
+    goalActivity: (id: number, from: string, to: string) =>
+      unwrap(c.GET('/api/plans/goals/{id}/activity', { params: { path: { id }, query: { from, to } } })),
+    createGoal: (body: Schemas['PlansGoalInput']) => unwrap(c.POST('/api/plans/goals', { body })),
+    updateGoal: (id: number, body: Schemas['PlansGoalInput']) =>
+      unwrap(c.PUT('/api/plans/goals/{id}', { params: { path: { id } }, body })),
+    archiveGoal: (id: number) =>
+      unwrap(c.DELETE('/api/plans/goals/{id}', { params: { path: { id } }, body: empty })),
+    replaceRoadmap: (id: number, body: Schemas['PlansRoadmapInput']) =>
+      unwrap(c.PUT('/api/plans/goals/{id}/roadmap', { params: { path: { id } }, body })),
+    setRoadmapDone: (id: number, done: boolean) =>
+      unwrap(c.PUT('/api/plans/roadmap-items/{id}/done', { params: { path: { id } }, body: { done } })),
+    task: (id: number) => unwrap(c.GET('/api/plans/tasks/{id}', { params: { path: { id } } })),
+    createTask: (body: Schemas['PlansTaskInput']) => unwrap(c.POST('/api/plans/tasks', { body })),
+    updateTask: (id: number, body: Schemas['PlansTaskInput']) =>
+      unwrap(c.PUT('/api/plans/tasks/{id}', { params: { path: { id } }, body })),
+    deleteTask: (id: number) =>
+      unwrap(c.DELETE('/api/plans/tasks/{id}', { params: { path: { id } }, body: empty })),
+    setTaskDone: (id: number, done: boolean) =>
+      unwrap(c.PUT('/api/plans/tasks/{id}/done', { params: { path: { id } }, body: { done } })),
+    setTaskSkipped: (id: number, skipped: boolean) =>
+      unwrap(c.PUT('/api/plans/tasks/{id}/skip', { params: { path: { id } }, body: { skipped } })),
+    moveTask: (id: number, day: string) =>
+      unwrap(c.PUT('/api/plans/tasks/{id}/move', { params: { path: { id } }, body: { day } })),
+    reorderTasks: (day: string, ids: number[]) =>
+      unwrap(c.PUT('/api/plans/days/{day}/order', { params: { path: { day } }, body: { ids } })),
+    day: (day: string) => unwrap(c.GET('/api/plans/days/{day}', { params: { path: { day } } })),
+    week: (week: string) => unwrap(c.GET('/api/plans/weeks/{week}', { params: { path: { week } } })),
+    setWeek: (week: string, body: Schemas['PlansWeekInput']) =>
+      unwrap(c.PUT('/api/plans/weeks/{week}', { params: { path: { week } }, body })),
+    month: (month: string) => unwrap(c.GET('/api/plans/months/{month}', { params: { path: { month } } })),
+    setMonth: (month: string, body: Schemas['PlansTargetsInput']) =>
+      unwrap(c.PUT('/api/plans/months/{month}', { params: { path: { month } }, body })),
+    phase: (id: number) => unwrap(c.GET('/api/plans/phases/{id}', { params: { path: { id } } })),
+    currentPhase: () => unwrap(c.GET('/api/plans/phases/current')),
+    createPhase: (body: Schemas['PlansPhaseInput']) => unwrap(c.POST('/api/plans/phases', { body })),
+    closePhase: (id: number, body: Schemas['PlansClosePhaseInput']) =>
+      unwrap(c.PUT('/api/plans/phases/{id}/close', { params: { path: { id } }, body })),
+    ritual: (kind: Schemas['PlansRitualKind'], period: string) =>
+      unwrap(c.GET('/api/plans/rituals/{kind}/{period}', { params: { path: { kind, period } } })),
+    saveRitual: (kind: Schemas['PlansRitualKind'], period: string, body: Schemas['PlansRitualInput']) =>
+      unwrap(c.POST('/api/plans/rituals/{kind}/{period}', { params: { path: { kind, period } }, body })),
+    history: (from: string, to: string) =>
+      unwrap(c.GET('/api/plans/history', { params: { query: { from, to } } })),
+  };
+}
+
+export type PlansApi = ReturnType<typeof createPlansApi>;
