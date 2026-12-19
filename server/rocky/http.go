@@ -1,0 +1,198 @@
+package rocky
+
+import (
+	"encoding/json"
+	"errors"
+	"io"
+	"net/http"
+	"strconv"
+	"strings"
+	"time"
+	"unicode/utf8"
+
+	"github.com/ajay-v11/erid/server/agent"
+	"github.com/ajay-v11/erid/server/api"
+	"github.com/ajay-v11/erid/server/auth"
+)
+
+func (s *Service) Routes(mux *http.ServeMux, a *auth.Service) {
+	mux.Handle("/api/rocky/", a.RequireSession(s.handler()))
+}
+
+func (s *Service) handler() http.Handler {
+	mux := http.NewServeMux()
+	for _, pattern := range []string{
+		"GET /status", "GET /models", "GET /persona", "PUT /persona",
+		"GET /chats", "POST /chats", "GET /chats/{id}",
+		"POST /chats/{id}/messages", "GET /chats/{id}/live", "POST /chats/{id}/stop",
+	} {
+		method, path, _ := strings.Cut(pattern, " ")
+		mux.HandleFunc(method+" /api/rocky"+path, func(w http.ResponseWriter, r *http.Request) {
+			w.Header().Set("Cache-Control", "no-store")
+			w.Header().Set("Content-Type", "application/json")
+			result, err := s.handle(w, r, pattern)
+			if err != nil {
+				failure(w, err)
+				return
+			}
+			if result == nil {
+				return
+			}
+			if pattern == "POST /chats" {
+				w.WriteHeader(201)
+			}
+			_ = json.NewEncoder(w).Encode(result)
+		})
+	}
+	return mux
+}
+
+var invalid = errors.New("invalid input")
+var off = errors.New("Rocky is off")
+
+func failure(w http.ResponseWriter, err error) {
+	status, code, msg := 500, api.Internal, "Something went wrong"
+	switch {
+	case errors.Is(err, invalid), errors.Is(err, agent.ErrEmpty):
+		status, code, msg = 400, api.BadRequest, "Invalid request"
+	case errors.Is(err, agent.ErrNotFound):
+		status, code, msg = 404, api.NotFound, "Chat not found"
+	case errors.Is(err, agent.ErrBusy):
+		status, code, msg = 409, api.Conflict, "Reply already running"
+	case errors.Is(err, off):
+		status, code, msg = 503, api.RockyOff, off.Error()
+	}
+	w.WriteHeader(status)
+	_ = json.NewEncoder(w).Encode(api.Error{Error: code, Message: msg})
+}
+
+func decode(w http.ResponseWriter, r *http.Request, v any) bool {
+	d := json.NewDecoder(http.MaxBytesReader(w, r.Body, 128<<10))
+	d.DisallowUnknownFields()
+	return d.Decode(v) == nil && d.Decode(new(any)) == io.EOF
+}
+
+func (s *Service) handle(w http.ResponseWriter, r *http.Request, route string) (any, error) {
+	ctx := r.Context()
+	if route == "GET /status" {
+		if s == nil {
+			return api.RockyStatus{}, nil
+		}
+		client, err := s.client(ctx)
+		if err != nil {
+			return api.RockyStatus{}, nil
+		}
+		m := publicModel(client.Model())
+		return api.RockyStatus{Enabled: true, Model: &m}, nil
+	}
+	if s == nil {
+		return nil, off
+	}
+	store := s.engine.Store()
+	switch route {
+	case "GET /models":
+		rows, err := s.catalogue(ctx)
+		if err != nil {
+			return nil, err
+		}
+		out := make([]api.RockyModel, 0, len(rows))
+		for _, m := range rows {
+			out = append(out, publicModel(m))
+		}
+		return out, nil
+	case "GET /persona":
+		return s.persona(ctx)
+	case "PUT /persona":
+		var p api.RockyPersona
+		if !decode(w, r, &p) || strings.TrimSpace(p.Prompt) == "" || utf8.RuneCountInString(p.Prompt) > 8000 || (p.Tone != "warm" && p.Tone != "calm" && p.Tone != "straight") {
+			return nil, invalid
+		}
+		_, err := s.db.ExecContext(ctx, `INSERT INTO rocky_persona(id,tone,prompt) VALUES(1,?,?)
+ ON CONFLICT(id) DO UPDATE SET tone=excluded.tone,prompt=excluded.prompt`, p.Tone, p.Prompt)
+		return p, err
+	case "GET /chats":
+		chats, err := store.Chats(ctx, profile, false)
+		if err != nil {
+			return nil, err
+		}
+		out := make([]api.RockyChat, 0, len(chats))
+		for _, c := range chats {
+			out = append(out, publicChat(c))
+		}
+		return out, nil
+	case "POST /chats":
+		if !decode(w, r, &struct{}{}) {
+			return nil, invalid
+		}
+		if _, err := s.client(ctx); err != nil {
+			return nil, off
+		}
+		c, err := store.CreateChat(ctx, agent.Chat{Profile: profile, Mode: "goals", Title: "New chat"})
+		return publicChat(c), err
+	}
+	id, err := strconv.ParseInt(r.PathValue("id"), 10, 64)
+	if err != nil || id < 1 {
+		return nil, invalid
+	}
+	c, err := store.Chat(ctx, id)
+	if err != nil {
+		return nil, err
+	}
+	if c.Profile != profile || c.TrashedAt != nil {
+		return nil, agent.ErrNotFound
+	}
+	switch route {
+	case "GET /chats/{id}":
+		running := s.engine.Running(id)
+		rows, err := store.Messages(ctx, id)
+		if err != nil {
+			return nil, err
+		}
+		out := api.RockyTranscript{Chat: publicChat(c), Running: running, Messages: []api.RockyMessage{}}
+		for _, m := range rows {
+			if !m.Hidden {
+				out.Messages = append(out.Messages, publicMessage(m))
+			}
+		}
+		return out, nil
+	case "POST /chats/{id}/stop":
+		if !decode(w, r, &struct{}{}) {
+			return nil, invalid
+		}
+		s.engine.Stop(id)
+		w.WriteHeader(204)
+	case "GET /chats/{id}/live":
+		cursor := r.URL.Query().Get("after")
+		if cursor == "" {
+			cursor = r.Header.Get("Last-Event-ID")
+		}
+		var after int64
+		if cursor != "" {
+			after, err = strconv.ParseInt(cursor, 10, 64)
+			if err != nil || after < 0 {
+				return nil, invalid
+			}
+		}
+		s.stream(w, r, id, after, 0)
+	case "POST /chats/{id}/messages":
+		var in api.RockyInput
+		if !decode(w, r, &in) || utf8.RuneCountInString(in.Text) > 20000 {
+			return nil, invalid
+		}
+		client, err := s.client(ctx)
+		if err != nil {
+			return nil, off
+		}
+		p, err := s.persona(ctx)
+		if err != nil {
+			return nil, err
+		}
+		prompt := "You are Rocky in Erid. Only this conversation is available. Don't claim to have read or changed plans or journal entries. Today is " + time.Now().In(s.zone).Format("2006-01-02") + ".\n\n" + p.Prompt
+		_, turn, err := s.engine.Start(ctx, id, agent.Input{Text: in.Text}, agent.TurnConfig{LLM: client, System: prompt})
+		if err != nil {
+			return nil, err
+		}
+		s.stream(w, r, id, 0, turn)
+	}
+	return nil, nil
+}

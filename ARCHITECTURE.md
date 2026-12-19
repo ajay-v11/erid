@@ -73,6 +73,8 @@ Per-module detail lives in [`docs/modules/`](docs/modules/); the docs index is [
 
 **Proposal consistency:** Each batch belongs to one module. Preview rolls back and returns a fingerprint of the affected state. Apply checks that fingerprint and commits the whole batch or nothing. Undo takes only the stored inverse and post-apply fingerprint. A stale proposal needs a fresh preview; never retry it blindly. The model cannot supply restore operations.
 
+**Chat streaming:** A signed-in POST starts a detached turn. SSE sends complete JSON events and 12-second heartbeats. Each write renews a 30-second deadline on that response only. Caddy excludes the send and resume routes from compression. The engine keeps the latest turn's events in memory for replay; SQLite holds the durable transcript. The shared client resumes with GET and never automatically retries a send.
+
 **Source of truth:** SQLite. The Obsidian vault is a mirror with two-way edits (details in the vault doc).
 
 ## 4. Build order

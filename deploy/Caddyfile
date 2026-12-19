@@ -1,5 +1,6 @@
 erid.ajay-v11.tech {
-	encode zstd gzip
+	@compressible not path /api/rocky/chats/*/messages /api/rocky/chats/*/live
+	encode @compressible zstd gzip
 
 	header {
 		Strict-Transport-Security "max-age=31536000"

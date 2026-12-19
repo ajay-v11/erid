@@ -1,6 +1,6 @@
 # 06 · Agent engine
 
-**Status:** building · **Build step:** 5 (stage 1B done) · **Package:** `server/agent` · **Depends on:** models (and core for migrations)
+**Status:** building · **Build step:** 5 (stage 2 done) · **Package:** `server/agent` · **Depends on:** models (and core for migrations)
 
 ## Purpose
 The chat engine both Rockys run on. Adapted from the owner's `tin` CLI (`/Volumes/tests/gandu/prompt-studio`, Go).
@@ -9,7 +9,8 @@ The chat engine both Rockys run on. Adapted from the owner's `tin` CLI (`/Volume
 Step 5 plan, approved by the owner 2026-12-19 with all defaults. This module's stages:
 - **0.** Live check of Sarvam tool calls: done, all pass (results in [05 · AI models](05-models.md)).
 - **1B.** The engine with a fake model: done. No HTTP, OpenAPI or Rocky prompts yet.
-- **2–4.** Rocky's API and streaming (SSE, `/live`, `/stop`), tool packs, proposals and receipts on screen, auto-compaction with the summaries model, trash purge on a timer, attachments in backups.
+- **2.** Main Rocky now uses the engine for streaming chat, replay and stop. HTTP lives in `server/rocky`.
+- **3–4.** Tool packs, proposals and receipts, auto-compaction with the summaries model, trash purge on a timer, attachments in backups.
 
 ## Features
 **v1**
@@ -71,5 +72,6 @@ Step 5 plan, approved by the owner 2026-12-19 with all defaults. This module's s
 - Should tin keep working as a CLI against Erid's API, or be retired?
 
 ## Changelog
+- 2026-12-19 · Connected detached turns and replay to main Rocky's authenticated streaming API.
 - 2026-12-09 · Doc created.
 - 2026-12-19 · Building. Stage 0: live Sarvam and xAI tool-call check passed; fallback is per round. Stage 1B: `server/agent` engine ported from tin (`chat`, `attach`, turn logic) plus store, tool registry with module appliers, proposals and logs with undo, resumable event log, auto-compaction, trash and attachment cleanup. Tests with a fake model. Adds `golang.org/x/image` (image scaling, WebP).

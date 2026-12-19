@@ -1,5 +1,6 @@
 import createClient from 'openapi-fetch';
 import type { components, paths } from './schema';
+import { readRockyEvents } from '../rocky/stream';
 
 export type Schemas = components['schemas'];
 export type DeviceState = Schemas['DeviceState'];
@@ -62,6 +63,24 @@ export function createApi(opts: ApiOptions = {}) {
   return {
     journal: createJournalApi(opts),
     plans: createPlansApi(opts),
+    rocky: {
+      status: () => unwrap(c.GET('/api/rocky/status')),
+      models: () => unwrap(c.GET('/api/rocky/models')),
+      persona: () => unwrap(c.GET('/api/rocky/persona')),
+      savePersona: (body: Schemas['RockyPersona']) => unwrap(c.PUT('/api/rocky/persona', { body })),
+      chats: () => unwrap(c.GET('/api/rocky/chats')),
+      create: () => unwrap(c.POST('/api/rocky/chats', { body: empty })),
+      chat: (id: number) => unwrap(c.GET('/api/rocky/chats/{id}', { params: { path: { id } } })),
+      stop: (id: number) => unwrap(c.POST('/api/rocky/chats/{id}/stop', { params: { path: { id } }, body: empty })),
+      send: (id: number, text: string, signal?: AbortSignal) =>
+        readRockyEvents(unwrap(c.POST('/api/rocky/chats/{id}/messages', {
+          params: { path: { id } }, body: { text }, signal, parseAs: 'stream',
+        }))),
+      live: (id: number, after = 0, signal?: AbortSignal) =>
+        readRockyEvents(unwrap(c.GET('/api/rocky/chats/{id}/live', {
+          params: { path: { id }, query: { after } }, signal, parseAs: 'stream',
+        }))),
+    },
     getDevice: () => unwrap(c.GET('/api/auth/device')),
     createDevice: () => unwrap(c.POST('/api/auth/device', { body: empty })),
 

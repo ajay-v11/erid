@@ -1,4 +1,6 @@
 export * from './api/client';
+export * from './rocky/hooks';
+export type { RockyEvent } from './rocky/stream';
 export * from './ports';
 export * from './context';
 export * from './tokens';

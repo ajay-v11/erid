@@ -41,7 +41,7 @@ func TestModuleCSRFWiring(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	handler := newHandler(a, j, p, nil)
+	handler := newHandler(a, j, p, nil, nil)
 	const (
 		photos    = "/api/journal/photos"
 		entry     = "/api/journal/days/2026-12-11/entry"
@@ -66,6 +66,9 @@ func TestModuleCSRFWiring(t *testing.T) {
 		{"entry origin checked first", "PUT", entry, jsonType, nil, 403, api.ForbiddenOrigin},
 		{"entry requires JSON", "PUT", entry, multipart, []string{origin}, 415, api.UnsupportedMediaType},
 		{"entry reaches session check", "PUT", entry, jsonType, []string{origin}, 401, api.Unauthorized},
+		{"Rocky stream requires origin", "POST", "/api/rocky/chats/1/messages", jsonType, nil, 403, api.ForbiddenOrigin},
+		{"Rocky status requires session", "GET", "/api/rocky/status", "", nil, 401, api.Unauthorized},
+		{"Rocky stream requires session", "POST", "/api/rocky/chats/1/messages", jsonType, []string{origin}, 401, api.Unauthorized},
 		{"unknown read", "GET", "/api/journal/missing", "", nil, 404, api.NotFound},
 		{"unknown write", "POST", "/api/journal/missing", jsonType, []string{origin}, 404, api.NotFound},
 		{"planning write origin checked first", "POST", tasks, jsonType, nil, 403, api.ForbiddenOrigin},
@@ -147,7 +150,7 @@ func TestModelsWiring(t *testing.T) {
 				req.Header.Add("Origin", o)
 			}
 			rec := httptest.NewRecorder()
-			newHandler(a, j, p, tc.svc).ServeHTTP(rec, req)
+			newHandler(a, j, p, tc.svc, nil).ServeHTTP(rec, req)
 			if rec.Code != tc.status {
 				t.Fatalf("got %d %s, want %d", rec.Code, rec.Body, tc.status)
 			}

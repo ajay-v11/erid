@@ -1,6 +1,6 @@
-# Step 5 · Rocky — proposed boards (not approved yet)
+# Step 5 · Rocky — all 18 boards approved 2026-12-19
 
-New screens for build step 5 that the locked boards don't cover. Same board format, tokens, type and spacing as `design/locked/v1-2026-12-09/` (`/_blob/<id>` paths are the locked canvas ids, so the locked `assets/` folder serves them). Every board has the Dark / Light tweak. Nothing here changes a locked board; once approved, record the changes under "Changes after lock" in `DESIGN-LOCK.md`.
+Approved additions to `design/locked/v1-2026-12-09/`, recorded under “Changes after lock” in `DESIGN-LOCK.md`. Every board has the Dark / Light tweak. The viewer uses the locked `assets/` folder.
 
 ## Boards and the decision each needs
 

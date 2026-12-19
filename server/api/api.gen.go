@@ -48,6 +48,7 @@ const (
 	PayloadTooLarge      ErrorCode = "payload_too_large"
 	PhotoInUse           ErrorCode = "photo_in_use"
 	RateLimited          ErrorCode = "rate_limited"
+	RockyOff             ErrorCode = "rocky_off"
 	SetupNeeded          ErrorCode = "setup_needed"
 	StepMissing          ErrorCode = "step_missing"
 	TooManyPending       ErrorCode = "too_many_pending"
@@ -96,6 +97,8 @@ func (e ErrorCode) Valid() bool {
 	case PhotoInUse:
 		return true
 	case RateLimited:
+		return true
+	case RockyOff:
 		return true
 	case SetupNeeded:
 		return true
@@ -244,6 +247,27 @@ func (e PlansTargetMetric) Valid() bool {
 	case RoadmapItems:
 		return true
 	case Tasks:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for RockyPersonaTone.
+const (
+	Calm     RockyPersonaTone = "calm"
+	Straight RockyPersonaTone = "straight"
+	Warm     RockyPersonaTone = "warm"
+)
+
+// Valid indicates whether the value is a known member of the RockyPersonaTone enum.
+func (e RockyPersonaTone) Valid() bool {
+	switch e {
+	case Calm:
+		return true
+	case Straight:
+		return true
+	case Warm:
 		return true
 	default:
 		return false
@@ -1067,6 +1091,82 @@ type PublicKeyCredentialJSON struct {
 	Type     string         `json:"type"`
 }
 
+// RockyChat defines model for RockyChat.
+type RockyChat struct {
+	CreatedAt time.Time `json:"created_at"`
+	Id        int64     `json:"id"`
+	Mode      string    `json:"mode"`
+	Title     string    `json:"title"`
+	UpdatedAt time.Time `json:"updated_at"`
+}
+
+// RockyEvent defines model for RockyEvent.
+type RockyEvent struct {
+	ChatId   int64         `json:"chat_id"`
+	Error    *string       `json:"error,omitempty"`
+	Fallback *bool         `json:"fallback,omitempty"`
+	Message  *RockyMessage `json:"message,omitempty"`
+	Model    *string       `json:"model,omitempty"`
+	Seq      int64         `json:"seq"`
+	Stopped  *bool         `json:"stopped,omitempty"`
+	Text     *string       `json:"text,omitempty"`
+	Turn     int64         `json:"turn"`
+	Type     string        `json:"type"`
+}
+
+// RockyInput defines model for RockyInput.
+type RockyInput struct {
+	Text string `json:"text"`
+}
+
+// RockyMessage defines model for RockyMessage.
+type RockyMessage struct {
+	Context   *int      `json:"context,omitempty"`
+	Cost      *float64  `json:"cost,omitempty"`
+	CreatedAt time.Time `json:"created_at"`
+	Currency  *string   `json:"currency,omitempty"`
+	Error     *string   `json:"error,omitempty"`
+	Fallback  *bool     `json:"fallback,omitempty"`
+	Gen       *int      `json:"gen,omitempty"`
+	Id        int64     `json:"id"`
+	Model     *string   `json:"model,omitempty"`
+	Ms        *int64    `json:"ms,omitempty"`
+	Partial   *bool     `json:"partial,omitempty"`
+	Role      string    `json:"role"`
+	Text      string    `json:"text"`
+}
+
+// RockyModel defines model for RockyModel.
+type RockyModel struct {
+	Id       int64  `json:"id"`
+	Name     string `json:"name"`
+	Provider string `json:"provider"`
+	Tools    bool   `json:"tools"`
+	Vision   bool   `json:"vision"`
+}
+
+// RockyPersona defines model for RockyPersona.
+type RockyPersona struct {
+	Prompt string           `json:"prompt"`
+	Tone   RockyPersonaTone `json:"tone"`
+}
+
+// RockyPersonaTone defines model for RockyPersona.Tone.
+type RockyPersonaTone string
+
+// RockyStatus defines model for RockyStatus.
+type RockyStatus struct {
+	Enabled bool        `json:"enabled"`
+	Model   *RockyModel `json:"model,omitempty"`
+}
+
+// RockyTranscript defines model for RockyTranscript.
+type RockyTranscript struct {
+	Chat     RockyChat      `json:"chat"`
+	Messages []RockyMessage `json:"messages"`
+	Running  bool           `json:"running"`
+}
+
 // SetPasswordRequest defines model for SetPasswordRequest.
 type SetPasswordRequest struct {
 	Password string `json:"password"`
@@ -1120,6 +1220,9 @@ type PlansMonthPath = PlansMonthKey
 
 // PlansWeekPath Example: 2026-W50
 type PlansWeekPath = PlansWeekKey
+
+// RockyChatID defines model for RockyChatID.
+type RockyChatID = int64
 
 // PlansDayResponse defines model for PlansDay.
 type PlansDayResponse = PlansDay
@@ -1255,6 +1358,11 @@ type PlansGoalActivityParams struct {
 type PlansHistoryParams struct {
 	From PlansDate `form:"from" json:"from"`
 	To   PlansDate `form:"to" json:"to"`
+}
+
+// FollowRockyChatParams defines parameters for FollowRockyChat.
+type FollowRockyChatParams struct {
+	After *int64 `form:"after,omitempty" json:"after,omitempty"`
 }
 
 // CreateDeviceJSONRequestBody defines body for CreateDevice for application/json ContentType.
@@ -1409,3 +1517,15 @@ type PlansSetTaskSkippedJSONRequestBody = PlansSkipInput
 
 // PlansSetWeekJSONRequestBody defines body for PlansSetWeek for application/json ContentType.
 type PlansSetWeekJSONRequestBody = PlansWeekInput
+
+// CreateRockyChatJSONRequestBody defines body for CreateRockyChat for application/json ContentType.
+type CreateRockyChatJSONRequestBody = Empty
+
+// SendRockyMessageJSONRequestBody defines body for SendRockyMessage for application/json ContentType.
+type SendRockyMessageJSONRequestBody = RockyInput
+
+// StopRockyChatJSONRequestBody defines body for StopRockyChat for application/json ContentType.
+type StopRockyChatJSONRequestBody = Empty
+
+// SaveRockyPersonaJSONRequestBody defines body for SaveRockyPersona for application/json ContentType.
+type SaveRockyPersonaJSONRequestBody = RockyPersona

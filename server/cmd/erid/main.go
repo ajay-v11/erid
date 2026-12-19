@@ -14,12 +14,14 @@ import (
 	"syscall"
 	"time"
 
+	"github.com/ajay-v11/erid/server/agent"
 	"github.com/ajay-v11/erid/server/auth"
 	"github.com/ajay-v11/erid/server/backup"
 	"github.com/ajay-v11/erid/server/core"
 	"github.com/ajay-v11/erid/server/journal"
 	"github.com/ajay-v11/erid/server/models"
 	"github.com/ajay-v11/erid/server/plans"
+	"github.com/ajay-v11/erid/server/rocky"
 	"github.com/ajay-v11/erid/server/webui"
 )
 
@@ -108,7 +110,7 @@ func serve(log *slog.Logger) error {
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
 
-	if err := core.Migrate(ctx, db, journal.Migrations(), plans.Migrations(), backup.Migrations(), models.Migrations()); err != nil {
+	if err := core.Migrate(ctx, db, journal.Migrations(), plans.Migrations(), backup.Migrations(), models.Migrations(), agent.Migrations(), rocky.Migrations()); err != nil {
 		return err
 	}
 	journalSvc, err := journal.New(db, journal.Options{DataDir: cfg.DataDir, Timezone: cfg.Timezone, Log: log})
@@ -120,11 +122,18 @@ func serve(log *slog.Logger) error {
 		return err
 	}
 	modelsSvc := openModels(cfg, db, log)
+	rockySvc, err := rocky.New(db, cfg.DataDir, cfg.Timezone, modelsSvc)
+	if err != nil {
+		return err
+	}
 	go authSvc.RunPruner(ctx, 10*time.Minute)
 	go journalSvc.RunPhotoPruner(ctx, 10*time.Minute)
 	go newBackup(cfg, db, log).RunLoop(ctx, 3*time.Minute, time.Hour)
 
-	return core.Serve(ctx, cfg.Addr, newHandler(authSvc, journalSvc, plansSvc, modelsSvc), log)
+	err = core.Serve(ctx, cfg.Addr, newHandler(authSvc, journalSvc, plansSvc, modelsSvc, rockySvc), log)
+	drain, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	defer cancel()
+	return errors.Join(err, rockySvc.Shutdown(drain))
 }
 
 // openModels starts the AI models module, or returns nil (off) when there
@@ -164,11 +173,12 @@ func masterKeyCommand(args []string) error {
 }
 
 // newHandler mounts every module's routes. modelsSvc may be nil (module off).
-func newHandler(authSvc *auth.Service, journalSvc *journal.Service, plansSvc *plans.Service, modelsSvc *models.Service) http.Handler {
+func newHandler(authSvc *auth.Service, journalSvc *journal.Service, plansSvc *plans.Service, modelsSvc *models.Service, rockySvc *rocky.Service) http.Handler {
 	mux := core.NewMux()
 	authSvc.Routes(mux)
 	journalSvc.Routes(mux, authSvc)
 	plansSvc.Routes(mux, authSvc)
+	rockySvc.Routes(mux, authSvc)
 	if modelsSvc != nil {
 		modelsSvc.Routes(mux, authSvc)
 	}

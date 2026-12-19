@@ -42,7 +42,142 @@ tags:
       masked hint, never the key. Money is INR: USD costs and prices convert at
       the owner-set USD→INR rate when a request is logged.
 
+  - name: rocky
+    description: Main Rocky chat. Session required, including for streaming.
+
 paths:
+  /api/rocky/status:
+    get:
+      tags: [rocky]
+      security: [{ RockySession: [] }]
+      operationId: rockyStatus
+      responses:
+        "200":
+          description: Availability and current main model.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/RockyStatus" }
+        default: { $ref: "#/components/responses/Error" }
+  /api/rocky/models:
+    get:
+      tags: [rocky]
+      security: [{ RockySession: [] }]
+      operationId: rockyModels
+      responses:
+        "200":
+          description: Catalogue without provider settings.
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: "#/components/schemas/RockyModel" } }
+        default: { $ref: "#/components/responses/Error" }
+  /api/rocky/persona:
+    get:
+      tags: [rocky]
+      security: [{ RockySession: [] }]
+      operationId: rockyPersona
+      responses:
+        "200":
+          description: Current main persona.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/RockyPersona" }
+        default: { $ref: "#/components/responses/Error" }
+    put:
+      tags: [rocky]
+      security: [{ RockySession: [] }]
+      operationId: saveRockyPersona
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/RockyPersona" }
+      responses:
+        "200":
+          description: Saved persona.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/RockyPersona" }
+        default: { $ref: "#/components/responses/Error" }
+  /api/rocky/chats:
+    get:
+      tags: [rocky]
+      security: [{ RockySession: [] }]
+      operationId: rockyChats
+      responses:
+        "200":
+          description: Active chats, newest first.
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: "#/components/schemas/RockyChat" } }
+        default: { $ref: "#/components/responses/Error" }
+    post:
+      tags: [rocky]
+      security: [{ RockySession: [] }]
+      operationId: createRockyChat
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/Empty" }
+      responses:
+        "201":
+          description: New Goals chat.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/RockyChat" }
+        default: { $ref: "#/components/responses/Error" }
+  /api/rocky/chats/{id}:
+    parameters: [{ $ref: "#/components/parameters/RockyChatID" }]
+    get:
+      tags: [rocky]
+      security: [{ RockySession: [] }]
+      operationId: rockyChat
+      responses:
+        "200":
+          description: Saved transcript and live state.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/RockyTranscript" }
+        default: { $ref: "#/components/responses/Error" }
+  /api/rocky/chats/{id}/messages:
+    parameters: [{ $ref: "#/components/parameters/RockyChatID" }]
+    post:
+      tags: [rocky]
+      security: [{ RockySession: [] }]
+      operationId: sendRockyMessage
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/RockyInput" }
+      responses:
+        "200": { $ref: "#/components/responses/RockyStream" }
+        default: { $ref: "#/components/responses/Error" }
+  /api/rocky/chats/{id}/live:
+    parameters: [{ $ref: "#/components/parameters/RockyChatID" }]
+    get:
+      tags: [rocky]
+      security: [{ RockySession: [] }]
+      operationId: followRockyChat
+      parameters:
+        - { name: after, in: query, schema: { type: integer, format: int64, minimum: 0 } }
+      responses:
+        "200": { $ref: "#/components/responses/RockyStream" }
+        default: { $ref: "#/components/responses/Error" }
+  /api/rocky/chats/{id}/stop:
+    parameters: [{ $ref: "#/components/parameters/RockyChatID" }]
+    post:
+      tags: [rocky]
+      security: [{ RockySession: [] }]
+      operationId: stopRockyChat
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/Empty" }
+      responses:
+        "204": { description: Stop requested or already idle. }
+        default: { $ref: "#/components/responses/Error" }
   /api/auth/device:
     get:
       tags: [device]
@@ -1211,6 +1346,10 @@ paths:
 
 components:
   securitySchemes:
+    RockySession:
+      type: apiKey
+      in: cookie
+      name: __Host-erid_session
     JournalSession:
       type: apiKey
       in: cookie
@@ -1220,6 +1359,7 @@ components:
       in: cookie
       name: __Host-erid_session
   parameters:
+    RockyChatID: { name: id, in: path, required: true, schema: { type: integer, format: int64, minimum: 1 } }
     PlansID: { name: id, in: path, required: true, schema: { $ref: "#/components/schemas/PlansID" } }
     PlansDay: { x-go-name: PlansDayPath, name: day, in: path, required: true, schema: { $ref: "#/components/schemas/PlansDate" } }
     PlansWeek: { x-go-name: PlansWeekPath, name: week, in: path, required: true, schema: { $ref: "#/components/schemas/PlansWeekKey" } }
@@ -1265,6 +1405,11 @@ components:
           schema: { $ref: "#/components/schemas/PublicKeyCredentialJSON" }
 
   responses:
+    RockyStream:
+      description: SSE. Each data field contains a JSON RockyEvent. Resume the latest turn after its last seq. An idle chat with no remaining events returns an empty stream.
+      content:
+        text/event-stream:
+          schema: { type: string }
     PlansGoal:
       x-go-name: PlansGoalResponse
       description: Goal and roadmap.
@@ -1319,6 +1464,79 @@ components:
           schema: { $ref: "#/components/schemas/Error" }
 
   schemas:
+    RockyStatus:
+      type: object
+      required: [enabled]
+      properties:
+        enabled: { type: boolean }
+        model: { $ref: "#/components/schemas/RockyModel" }
+    RockyModel:
+      type: object
+      required: [id, name, provider, vision, tools]
+      properties:
+        id: { type: integer, format: int64 }
+        name: { type: string }
+        provider: { type: string }
+        vision: { type: boolean }
+        tools: { type: boolean }
+    RockyPersona:
+      type: object
+      required: [tone, prompt]
+      properties:
+        tone: { type: string, enum: [warm, calm, straight] }
+        prompt: { type: string, minLength: 1, maxLength: 8000 }
+    RockyChat:
+      type: object
+      required: [id, title, mode, created_at, updated_at]
+      properties:
+        id: { type: integer, format: int64 }
+        title: { type: string }
+        mode: { type: string }
+        created_at: { type: string, format: date-time }
+        updated_at: { type: string, format: date-time }
+    RockyInput:
+      type: object
+      required: [text]
+      properties:
+        text: { type: string, minLength: 1, maxLength: 20000 }
+    RockyTranscript:
+      type: object
+      required: [chat, messages, running]
+      properties:
+        chat: { $ref: "#/components/schemas/RockyChat" }
+        messages: { type: array, items: { $ref: "#/components/schemas/RockyMessage" } }
+        running: { type: boolean }
+    RockyMessage:
+      type: object
+      required: [id, role, text, created_at]
+      properties:
+        id: { type: integer, format: int64 }
+        role: { type: string }
+        text: { type: string }
+        created_at: { type: string, format: date-time }
+        partial: { type: boolean }
+        error: { type: string }
+        model: { type: string }
+        fallback: { type: boolean }
+        context: { type: integer }
+        gen: { type: integer }
+        ms: { type: integer, format: int64 }
+        cost: { type: number, format: double }
+        currency: { type: string }
+    RockyEvent:
+      type: object
+      required: [seq, chat_id, turn, type]
+      properties:
+        seq: { type: integer, format: int64 }
+        chat_id: { type: integer, format: int64 }
+        turn: { type: integer, format: int64 }
+        type: { type: string }
+        text: { type: string }
+        model: { type: string }
+        fallback: { type: boolean }
+        stopped: { type: boolean }
+        error: { type: string }
+        message: { $ref: "#/components/schemas/RockyMessage" }
     PlansID: { type: integer, format: int64, minimum: 1 }
     PlansDate: { type: string, pattern: '^\d{4}-\d{2}-\d{2}$', example: '2026-12-08' }
     PlansWeekKey: { type: string, pattern: '^\d{4}-W\d{2}$', example: '2026-W50' }
@@ -1663,6 +1881,7 @@ components:
         - paused                 # password sign-in paused after 5 failures
         - passkey_failed         # WebAuthn ceremony failed or expired
         - busy                   # too many password hashes queued; try again shortly
+        - rocky_off              # no usable main chat model
         - not_found
         - conflict               # a planning commitment is locked or a task order is stale
         - in_use                 # a provider has models, or a model is a profile's default
