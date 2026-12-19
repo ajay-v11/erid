@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Chat · mode and model</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap">
+<style>
+body{margin:0}
+@font-face{font-family:'Gambetta';src:url(/_blob/a6883a5034719ae82f2f285179f50f39) format('woff2');font-weight:400;font-style:normal}
+@font-face{font-family:'Gambetta';src:url(/_blob/08c05b01a915c7d1f7397e18488c5148) format('woff2');font-weight:500;font-style:normal}
+@font-face{font-family:'Gambetta';src:url(/_blob/86ae41a1342008b224a535f770ad8485) format('woff2');font-weight:400;font-style:italic}
+@font-face{font-family:'General Sans';src:url(/_blob/1a46aafb7ede16108365e0befa20a97f) format('woff2');font-weight:400}
+@font-face{font-family:'General Sans';src:url(/_blob/0f4e7a920b84824314877b5784a4f13f) format('woff2');font-weight:500}
+@font-face{font-family:'General Sans';src:url(/_blob/6481d3bb899243fd19d02979d8c45ae0) format('woff2');font-weight:600}
+.mono{font-family:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:500}
+.label{font-size:12px;line-height:16px;font-weight:500;letter-spacing:.08em;text-transform:uppercase}
+.serif{font-family:'Gambetta',Georgia,serif}
+button,input,textarea{font-family:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.press{transition:opacity .15s}
+.press:active{opacity:.8}
+.scroll::-webkit-scrollbar{display:none}
+.pebs{display:inline-flex;align-items:flex-end;gap:7px;height:22px}
+.pebs i{display:block;animation:tumble 1.2s ease-in-out infinite}
+.pebs i:nth-child(1){width:10px;height:8px;background:#8B7355;border-radius:58% 42% 55% 45% / 48% 60% 40% 52%}
+.pebs i:nth-child(2){width:12px;height:9px;background:#A08060;border-radius:45% 55% 40% 60% / 58% 42% 58% 42%;animation-delay:.18s}
+.pebs i:nth-child(3){width:9px;height:8px;background:#6E5A44;border-radius:52% 48% 62% 38% / 44% 56% 44% 56%;animation-delay:.36s}
+@keyframes tumble{0%,55%,100%{transform:translateY(0) rotate(0deg)}28%{transform:translateY(-10px) rotate(200deg)}}
+.rocky-idle{animation:rbob 3.6s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes rbob{50%{transform:translateY(-2px) rotate(-1.5deg)}}
+@media (prefers-reduced-motion:reduce){.pebs i,.rocky-idle{animation:none}}
+
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; -webkit-font-smoothing: antialiased; background: {{t.bg}}; font-family: 'General Sans', system-ui, sans-serif; color: {{t.ink}}; --ink: {{t.ink}}; --muted: {{t.muted}};">
+<header style="position: absolute; left: 0; right: 0; top: 0; box-sizing: border-box; padding: 52px 14px 0; height: 108px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid {{t.line}}; background: {{t.bg}}; z-index: 5;">
+<div style="display: flex; align-items: center; min-width: 0;">
+<button class="press" type="button" aria-label="Chats" style="flex-shrink: 0; width: 44px; height: 44px; border: 0; background: transparent; color: {{t.ink}}; display: flex; align-items: center; justify-content: center; padding: 0;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg></button>
+<button class="press" type="button" aria-label="Mode and model" style="margin-left: 4px; border: 0; background: transparent; padding: 0; text-align: left; color: {{t.ink}}; display: flex; flex-direction: column; min-width: 0;"><span class="serif" style="font-size: 22px; line-height: 26px; font-weight: 500;">Rocky</span><span style="display: inline-flex; align-items: center; gap: 2px; font-size: 12px; line-height: 16px; color: {{t.muted}}; white-space: nowrap;">Goals · DeepSeek V4.1 Flash<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></span></button>
+</div>
+<button class="press" type="button" aria-label="Chat options" style="flex-shrink: 0; width: 44px; height: 44px; border: 0; background: transparent; color: {{t.ink}}; display: flex; align-items: center; justify-content: center; padding: 0;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="12" r="1.5" fill="currentColor" stroke="none"></circle><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"></circle><circle cx="18.5" cy="12" r="1.5" fill="currentColor" stroke="none"></circle></svg></button>
+
+</header><div class="scroll" role="log" aria-label="Conversation" style="position: absolute; left: 0; right: 0; top: 108px; bottom: 132px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end;">
+<div style="box-sizing: border-box; padding: 20px 20px 16px; display: flex; flex-direction: column; gap: 20px;">
+<div class="label" style="text-align: center; color: {{t.muted}};">Today · 8:02 pm</div>
+<div style="align-self: flex-end; max-width: 280px; display: flex; flex-direction: column; align-items: flex-end; gap: 6px;"><div style="background: {{t.panel2}}; color: {{t.ink}}; border-radius: 12px; padding: 10px 14px; font-size: 15px; line-height: 22px;">did push day and 2 graph problems</div></div>
+<div><div style="display: flex; align-items: center; gap: 8px;"><span aria-hidden="true" style="flex-shrink:0;width:28px;height:28px;border-radius:50%;overflow:hidden;background:{{t.panel2}};display:inline-flex;align-items:center;justify-content:center;"><img src="/_blob/7202af0cd4633dcfb41fabc1f121ecfd" alt="" style="width:100%;height:100%;object-fit:contain;display:block;"></span><span class="label" style="color: {{t.muted}};">Rocky</span></div><p style="margin: 4px 0 0; font-size: 15px; line-height: 22px; color: {{t.ink2}};">Logged both. Good evening's work.</p></div>
+</div>
+</div><div style="position: absolute; left: 0; right: 0; bottom: 0; height: 132px; box-sizing: border-box; padding: 4px 20px 24px; background: {{t.bg}}; border-top: 1px solid {{t.line}}; display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; z-index: 4;">
+<div class="scroll" role="group" aria-label="Quick replies" style="display: flex; gap: 8px; overflow-x: auto; margin: 0 -20px; padding: 0 20px;"><button class="press" type="button" style="flex-shrink: 0; height: 44px; padding: 0; border: 0; background: transparent;"><span style="display: flex; align-items: center; height: 36px; padding: 0 14px; border-radius: 8px; border: 1px solid {{t.lineHi}}; font-size: 14px; font-weight: 500; color: {{t.ink}}; white-space: nowrap;">Plan tomorrow</span></button><button class="press" type="button" style="flex-shrink: 0; height: 44px; padding: 0; border: 0; background: transparent;"><span style="display: flex; align-items: center; height: 36px; padding: 0 14px; border-radius: 8px; border: 1px solid {{t.lineHi}}; font-size: 14px; font-weight: 500; color: {{t.ink}}; white-space: nowrap;">How's my phase?</span></button><button class="press" type="button" style="flex-shrink: 0; height: 44px; padding: 0; border: 0; background: transparent;"><span style="display: flex; align-items: center; height: 36px; padding: 0 14px; border-radius: 8px; border: 1px solid {{t.lineHi}}; font-size: 14px; font-weight: 500; color: {{t.ink}}; white-space: nowrap;">Log workout</span></button></div>
+<div style="display: flex; gap: 8px;">
+<div style="flex: 1; min-width: 0; display: flex; align-items: center; height: 48px; box-sizing: border-box; padding: 0 2px 0 14px; border-radius: 10px; background: {{t.panel2}};">
+<span style="flex: 1; min-width: 0; font-size: 15px; color: {{t.muted}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Tell me what you did</span>
+<button class="press" type="button" aria-label="Attach a photo or file" style="flex-shrink: 0; width: 44px; height: 44px; border: 0; background: transparent; color: {{t.ink}}; display: flex; align-items: center; justify-content: center; padding: 0;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5l-7.8 7.8a5 5 0 01-7.1-7.1l8.2-8.2a3.4 3.4 0 014.8 4.8l-8.2 8.2a1.7 1.7 0 01-2.4-2.4l7.6-7.6"></path></svg></button>
+</div>
+<button class="press" type="button" aria-label="Send message" style="flex-shrink: 0; width: 48px; height: 48px; border: 0; border-radius: 10px; padding: 0; display: flex; align-items: center; justify-content: center; background: {{t.btnBg}}; color: {{t.btnInk}}; opacity: 0.4;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"></path></svg></button>
+</div>
+</div><div aria-hidden="true" style="position: absolute; inset: 0; background: {{t.scrim}}; z-index: 8;"></div><section role="dialog" aria-label="Mode and model" style="position: absolute; left: 0; right: 0; top: 290px; bottom: 0; z-index: 9; box-sizing: border-box; padding: 8px 20px 28px; border-radius: 16px 16px 0 0; background: {{t.sheet}}; -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); border-top: 1px solid {{t.line}}; overflow: hidden;">
+<div aria-hidden="true" style="width: 36px; height: 4px; border-radius: 2px; background: {{t.lineHi}}; margin: 0 auto 16px;"></div>
+<div class="label" style="color: {{t.muted}};">This chat</div>
+<div role="group" aria-label="Mode" style="display: flex; gap: 8px; margin-top: 12px;">
+<button class="press" type="button" onClick="{{pickGoals}}" aria-pressed="{{goalsPressed}}" style="flex: 1; height: 48px; border-radius: 10px; font-size: 16px; font-weight: 500; border: 1px solid {{goalsBorder}}; background: {{goalsBg}}; color: {{t.ink}};">Goals</button>
+<button class="press" type="button" onClick="{{pickGeneral}}" aria-pressed="{{generalPressed}}" style="flex: 1; height: 48px; border-radius: 10px; font-size: 16px; font-weight: 500; border: 1px solid {{generalBorder}}; background: {{generalBg}}; color: {{t.ink}};">General</button>
+</div>
+<p style="margin: 8px 0 0; font-size: 14px; line-height: 20px; color: {{t.ink2}};">{{modeLine}}</p>
+<div style="margin-top: 24px;"><div style="display: flex; align-items: baseline; justify-content: space-between; height: 16px; margin-top: 0px;"><span class="label" style="color: {{t.muted}};">Model</span><span class="mono" style="font-size: 12px; color: {{t.muted}};">cost per message</span></div></div>
+<ul style="list-style: none; margin: 12px 0 0; padding: 0 0 0 16px; border-radius: 12px; background: {{t.panel}}; border: 1px solid {{t.line}};">
+<sc-for list="{{models}}" as="m" hint-placeholder-count="4">
+<li style="border-top: {{m.line}};">
+<button class="press" type="button" onClick="{{m.pick}}" aria-pressed="{{m.pressed}}" aria-disabled="{{m.disabled}}" style="width: 100%; min-height: 60px; box-sizing: border-box; padding: 8px 12px 8px 0; border: 0; background: transparent; color: {{t.ink}}; display: flex; align-items: center; gap: 12px; text-align: left; opacity: {{m.op}};">
+<span aria-hidden="true" style="flex-shrink: 0; width: 20px; height: 20px; box-sizing: border-box; border-radius: 50%; border: 1.5px solid {{m.ring}}; display: flex; align-items: center; justify-content: center;"><span style="width: 10px; height: 10px; border-radius: 50%; background: {{m.fill}};"></span></span>
+<span style="flex: 1; min-width: 0;"><span style="display: block; font-size: 15px; line-height: 20px; font-weight: 500;">{{m.name}}</span><span style="display: block; font-size: 13px; line-height: 18px; color: {{t.muted}};">{{m.meta}}</span></span>
+<span class="mono" aria-label="{{m.tierAria}}" style="flex-shrink: 0; font-size: 13px; letter-spacing: .04em;"><span style="color: {{t.ink2}};">{{m.tierOn}}</span><span style="color: {{t.faint}};">{{m.tierOff}}</span></span>
+</button>
+</li>
+</sc-for>
+</ul>
+<p style="margin: 10px 0 0; font-size: 13px; line-height: 18px; color: {{t.muted}};">Used from your next message. New chats start on your default, set on the web.</p>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"$preview":{"width":390,"height":844}}'>
+var THEMES = {
+  dark:  { bg:'#0D0D0E', panel:'#151516', panel2:'#1C1C1E', line:'#262628', lineHi:'#38383B',
+           ink:'#F4F4F2', ink2:'#C9C9C6', muted:'#8C8C90', faint:'#5C5C60',
+           btnBg:'#F4F4F2', btnInk:'#0D0D0E', accent:'#3DD27A', accentInk:'#0D0D0E',
+           accentSoft:'rgba(61,210,122,.12)', gold:'#D8AE62', goldSoft:'rgba(216,174,98,.12)', goldLine:'rgba(216,174,98,.45)',
+           dsa:'#A096FF', fit:'#FF8F66', life:'#6FA8FF', track:'#232325',
+           info:'#1B2A55', infoInk:'#F4F4F2', warn:'#3A2C14', warnInk:'#F4E6C8',
+           nav:'rgba(13,13,14,.86)', scrim:'rgba(0,0,0,.62)', sheet:'rgba(21,21,22,.96)' },
+  light: { bg:'#F6F5F2', panel:'#FFFFFF', panel2:'#F0EFEB', line:'#E5E3DE', lineHi:'#D2D0CA',
+           ink:'#111112', ink2:'#3A3A3C', muted:'#6B6B6F', faint:'#A3A3A7',
+           btnBg:'#111112', btnInk:'#FFFFFF', accent:'#1F9D55', accentInk:'#FFFFFF',
+           accentSoft:'rgba(31,157,85,.10)', gold:'#A87B2E', goldSoft:'rgba(168,123,46,.10)', goldLine:'rgba(168,123,46,.45)',
+           dsa:'#6C5CE7', fit:'#E0603A', life:'#2F6FD6', track:'#E9E7E2',
+           info:'#E6ECFA', infoInk:'#111112', warn:'#F7EBD3', warnInk:'#3A2A0E',
+           nav:'rgba(246,245,242,.88)', scrim:'rgba(17,17,18,.42)', sheet:'rgba(255,255,255,.97)' }
+};
+function makeTheme(name) { return THEMES[name === 'light' ? 'light' : 'dark']; }
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { mode: 'goals', model: 'flash' }; }
+
+  renderVals() {
+    var self = this, st = this.state;
+    var t = makeTheme(this.props.theme);
+    var v = { t: t };
+
+    var models = [
+      { id: 'flash', name: 'DeepSeek V4.1 Flash', meta: 'Sarvam · default · reads images', tier: 1 },
+      { id: 'fast',  name: 'Grok 4.20 fast', meta: 'xAI · quick, also the fallback', tier: 1 },
+      { id: 'g43',   name: 'Grok 4.3', meta: 'xAI · slower, thinks harder', tier: 3 },
+      { id: 'claude', name: 'Claude models', meta: 'Later · add the key on the web', tier: 2, off: true }
+    ];
+    v.models = models.map(function (m, i) {
+      var on = st.model === m.id;
+      return { name: m.name, meta: m.meta, line: i ? '1px solid ' + t.line : '0',
+        ring: on ? t.ink : t.lineHi, fill: on ? t.ink : 'transparent', pressed: on ? 'true' : 'false',
+        disabled: m.off ? 'true' : 'false', op: m.off ? 0.55 : 1,
+        tierOn: '₹₹₹'.slice(0, m.tier), tierOff: '₹₹₹'.slice(m.tier), tierAria: ['', 'Low cost', 'Medium cost', 'Higher cost'][m.tier],
+        pick: function () { if (!m.off) self.setState({ model: m.id }); } };
+    });
+    var g = st.mode === 'goals';
+    v.goalsPressed = g ? 'true' : 'false'; v.generalPressed = g ? 'false' : 'true';
+    v.goalsBg = g ? t.panel2 : 'transparent'; v.goalsBorder = g ? t.ink : t.lineHi;
+    v.generalBg = g ? 'transparent' : t.panel2; v.generalBorder = g ? t.lineHi : t.ink;
+    v.modeLine = g ? 'Goals knows your plans. It logs what you did and suggests changes, and nothing moves until you tap.' : 'General is just a chat. Rocky can read your day but changes nothing in your plans.';
+    v.pickGoals = function () { self.setState({ mode: 'goals' }); };
+    v.pickGeneral = function () { self.setState({ mode: 'general' }); };
+    return v;
+  }
+}
+</script>
+</body>
+</html>
