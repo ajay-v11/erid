@@ -122,7 +122,7 @@ func serve(log *slog.Logger) error {
 		return err
 	}
 	modelsSvc := openModels(cfg, db, log)
-	rockySvc, err := rocky.New(db, cfg.DataDir, cfg.Timezone, modelsSvc)
+	rockySvc, err := rocky.New(db, cfg.DataDir, cfg.Timezone, modelsSvc, log)
 	if err != nil {
 		return err
 	}
@@ -130,10 +130,17 @@ func serve(log *slog.Logger) error {
 	go journalSvc.RunPhotoPruner(ctx, 10*time.Minute)
 	go newBackup(cfg, db, log).RunLoop(ctx, 3*time.Minute, time.Hour)
 
-	err = core.Serve(ctx, cfg.Addr, newHandler(authSvc, journalSvc, plansSvc, modelsSvc, rockySvc), log)
-	drain, cancel := context.WithTimeout(context.Background(), 5*time.Second)
-	defer cancel()
-	return errors.Join(err, rockySvc.Shutdown(drain))
+	// Rocky's replies stream over long-lived requests. Stop its turns as
+	// shutdown starts: partial replies are saved and the streams end, so
+	// the HTTP server isn't left waiting on them.
+	stopRocky := func() error {
+		drain, cancel := context.WithTimeout(context.Background(), 4*time.Second)
+		defer cancel()
+		return rockySvc.Shutdown(drain)
+	}
+	err = core.Serve(ctx, cfg.Addr, newHandler(authSvc, journalSvc, plansSvc, modelsSvc, rockySvc), log,
+		func() { _ = stopRocky() })
+	return errors.Join(err, stopRocky())
 }
 
 // openModels starts the AI models module, or returns nil (off) when there

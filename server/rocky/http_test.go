@@ -6,6 +6,8 @@ import (
 	"encoding/json"
 	"fmt"
 	"io"
+	"net"
+	"net/http"
 	"net/http/httptest"
 	"strings"
 	"testing"
@@ -53,7 +55,7 @@ func setup(t *testing.T) (*Service, *scripted) {
 	if err := core.Migrate(t.Context(), db, agent.Migrations(), Migrations()); err != nil {
 		t.Fatal(err)
 	}
-	s, err := New(db, dir, time.UTC, &models.Service{})
+	s, err := New(db, dir, time.UTC, &models.Service{}, nil)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -196,5 +198,91 @@ func TestDisconnectReplayAndStop(t *testing.T) {
 				t.Fatal(got)
 			}
 		})
+	}
+}
+
+// Shutting the server down mid-reply must not wait on the open stream:
+// the turn stops, its partial reply is saved, the stream ends with done.
+func TestShutdownDuringStream(t *testing.T) {
+	s, _ := setup(t)
+	call(t, s, "POST", "/chats", "{}", 201)
+	ln, err := net.Listen("tcp", "127.0.0.1:0")
+	if err != nil {
+		t.Fatal(err)
+	}
+	srv := &http.Server{Handler: s.handler()}
+	srv.RegisterOnShutdown(func() {
+		ctx, cancel := context.WithTimeout(context.Background(), 4*time.Second)
+		defer cancel()
+		_ = s.Shutdown(ctx)
+	})
+	go srv.Serve(ln)
+	resp, err := http.Post("http://"+ln.Addr().String()+"/api/rocky/chats/1/messages", "application/json", strings.NewReader(`{"text":"Hi"}`))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer resp.Body.Close()
+	r := bufio.NewReader(resp.Body)
+	for {
+		line, err := r.ReadString('\n')
+		if err != nil {
+			t.Fatal(err)
+		}
+		if strings.Contains(line, `"type":"delta"`) {
+			break
+		}
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	defer cancel()
+	start := time.Now()
+	if err := srv.Shutdown(ctx); err != nil {
+		t.Fatalf("shutdown: %v after %v", err, time.Since(start))
+	}
+	if d := time.Since(start); d > 2*time.Second {
+		t.Fatalf("shutdown took %v", d)
+	}
+	rest, _ := io.ReadAll(r)
+	if !strings.Contains(string(rest), `"type":"done"`) {
+		t.Fatalf("stream ended without done: %s", rest)
+	}
+	var tr api.RockyTranscript
+	if err := json.Unmarshal([]byte(call(t, s, "GET", "/chats/1", "", 200)), &tr); err != nil {
+		t.Fatal(err)
+	}
+	if tr.Running || len(tr.Messages) != 2 || tr.Messages[1].Text != "Hello" || tr.Messages[1].Partial == nil || !*tr.Messages[1].Partial {
+		t.Fatalf("%+v", tr)
+	}
+}
+
+// A cursor from an earlier boot is ignored: the whole latest turn replays,
+// stamped with the current epoch, so the client knows to reload.
+func TestStaleEpochReplaysTurn(t *testing.T) {
+	s, f := setup(t)
+	call(t, s, "POST", "/chats", "{}", 201)
+	close(f.release)
+	call(t, s, "POST", "/chats/1/messages", `{"text":"Hi"}`, 200)
+	got := call(t, s, "GET", "/chats/1/live?after=999&epoch="+s.epoch, "", 200)
+	if strings.Contains(got, "data:") {
+		t.Fatal(got)
+	}
+	got = call(t, s, "GET", "/chats/1/live?after=999&epoch=old", "", 200)
+	if !strings.Contains(got, `"type":"start"`) || !strings.Contains(got, `"epoch":"`+s.epoch+`"`) {
+		t.Fatal(got)
+	}
+}
+
+func TestFailureStatus(t *testing.T) {
+	s, _ := setup(t)
+	for err, want := range map[error]int{
+		fmt.Errorf("chat is in the trash: %w", agent.ErrState): 404,
+		agent.ErrBusy:            409,
+		off:                      503,
+		fmt.Errorf("db: locked"): 500,
+	} {
+		w := httptest.NewRecorder()
+		s.failure(w, httptest.NewRequest("POST", "/api/rocky/chats/1/messages", nil), "POST /chats/{id}/messages", err)
+		if w.Code != want {
+			t.Fatalf("%v: %d, want %d", err, w.Code, want)
+		}
 	}
 }

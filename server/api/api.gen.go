@@ -1102,7 +1102,10 @@ type RockyChat struct {
 
 // RockyEvent defines model for RockyEvent.
 type RockyEvent struct {
-	ChatId   int64         `json:"chat_id"`
+	ChatId int64 `json:"chat_id"`
+
+	// Epoch Names this run of the server. seq restarts at 1 on every boot: when epoch changes, reload the transcript instead of trusting an old cursor.
+	Epoch    string        `json:"epoch"`
 	Error    *string       `json:"error,omitempty"`
 	Fallback *bool         `json:"fallback,omitempty"`
 	Message  *RockyMessage `json:"message,omitempty"`
@@ -1363,6 +1366,9 @@ type PlansHistoryParams struct {
 // FollowRockyChatParams defines parameters for FollowRockyChat.
 type FollowRockyChatParams struct {
 	After *int64 `form:"after,omitempty" json:"after,omitempty"`
+
+	// Epoch Epoch of the after cursor. If it isn't the server's current epoch, after is ignored and the whole latest turn is replayed.
+	Epoch *string `form:"epoch,omitempty" json:"epoch,omitempty"`
 }
 
 // CreateDeviceJSONRequestBody defines body for CreateDevice for application/json ContentType.

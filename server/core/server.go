@@ -23,8 +23,10 @@ func NewMux() *http.ServeMux {
 }
 
 // Serve runs the HTTP server until ctx is cancelled, then shuts down
-// cleanly, giving in-flight requests a few seconds to finish.
-func Serve(ctx context.Context, addr string, h http.Handler, log *slog.Logger) error {
+// cleanly, giving in-flight requests a few seconds to finish. onShutdown
+// hooks run as shutdown starts, so long-lived streams can end themselves
+// instead of holding the server open.
+func Serve(ctx context.Context, addr string, h http.Handler, log *slog.Logger, onShutdown ...func()) error {
 	srv := &http.Server{
 		Addr:              addr,
 		Handler:           h,
@@ -32,6 +34,9 @@ func Serve(ctx context.Context, addr string, h http.Handler, log *slog.Logger) e
 		ReadTimeout:       30 * time.Second,
 		WriteTimeout:      60 * time.Second,
 		IdleTimeout:       120 * time.Second,
+	}
+	for _, f := range onShutdown {
+		srv.RegisterOnShutdown(f)
 	}
 	errc := make(chan error, 1)
 	go func() {

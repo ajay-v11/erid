@@ -76,9 +76,9 @@ export function createApi(opts: ApiOptions = {}) {
         readRockyEvents(unwrap(c.POST('/api/rocky/chats/{id}/messages', {
           params: { path: { id } }, body: { text }, signal, parseAs: 'stream',
         }))),
-      live: (id: number, after = 0, signal?: AbortSignal) =>
+      live: (id: number, after = 0, signal?: AbortSignal, epoch?: string) =>
         readRockyEvents(unwrap(c.GET('/api/rocky/chats/{id}/live', {
-          params: { path: { id }, query: { after } }, signal, parseAs: 'stream',
+          params: { path: { id }, query: epoch ? { after, epoch } : { after } }, signal, parseAs: 'stream',
         }))),
     },
     getDevice: () => unwrap(c.GET('/api/auth/device')),

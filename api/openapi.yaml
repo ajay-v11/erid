@@ -161,6 +161,7 @@ paths:
       operationId: followRockyChat
       parameters:
         - { name: after, in: query, schema: { type: integer, format: int64, minimum: 0 } }
+        - { name: epoch, in: query, description: "Epoch of the after cursor. If it isn't the server's current epoch, after is ignored and the whole latest turn is replayed.", schema: { type: string, maxLength: 64 } }
       responses:
         "200": { $ref: "#/components/responses/RockyStream" }
         default: { $ref: "#/components/responses/Error" }
@@ -1406,7 +1407,7 @@ components:
 
   responses:
     RockyStream:
-      description: SSE. Each data field contains a JSON RockyEvent. Resume the latest turn after its last seq. An idle chat with no remaining events returns an empty stream.
+      description: SSE. Each data field contains a JSON RockyEvent. A turn's stream ends with a done event; a stream that ends before done was cut (slow reader, restart, proxy), so resume the latest turn with after=<last seq> and its epoch. An idle chat with no remaining events returns an empty stream.
       content:
         text/event-stream:
           schema: { type: string }
@@ -1525,9 +1526,10 @@ components:
         currency: { type: string }
     RockyEvent:
       type: object
-      required: [seq, chat_id, turn, type]
+      required: [seq, epoch, chat_id, turn, type]
       properties:
         seq: { type: integer, format: int64 }
+        epoch: { type: string, description: "Names this run of the server. seq restarts at 1 on every boot: when epoch changes, reload the transcript instead of trusting an old cursor." }
         chat_id: { type: integer, format: int64 }
         turn: { type: integer, format: int64 }
         type: { type: string }

@@ -72,6 +72,7 @@ Step 5 plan, approved by the owner 2026-12-19 with all defaults. This module's s
 - Should tin keep working as a CLI against Erid's API, or be retired?
 
 ## Changelog
-- 2026-12-19 · Connected detached turns and replay to main Rocky's authenticated streaming API.
 - 2026-12-09 · Doc created.
 - 2026-12-19 · Building. Stage 0: live Sarvam and xAI tool-call check passed; fallback is per round. Stage 1B: `server/agent` engine ported from tin (`chat`, `attach`, turn logic) plus store, tool registry with module appliers, proposals and logs with undo, resumable event log, auto-compaction, trash and attachment cleanup. Tests with a fake model. Adds `golang.org/x/image` (image scaling, WebP).
+- 2026-12-19 · Connected detached turns and replay to main Rocky's authenticated streaming API.
+- 2026-12-20 · Review fixes: tests that a reader too slow for the 256-event buffer is cut (not silently skipped) and resumes from its last seq out of the kept turn log, and that a reply that can't be saved still ends with a done event carrying the error.

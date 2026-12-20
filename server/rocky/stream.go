@@ -12,6 +12,10 @@ import (
 
 // Only the subscription belongs to this HTTP request. The turn lives until
 // it completes, is stopped explicitly, or the server shuts down.
+//
+// A stream that ends without a done event was cut (a slow reader the bus
+// dropped, shutdown, a proxy). The client resumes with after=<last seq>
+// and the epoch; the bus keeps the whole latest turn, so nothing is lost.
 func (s *Service) stream(w http.ResponseWriter, r *http.Request, id, after, turn int64) {
 	replay, live, cancel := s.engine.Subscribe(id, after)
 	defer cancel()
@@ -34,7 +38,7 @@ func (s *Service) stream(w http.ResponseWriter, r *http.Request, id, after, turn
 		if e.Type == agent.EvReasoning || e.Message != nil && e.Message.Hidden {
 			return true
 		}
-		out := api.RockyEvent{Seq: e.Seq, ChatId: id, Turn: e.Turn, Type: e.Type}
+		out := api.RockyEvent{Seq: e.Seq, Epoch: s.epoch, ChatId: id, Turn: e.Turn, Type: e.Type}
 		if e.Text != "" {
 			out.Text = &e.Text
 		}
@@ -70,6 +74,18 @@ func (s *Service) stream(w http.ResponseWriter, r *http.Request, id, after, turn
 		select {
 		case <-r.Context().Done():
 			return
+		case <-s.closing:
+			// Turns have ended and published done; send what is queued.
+			for {
+				select {
+				case e, ok := <-live:
+					if !ok || !send(e) {
+						return
+					}
+				default:
+					return
+				}
+			}
 		case e, ok := <-live:
 			if !ok || !send(e) {
 				return

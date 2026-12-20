@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useCore } from '../context';
-import type { RockyEvent } from './stream';
+import { followRocky, type RockyEvent } from './stream';
 
 const chats = ['rocky', 'chats'] as const;
 const persona = ['rocky', 'persona'] as const;
@@ -44,15 +44,25 @@ export function useRockyChat(id: number) {
   const qc = useQueryClient();
   const transcript = useQuery({ queryKey: [...chats, id], queryFn: () => rocky.chat(id) });
   const stop = useMutation({ mutationFn: () => rocky.stop(id) });
-  // Never retry a POST. A dropped connection can resume by sequence instead.
+  // Never retry a POST. A cut stream resumes by sequence instead (bounded
+  // retries with backoff); a server restart reloads the transcript.
   const stream = useMutation({
     retry: false,
-    mutationFn: async (input: Follow & ({ text: string } | { after: number })) => {
-      const events = 'text' in input
+    mutationFn: (input: Follow & ({ text: string } | { after: number; epoch?: string })) => followRocky({
+      open: () => 'text' in input
         ? rocky.send(id, input.text, input.signal)
-        : rocky.live(id, input.after, input.signal);
-      for await (const event of events) input.onEvent(event);
-    },
+        : rocky.live(id, input.after, input.signal, input.epoch),
+      follow: !('text' in input),
+      ...('text' in input ? {} : { after: input.after, epoch: input.epoch }),
+      resume: (after, epoch) => rocky.live(id, after, input.signal, epoch),
+      reload: async () => {
+        const fresh = await rocky.chat(id);
+        qc.setQueryData([...chats, id], fresh);
+        return fresh;
+      },
+      onEvent: input.onEvent,
+      signal: input.signal,
+    }),
     onSettled: () => qc.invalidateQueries({ queryKey: chats }),
   });
   return { transcript, stream, stop };

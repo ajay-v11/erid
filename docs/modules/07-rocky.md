@@ -7,7 +7,8 @@ Who Rocky is in each context: system prompt, modes, tools and where the data goe
 
 ## Features · main Rocky
 - **Stage 2:** signed-in API for model availability, catalogue summaries, persona, chat creation, list, transcript, send, resume and stop. New chats use Goals and the main profile's model. The default persona is Warm coach. `rocky_persona` stores the selected tone and edited prompt. The current prompt includes the owner-local date and limits Rocky to the conversation until tools are connected.
-- **Shared client:** `api.rocky` plus `useRockyStatus`, `useRockyModels`, `useRockyPersona`, `useRockyChats` and `useRockyChat`. Keep the last complete event's `seq` to resume. Disconnecting ends only the subscription. Stop cancels the turn and keeps partial text. After a server restart, reload the saved transcript.
+- **Shared client:** `api.rocky` plus `useRockyStatus`, `useRockyModels`, `useRockyPersona`, `useRockyChats` and `useRockyChat`. Keep the last complete event's `seq` to resume. Disconnecting ends only the subscription. Stop cancels the turn and keeps partial text. A turn's stream ends with `done`; one that ends sooner was cut, and the hook resumes with `after=<last seq>&epoch=<epoch>` (up to 5 tries with backoff, then an error state). Every event carries the server's boot `epoch`: seq restarts at 1 on each boot, so a new epoch (or nothing left to replay) reloads the saved transcript instead of trusting the old cursor.
+- **Rocky off:** with no usable main model, `GET /status` returns `enabled: false` and every other `/api/rocky/*` route returns 503 `rocky_off`, so the tab can show the Rocky off board. Server shutdown stops running turns first, saving partial replies, so open streams end with `done`.
 - **The ChatGPT-style assistant:** general chat plus your goals.
 - **System prompt:** tin's approach with a small Erid prompt (who Rocky is, your goals and today), plus the tools.
 - **Modes:**
@@ -37,7 +38,8 @@ Who Rocky is in each context: system prompt, modes, tools and where the data goe
 - **5W, 6, 7:** approved chat screens and fake-provider e2e, ritual and settings integration, then a live cost check, review, deployment and a week of use.
 
 ## Changelog
-- 2026-12-19 · Approved all 18 additions. Added main chat API, persona storage, model status and client hooks. Tested disconnect, replay and stop with a scripted provider. Screens and tool packs are later stages.
-- 2026-12-19 · Recorded the approved main Rocky plan and linked the proposed designs for review.
 - 2026-12-09 · Doc created.
 - 2026-12-09 · Build order: private space and image generation (step 6) now come before Obsidian (step 7).
+- 2026-12-19 · Recorded the approved main Rocky plan and linked the proposed designs for review.
+- 2026-12-19 · Approved all 18 additions. Added main chat API, persona storage, model status and client hooks. Tested disconnect, replay and stop with a scripted provider. Screens and tool packs are later stages.
+- 2026-12-20 · Review fixes: a stream cut before `done` now throws `IncompleteStream` and `useRockyChat` resumes from the last seq (5 tries with backoff, then an error); events and `/live` carry a boot `epoch`, so a restart reloads the transcript; shutdown stops turns and ends streams as it starts, saving partial replies; server errors are logged without content; a chat trashed mid-send is 404.

@@ -3,11 +3,15 @@ package rocky
 
 import (
 	"context"
+	"crypto/rand"
 	"database/sql"
 	"embed"
+	"encoding/hex"
 	"errors"
 	"io/fs"
+	"log/slog"
 	"path/filepath"
+	"sync"
 	"time"
 
 	"github.com/ajay-v11/erid/server/agent"
@@ -33,29 +37,48 @@ type Service struct {
 	zone      *time.Location
 	client    func(context.Context) (agent.LLM, error)
 	catalogue func(context.Context) ([]models.Model, error)
+	log       *slog.Logger
+
+	// epoch names this run of the server. Event seq restarts at 1 on every
+	// boot, so a client holding an old cursor must see that and reload.
+	epoch   string
+	closing chan struct{} // closed once shutdown has stopped every turn
+	once    sync.Once
 }
 
-func New(db *sql.DB, dir string, zone *time.Location, m *models.Service) (*Service, error) {
+func New(db *sql.DB, dir string, zone *time.Location, m *models.Service, log *slog.Logger) (*Service, error) {
 	if m == nil {
 		return nil, nil
+	}
+	if log == nil {
+		log = slog.Default()
 	}
 	store, err := agent.NewSQLiteStore(db, filepath.Join(dir, "attachments"), nil)
 	if err != nil {
 		return nil, err
 	}
-	engine, err := agent.New(agent.Options{Store: store})
+	engine, err := agent.New(agent.Options{Store: store, Log: log})
 	if err != nil {
 		return nil, err
 	}
-	return &Service{db: db, engine: engine, zone: zone, catalogue: m.Models,
+	b := make([]byte, 8)
+	_, _ = rand.Read(b)
+	return &Service{db: db, engine: engine, zone: zone, catalogue: m.Models, log: log,
+		epoch: hex.EncodeToString(b), closing: make(chan struct{}),
 		client: func(ctx context.Context) (agent.LLM, error) { return m.Client(ctx, profile) }}, nil
 }
 
+// Shutdown stops every running turn, waits for partial replies to be saved
+// (their done events reach open streams), then ends every open stream. Run
+// it when the HTTP server starts shutting down, so streams don't hold the
+// server open. It is safe to call more than once.
 func (s *Service) Shutdown(ctx context.Context) error {
 	if s == nil {
 		return nil
 	}
-	return s.engine.Shutdown(ctx)
+	err := s.engine.Shutdown(ctx)
+	s.once.Do(func() { close(s.closing) })
+	return err
 }
 
 func (s *Service) persona(ctx context.Context) (api.RockyPersona, error) {

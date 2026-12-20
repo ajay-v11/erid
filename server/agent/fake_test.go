@@ -36,7 +36,11 @@ type fakeBackend struct {
 	always *reply
 }
 
-func (f *fakeBackend) script(r ...reply) { f.mu.Lock(); f.replies = append(f.replies, r...); f.mu.Unlock() }
+func (f *fakeBackend) script(r ...reply) {
+	f.mu.Lock()
+	f.replies = append(f.replies, r...)
+	f.mu.Unlock()
+}
 
 func (f *fakeBackend) requests() []llm.Request {
 	f.mu.Lock()
@@ -297,7 +301,9 @@ func newHarness(t *testing.T, mod func(*Options)) *harness {
 
 var allTools = []string{"read_x", "slow", "log_kv", "propose_kv", "propose_other"}
 
-func (h *harness) cfg() TurnConfig { return TurnConfig{LLM: h.llm, System: "You are Rocky.", Tools: allTools} }
+func (h *harness) cfg() TurnConfig {
+	return TurnConfig{LLM: h.llm, System: "You are Rocky.", Tools: allTools}
+}
 
 func (h *harness) chat() Chat {
 	h.t.Helper()

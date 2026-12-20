@@ -1296,6 +1296,8 @@ export interface components {
         RockyEvent: {
             /** Format: int64 */
             seq: number;
+            /** @description Names this run of the server. seq restarts at 1 on every boot: when epoch changes, reload the transcript instead of trusting an old cursor. */
+            epoch: string;
             /** Format: int64 */
             chat_id: number;
             /** Format: int64 */
@@ -1962,7 +1964,7 @@ export interface components {
         };
     };
     responses: {
-        /** @description SSE. Each data field contains a JSON RockyEvent. Resume the latest turn after its last seq. An idle chat with no remaining events returns an empty stream. */
+        /** @description SSE. Each data field contains a JSON RockyEvent. A turn's stream ends with a done event; a stream that ends before done was cut (slow reader, restart, proxy), so resume the latest turn with after=<last seq> and its epoch. An idle chat with no remaining events returns an empty stream. */
         RockyStream: {
             headers: {
                 [name: string]: unknown;
@@ -2275,6 +2277,8 @@ export interface operations {
         parameters: {
             query?: {
                 after?: number;
+                /** @description Epoch of the after cursor. If it isn't the server's current epoch, after is ignored and the whole latest turn is replayed. */
+                epoch?: string;
             };
             header?: never;
             path: {

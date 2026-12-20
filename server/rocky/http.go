@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"errors"
 	"io"
+	"log/slog"
 	"net/http"
 	"strconv"
 	"strings"
@@ -32,7 +33,7 @@ func (s *Service) handler() http.Handler {
 			w.Header().Set("Content-Type", "application/json")
 			result, err := s.handle(w, r, pattern)
 			if err != nil {
-				failure(w, err)
+				s.failure(w, r, pattern, err)
 				return
 			}
 			if result == nil {
@@ -50,17 +51,27 @@ func (s *Service) handler() http.Handler {
 var invalid = errors.New("invalid input")
 var off = errors.New("Rocky is off")
 
-func failure(w http.ResponseWriter, err error) {
+// failure writes the error response. Server errors are logged with the
+// route and chat id only: never message text, prompts or keys.
+func (s *Service) failure(w http.ResponseWriter, r *http.Request, route string, err error) {
 	status, code, msg := 500, api.Internal, "Something went wrong"
 	switch {
 	case errors.Is(err, invalid), errors.Is(err, agent.ErrEmpty):
 		status, code, msg = 400, api.BadRequest, "Invalid request"
-	case errors.Is(err, agent.ErrNotFound):
+	case errors.Is(err, agent.ErrNotFound), errors.Is(err, agent.ErrState):
+		// ErrState: the chat was trashed between our check and Start.
 		status, code, msg = 404, api.NotFound, "Chat not found"
 	case errors.Is(err, agent.ErrBusy):
 		status, code, msg = 409, api.Conflict, "Reply already running"
 	case errors.Is(err, off):
 		status, code, msg = 503, api.RockyOff, off.Error()
+	}
+	if status == 500 {
+		log := slog.Default()
+		if s != nil {
+			log = s.log
+		}
+		log.Error("rocky: request failed", "route", route, "chat", r.PathValue("id"), "err", err)
 	}
 	w.WriteHeader(status)
 	_ = json.NewEncoder(w).Encode(api.Error{Error: code, Message: msg})
@@ -172,6 +183,11 @@ func (s *Service) handle(w http.ResponseWriter, r *http.Request, route string) (
 			if err != nil || after < 0 {
 				return nil, invalid
 			}
+		}
+		// A cursor from another boot means nothing here (seq restarted):
+		// replay the whole latest turn; its events carry the new epoch.
+		if epoch := r.URL.Query().Get("epoch"); epoch != "" && epoch != s.epoch {
+			after = 0
 		}
 		s.stream(w, r, id, after, 0)
 	case "POST /chats/{id}/messages":
