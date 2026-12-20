@@ -225,12 +225,20 @@ func (s *Service) Apply(ctx context.Context, ops []Op, base Fingerprint) (Result
 }
 
 // Undo restores what an apply changed, when the rows still match after.
+// The rows checked come from the undo ops themselves, not from after.Keys,
+// so a mismatched after can't skip the check. Undo returns ErrStale when a
+// row changed since the apply, when something now uses a goal, roadmap item
+// or phase the apply created, or when a created phase has started.
 func (s *Service) Undo(ctx context.Context, undo []Op, after Fingerprint) error {
 	if err := checkOps(undo, true); err != nil {
 		return err
 	}
+	var keys []string
+	for _, op := range undo {
+		keys = append(keys, op.Restore.keys()...)
+	}
 	_, err := run(s, ctx, func(w work) (struct{}, error) {
-		now, err := w.fingerprint(after.Keys)
+		now, err := w.fingerprint(keys)
 		if err != nil {
 			return struct{}{}, err
 		}
@@ -239,12 +247,49 @@ func (s *Service) Undo(ctx context.Context, undo []Op, after Fingerprint) error 
 		}
 		for _, op := range undo {
 			if err := w.restore(*op.Restore); err != nil {
+				if isForeignKey(err) {
+					return struct{}{}, ErrStale
+				}
 				return struct{}{}, err
 			}
 		}
 		return struct{}{}, nil
 	})
 	return err
+}
+
+// keys names the rows r restores and deletes, in the order Apply hashed them.
+func (r Restore) keys() []string {
+	var out []string
+	for _, t := range r.State.Tasks {
+		out = append(out, "task:"+strconv.FormatInt(t.ID, 10))
+	}
+	for _, d := range r.State.Days {
+		out = append(out, "day:"+d.Day)
+	}
+	for _, ws := range r.State.Weeks {
+		out = append(out, "week:"+ws.Week)
+	}
+	for _, m := range r.State.Months {
+		out = append(out, "month:"+m.Month)
+	}
+	for _, g := range r.State.Goals {
+		out = append(out, "goal:"+strconv.FormatInt(g.ID, 10))
+	}
+	for _, i := range r.State.Items {
+		out = append(out, "item:"+strconv.FormatInt(i.ID, 10))
+	}
+	if r.State.Phases != nil {
+		out = append(out, "phases:")
+	}
+	for _, p := range r.State.Created {
+		out = append(out, "phase:"+strconv.FormatInt(p.ID, 10))
+	}
+	return append(out, r.Created...)
+}
+
+func isForeignKey(err error) bool {
+	return err != nil && strings.Contains(err.Error(), "FOREIGN KEY constraint failed")
 }
 
 // dryKeys applies ops under a savepoint to learn which rows they touch.
@@ -631,6 +676,18 @@ func (w work) restore(r Restore) error {
 		}
 		created[kind] = append(created[kind], id)
 	}
+	// A created phase that has started is fixed; it can't be taken back.
+	for _, id := range created["phase"] {
+		var start string
+		switch err := w.row(`SELECT start FROM plans_phases WHERE id = ?`, id).Scan(&start); {
+		case err == nil:
+			if start <= dayKey(w.now) {
+				return ErrStale
+			}
+		case !errors.Is(err, sql.ErrNoRows):
+			return err
+		}
+	}
 	for _, id := range created["task"] {
 		if err := w.exec(`DELETE FROM plans_tasks WHERE id = ?`, id); err != nil {
 			return err
@@ -719,24 +776,19 @@ func (w work) restore(r Restore) error {
 	}
 	sort.Slice(ids, func(i, j int) bool { return ids[i] < ids[j] })
 	for _, id := range ids {
+		// The target at the old position must still be one for this task's goal.
+		var match bool
+		if err := w.row(`SELECT EXISTS (SELECT 1 FROM plans_week_targets wt, plans_tasks t
+			WHERE wt.week = ? AND wt.position = ? AND t.id = ? AND json_extract(wt.target, '$.goal_id') IS t.goal_id)`,
+			weeks[id], placements[id].Target, id).Scan(&match); err != nil {
+			return err
+		}
+		if !match {
+			return ErrStale
+		}
 		if err := w.exec(`INSERT INTO plans_week_placements (task_id, week, target_position) VALUES (?, ?, ?)
 			ON CONFLICT (task_id) DO UPDATE SET week = excluded.week, target_position = excluded.target_position`,
 			id, weeks[id], placements[id].Target); err != nil {
-			return err
-		}
-	}
-	madeItems := created["item"]
-	sort.Slice(madeItems, func(i, j int) bool { return madeItems[i] > madeItems[j] })
-	for _, id := range madeItems {
-		if err := w.exec(`DELETE FROM plans_roadmap_items WHERE id = ?`, id); err != nil {
-			return err
-		}
-	}
-	for _, id := range created["goal"] {
-		if err := w.exec(`DELETE FROM plans_roadmap_items WHERE goal_id = ?`, id); err != nil {
-			return err
-		}
-		if err := w.exec(`DELETE FROM plans_goals WHERE id = ?`, id); err != nil {
 			return err
 		}
 	}
@@ -747,6 +799,7 @@ func (w work) restore(r Restore) error {
 			}
 		}
 	}
+	// Phases go before goals so their targets no longer count as uses.
 	for _, id := range created["phase"] {
 		if err := w.exec(`DELETE FROM plans_rituals WHERE kind = 'phase-end' AND period = ?`, strconv.FormatInt(id, 10)); err != nil {
 			return err
@@ -754,6 +807,47 @@ func (w work) restore(r Restore) error {
 		if err := w.exec(`DELETE FROM plans_phases WHERE id = ?`, id); err != nil {
 			return err
 		}
+	}
+	madeItems := created["item"]
+	sort.Slice(madeItems, func(i, j int) bool { return madeItems[i] > madeItems[j] })
+	for _, id := range madeItems {
+		if err := w.refuseInUse("roadmap_item_id", id); err != nil {
+			return err
+		}
+		if err := w.exec(`DELETE FROM plans_roadmap_items WHERE id = ?`, id); err != nil {
+			return err
+		}
+	}
+	for _, id := range created["goal"] {
+		if err := w.refuseInUse("goal_id", id); err != nil {
+			return err
+		}
+		if err := w.exec(`DELETE FROM plans_roadmap_items WHERE goal_id = ?`, id); err != nil {
+			return err
+		}
+		if err := w.exec(`DELETE FROM plans_goals WHERE id = ?`, id); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+// refuseInUse returns ErrStale when a task or a week, month or phase target
+// still names the goal or roadmap item (field is goal_id or roadmap_item_id).
+// Targets hold these IDs in JSON, so no foreign key guards them.
+func (w work) refuseInUse(field string, id int64) error {
+	path := "$." + field
+	var used bool
+	err := w.row(`SELECT EXISTS (SELECT 1 FROM plans_tasks WHERE `+field+` = ?1)
+		OR EXISTS (SELECT 1 FROM plans_week_targets WHERE json_extract(target, ?2) = ?1)
+		OR EXISTS (SELECT 1 FROM plans_months m, json_each(m.targets) j WHERE json_extract(j.value, ?2) = ?1)
+		OR EXISTS (SELECT 1 FROM plans_phases p, json_each(p.targets) j WHERE json_extract(j.value, ?2) = ?1)`,
+		id, path).Scan(&used)
+	if err != nil {
+		return err
+	}
+	if used {
+		return ErrStale
 	}
 	return nil
 }

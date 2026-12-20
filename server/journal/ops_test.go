@@ -177,3 +177,60 @@ func TestJournalOps(t *testing.T) {
 		t.Fatalf("moments: %+v", got.Moments)
 	}
 }
+
+// A stale draft that already has the appended words inside a longer line,
+// or the same line from before, still gets the appended paragraph back.
+func TestAppendMergeIsExact(t *testing.T) {
+	h := newHarness(t, true)
+	loaded := h.save("Ran 5k today.", 0, 200)
+	h.now = h.now.Add(time.Second)
+	if _, err := h.journal.AppendEntry(t.Context(), day, "Ran 5k"); err != nil {
+		t.Fatal(err)
+	}
+	want := "Ran 5k today. Felt good.\n\nRan 5k"
+	if got := h.save("Ran 5k today. Felt good.", loaded.UpdatedAt, 200); got.Text == nil || h.entry() != want {
+		t.Fatalf("append inside a longer line was dropped: %+v / %q", got, h.entry())
+	}
+	// Re-saving the merged text from the same stale base adds no copy.
+	if got := h.save(want, loaded.UpdatedAt, 200); got.Text != nil || h.entry() != want {
+		t.Fatalf("merged re-save: %+v / %q", got, h.entry())
+	}
+
+	h.now = h.now.Add(time.Second)
+	loaded = h.save("Tea.", 0, 200)
+	h.now = h.now.Add(time.Second)
+	if _, err := h.journal.AppendEntry(t.Context(), day, "Tea."); err != nil {
+		t.Fatal(err)
+	}
+	if got := h.save("Tea.", loaded.UpdatedAt, 200); got.Text == nil || h.entry() != "Tea.\n\nTea." {
+		t.Fatalf("same paragraph from before: %+v / %q", got, h.entry())
+	}
+}
+
+// Pruning month-old appends on one day doesn't make another day stale.
+func TestAppendPruneKeepsOtherDaysFresh(t *testing.T) {
+	h := newHarness(t, true)
+	ctx := t.Context()
+	if _, err := h.journal.AppendEntry(ctx, "2026-11-01", "Old note."); err != nil {
+		t.Fatal(err)
+	}
+	h.now = h.now.Add(31 * 24 * time.Hour)
+	ops := []journal.Op{{Op: "mood.set", Day: "2026-11-01", Value: new(int), Word: "late"}}
+	preview, err := h.journal.Preview(ctx, ops)
+	if err != nil || !preview.OK {
+		t.Fatalf("preview: %+v %v", preview, err)
+	}
+	if _, err := h.journal.AppendEntry(ctx, "2027-01-11", "New note."); err != nil {
+		t.Fatal(err)
+	}
+	res, err := h.journal.Apply(ctx, ops, preview.Base)
+	if err != nil {
+		t.Fatalf("apply after an unrelated prune: %v", err)
+	}
+	if _, err := h.journal.AppendEntry(ctx, "2027-01-12", "Another."); err != nil {
+		t.Fatal(err)
+	}
+	if err := h.journal.Undo(ctx, res.Undo, res.After); err != nil {
+		t.Fatalf("undo after an unrelated append: %v", err)
+	}
+}

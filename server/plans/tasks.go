@@ -134,6 +134,9 @@ func (w work) updateTask(id int64, in api.PlansTaskInput) (api.PlansTask, error)
 	}
 	w.rec.touch("task", id)
 	if value(in.GoalId, 0) != value(old.GoalId, 0) || value(in.RoadmapItemId, 0) != value(old.RoadmapItemId, 0) {
+		if err := w.touchPlacedWeek(id, ""); err != nil {
+			return old, err
+		}
 		if err := w.exec(`DELETE FROM plans_week_placements WHERE task_id = ?`, id); err != nil {
 			return old, err
 		}
@@ -234,6 +237,9 @@ func (w work) move(t api.PlansTask, to time.Time) error {
 		return nil
 	}
 	w.rec.touch("task", t.Id)
+	if err := w.touchPlacedWeek(t.Id, weekKey(to)); err != nil {
+		return err
+	}
 	if err := w.exec(`UPDATE plans_tasks SET day = ?1, moved_from_day = day,
 		position = (SELECT coalesce(max(position)+1, 0) FROM plans_tasks WHERE day = ?1) WHERE id = ?2`,
 		next, t.Id); err != nil {
@@ -244,6 +250,26 @@ func (w work) move(t api.PlansTask, to time.Time) error {
 		return err
 	}
 	return w.exec(`DELETE FROM plans_week_placements WHERE task_id = ? AND week <> ?`, t.Id, weekKey(to))
+}
+
+// touchPlacedWeek records the week a task is placed in, unless it is keep,
+// before the placement is dropped. Undo restores the placement only if that
+// week's targets are unchanged.
+func (w work) touchPlacedWeek(id int64, keep string) error {
+	if w.rec == nil {
+		return nil
+	}
+	var week string
+	switch err := w.row(`SELECT week FROM plans_week_placements WHERE task_id = ?`, id).Scan(&week); {
+	case errors.Is(err, sql.ErrNoRows):
+		return nil
+	case err != nil:
+		return err
+	}
+	if week != keep {
+		w.rec.touch("week", week)
+	}
+	return nil
 }
 
 func (w work) moveTask(id int64, day string) (api.PlansTask, error) {

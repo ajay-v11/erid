@@ -52,3 +52,4 @@ The daily diary: how the day went, mood, small moments. Usable on its own before
 - 2026-12-11 · review fixes: transfer deadlines, upload formats and expiry, entry deletion and limits, prefix search, autosave cache updates, global CSRF, JSON 404s, server timezone and `createApi`.
 - 2026-12-11 · web screens for Today, day reading and writing, past days, search, mood, photo moments, and the journal-only evening ritual.
 - 2026-12-11 · web review fixes: navigation-safe autosave and draft recovery, stale refetch cancellation, shared editor labels, scaled and oriented JPEG uploads with object URL previews, focus restoration, and Markdown emphasis.
+- 2026-12-20 · review fixes: a stale draft gets an appended paragraph back unless it already has as many copies on lines of their own as the stored entry (a draft line merely containing the words no longer counts); pruning old appends on one day no longer makes Preview/Apply/Undo on another day stale.

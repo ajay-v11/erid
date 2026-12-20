@@ -80,19 +80,25 @@ const maxEntryBytes = 1 << 20
 func (s *Service) setEntry(ctx context.Context, tx *sql.Tx, day, text string, base *int64) (EntrySaved, error) {
 	sent := text
 	if base != nil {
-		// Don't resurrect paragraphs removed by an editor that saw them.
-		rows, err := tx.QueryContext(ctx, `SELECT a.text FROM journal_appends a
-			JOIN journal_entries e ON e.day = a.day
-			WHERE a.day = ? AND a.at > ? AND instr(e.text, a.text) > 0 ORDER BY a.id`, day, *base)
+		var stored string
+		if err := tx.QueryRowContext(ctx, `SELECT text FROM journal_entries WHERE day = ?`, day).Scan(&stored); err != nil &&
+			!errors.Is(err, sql.ErrNoRows) {
+			return EntrySaved{}, err
+		}
+		rows, err := tx.QueryContext(ctx, `SELECT text FROM journal_appends WHERE day = ? AND at > ? ORDER BY id`, day, *base)
 		if err != nil {
 			return EntrySaved{}, err
 		}
+		// An appended paragraph goes back when the stored entry has more
+		// copies of it than the draft. So one an editor saw and removed
+		// stays gone, and a draft line that merely contains it doesn't count.
 		if err := eachRow(rows, func() error {
 			var added string
 			if err := rows.Scan(&added); err != nil {
 				return err
 			}
-			if !strings.Contains(text, strings.TrimSpace(added)) {
+			added = strings.TrimSpace(added)
+			if paragraphs(text, added) < paragraphs(stored, added) {
 				text = joinEntry(text, added)
 			}
 			return nil
@@ -119,6 +125,28 @@ func (s *Service) setEntry(ctx context.Context, tx *sql.Tx, day, text string, ba
 			text = excluded.text
 		RETURNING updated_at`, day, text, out.UpdatedAt, out.UpdatedAt).Scan(&out.UpdatedAt)
 	return out, err
+}
+
+// paragraphs counts the places p stands on lines of its own in text: each
+// copy starts at the start of a line and ends at the end of one.
+func paragraphs(text, p string) int {
+	n := 0
+	for i := 0; p != ""; {
+		j := strings.Index(text[i:], p)
+		if j < 0 {
+			break
+		}
+		start, end := i+j, i+j+len(p)
+		before := strings.TrimRight(text[:start], " \t")
+		after := strings.TrimLeft(text[end:], " \t\r")
+		if (before == "" || strings.HasSuffix(before, "\n")) && (after == "" || strings.HasPrefix(after, "\n")) {
+			n++
+			i = end
+		} else {
+			i = start + 1
+		}
+	}
+	return n
 }
 
 func joinEntry(text, added string) string {

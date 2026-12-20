@@ -173,7 +173,14 @@ func (s *Service) snapshot(ctx context.Context, tx *sql.Tx, days []string) ([]da
 		}
 		out[i] = d
 	}
-	raw, err := json.Marshal(out)
+	// LastAppend is left out of the hash: an append always changes the entry,
+	// and pruning old appends on other days must not make this day stale.
+	hashed := make([]dayState, len(out))
+	for i, d := range out {
+		d.LastAppend = 0
+		hashed[i] = d
+	}
+	raw, err := json.Marshal(hashed)
 	sum := sha256.Sum256(raw)
 	return out, hex.EncodeToString(sum[:16]), err
 }
