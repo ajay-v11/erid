@@ -18,6 +18,9 @@ type Chat struct {
 	CreatedAt   time.Time  `json:"created_at"`
 	UpdatedAt   time.Time  `json:"updated_at"`
 	TrashedAt   *time.Time `json:"trashed_at,omitempty"`
+	// Messages counts the ones the owner sees (theirs and the replies).
+	// Only Chats fills it.
+	Messages int `json:"messages,omitempty"`
 }
 
 // ChatPatch changes a chat's settings; nil fields stay as they are.

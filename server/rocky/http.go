@@ -23,7 +23,8 @@ func (s *Service) handler() http.Handler {
 	mux := http.NewServeMux()
 	for _, pattern := range []string{
 		"GET /status", "GET /models", "GET /persona", "PUT /persona",
-		"GET /chats", "POST /chats", "GET /chats/{id}", "PATCH /chats/{id}",
+		"GET /chats", "POST /chats", "GET /chats/{id}", "PATCH /chats/{id}", "DELETE /chats/{id}",
+		"POST /chats/{id}/restore", "GET /trash", "DELETE /trash", "DELETE /trash/{id}",
 		"POST /chats/{id}/messages", "GET /chats/{id}/live", "POST /chats/{id}/stop",
 		"GET /chats/{id}/proposals",
 		"POST /proposals/{id}/apply", "POST /proposals/{id}/preview", "POST /proposals/{id}/recheck",
@@ -122,7 +123,8 @@ func (s *Service) handle(w http.ResponseWriter, r *http.Request, route string) (
 			return api.RockyStatus{}, nil
 		}
 		m := publicModel(client.Model())
-		return api.RockyStatus{Enabled: true, Model: &m}, nil
+		limit := ContextLimit
+		return api.RockyStatus{Enabled: true, Model: &m, ContextLimit: &limit}, nil
 	}
 	if s == nil {
 		return nil, off
@@ -149,8 +151,8 @@ func (s *Service) handle(w http.ResponseWriter, r *http.Request, route string) (
 		_, err := s.db.ExecContext(ctx, `INSERT INTO rocky_persona(id,tone,prompt) VALUES(1,?,?)
  ON CONFLICT(id) DO UPDATE SET tone=excluded.tone,prompt=excluded.prompt`, p.Tone, p.Prompt)
 		return p, err
-	case "GET /chats":
-		chats, err := store.Chats(ctx, profile, false)
+	case "GET /chats", "GET /trash":
+		chats, err := store.Chats(ctx, profile, route == "GET /trash")
 		if err != nil {
 			return nil, err
 		}
@@ -173,6 +175,12 @@ func (s *Service) handle(w http.ResponseWriter, r *http.Request, route string) (
 		}
 		c, err := store.CreateChat(ctx, agent.Chat{Profile: profile, Mode: string(mode), Title: "New chat"})
 		return publicChat(c), err
+	case "DELETE /trash":
+		if _, err := s.engine.EmptyTrash(ctx, profile); err != nil {
+			return nil, err
+		}
+		w.WriteHeader(204)
+		return nil, nil
 	}
 	id, err := strconv.ParseInt(r.PathValue("id"), 10, 64)
 	if err != nil || id < 1 {
@@ -182,10 +190,32 @@ func (s *Service) handle(w http.ResponseWriter, r *http.Request, route string) (
 	if err != nil {
 		return nil, err
 	}
-	if c.Profile != profile || c.TrashedAt != nil {
+	// Restore and delete forever work on the trash; everything else on
+	// chats that aren't in it.
+	inTrash := route == "POST /chats/{id}/restore" || route == "DELETE /trash/{id}"
+	if c.Profile != profile || (c.TrashedAt != nil) != inTrash {
 		return nil, agent.ErrNotFound
 	}
 	switch route {
+	case "DELETE /chats/{id}":
+		if err := s.engine.Trash(ctx, id); err != nil {
+			return nil, err
+		}
+		w.WriteHeader(204)
+	case "POST /chats/{id}/restore":
+		if !decode(w, r, &struct{}{}) {
+			return nil, invalid
+		}
+		if err := s.engine.Restore(ctx, id); err != nil {
+			return nil, err
+		}
+		c, err := store.Chat(ctx, id)
+		return publicChat(c), err
+	case "DELETE /trash/{id}":
+		if err := s.engine.Delete(ctx, id); err != nil {
+			return nil, err
+		}
+		w.WriteHeader(204)
 	case "GET /chats/{id}":
 		running := s.engine.Running(id)
 		rows, err := store.Messages(ctx, id)
@@ -201,11 +231,22 @@ func (s *Service) handle(w http.ResponseWriter, r *http.Request, route string) (
 		return out, nil
 	case "PATCH /chats/{id}":
 		var in api.RockyChatPatch
-		if !decode(w, r, &in) || !in.Mode.Valid() {
+		if !decode(w, r, &in) || in.Mode == nil && in.Title == nil || in.Mode != nil && !in.Mode.Valid() {
 			return nil, invalid
 		}
-		mode := string(in.Mode)
-		c, err := store.UpdateChat(ctx, id, agent.ChatPatch{Mode: &mode})
+		var patch agent.ChatPatch
+		if in.Mode != nil {
+			mode := string(*in.Mode)
+			patch.Mode = &mode
+		}
+		if in.Title != nil {
+			title := strings.Join(strings.Fields(*in.Title), " ")
+			if title == "" || utf8.RuneCountInString(title) > 120 {
+				return nil, invalid
+			}
+			patch.Title = &title
+		}
+		c, err := store.UpdateChat(ctx, id, patch)
 		return publicChat(c), err
 	case "GET /chats/{id}/proposals":
 		rows, err := s.engine.Proposals(ctx, id)

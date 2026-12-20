@@ -1256,10 +1256,16 @@ type RockyChat struct {
 	CreatedAt time.Time `json:"created_at"`
 	Id        int64     `json:"id"`
 
+	// Messages Messages the owner sees (theirs and Rocky's). In the chat list and trash only.
+	Messages *int `json:"messages,omitempty"`
+
 	// Mode Goals reads and changes plans and the journal; General chats and only glances at today, progress and recent journal days.
-	Mode      RockyMode `json:"mode"`
-	Title     string    `json:"title"`
-	UpdatedAt time.Time `json:"updated_at"`
+	Mode  RockyMode `json:"mode"`
+	Title string    `json:"title"`
+
+	// TrashedAt In the trash since (trash list only).
+	TrashedAt *time.Time `json:"trashed_at,omitempty"`
+	UpdatedAt time.Time  `json:"updated_at"`
 }
 
 // RockyChatInput defines model for RockyChatInput.
@@ -1271,7 +1277,10 @@ type RockyChatInput struct {
 // RockyChatPatch defines model for RockyChatPatch.
 type RockyChatPatch struct {
 	// Mode Goals reads and changes plans and the journal; General chats and only glances at today, progress and recent journal days.
-	Mode RockyMode `json:"mode"`
+	Mode *RockyMode `json:"mode,omitempty"`
+
+	// Title Trimmed; blank is refused.
+	Title *string `json:"title,omitempty"`
 }
 
 // RockyEvent defines model for RockyEvent.
@@ -1438,8 +1447,10 @@ type RockyReceipt struct {
 
 // RockyStatus defines model for RockyStatus.
 type RockyStatus struct {
-	Enabled bool        `json:"enabled"`
-	Model   *RockyModel `json:"model,omitempty"`
+	// ContextLimit Input tokens a call aims to stay near (prompt, tools, brief and history). A reply's `context` is measured against it.
+	ContextLimit *int        `json:"context_limit,omitempty"`
+	Enabled      bool        `json:"enabled"`
+	Model        *RockyModel `json:"model,omitempty"`
 }
 
 // RockyToolType read: looked something up. log: applied at once, with Undo (the Logged receipt). propose: a card that waits for Apply.
@@ -1817,6 +1828,9 @@ type UpdateRockyChatJSONRequestBody = RockyChatPatch
 
 // SendRockyMessageJSONRequestBody defines body for SendRockyMessage for application/json ContentType.
 type SendRockyMessageJSONRequestBody = RockyInput
+
+// RestoreRockyChatJSONRequestBody defines body for RestoreRockyChat for application/json ContentType.
+type RestoreRockyChatJSONRequestBody = Empty
 
 // StopRockyChatJSONRequestBody defines body for StopRockyChat for application/json ContentType.
 type StopRockyChatJSONRequestBody = Empty

@@ -80,11 +80,66 @@ export interface paths {
         get: operations["rockyChat"];
         put?: never;
         post?: never;
+        /** @description Move the chat to the trash. A running reply is stopped first. Its proposals can't be acted on until it is restored. */
+        delete: operations["trashRockyChat"];
+        options?: never;
+        head?: never;
+        /** @description Rename the chat or change its mode (the next message uses it). Send at least one. */
+        patch: operations["updateRockyChat"];
+        trace?: never;
+    };
+    "/api/rocky/chats/{id}/restore": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["RockyChatID"];
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["restoreRockyChat"];
         delete?: never;
         options?: never;
         head?: never;
-        /** @description Change the chat's mode. The next message uses it. */
-        patch: operations["updateRockyChat"];
+        patch?: never;
+        trace?: never;
+    };
+    "/api/rocky/trash": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["rockyTrash"];
+        put?: never;
+        post?: never;
+        /** @description Delete every chat in the trash for good, with their messages, attachments and proposals. */
+        delete: operations["emptyRockyTrash"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/rocky/trash/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["RockyChatID"];
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** @description Delete one chat in the trash for good. A chat that isn't in the trash is 404. */
+        delete: operations["deleteRockyChat"];
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/api/rocky/chats/{id}/messages": {
@@ -1371,6 +1426,8 @@ export interface components {
         RockyStatus: {
             enabled: boolean;
             model?: components["schemas"]["RockyModel"];
+            /** @description Input tokens a call aims to stay near (prompt, tools, brief and history). A reply's `context` is measured against it. */
+            context_limit?: number;
         };
         RockyModel: {
             /** Format: int64 */
@@ -1394,7 +1451,9 @@ export interface components {
             mode?: components["schemas"]["RockyMode"];
         };
         RockyChatPatch: {
-            mode: components["schemas"]["RockyMode"];
+            mode?: components["schemas"]["RockyMode"];
+            /** @description Trimmed; blank is refused. */
+            title?: string;
         };
         RockyChat: {
             /** Format: int64 */
@@ -1405,6 +1464,13 @@ export interface components {
             created_at: string;
             /** Format: date-time */
             updated_at: string;
+            /**
+             * Format: date-time
+             * @description In the trash since (trash list only).
+             */
+            trashed_at?: string;
+            /** @description Messages the owner sees (theirs and Rocky's). In the chat list and trash only. */
+            messages?: number;
         };
         RockyInput: {
             text: string;
@@ -2515,6 +2581,27 @@ export interface operations {
             default: components["responses"]["Error"];
         };
     };
+    trashRockyChat: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["RockyChatID"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description In the trash. */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            default: components["responses"]["Error"];
+        };
+    };
     updateRockyChat: {
         parameters: {
             query?: never;
@@ -2538,6 +2625,90 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["RockyChat"];
                 };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    restoreRockyChat: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["RockyChatID"];
+            };
+            cookie?: never;
+        };
+        requestBody: components["requestBodies"]["Empty"];
+        responses: {
+            /** @description The chat, back in the list. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RockyChat"];
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    rockyTrash: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Chats in the trash, most recently trashed first, each with trashed_at. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RockyChat"][];
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    emptyRockyTrash: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The trash is empty. */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    deleteRockyChat: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["RockyChatID"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Deleted. */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             default: components["responses"]["Error"];
         };

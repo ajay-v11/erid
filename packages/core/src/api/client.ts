@@ -76,6 +76,16 @@ export function createApi(opts: ApiOptions = {}) {
       chat: (id: number) => unwrap(c.GET('/api/rocky/chats/{id}', { params: { path: { id } } })),
       setMode: (id: number, mode: Schemas['RockyMode']) =>
         unwrap(c.PATCH('/api/rocky/chats/{id}', { params: { path: { id } }, body: { mode } })),
+      rename: (id: number, title: string) =>
+        unwrap(c.PATCH('/api/rocky/chats/{id}', { params: { path: { id } }, body: { title } })),
+      /** Move a chat to the trash (a running reply stops first). */
+      trash: (id: number) => unwrap(c.DELETE('/api/rocky/chats/{id}', { params: { path: { id } } })),
+      restore: (id: number) =>
+        unwrap(c.POST('/api/rocky/chats/{id}/restore', { params: { path: { id } }, body: empty })),
+      trashed: () => unwrap(c.GET('/api/rocky/trash')),
+      /** Delete a chat in the trash for good. */
+      deleteForever: (id: number) => unwrap(c.DELETE('/api/rocky/trash/{id}', { params: { path: { id } } })),
+      emptyTrash: () => unwrap(c.DELETE('/api/rocky/trash')),
       proposals: (id: number) => unwrap(c.GET('/api/rocky/chats/{id}/proposals', { params: { path: { id } } })),
       /** Apply a pending card, with tweaked ops if given. Stale throws ApiError `stale` carrying the proposal. */
       apply: (id: number, ops?: Schemas['RockyApplyInput']['ops']) =>

@@ -182,6 +182,23 @@ func (e *Engine) Delete(ctx context.Context, chatID int64) error {
 	return nil
 }
 
+// EmptyTrash deletes every chat a profile has in the trash and returns
+// how many it deleted.
+func (e *Engine) EmptyTrash(ctx context.Context, profile string) (int, error) {
+	chats, err := e.store.Chats(ctx, profile, true)
+	if err != nil {
+		return 0, err
+	}
+	n := 0
+	for _, c := range chats {
+		if err := e.Delete(ctx, c.ID); err != nil && !errors.Is(err, ErrNotFound) {
+			return n, err
+		}
+		n++
+	}
+	return n, nil
+}
+
 // PurgeTrash deletes chats trashed more than TrashDays ago and returns how
 // many it deleted.
 func (e *Engine) PurgeTrash(ctx context.Context) (int, error) {

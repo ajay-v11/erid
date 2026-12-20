@@ -102,10 +102,13 @@ func (s *SQLiteStore) Chat(ctx context.Context, id int64) (Chat, error) {
 	return scanChat(s.db.QueryRowContext(ctx, `SELECT `+chatCols+` FROM agent_chats WHERE id = ?`, id))
 }
 
+// visibleCount counts a chat's messages the owner sees, for the list.
+const visibleCount = `, (SELECT COUNT(*) FROM agent_messages m WHERE m.chat_id = agent_chats.id AND m.hidden = 0 AND m.role IN ('user', 'assistant'))`
+
 func (s *SQLiteStore) Chats(ctx context.Context, profile string, trashed bool) ([]Chat, error) {
-	q := `SELECT ` + chatCols + ` FROM agent_chats WHERE profile = ? AND trashed_at IS NULL ORDER BY updated_at DESC, id DESC`
+	q := `SELECT ` + chatCols + visibleCount + ` FROM agent_chats WHERE profile = ? AND trashed_at IS NULL ORDER BY updated_at DESC, id DESC`
 	if trashed {
-		q = `SELECT ` + chatCols + ` FROM agent_chats WHERE profile = ? AND trashed_at IS NOT NULL ORDER BY trashed_at DESC, id DESC`
+		q = `SELECT ` + chatCols + visibleCount + ` FROM agent_chats WHERE profile = ? AND trashed_at IS NOT NULL ORDER BY trashed_at DESC, id DESC`
 	}
 	rows, err := s.db.QueryContext(ctx, q, profile)
 	if err != nil {
@@ -114,14 +117,24 @@ func (s *SQLiteStore) Chats(ctx context.Context, profile string, trashed bool) (
 	defer rows.Close()
 	var out []Chat
 	for rows.Next() {
-		c, err := scanChat(rows)
+		var n int
+		c, err := scanChat(counted{rows, &n})
 		if err != nil {
 			return nil, err
 		}
+		c.Messages = n
 		out = append(out, c)
 	}
 	return out, rows.Err()
 }
+
+// counted scans a chat row followed by its message count.
+type counted struct {
+	r scanner
+	n *int
+}
+
+func (c counted) Scan(dest ...any) error { return c.r.Scan(append(dest, c.n)...) }
 
 func (s *SQLiteStore) UpdateChat(ctx context.Context, id int64, p ChatPatch) (Chat, error) {
 	sets := []string{"updated_at = ?"}

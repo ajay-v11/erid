@@ -143,7 +143,7 @@ paths:
       tags: [rocky]
       security: [{ RockySession: [] }]
       operationId: updateRockyChat
-      description: Change the chat's mode. The next message uses it.
+      description: Rename the chat or change its mode (the next message uses it). Send at least one.
       requestBody:
         required: true
         content:
@@ -155,6 +155,58 @@ paths:
           content:
             application/json:
               schema: { $ref: "#/components/schemas/RockyChat" }
+        default: { $ref: "#/components/responses/Error" }
+    delete:
+      tags: [rocky]
+      security: [{ RockySession: [] }]
+      operationId: trashRockyChat
+      description: Move the chat to the trash. A running reply is stopped first. Its proposals can't be acted on until it is restored.
+      responses:
+        "204": { description: In the trash. }
+        default: { $ref: "#/components/responses/Error" }
+  /api/rocky/chats/{id}/restore:
+    parameters: [{ $ref: "#/components/parameters/RockyChatID" }]
+    post:
+      tags: [rocky]
+      security: [{ RockySession: [] }]
+      operationId: restoreRockyChat
+      requestBody: { $ref: "#/components/requestBodies/Empty" }
+      responses:
+        "200":
+          description: The chat, back in the list.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/RockyChat" }
+        default: { $ref: "#/components/responses/Error" }
+  /api/rocky/trash:
+    get:
+      tags: [rocky]
+      security: [{ RockySession: [] }]
+      operationId: rockyTrash
+      responses:
+        "200":
+          description: Chats in the trash, most recently trashed first, each with trashed_at.
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: "#/components/schemas/RockyChat" } }
+        default: { $ref: "#/components/responses/Error" }
+    delete:
+      tags: [rocky]
+      security: [{ RockySession: [] }]
+      operationId: emptyRockyTrash
+      description: Delete every chat in the trash for good, with their messages, attachments and proposals.
+      responses:
+        "204": { description: The trash is empty. }
+        default: { $ref: "#/components/responses/Error" }
+  /api/rocky/trash/{id}:
+    parameters: [{ $ref: "#/components/parameters/RockyChatID" }]
+    delete:
+      tags: [rocky]
+      security: [{ RockySession: [] }]
+      operationId: deleteRockyChat
+      description: Delete one chat in the trash for good. A chat that isn't in the trash is 404.
+      responses:
+        "204": { description: Deleted. }
         default: { $ref: "#/components/responses/Error" }
   /api/rocky/chats/{id}/messages:
     parameters: [{ $ref: "#/components/parameters/RockyChatID" }]
@@ -1619,6 +1671,9 @@ components:
       properties:
         enabled: { type: boolean }
         model: { $ref: "#/components/schemas/RockyModel" }
+        context_limit:
+          type: integer
+          description: Input tokens a call aims to stay near (prompt, tools, brief and history). A reply's `context` is measured against it.
     RockyModel:
       type: object
       required: [id, name, provider, vision, tools]
@@ -1644,9 +1699,9 @@ components:
         mode: { $ref: "#/components/schemas/RockyMode" }
     RockyChatPatch:
       type: object
-      required: [mode]
       properties:
         mode: { $ref: "#/components/schemas/RockyMode" }
+        title: { type: string, minLength: 1, maxLength: 120, description: Trimmed; blank is refused. }
     RockyChat:
       type: object
       required: [id, title, mode, created_at, updated_at]
@@ -1656,6 +1711,8 @@ components:
         mode: { $ref: "#/components/schemas/RockyMode" }
         created_at: { type: string, format: date-time }
         updated_at: { type: string, format: date-time }
+        trashed_at: { type: string, format: date-time, description: In the trash since (trash list only). }
+        messages: { type: integer, description: "Messages the owner sees (theirs and Rocky's). In the chat list and trash only." }
     RockyInput:
       type: object
       required: [text]

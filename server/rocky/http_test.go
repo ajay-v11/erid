@@ -286,3 +286,85 @@ func TestFailureStatus(t *testing.T) {
 		}
 	}
 }
+
+func TestRenameTrashRestoreDelete(t *testing.T) {
+	s, f := setup(t)
+	ctx := t.Context()
+	if got := call(t, s, "GET", "/status", "", 200); !strings.Contains(got, fmt.Sprintf(`"context_limit":%d`, ContextLimit)) {
+		t.Fatal(got)
+	}
+	call(t, s, "POST", "/chats", "{}", 201)
+	call(t, s, "POST", "/chats", `{"mode":"general"}`, 201)
+	// A message and its reply count; the hidden ones don't.
+	if _, err := s.engine.Store().AddMessages(ctx, 1,
+		agent.Message{Role: "user", Text: "hi"}, agent.Message{Role: "assistant", Text: "hello"},
+		agent.Message{Role: "tool", Text: "{}", Hidden: true}); err != nil {
+		t.Fatal(err)
+	}
+	var list []api.RockyChat
+	_ = json.Unmarshal([]byte(call(t, s, "GET", "/chats", "", 200)), &list)
+	if len(list) != 2 || list[1].Id != 1 || list[1].Messages == nil || *list[1].Messages != 2 || list[0].Messages != nil {
+		t.Fatalf("list %+v", list)
+	}
+
+	call(t, s, "PATCH", "/chats/1", `{}`, 400)
+	call(t, s, "PATCH", "/chats/1", `{"title":"   "}`, 400)
+	call(t, s, "PATCH", "/chats/1", fmt.Sprintf(`{"title":%q}`, strings.Repeat("a", 121)), 400)
+	var c api.RockyChat
+	_ = json.Unmarshal([]byte(call(t, s, "PATCH", "/chats/1", `{"title":"  Evening   check-in "}`, 200)), &c)
+	if c.Title != "Evening check-in" || c.Mode != api.Goals {
+		t.Fatalf("rename %+v", c)
+	}
+	_ = json.Unmarshal([]byte(call(t, s, "PATCH", "/chats/1", `{"title":"Gym","mode":"general"}`, 200)), &c)
+	if c.Title != "Gym" || c.Mode != api.General {
+		t.Fatalf("patch %+v", c)
+	}
+
+	// Trash stops a running reply first.
+	w := httptest.NewRecorder()
+	go s.handler().ServeHTTP(w, httptest.NewRequest("POST", "/api/rocky/chats/1/messages", strings.NewReader(`{"text":"go"}`)))
+	<-f.requests
+	call(t, s, "DELETE", "/chats/1", "", 204)
+	if s.engine.Running(1) {
+		t.Fatal("trash left the reply running")
+	}
+	call(t, s, "DELETE", "/chats/1", "", 404)
+	call(t, s, "GET", "/chats/1", "", 404)
+	call(t, s, "PATCH", "/chats/1", `{"title":"x"}`, 404)
+	call(t, s, "DELETE", "/trash/2", "", 404) // not in the trash
+	call(t, s, "POST", "/chats/2/restore", "{}", 404)
+	_ = json.Unmarshal([]byte(call(t, s, "GET", "/chats", "", 200)), &list)
+	if len(list) != 1 || list[0].Id != 2 {
+		t.Fatalf("list after trash %+v", list)
+	}
+	_ = json.Unmarshal([]byte(call(t, s, "GET", "/trash", "", 200)), &list)
+	if len(list) != 1 || list[0].Id != 1 || list[0].TrashedAt == nil || list[0].Messages == nil {
+		t.Fatalf("trash %+v", list)
+	}
+
+	_ = json.Unmarshal([]byte(call(t, s, "POST", "/chats/1/restore", "{}", 200)), &c)
+	if c.Id != 1 || c.TrashedAt != nil {
+		t.Fatalf("restore %+v", c)
+	}
+	call(t, s, "GET", "/chats/1", "", 200)
+	if got := call(t, s, "GET", "/trash", "", 200); strings.TrimSpace(got) != "[]" {
+		t.Fatal(got)
+	}
+
+	// Delete forever, one and then all.
+	call(t, s, "DELETE", "/chats/1", "", 204)
+	call(t, s, "DELETE", "/trash/1", "", 204)
+	if _, err := s.engine.Store().Chat(ctx, 1); err == nil {
+		t.Fatal("deleted chat is still there")
+	}
+	call(t, s, "DELETE", "/trash/1", "", 404)
+	call(t, s, "POST", "/chats", "{}", 201)
+	call(t, s, "DELETE", "/chats/2", "", 204)
+	call(t, s, "DELETE", "/chats/3", "", 204)
+	call(t, s, "DELETE", "/trash", "", 204)
+	for _, path := range []string{"/trash", "/chats"} {
+		if got := call(t, s, "GET", path, "", 200); strings.TrimSpace(got) != "[]" {
+			t.Fatalf("%s %s", path, got)
+		}
+	}
+}

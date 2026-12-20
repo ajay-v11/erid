@@ -65,6 +65,10 @@ type Modules struct {
 // prompt, the brief and the tool list, the rest for the conversation.
 const HistoryCap = 4000
 
+// ContextLimit is what a call aims to stay near, all in: the history cap
+// plus the prompt, tools and brief. The context bar measures against it.
+const ContextLimit = 8000
+
 func New(db *sql.DB, dir string, zone *time.Location, m *models.Service, log *slog.Logger, mods Modules) (*Service, error) {
 	if m == nil {
 		return nil, nil
@@ -133,7 +137,11 @@ func publicModel(m models.Model) api.RockyModel {
 }
 
 func publicChat(c agent.Chat) api.RockyChat {
-	return api.RockyChat{Id: c.ID, Title: c.Title, Mode: chatMode(c), CreatedAt: c.CreatedAt, UpdatedAt: c.UpdatedAt}
+	out := api.RockyChat{Id: c.ID, Title: c.Title, Mode: chatMode(c), CreatedAt: c.CreatedAt, UpdatedAt: c.UpdatedAt, TrashedAt: c.TrashedAt}
+	if c.Messages > 0 {
+		out.Messages = &c.Messages
+	}
+	return out
 }
 
 // Never forward provider errors, hidden tool exchanges or native blocks.
