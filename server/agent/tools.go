@@ -82,6 +82,16 @@ type Applied struct {
 // ErrStale: the data changed since the preview; the proposal can't apply.
 var ErrStale = errors.New("the plan changed since this was proposed")
 
+// RefusedError is a change a module refused: bad ops, an unknown ID, a
+// locked month. Nothing changed, and its message is safe to show the
+// owner (unlike a database error).
+type RefusedError struct{ Msg string }
+
+func (e *RefusedError) Error() string { return e.Msg }
+
+// Refused makes a RefusedError.
+func Refused(format string, a ...any) error { return &RefusedError{Msg: fmt.Sprintf(format, a...)} }
+
 // Registry holds every tool and every module's Applier.
 type Registry struct {
 	mu       sync.RWMutex

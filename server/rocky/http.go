@@ -8,7 +8,6 @@ import (
 	"net/http"
 	"strconv"
 	"strings"
-	"time"
 	"unicode/utf8"
 
 	"github.com/ajay-v11/erid/server/agent"
@@ -24,14 +23,23 @@ func (s *Service) handler() http.Handler {
 	mux := http.NewServeMux()
 	for _, pattern := range []string{
 		"GET /status", "GET /models", "GET /persona", "PUT /persona",
-		"GET /chats", "POST /chats", "GET /chats/{id}",
+		"GET /chats", "POST /chats", "GET /chats/{id}", "PATCH /chats/{id}",
 		"POST /chats/{id}/messages", "GET /chats/{id}/live", "POST /chats/{id}/stop",
+		"GET /chats/{id}/proposals",
+		"POST /proposals/{id}/apply", "POST /proposals/{id}/preview", "POST /proposals/{id}/recheck",
+		"POST /proposals/{id}/dismiss", "POST /proposals/{id}/undo",
 	} {
 		method, path, _ := strings.Cut(pattern, " ")
 		mux.HandleFunc(method+" /api/rocky"+path, func(w http.ResponseWriter, r *http.Request) {
 			w.Header().Set("Cache-Control", "no-store")
 			w.Header().Set("Content-Type", "application/json")
-			result, err := s.handle(w, r, pattern)
+			var result any
+			var err error
+			if strings.HasPrefix(pattern, "POST /proposals/") {
+				result, err = s.handleProposal(w, r, pattern)
+			} else {
+				result, err = s.handle(w, r, pattern)
+			}
 			if err != nil {
 				s.failure(w, r, pattern, err)
 				return
@@ -51,11 +59,31 @@ func (s *Service) handler() http.Handler {
 var invalid = errors.New("invalid input")
 var off = errors.New("Rocky is off")
 
+// staleError answers 409 stale with the proposal as it is now.
+type staleError struct{ p api.RockyProposal }
+
+func (staleError) Error() string { return "stale" }
+
+// proposalState: the proposal isn't in a state that allows this.
+var proposalState = errors.New("proposal state")
+
 // failure writes the error response. Server errors are logged with the
 // route and chat id only: never message text, prompts or keys.
 func (s *Service) failure(w http.ResponseWriter, r *http.Request, route string, err error) {
 	status, code, msg := 500, api.Internal, "Something went wrong"
+	var stale staleError
+	var refused *agent.RefusedError
 	switch {
+	case errors.As(err, &stale):
+		w.WriteHeader(409)
+		_ = json.NewEncoder(w).Encode(api.Error{Error: api.Stale, Message: "Things changed since", Proposal: &stale.p})
+		return
+	case errors.As(err, &refused):
+		status, code, msg = 400, api.BadRequest, refused.Msg
+	case errors.Is(err, proposalState):
+		status, code, msg = 409, api.Conflict, "Not possible in its current state"
+	case errors.Is(err, agent.ErrInvalidOps):
+		status, code, msg = 400, api.BadRequest, "Invalid request"
 	case errors.Is(err, invalid), errors.Is(err, agent.ErrEmpty):
 		status, code, msg = 400, api.BadRequest, "Invalid request"
 	case errors.Is(err, agent.ErrNotFound), errors.Is(err, agent.ErrState):
@@ -132,13 +160,18 @@ func (s *Service) handle(w http.ResponseWriter, r *http.Request, route string) (
 		}
 		return out, nil
 	case "POST /chats":
-		if !decode(w, r, &struct{}{}) {
+		var in api.RockyChatInput
+		if !decode(w, r, &in) || in.Mode != nil && !in.Mode.Valid() {
 			return nil, invalid
 		}
 		if _, err := s.client(ctx); err != nil {
 			return nil, off
 		}
-		c, err := store.CreateChat(ctx, agent.Chat{Profile: profile, Mode: "goals", Title: "New chat"})
+		mode := api.Goals
+		if in.Mode != nil {
+			mode = *in.Mode
+		}
+		c, err := store.CreateChat(ctx, agent.Chat{Profile: profile, Mode: string(mode), Title: "New chat"})
 		return publicChat(c), err
 	}
 	id, err := strconv.ParseInt(r.PathValue("id"), 10, 64)
@@ -164,6 +197,24 @@ func (s *Service) handle(w http.ResponseWriter, r *http.Request, route string) (
 			if !m.Hidden {
 				out.Messages = append(out.Messages, publicMessage(m))
 			}
+		}
+		return out, nil
+	case "PATCH /chats/{id}":
+		var in api.RockyChatPatch
+		if !decode(w, r, &in) || !in.Mode.Valid() {
+			return nil, invalid
+		}
+		mode := string(in.Mode)
+		c, err := store.UpdateChat(ctx, id, agent.ChatPatch{Mode: &mode})
+		return publicChat(c), err
+	case "GET /chats/{id}/proposals":
+		rows, err := s.engine.Proposals(ctx, id)
+		if err != nil {
+			return nil, err
+		}
+		out := make([]api.RockyProposal, 0, len(rows))
+		for _, p := range rows {
+			out = append(out, publicProposal(p))
 		}
 		return out, nil
 	case "POST /chats/{id}/stop":
@@ -203,8 +254,9 @@ func (s *Service) handle(w http.ResponseWriter, r *http.Request, route string) (
 		if err != nil {
 			return nil, err
 		}
-		prompt := "You are Rocky in Erid. Only this conversation is available. Don't claim to have read or changed plans or journal entries. Today is " + time.Now().In(s.zone).Format("2006-01-02") + ".\n\n" + p.Prompt
-		_, turn, err := s.engine.Start(ctx, id, agent.Input{Text: in.Text}, agent.TurnConfig{LLM: client, System: prompt})
+		mode := chatMode(c)
+		cfg := agent.TurnConfig{LLM: client, System: system(mode, p.Prompt), Tools: s.tools(mode), Brief: s.brief(ctx, mode)}
+		_, turn, err := s.engine.Start(ctx, id, agent.Input{Text: in.Text}, cfg)
 		if err != nil {
 			return nil, err
 		}

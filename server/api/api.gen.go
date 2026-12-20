@@ -50,6 +50,7 @@ const (
 	RateLimited          ErrorCode = "rate_limited"
 	RockyOff             ErrorCode = "rocky_off"
 	SetupNeeded          ErrorCode = "setup_needed"
+	Stale                ErrorCode = "stale"
 	StepMissing          ErrorCode = "step_missing"
 	TooManyPending       ErrorCode = "too_many_pending"
 	Unauthorized         ErrorCode = "unauthorized"
@@ -101,6 +102,8 @@ func (e ErrorCode) Valid() bool {
 	case RockyOff:
 		return true
 	case SetupNeeded:
+		return true
+	case Stale:
 		return true
 	case StepMissing:
 		return true
@@ -253,6 +256,45 @@ func (e PlansTargetMetric) Valid() bool {
 	}
 }
 
+// Defines values for RockyMode.
+const (
+	General RockyMode = "general"
+	Goals   RockyMode = "goals"
+)
+
+// Valid indicates whether the value is a known member of the RockyMode enum.
+func (e RockyMode) Valid() bool {
+	switch e {
+	case General:
+		return true
+	case Goals:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for RockyPaceKind.
+const (
+	PaceMonth RockyPaceKind = "month"
+	PacePhase RockyPaceKind = "phase"
+	PaceWeek  RockyPaceKind = "week"
+)
+
+// Valid indicates whether the value is a known member of the RockyPaceKind enum.
+func (e RockyPaceKind) Valid() bool {
+	switch e {
+	case PaceMonth:
+		return true
+	case PacePhase:
+		return true
+	case PaceWeek:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for RockyPersonaTone.
 const (
 	Calm     RockyPersonaTone = "calm"
@@ -268,6 +310,78 @@ func (e RockyPersonaTone) Valid() bool {
 	case Straight:
 		return true
 	case Warm:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for RockyProposalModule.
+const (
+	Journal RockyProposalModule = "journal"
+	Plans   RockyProposalModule = "plans"
+)
+
+// Valid indicates whether the value is a known member of the RockyProposalModule enum.
+func (e RockyProposalModule) Valid() bool {
+	switch e {
+	case Journal:
+		return true
+	case Plans:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for RockyProposalStatus.
+const (
+	ProposalApplied    RockyProposalStatus = "applied"
+	ProposalDismissed  RockyProposalStatus = "dismissed"
+	ProposalFailed     RockyProposalStatus = "failed"
+	ProposalPending    RockyProposalStatus = "pending"
+	ProposalStale      RockyProposalStatus = "stale"
+	ProposalSuperseded RockyProposalStatus = "superseded"
+	ProposalUndone     RockyProposalStatus = "undone"
+)
+
+// Valid indicates whether the value is a known member of the RockyProposalStatus enum.
+func (e RockyProposalStatus) Valid() bool {
+	switch e {
+	case ProposalApplied:
+		return true
+	case ProposalDismissed:
+		return true
+	case ProposalFailed:
+		return true
+	case ProposalPending:
+		return true
+	case ProposalStale:
+		return true
+	case ProposalSuperseded:
+		return true
+	case ProposalUndone:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for RockyToolType.
+const (
+	Log     RockyToolType = "log"
+	Propose RockyToolType = "propose"
+	Read    RockyToolType = "read"
+)
+
+// Valid indicates whether the value is a known member of the RockyToolType enum.
+func (e RockyToolType) Valid() bool {
+	switch e {
+	case Log:
+		return true
+	case Propose:
+		return true
+	case Read:
 		return true
 	default:
 		return false
@@ -400,6 +514,9 @@ type Error struct {
 
 	// Message Plain English, for logs; the UI shows its own copy.
 	Message string `json:"message"`
+
+	// Proposal With `stale` from a Rocky apply or undo, the proposal as it is now.
+	Proposal *RockyProposal `json:"proposal,omitempty"`
 
 	// RetryAfterSeconds With `paused`, seconds until password sign-in works again. With
 	// `rate_limited`, seconds until pairing can be asked for again.
@@ -1091,13 +1208,70 @@ type PublicKeyCredentialJSON struct {
 	Type     string         `json:"type"`
 }
 
+// RockyApplyInput defines model for RockyApplyInput.
+type RockyApplyInput struct {
+	Ops *[]map[string]any `json:"ops,omitempty"`
+}
+
+// RockyCard What a proposal card or Logged receipt shows.
+type RockyCard struct {
+	// Checks Warnings such as "lands on a past day" or "can't be undone".
+	Checks []string `json:"checks"`
+
+	// Day Example: 2026-12-08
+	Day   *PlansDate      `json:"day,omitempty"`
+	Lines []RockyCardLine `json:"lines"`
+	Mood  *RockyMood      `json:"mood,omitempty"`
+
+	// Pace Week
+	Pace []RockyPace `json:"pace"`
+
+	// Text A journal draft's text.
+	Text *string `json:"text,omitempty"`
+}
+
+// RockyCardLine defines model for RockyCardLine.
+type RockyCardLine struct {
+	// Change Short plain change: "Wed 16 → Thu 17", "done", "skipped", "new", "40".
+	Change *string `json:"change,omitempty"`
+
+	// Day Example: 2026-12-08
+	Day *PlansDate `json:"day,omitempty"`
+
+	// From Example: 2026-12-08
+	From   *PlansDate `json:"from,omitempty"`
+	GoalId *int64     `json:"goal_id,omitempty"`
+	ItemId *int64     `json:"item_id,omitempty"`
+
+	// Meta Goal
+	Meta        *string `json:"meta,omitempty"`
+	TargetIndex *int    `json:"target_index,omitempty"`
+	TaskId      *int64  `json:"task_id,omitempty"`
+	Time        *string `json:"time,omitempty"`
+	Title       string  `json:"title"`
+}
+
 // RockyChat defines model for RockyChat.
 type RockyChat struct {
 	CreatedAt time.Time `json:"created_at"`
 	Id        int64     `json:"id"`
-	Mode      string    `json:"mode"`
+
+	// Mode Goals reads and changes plans and the journal; General chats and only glances at today, progress and recent journal days.
+	Mode      RockyMode `json:"mode"`
 	Title     string    `json:"title"`
 	UpdatedAt time.Time `json:"updated_at"`
+}
+
+// RockyChatInput defines model for RockyChatInput.
+type RockyChatInput struct {
+	// Mode Goals reads and changes plans and the journal; General chats and only glances at today, progress and recent journal days.
+	Mode *RockyMode `json:"mode,omitempty"`
+}
+
+// RockyChatPatch defines model for RockyChatPatch.
+type RockyChatPatch struct {
+	// Mode Goals reads and changes plans and the journal; General chats and only glances at today, progress and recent journal days.
+	Mode RockyMode `json:"mode"`
 }
 
 // RockyEvent defines model for RockyEvent.
@@ -1105,16 +1279,23 @@ type RockyEvent struct {
 	ChatId int64 `json:"chat_id"`
 
 	// Epoch Names this run of the server. seq restarts at 1 on every boot: when epoch changes, reload the transcript instead of trusting an old cursor.
-	Epoch    string        `json:"epoch"`
-	Error    *string       `json:"error,omitempty"`
-	Fallback *bool         `json:"fallback,omitempty"`
-	Message  *RockyMessage `json:"message,omitempty"`
-	Model    *string       `json:"model,omitempty"`
-	Seq      int64         `json:"seq"`
-	Stopped  *bool         `json:"stopped,omitempty"`
-	Text     *string       `json:"text,omitempty"`
-	Turn     int64         `json:"turn"`
-	Type     string        `json:"type"`
+	Epoch    string         `json:"epoch"`
+	Error    *string        `json:"error,omitempty"`
+	Fallback *bool          `json:"fallback,omitempty"`
+	Message  *RockyMessage  `json:"message,omitempty"`
+	Model    *string        `json:"model,omitempty"`
+	Proposal *RockyProposal `json:"proposal,omitempty"`
+
+	// Receipt One tool's trace on a reply. Logs and proposals name their card by proposal_id.
+	Receipt *RockyReceipt `json:"receipt,omitempty"`
+	Seq     int64         `json:"seq"`
+	Stopped *bool         `json:"stopped,omitempty"`
+	Text    *string       `json:"text,omitempty"`
+
+	// Tool With tool and receipt events: the tool's name.
+	Tool *string `json:"tool,omitempty"`
+	Turn int64   `json:"turn"`
+	Type string  `json:"type"`
 }
 
 // RockyInput defines model for RockyInput.
@@ -1124,20 +1305,24 @@ type RockyInput struct {
 
 // RockyMessage defines model for RockyMessage.
 type RockyMessage struct {
-	Context   *int      `json:"context,omitempty"`
-	Cost      *float64  `json:"cost,omitempty"`
-	CreatedAt time.Time `json:"created_at"`
-	Currency  *string   `json:"currency,omitempty"`
-	Error     *string   `json:"error,omitempty"`
-	Fallback  *bool     `json:"fallback,omitempty"`
-	Gen       *int      `json:"gen,omitempty"`
-	Id        int64     `json:"id"`
-	Model     *string   `json:"model,omitempty"`
-	Ms        *int64    `json:"ms,omitempty"`
-	Partial   *bool     `json:"partial,omitempty"`
-	Role      string    `json:"role"`
-	Text      string    `json:"text"`
+	Context   *int            `json:"context,omitempty"`
+	Cost      *float64        `json:"cost,omitempty"`
+	CreatedAt time.Time       `json:"created_at"`
+	Currency  *string         `json:"currency,omitempty"`
+	Error     *string         `json:"error,omitempty"`
+	Fallback  *bool           `json:"fallback,omitempty"`
+	Gen       *int            `json:"gen,omitempty"`
+	Id        int64           `json:"id"`
+	Model     *string         `json:"model,omitempty"`
+	Ms        *int64          `json:"ms,omitempty"`
+	Partial   *bool           `json:"partial,omitempty"`
+	Receipts  *[]RockyReceipt `json:"receipts,omitempty"`
+	Role      string          `json:"role"`
+	Text      string          `json:"text"`
 }
+
+// RockyMode Goals reads and changes plans and the journal; General chats and only glances at today, progress and recent journal days.
+type RockyMode string
 
 // RockyModel defines model for RockyModel.
 type RockyModel struct {
@@ -1146,6 +1331,31 @@ type RockyModel struct {
 	Provider string `json:"provider"`
 	Tools    bool   `json:"tools"`
 	Vision   bool   `json:"vision"`
+}
+
+// RockyMood defines model for RockyMood.
+type RockyMood struct {
+	Value int    `json:"value"`
+	Word  string `json:"word"`
+}
+
+// RockyPace defines model for RockyPace.
+type RockyPace struct {
+	After   PlansScore        `json:"after"`
+	Before  PlansScore        `json:"before"`
+	Kind    RockyPaceKind     `json:"kind"`
+	Period  string            `json:"period"`
+	Targets []RockyPaceTarget `json:"targets"`
+}
+
+// RockyPaceKind defines model for RockyPace.Kind.
+type RockyPaceKind string
+
+// RockyPaceTarget defines model for RockyPaceTarget.
+type RockyPaceTarget struct {
+	After  PlansScore `json:"after"`
+	Before PlansScore `json:"before"`
+	Title  string     `json:"title"`
 }
 
 // RockyPersona defines model for RockyPersona.
@@ -1157,11 +1367,83 @@ type RockyPersona struct {
 // RockyPersonaTone defines model for RockyPersona.Tone.
 type RockyPersonaTone string
 
+// RockyPreview defines model for RockyPreview.
+type RockyPreview struct {
+	CanUndo bool `json:"can_undo"`
+
+	// Card What a proposal card or Logged receipt shows.
+	Card *RockyCard `json:"card,omitempty"`
+
+	// Error Why the module refused the ops (ok false).
+	Error   *string `json:"error,omitempty"`
+	Ok      bool    `json:"ok"`
+	Summary string  `json:"summary"`
+}
+
+// RockyPreviewInput defines model for RockyPreviewInput.
+type RockyPreviewInput struct {
+	Ops []map[string]any `json:"ops"`
+}
+
+// RockyProposal defines model for RockyProposal.
+type RockyProposal struct {
+	// CanUndo Pending: whether applying it could be undone (false for a month
+	// lock or a phase that has started: show "can't undo"). Applied:
+	// whether Undo still works.
+	CanUndo bool `json:"can_undo"`
+
+	// Card What a proposal card or Logged receipt shows.
+	Card      RockyCard `json:"card"`
+	ChatId    int64     `json:"chat_id"`
+	CreatedAt time.Time `json:"created_at"`
+
+	// Error Why it is stale or failed
+	Error  *string             `json:"error,omitempty"`
+	Id     int64               `json:"id"`
+	Module RockyProposalModule `json:"module"`
+
+	// Ops The module's ops. Tweak edits these and sends them back to apply or preview.
+	Ops    []map[string]any    `json:"ops"`
+	Status RockyProposalStatus `json:"status"`
+
+	// Summary One line
+	Summary string `json:"summary"`
+	Title   string `json:"title"`
+
+	// Tool The tool that made it, e.g. plans_propose_week. A newer pending one of the same tool supersedes the older.
+	Tool string `json:"tool"`
+
+	// Type read: looked something up. log: applied at once, with Undo (the Logged receipt). propose: a card that waits for Apply.
+	Type      RockyToolType `json:"type"`
+	UpdatedAt time.Time     `json:"updated_at"`
+}
+
+// RockyProposalModule defines model for RockyProposal.Module.
+type RockyProposalModule string
+
+// RockyProposalStatus defines model for RockyProposalStatus.
+type RockyProposalStatus string
+
+// RockyReceipt One tool's trace on a reply. Logs and proposals name their card by proposal_id.
+type RockyReceipt struct {
+	// Failed The tool call failed; nothing changed.
+	Failed     *bool   `json:"failed,omitempty"`
+	ProposalId *int64  `json:"proposal_id,omitempty"`
+	Title      *string `json:"title,omitempty"`
+	Tool       string  `json:"tool"`
+
+	// Type read: looked something up. log: applied at once, with Undo (the Logged receipt). propose: a card that waits for Apply.
+	Type RockyToolType `json:"type"`
+}
+
 // RockyStatus defines model for RockyStatus.
 type RockyStatus struct {
 	Enabled bool        `json:"enabled"`
 	Model   *RockyModel `json:"model,omitempty"`
 }
+
+// RockyToolType read: looked something up. log: applied at once, with Undo (the Logged receipt). propose: a card that waits for Apply.
+type RockyToolType string
 
 // RockyTranscript defines model for RockyTranscript.
 type RockyTranscript struct {
@@ -1226,6 +1508,9 @@ type PlansWeekPath = PlansWeekKey
 
 // RockyChatID defines model for RockyChatID.
 type RockyChatID = int64
+
+// RockyProposalID defines model for RockyProposalID.
+type RockyProposalID = int64
 
 // PlansDayResponse defines model for PlansDay.
 type PlansDayResponse = PlansDay
@@ -1525,7 +1810,10 @@ type PlansSetTaskSkippedJSONRequestBody = PlansSkipInput
 type PlansSetWeekJSONRequestBody = PlansWeekInput
 
 // CreateRockyChatJSONRequestBody defines body for CreateRockyChat for application/json ContentType.
-type CreateRockyChatJSONRequestBody = Empty
+type CreateRockyChatJSONRequestBody = RockyChatInput
+
+// UpdateRockyChatJSONRequestBody defines body for UpdateRockyChat for application/json ContentType.
+type UpdateRockyChatJSONRequestBody = RockyChatPatch
 
 // SendRockyMessageJSONRequestBody defines body for SendRockyMessage for application/json ContentType.
 type SendRockyMessageJSONRequestBody = RockyInput
@@ -1535,3 +1823,18 @@ type StopRockyChatJSONRequestBody = Empty
 
 // SaveRockyPersonaJSONRequestBody defines body for SaveRockyPersona for application/json ContentType.
 type SaveRockyPersonaJSONRequestBody = RockyPersona
+
+// ApplyRockyProposalJSONRequestBody defines body for ApplyRockyProposal for application/json ContentType.
+type ApplyRockyProposalJSONRequestBody = RockyApplyInput
+
+// DismissRockyProposalJSONRequestBody defines body for DismissRockyProposal for application/json ContentType.
+type DismissRockyProposalJSONRequestBody = Empty
+
+// PreviewRockyProposalJSONRequestBody defines body for PreviewRockyProposal for application/json ContentType.
+type PreviewRockyProposalJSONRequestBody = RockyPreviewInput
+
+// RecheckRockyProposalJSONRequestBody defines body for RecheckRockyProposal for application/json ContentType.
+type RecheckRockyProposalJSONRequestBody = Empty
+
+// UndoRockyProposalJSONRequestBody defines body for UndoRockyProposal for application/json ContentType.
+type UndoRockyProposalJSONRequestBody = Empty

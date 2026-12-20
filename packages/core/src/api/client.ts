@@ -19,6 +19,8 @@ export class ApiError extends Error {
   readonly code: ErrorCode;
   readonly triesLeft?: number;
   readonly retryAfterSeconds?: number;
+  /** With `stale` from a Rocky apply or undo: the proposal as it is now. */
+  readonly proposal?: Schemas['RockyProposal'];
 
   constructor(status: number, body: Partial<Schemas['Error']> | undefined) {
     super(body?.message ?? `HTTP ${status}`);
@@ -27,6 +29,7 @@ export class ApiError extends Error {
     this.code = body?.error ?? 'internal';
     this.triesLeft = body?.triesLeft;
     this.retryAfterSeconds = body?.retryAfterSeconds;
+    this.proposal = body?.proposal;
   }
 }
 
@@ -69,8 +72,24 @@ export function createApi(opts: ApiOptions = {}) {
       persona: () => unwrap(c.GET('/api/rocky/persona')),
       savePersona: (body: Schemas['RockyPersona']) => unwrap(c.PUT('/api/rocky/persona', { body })),
       chats: () => unwrap(c.GET('/api/rocky/chats')),
-      create: () => unwrap(c.POST('/api/rocky/chats', { body: empty })),
+      create: (mode?: Schemas['RockyMode']) => unwrap(c.POST('/api/rocky/chats', { body: mode ? { mode } : {} })),
       chat: (id: number) => unwrap(c.GET('/api/rocky/chats/{id}', { params: { path: { id } } })),
+      setMode: (id: number, mode: Schemas['RockyMode']) =>
+        unwrap(c.PATCH('/api/rocky/chats/{id}', { params: { path: { id } }, body: { mode } })),
+      proposals: (id: number) => unwrap(c.GET('/api/rocky/chats/{id}/proposals', { params: { path: { id } } })),
+      /** Apply a pending card, with tweaked ops if given. Stale throws ApiError `stale` carrying the proposal. */
+      apply: (id: number, ops?: Schemas['RockyApplyInput']['ops']) =>
+        unwrap(c.POST('/api/rocky/proposals/{id}/apply', { params: { path: { id } }, body: ops ? { ops } : {} })),
+      /** Dry-run tweaked ops; nothing is saved. */
+      preview: (id: number, ops: Schemas['RockyPreviewInput']['ops']) =>
+        unwrap(c.POST('/api/rocky/proposals/{id}/preview', { params: { path: { id } }, body: { ops } })),
+      recheck: (id: number) =>
+        unwrap(c.POST('/api/rocky/proposals/{id}/recheck', { params: { path: { id } }, body: empty })),
+      dismiss: (id: number) =>
+        unwrap(c.POST('/api/rocky/proposals/{id}/dismiss', { params: { path: { id } }, body: empty })),
+      /** Undo an applied card or a log. Stale throws ApiError `stale` carrying the proposal. */
+      undo: (id: number) =>
+        unwrap(c.POST('/api/rocky/proposals/{id}/undo', { params: { path: { id } }, body: empty })),
       stop: (id: number) => unwrap(c.POST('/api/rocky/chats/{id}/stop', { params: { path: { id } }, body: empty })),
       send: (id: number, text: string, signal?: AbortSignal) =>
         readRockyEvents(unwrap(c.POST('/api/rocky/chats/{id}/messages', {

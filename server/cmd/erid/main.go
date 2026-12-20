@@ -122,7 +122,7 @@ func serve(log *slog.Logger) error {
 		return err
 	}
 	modelsSvc := openModels(cfg, db, log)
-	rockySvc, err := rocky.New(db, cfg.DataDir, cfg.Timezone, modelsSvc, log)
+	rockySvc, err := rocky.New(db, cfg.DataDir, cfg.Timezone, modelsSvc, log, rocky.Modules{Plans: plansSvc, Journal: journalSvc})
 	if err != nil {
 		return err
 	}
