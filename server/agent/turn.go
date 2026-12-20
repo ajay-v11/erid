@@ -36,6 +36,11 @@ type TurnConfig struct {
 	// Summarize, when set, turns on auto-compaction: once the history
 	// passes CompactAt of the cap, older turns are summarised first.
 	Summarize Summarizer
+	// Brief is fresh context for this turn only (today's plan, the time).
+	// It goes after the newest owner message in the request and is never
+	// saved, so the system prompt and the history before it stay the same
+	// from call to call and can be cached.
+	Brief string
 }
 
 var (
@@ -93,6 +98,15 @@ func (e *Engine) Start(ctx context.Context, chatID int64, in Input, cfg TurnConf
 		e.wg.Done()
 	}
 
+	// Tell the model what the owner did with its cards since last time.
+	if acted, err := e.store.TakeFeedback(ctx, chatID); err != nil {
+		e.log.Error("agent: reading proposal feedback failed", "chat", chatID, "err", err)
+	} else if note := feedbackNote(acted); note != "" {
+		if in.Shown == "" {
+			in.Shown = in.Text
+		}
+		in.Text = note + "\n\n" + in.Text
+	}
 	user, err := e.saveInput(ctx, chatID, in)
 	if err != nil {
 		release()
@@ -191,7 +205,7 @@ func (e *Engine) runTurn(ctx context.Context, chatID int64, user Message, cfg Tu
 		req, _ := BuildRequest(cfg.System, active, RequestOptions{
 			Summary: summary, Temperature: cfg.Temperature, MaxTokens: cfg.MaxTokens,
 			ContextSize: model.ContextWindow, HistoryCap: e.o.HistoryCap, Tools: defs, Extra: cfg.Extra,
-			Vision: model.Vision, Image: e.imageURI(db),
+			Vision: model.Vision, Image: e.imageURI(db), Brief: cfg.Brief,
 		})
 		e.mu.Lock()
 		e.debug[chatID] = DebugJSON(req)

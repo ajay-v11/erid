@@ -55,7 +55,7 @@ func setup(t *testing.T) (*Service, *scripted) {
 	if err := core.Migrate(t.Context(), db, agent.Migrations(), Migrations()); err != nil {
 		t.Fatal(err)
 	}
-	s, err := New(db, dir, time.UTC, &models.Service{}, nil)
+	s, err := New(db, dir, time.UTC, &models.Service{}, nil, Modules{})
 	if err != nil {
 		t.Fatal(err)
 	}

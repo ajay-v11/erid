@@ -44,20 +44,22 @@ const (
 // Proposal is a change a tool asked for: a pending card (KindPropose) or
 // an applied log with its undo (KindLog).
 type Proposal struct {
-	ID        int64           `json:"id"`
-	ChatID    int64           `json:"chat_id"`
-	ToolKind  Kind            `json:"tool_kind"`
-	Module    string          `json:"module"`
-	Kind      string          `json:"kind"` // the tool that made it
-	Title     string          `json:"title"`
-	Ops       json.RawMessage `json:"ops"`
-	Preview   Preview         `json:"preview"`
-	Undo      json.RawMessage `json:"-"`
-	CanUndo   bool            `json:"can_undo"`
-	Status    string          `json:"status"`
-	Error     string          `json:"error,omitempty"`
-	CreatedAt time.Time       `json:"created_at"`
-	UpdatedAt time.Time       `json:"updated_at"`
+	ID       int64           `json:"id"`
+	ChatID   int64           `json:"chat_id"`
+	ToolKind Kind            `json:"tool_kind"`
+	Module   string          `json:"module"`
+	Kind     string          `json:"kind"` // the tool that made it
+	Title    string          `json:"title"`
+	Ops      json.RawMessage `json:"ops"`
+	Preview  Preview         `json:"preview"`
+	Undo     json.RawMessage `json:"-"`
+	CanUndo  bool            `json:"can_undo"`
+	Status   string          `json:"status"`
+	Error    string          `json:"error,omitempty"`
+	// Notify: the owner acted on it and Rocky hasn't been told yet.
+	Notify    bool      `json:"-"`
+	CreatedAt time.Time `json:"created_at"`
+	UpdatedAt time.Time `json:"updated_at"`
 }
 
 var (
@@ -110,7 +112,11 @@ type Store interface {
 	CreateProposal(ctx context.Context, p Proposal) (Proposal, error)
 	Proposal(ctx context.Context, id int64) (Proposal, error)
 	Proposals(ctx context.Context, chatID int64) ([]Proposal, error)
-	// UpdateProposal saves p's ops, preview, undo, status and error, but
-	// only if its status is still from; otherwise ErrState.
+	// UpdateProposal saves p's ops, preview, undo, can-undo, status, error
+	// and notify flag, but only if its status is still from; otherwise
+	// ErrState.
 	UpdateProposal(ctx context.Context, p Proposal, from string) (Proposal, error)
+	// TakeFeedback returns the chat's proposals flagged Notify, oldest
+	// change first, and clears the flag, in one transaction.
+	TakeFeedback(ctx context.Context, chatID int64) ([]Proposal, error)
 }

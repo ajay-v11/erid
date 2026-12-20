@@ -17,7 +17,11 @@ import (
 	"github.com/ajay-v11/erid/server/agent"
 	"github.com/ajay-v11/erid/server/api"
 	"github.com/ajay-v11/erid/server/core"
+	"github.com/ajay-v11/erid/server/journal"
+	"github.com/ajay-v11/erid/server/journal/journaltools"
 	"github.com/ajay-v11/erid/server/models"
+	"github.com/ajay-v11/erid/server/plans"
+	"github.com/ajay-v11/erid/server/plans/planstools"
 )
 
 //go:embed migrations/*.sql
@@ -38,6 +42,9 @@ type Service struct {
 	client    func(context.Context) (agent.LLM, error)
 	catalogue func(context.Context) ([]models.Model, error)
 	log       *slog.Logger
+	now       func() time.Time
+	plans     *plans.Service   // nil: no planning tools
+	journal   *journal.Service // nil: no journal tools
 
 	// epoch names this run of the server. Event seq restarts at 1 on every
 	// boot, so a client holding an old cursor must see that and reload.
@@ -46,24 +53,51 @@ type Service struct {
 	once    sync.Once
 }
 
-func New(db *sql.DB, dir string, zone *time.Location, m *models.Service, log *slog.Logger) (*Service, error) {
+// Modules are the services Rocky's tools read and change. Either may be
+// nil: Rocky then simply has no tools for it.
+type Modules struct {
+	Plans   *plans.Service
+	Journal *journal.Service
+	Now     func() time.Time // the clock for the brief and tool defaults
+}
+
+// HistoryCap keeps each call near 8k input tokens: under 4k for the
+// prompt, the brief and the tool list, the rest for the conversation.
+const HistoryCap = 4000
+
+func New(db *sql.DB, dir string, zone *time.Location, m *models.Service, log *slog.Logger, mods Modules) (*Service, error) {
 	if m == nil {
 		return nil, nil
 	}
 	if log == nil {
 		log = slog.Default()
 	}
+	if mods.Now == nil {
+		mods.Now = time.Now
+	}
 	store, err := agent.NewSQLiteStore(db, filepath.Join(dir, "attachments"), nil)
 	if err != nil {
 		return nil, err
 	}
-	engine, err := agent.New(agent.Options{Store: store, Log: log})
+	reg := agent.NewRegistry()
+	if mods.Plans != nil {
+		if err := planstools.Register(reg, mods.Plans, planstools.Options{Zone: zone, Now: mods.Now}); err != nil {
+			return nil, err
+		}
+	}
+	if mods.Journal != nil {
+		if err := journaltools.Register(reg, mods.Journal, journaltools.Options{Zone: zone, Now: mods.Now}); err != nil {
+			return nil, err
+		}
+	}
+	engine, err := agent.New(agent.Options{Store: store, Registry: reg, Log: log, HistoryCap: HistoryCap})
 	if err != nil {
 		return nil, err
 	}
 	b := make([]byte, 8)
 	_, _ = rand.Read(b)
 	return &Service{db: db, engine: engine, zone: zone, catalogue: m.Models, log: log,
+		now: mods.Now, plans: mods.Plans, journal: mods.Journal,
 		epoch: hex.EncodeToString(b), closing: make(chan struct{}),
 		client: func(ctx context.Context) (agent.LLM, error) { return m.Client(ctx, profile) }}, nil
 }
@@ -99,7 +133,7 @@ func publicModel(m models.Model) api.RockyModel {
 }
 
 func publicChat(c agent.Chat) api.RockyChat {
-	return api.RockyChat{Id: c.ID, Title: c.Title, Mode: c.Mode, CreatedAt: c.CreatedAt, UpdatedAt: c.UpdatedAt}
+	return api.RockyChat{Id: c.ID, Title: c.Title, Mode: chatMode(c), CreatedAt: c.CreatedAt, UpdatedAt: c.UpdatedAt}
 }
 
 // Never forward provider errors, hidden tool exchanges or native blocks.
@@ -120,6 +154,29 @@ func publicMessage(m agent.Message) api.RockyMessage {
 		out.Ms = &m.Millis
 		out.Cost = &m.Cost
 		out.Currency = &m.Currency
+	}
+	if len(m.Receipts) > 0 {
+		rs := make([]api.RockyReceipt, len(m.Receipts))
+		for i, r := range m.Receipts {
+			rs[i] = publicReceipt(r)
+		}
+		out.Receipts = &rs
+	}
+	return out
+}
+
+// publicReceipt never forwards a tool's error text, only that it failed.
+func publicReceipt(r agent.Receipt) api.RockyReceipt {
+	out := api.RockyReceipt{Tool: r.Tool, Type: api.RockyToolType(r.Kind)}
+	if r.Title != "" {
+		out.Title = &r.Title
+	}
+	if r.ProposalID != 0 {
+		out.ProposalId = &r.ProposalID
+	}
+	if r.Error != "" {
+		failed := true
+		out.Failed = &failed
 	}
 	return out
 }

@@ -145,6 +145,8 @@ type fakeApplier struct {
 	state   map[string]string
 	version int
 	applies int
+	// staleUndo makes Undo report that the data changed since the apply.
+	staleUndo bool
 }
 
 type kvOp struct {
@@ -180,7 +182,7 @@ func (a *fakeApplier) Apply(_ context.Context, ops json.RawMessage, fp string) (
 		return Applied{}, ErrStale
 	}
 	if op.To == "boom" {
-		return Applied{}, errors.New("the module refused")
+		return Applied{}, Refused("the module refused")
 	}
 	undo, _ := json.Marshal(kvOp{Key: op.Key, To: a.state[op.Key]})
 	a.state[op.Key] = op.To
@@ -199,6 +201,9 @@ func (a *fakeApplier) Undo(_ context.Context, undo json.RawMessage) error {
 	}
 	a.mu.Lock()
 	defer a.mu.Unlock()
+	if a.staleUndo {
+		return ErrStale
+	}
 	a.state[op.Key] = op.To
 	a.version++
 	return nil

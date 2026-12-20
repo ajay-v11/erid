@@ -483,14 +483,14 @@ func (s *SQLiteStore) CleanAttachments(ctx context.Context, before time.Time) (i
 
 // ---- proposals ----
 
-const propCols = `id, chat_id, tool_kind, module, kind, title, ops, preview, undo, can_undo, status, error, created_at, updated_at`
+const propCols = `id, chat_id, tool_kind, module, kind, title, ops, preview, undo, can_undo, status, error, notify, created_at, updated_at`
 
 func scanProposal(r scanner) (Proposal, error) {
 	var p Proposal
 	var ops, preview, undo string
 	var created, updated int64
 	err := r.Scan(&p.ID, &p.ChatID, &p.ToolKind, &p.Module, &p.Kind, &p.Title, &ops, &preview, &undo, &p.CanUndo,
-		&p.Status, &p.Error, &created, &updated)
+		&p.Status, &p.Error, &p.Notify, &created, &updated)
 	if errors.Is(err, sql.ErrNoRows) {
 		return p, ErrNotFound
 	}
@@ -566,9 +566,9 @@ func (s *SQLiteStore) Proposals(ctx context.Context, chatID int64) ([]Proposal, 
 func (s *SQLiteStore) UpdateProposal(ctx context.Context, p Proposal, from string) (Proposal, error) {
 	preview, _ := json.Marshal(p.Preview)
 	res, err := s.db.ExecContext(ctx, `UPDATE agent_proposals SET ops = ?, preview = ?, fingerprint = ?, undo = ?,
-		can_undo = ?, status = ?, error = ?, updated_at = ? WHERE id = ? AND status = ?`,
+		can_undo = ?, status = ?, error = ?, notify = ?, updated_at = ? WHERE id = ? AND status = ?`,
 		rawText(p.Ops), string(preview), p.Preview.Fingerprint, rawText(p.Undo), p.CanUndo, p.Status, p.Error,
-		ms(s.now()), p.ID, from)
+		p.Notify, ms(s.now()), p.ID, from)
 	if err != nil {
 		return Proposal{}, err
 	}
@@ -579,4 +579,28 @@ func (s *SQLiteStore) UpdateProposal(ctx context.Context, p Proposal, from strin
 		return Proposal{}, ErrState
 	}
 	return s.Proposal(ctx, p.ID)
+}
+
+func (s *SQLiteStore) TakeFeedback(ctx context.Context, chatID int64) ([]Proposal, error) {
+	var out []Proposal
+	err := s.tx(ctx, func(tx *sql.Tx) error {
+		rows, err := tx.QueryContext(ctx, `SELECT `+propCols+` FROM agent_proposals WHERE chat_id = ? AND notify = 1 ORDER BY updated_at, id`, chatID)
+		if err != nil {
+			return err
+		}
+		defer rows.Close()
+		for rows.Next() {
+			p, err := scanProposal(rows)
+			if err != nil {
+				return err
+			}
+			out = append(out, p)
+		}
+		if err := rows.Err(); err != nil {
+			return err
+		}
+		_, err = tx.ExecContext(ctx, `UPDATE agent_proposals SET notify = 0 WHERE chat_id = ? AND notify = 1`, chatID)
+		return err
+	})
+	return out, err
 }

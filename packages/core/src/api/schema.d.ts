@@ -83,7 +83,8 @@ export interface paths {
         delete?: never;
         options?: never;
         head?: never;
-        patch?: never;
+        /** @description Change the chat's mode. The next message uses it. */
+        patch: operations["updateRockyChat"];
         trace?: never;
     };
     "/api/rocky/chats/{id}/messages": {
@@ -134,6 +135,134 @@ export interface paths {
         get?: never;
         put?: never;
         post: operations["stopRockyChat"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/rocky/chats/{id}/proposals": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["RockyChatID"];
+            };
+            cookie?: never;
+        };
+        /** @description The chat's proposal cards and log receipts, oldest first. Messages name theirs in receipts[].proposal_id. */
+        get: operations["rockyProposals"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/rocky/proposals/{id}/apply": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["RockyProposalID"];
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * @description Apply a pending proposal. With ops (Tweak) they are previewed again
+         *     first and replace the proposed ones; ops the module refuses answer
+         *     400 and leave it pending. When the data changed since the preview
+         *     the answer is 409 `stale` with the proposal (status stale): check it
+         *     again (recheck) before applying. A failed apply answers 200 with
+         *     status failed; nothing changed.
+         */
+        post: operations["applyRockyProposal"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/rocky/proposals/{id}/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["RockyProposalID"];
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Dry-run tweaked ops for a pending proposal. Nothing is saved. */
+        post: operations["previewRockyProposal"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/rocky/proposals/{id}/recheck": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["RockyProposalID"];
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * @description Preview a stale, failed, undone or dismissed proposal again and make
+         *     it pending ("Check again", "Try again", "Apply again"). 400 when the
+         *     module now refuses it; it stays as it was.
+         */
+        post: operations["recheckRockyProposal"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/rocky/proposals/{id}/dismiss": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["RockyProposalID"];
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["dismissRockyProposal"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/rocky/proposals/{id}/undo": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["RockyProposalID"];
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * @description Undo an applied proposal or a log. When something else changed the
+         *     same items since, the answer is 409 `stale` with the proposal, now
+         *     with can_undo false.
+         */
+        post: operations["undoRockyProposal"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1256,11 +1385,22 @@ export interface components {
             tone: "warm" | "calm" | "straight";
             prompt: string;
         };
+        /**
+         * @description Goals reads and changes plans and the journal; General chats and only glances at today, progress and recent journal days.
+         * @enum {string}
+         */
+        RockyMode: "goals" | "general";
+        RockyChatInput: {
+            mode?: components["schemas"]["RockyMode"];
+        };
+        RockyChatPatch: {
+            mode: components["schemas"]["RockyMode"];
+        };
         RockyChat: {
             /** Format: int64 */
             id: number;
             title: string;
-            mode: string;
+            mode: components["schemas"]["RockyMode"];
             /** Format: date-time */
             created_at: string;
             /** Format: date-time */
@@ -1292,6 +1432,120 @@ export interface components {
             /** Format: double */
             cost?: number;
             currency?: string;
+            receipts?: components["schemas"]["RockyReceipt"][];
+        };
+        /** @description One tool's trace on a reply. Logs and proposals name their card by proposal_id. */
+        RockyReceipt: {
+            tool: string;
+            type: components["schemas"]["RockyToolType"];
+            title?: string;
+            /** Format: int64 */
+            proposal_id?: number;
+            /** @description The tool call failed; nothing changed. */
+            failed?: boolean;
+        };
+        /**
+         * @description read: looked something up. log: applied at once, with Undo (the Logged receipt). propose: a card that waits for Apply.
+         * @enum {string}
+         */
+        RockyToolType: "read" | "log" | "propose";
+        /** @enum {string} */
+        RockyProposalStatus: "pending" | "applied" | "dismissed" | "superseded" | "stale" | "failed" | "undone";
+        RockyProposal: {
+            /** Format: int64 */
+            id: number;
+            /** Format: int64 */
+            chat_id: number;
+            type: components["schemas"]["RockyToolType"];
+            /** @description The tool that made it, e.g. plans_propose_week. A newer pending one of the same tool supersedes the older. */
+            tool: string;
+            /** @enum {string} */
+            module: "plans" | "journal";
+            title: string;
+            /** @description One line */
+            summary: string;
+            status: components["schemas"]["RockyProposalStatus"];
+            /**
+             * @description Pending: whether applying it could be undone (false for a month
+             *     lock or a phase that has started: show "can't undo"). Applied:
+             *     whether Undo still works.
+             */
+            can_undo: boolean;
+            /** @description Why it is stale or failed */
+            error?: string;
+            /** @description The module's ops. Tweak edits these and sends them back to apply or preview. */
+            ops: {
+                [key: string]: unknown;
+            }[];
+            card: components["schemas"]["RockyCard"];
+            /** Format: date-time */
+            created_at: string;
+            /** Format: date-time */
+            updated_at: string;
+        };
+        /** @description What a proposal card or Logged receipt shows. */
+        RockyCard: {
+            lines: components["schemas"]["RockyCardLine"][];
+            /** @description Week */
+            pace: components["schemas"]["RockyPace"][];
+            /** @description Warnings such as "lands on a past day" or "can't be undone". */
+            checks: string[];
+            day?: components["schemas"]["PlansDate"];
+            /** @description A journal draft's text. */
+            text?: string;
+            mood?: components["schemas"]["RockyMood"];
+        };
+        RockyCardLine: {
+            title: string;
+            /** @description Short plain change: "Wed 16 → Thu 17", "done", "skipped", "new", "40". */
+            change?: string;
+            /** @description Goal */
+            meta?: string;
+            /** Format: int64 */
+            task_id?: number;
+            /** Format: int64 */
+            goal_id?: number;
+            /** Format: int64 */
+            item_id?: number;
+            from?: components["schemas"]["PlansDate"];
+            day?: components["schemas"]["PlansDate"];
+            time?: string;
+            target_index?: number;
+        };
+        RockyPace: {
+            /** @enum {string} */
+            kind: "week" | "month" | "phase";
+            period: string;
+            before: components["schemas"]["PlansScore"];
+            after: components["schemas"]["PlansScore"];
+            targets: components["schemas"]["RockyPaceTarget"][];
+        };
+        RockyPaceTarget: {
+            title: string;
+            before: components["schemas"]["PlansScore"];
+            after: components["schemas"]["PlansScore"];
+        };
+        RockyMood: {
+            value: number;
+            word: string;
+        };
+        RockyApplyInput: {
+            ops?: {
+                [key: string]: unknown;
+            }[];
+        };
+        RockyPreviewInput: {
+            ops: {
+                [key: string]: unknown;
+            }[];
+        };
+        RockyPreview: {
+            ok: boolean;
+            summary: string;
+            can_undo: boolean;
+            card?: components["schemas"]["RockyCard"];
+            /** @description Why the module refused the ops (ok false). */
+            error?: string;
         };
         RockyEvent: {
             /** Format: int64 */
@@ -1309,6 +1563,10 @@ export interface components {
             stopped?: boolean;
             error?: string;
             message?: components["schemas"]["RockyMessage"];
+            /** @description With tool and receipt events: the tool's name. */
+            tool?: string;
+            receipt?: components["schemas"]["RockyReceipt"];
+            proposal?: components["schemas"]["RockyProposal"];
         };
         /** Format: int64 */
         PlansID: number;
@@ -1577,9 +1835,11 @@ export interface components {
              *     `rate_limited`, seconds until pairing can be asked for again.
              */
             retryAfterSeconds?: number;
+            /** @description With `stale` from a Rocky apply or undo, the proposal as it is now. */
+            proposal?: components["schemas"]["RockyProposal"];
         };
         /** @enum {string} */
-        ErrorCode: "bad_request" | "forbidden_origin" | "unsupported_media_type" | "unsupported_type" | "payload_too_large" | "photo_in_use" | "no_device" | "not_paired" | "too_many_pending" | "rate_limited" | "unauthorized" | "setup_needed" | "already_set_up" | "no_setup" | "invalid_code" | "weak_password" | "step_missing" | "wrong" | "paused" | "passkey_failed" | "busy" | "rocky_off" | "not_found" | "conflict" | "in_use" | "already_exists" | "internal";
+        ErrorCode: "bad_request" | "forbidden_origin" | "unsupported_media_type" | "unsupported_type" | "payload_too_large" | "photo_in_use" | "no_device" | "not_paired" | "too_many_pending" | "rate_limited" | "unauthorized" | "setup_needed" | "already_set_up" | "no_setup" | "invalid_code" | "weak_password" | "step_missing" | "wrong" | "paused" | "passkey_failed" | "busy" | "rocky_off" | "stale" | "not_found" | "conflict" | "in_use" | "already_exists" | "internal";
         /**
          * @description pending: waiting for `erid auth add-device`, `pairing` holds the code.
          *     expired: the code ran out; POST /api/auth/device for a new one.
@@ -2057,6 +2317,7 @@ export interface components {
     };
     parameters: {
         RockyChatID: number;
+        RockyProposalID: number;
         PlansID: components["schemas"]["PlansID"];
         PlansDay: components["schemas"]["PlansDate"];
         PlansWeek: components["schemas"]["PlansWeekKey"];
@@ -2215,11 +2476,11 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["Empty"];
+                "application/json": components["schemas"]["RockyChatInput"];
             };
         };
         responses: {
-            /** @description New Goals chat. */
+            /** @description New chat, in Goals mode unless another mode is given. */
             201: {
                 headers: {
                     [name: string]: unknown;
@@ -2249,6 +2510,33 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["RockyTranscript"];
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    updateRockyChat: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["RockyChatID"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RockyChatPatch"];
+            };
+        };
+        responses: {
+            /** @description The chat. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RockyChat"];
                 };
             };
             default: components["responses"]["Error"];
@@ -2313,6 +2601,182 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    rockyProposals: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["RockyChatID"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Proposals and logs. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RockyProposal"][];
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    applyRockyProposal: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["RockyProposalID"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RockyApplyInput"];
+            };
+        };
+        responses: {
+            /** @description Applied, or failed. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RockyProposal"];
+                };
+            };
+            /** @description `stale` with the proposal, or `conflict` when it isn't pending. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    previewRockyProposal: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["RockyProposalID"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RockyPreviewInput"];
+            };
+        };
+        responses: {
+            /** @description The preview; ok false says why the ops were refused. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RockyPreview"];
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    recheckRockyProposal: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["RockyProposalID"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Empty"];
+            };
+        };
+        responses: {
+            /** @description Pending again, with a fresh card. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RockyProposal"];
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    dismissRockyProposal: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["RockyProposalID"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Empty"];
+            };
+        };
+        responses: {
+            /** @description Dismissed. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RockyProposal"];
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    undoRockyProposal: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["RockyProposalID"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Empty"];
+            };
+        };
+        responses: {
+            /** @description Undone. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RockyProposal"];
+                };
+            };
+            /** @description `stale` with the proposal, or `conflict` when it can't be undone. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
             };
             default: components["responses"]["Error"];
         };

@@ -143,6 +143,8 @@ type RequestOptions struct {
 	// KeepToolTurns is how many recent user turns keep their full tool
 	// results; older ones are sent as a one-line stub. 0 means 2.
 	KeepToolTurns int
+	// Brief is appended to the newest user message in this request only.
+	Brief string
 }
 
 // BuildRequest is the only place a request's messages are assembled. The
@@ -222,7 +224,7 @@ func budget(system string, history []Message, o RequestOptions) (int, int) {
 	if ctx <= 0 {
 		ctx = 16384
 	}
-	limit := ctx*85/100 - o.MaxTokens - len(system)/3 - len(o.Summary)/3
+	limit := ctx*85/100 - o.MaxTokens - len(system)/3 - len(o.Summary)/3 - len(o.Brief)/3
 	if len(o.Tools) > 0 {
 		schema, _ := json.Marshal(o.Tools)
 		limit -= len(schema) / 3
@@ -273,9 +275,21 @@ func assemble(system string, history []Message, o RequestOptions) llm.Request {
 	if system != "" {
 		msgs = append(msgs, llm.Message{Role: "system", Content: system})
 	}
+	last := -1
+	if o.Brief != "" {
+		for i := len(history) - 1; i >= 0; i-- {
+			if history[i].Role == "user" {
+				last = i
+				break
+			}
+		}
+	}
 	for i, m := range history {
 		if i == 0 && o.Summary != "" && m.Role == "user" {
 			m.Text = "Earlier conversation summary (background only):\n" + o.Summary + "\n\nUser message:\n" + m.Text
+		}
+		if i == last {
+			m.Text += "\n\n" + o.Brief
 		}
 		msgs = append(msgs, toLLM(m, o))
 	}

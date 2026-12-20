@@ -57,6 +57,17 @@ func (s *Service) stream(w http.ResponseWriter, r *http.Request, id, after, turn
 			m := publicMessage(*e.Message)
 			out.Message = &m
 		}
+		if e.Tool != "" {
+			out.Tool = &e.Tool
+		}
+		if e.Receipt != nil {
+			rc := publicReceipt(*e.Receipt)
+			out.Receipt = &rc
+		}
+		if e.Proposal != nil {
+			p := publicProposal(*e.Proposal)
+			out.Proposal = &p
+		}
 		data, err := json.Marshal(out)
 		return err == nil && write(fmt.Sprintf("id: %d\ndata: %s\n\n", e.Seq, data)) && e.Type != agent.EvDone
 	}
