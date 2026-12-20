@@ -14,6 +14,8 @@ import { AppShell } from './shell/AppShell';
 import { homeRoutes } from './screens/home/routes';
 import { plansRoutes } from './screens/plans/routes';
 import { ritualsRoutes } from './screens/rituals/routes';
+import { rockyRoutes } from './screens/rocky/routes';
+import { devRoutes } from './screens/rocky/dev';
 
 const paths = { pair: '/pair', setup: '/setup', signin: '/signin', home: '/' } as const;
 
@@ -55,7 +57,9 @@ export const router = createBrowserRouter([
       ...homeRoutes,
       ...plansRoutes,
       ...ritualsRoutes,
+      ...rockyRoutes,
     ],
   },
+  ...devRoutes,
   { path: '*', element: <Navigate to="/" replace /> },
 ]);

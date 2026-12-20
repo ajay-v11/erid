@@ -22,7 +22,15 @@ export interface ThemeColors {
   track: string;
   infoBg: string;
   infoInk: string;
+  /** The over-budget bar (BudgetOver). */
+  warn: string;
+  warnInk: string;
+  /** The border of the gold "can't undo" note. */
+  goldLine: string;
   nav: string;
+  /** Behind a bottom sheet, and the sheet itself (step 5 boards). */
+  scrim: string;
+  sheet: string;
 }
 
 export type ThemeName = 'dark' | 'light';
@@ -34,6 +42,7 @@ export const colors: Record<ThemeName, ThemeColors> = {
     btnBg: '#F4F4F2', btnInk: '#0D0D0E', accent: '#3DD27A', accentInk: '#0D0D0E',
     accentSoft: 'rgba(61,210,122,.12)', gold: '#D8AE62', goldSoft: 'rgba(216,174,98,.12)',
     track: '#232325', infoBg: '#1B2A55', infoInk: '#E6ECFF', nav: 'rgba(13,13,14,.86)',
+    warn: '#3A2C14', warnInk: '#F4E6C8', goldLine: 'rgba(216,174,98,.45)', scrim: 'rgba(0,0,0,.62)', sheet: 'rgba(21,21,22,.96)',
   },
   light: {
     bg: '#F6F5F2', panel: '#FFFFFF', panel2: '#F0EFEB', line: '#E5E3DE', lineHi: '#D2D0CA',
@@ -41,6 +50,7 @@ export const colors: Record<ThemeName, ThemeColors> = {
     btnBg: '#111112', btnInk: '#FFFFFF', accent: '#1F9D55', accentInk: '#FFFFFF',
     accentSoft: 'rgba(31,157,85,.10)', gold: '#A87B2E', goldSoft: 'rgba(168,123,46,.10)',
     track: '#E9E7E2', infoBg: '#E6ECFA', infoInk: '#1B2A55', nav: 'rgba(246,245,242,.88)',
+    warn: '#F7EBD3', warnInk: '#3A2A0E', goldLine: 'rgba(168,123,46,.45)', scrim: 'rgba(17,17,18,.42)', sheet: 'rgba(255,255,255,.97)',
   },
 };
 

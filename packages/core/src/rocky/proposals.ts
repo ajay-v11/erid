@@ -8,7 +8,10 @@ export type RockyReceipt = Schemas['RockyReceipt'];
 export type RockyProposalAction = 'apply' | 'tweak' | 'dismiss' | 'undo' | 'recheck';
 
 export const rockyKeys = {
+  status: ['rocky', 'status'] as const,
+  usage: ['rocky', 'usage'] as const,
   chats: ['rocky', 'chats'] as const,
+  trash: ['rocky', 'trash'] as const,
   chat: (id: number) => ['rocky', 'chats', id] as const,
   proposals: (id: number) => ['rocky', 'chats', id, 'proposals'] as const,
 };
@@ -50,7 +53,7 @@ export function messageProposals(list: readonly RockyProposal[] | undefined, mes
  * card; a log changed Planning or the Journal, so their views refetch when
  * the turn is done. Returns whether the event changed data.
  */
-export function applyRockyEvent(qc: QueryClient, chatId: number, event: RockyEvent): boolean {
+export function cacheRockyEvent(qc: QueryClient, chatId: number, event: RockyEvent): boolean {
   const p = event.proposal;
   if (p) {
     qc.setQueryData<RockyProposal[]>(rockyKeys.proposals(chatId), (list) => upsertProposal(list, p));

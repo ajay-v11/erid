@@ -2,7 +2,7 @@ import { QueryClient } from '@tanstack/react-query';
 import { describe, expect, it, vi } from 'vitest';
 import { ApiError, createApi, isApiError, type Schemas } from '../api/client';
 import {
-  applyRockyEvent, cantUndo, messageProposals, proposalActions, rockyKeys, upsertProposal, type RockyProposal,
+  cacheRockyEvent, cantUndo, messageProposals, proposalActions, rockyKeys, upsertProposal, type RockyProposal,
 } from './proposals';
 
 const baseUrl = 'https://erid.test';
@@ -46,8 +46,8 @@ describe('proposal cards', () => {
   it('puts live cards in the cache and reports logs', () => {
     const qc = new QueryClient();
     const event = (p: RockyProposal): Schemas['RockyEvent'] => ({ seq: 1, epoch: 'e', chat_id: 7, turn: 1, type: 'receipt', proposal: p });
-    expect(applyRockyEvent(qc, 7, event(proposal({ id: 1 })))).toBe(false);
-    expect(applyRockyEvent(qc, 7, event(proposal({ id: 2, type: 'log', status: 'applied' })))).toBe(true);
+    expect(cacheRockyEvent(qc, 7, event(proposal({ id: 1 })))).toBe(false);
+    expect(cacheRockyEvent(qc, 7, event(proposal({ id: 2, type: 'log', status: 'applied' })))).toBe(true);
     expect(qc.getQueryData<RockyProposal[]>(rockyKeys.proposals(7))?.map((p) => p.id)).toEqual([1, 2]);
   });
 });

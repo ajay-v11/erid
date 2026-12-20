@@ -11,6 +11,7 @@
     "e2e": "node e2e/all.mjs",
     "e2e:home": "node e2e/home.e2e.mjs",
     "e2e:plans": "node e2e/plans.e2e.mjs",
+    "e2e:rocky": "node e2e/rocky.e2e.mjs",
     "screens": "node e2e/screens.mjs"
   },
   "dependencies": {

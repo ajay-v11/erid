@@ -1,6 +1,7 @@
 export * from './api/client';
 export * from './rocky/hooks';
 export * from './rocky/proposals';
+export * from './rocky/chat';
 export { IncompleteStream, followRocky } from './rocky/stream';
 export type { RockyEvent } from './rocky/stream';
 export * from './ports';

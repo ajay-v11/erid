@@ -5,7 +5,7 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { buildBinary } from './lib.mjs';
 
-const suites = ['signin', 'home', 'rituals', 'plans'];
+const suites = ['signin', 'home', 'rituals', 'plans', 'rocky'];
 const bin = buildBinary();
 const web = fileURLToPath(new URL('..', import.meta.url));
 
