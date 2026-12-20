@@ -71,6 +71,8 @@ Per-module detail lives in [`docs/modules/`](docs/modules/); the docs index is [
 
 **Rocky's tools (2026-12-19):** a module never imports the agent engine. A tool pack (`server/plans/planstools`, `server/journal/journaltools`) wraps the module's typed methods as tools and gives the engine an `Applier` (`Preview`, `Apply`, `Undo` over the module's own JSON ops). Reads answer the model; logs apply at once with a receipt and Undo; proposals wait for a tap. The engine holds no database transaction while it waits on a model or a tool (the server has one SQLite connection).
 
+**Rocky's prompt (2026-12-20):** fixed blocks first (Erid, the mode, the persona), so they cache; anything that changes per turn (the time, today's plan) is a brief sent with the newest message only and never saved. When the owner acts on a card, the next message carries a one-line note so Rocky knows.
+
 **Proposal consistency:** Each batch belongs to one module. Preview rolls back and returns a fingerprint of the affected state. Apply checks that fingerprint and commits the whole batch or nothing. Undo takes only the stored inverse and post-apply fingerprint. A stale proposal needs a fresh preview; never retry it blindly. The model cannot supply restore operations.
 
 **Chat streaming:** A signed-in POST starts a detached turn. SSE sends complete JSON events and 12-second heartbeats. Each write renews a 30-second deadline on that response only. Caddy excludes the send and resume routes from compression. The engine keeps the latest turn's events in memory for replay; SQLite holds the durable transcript. The shared client resumes with GET and never automatically retries a send.

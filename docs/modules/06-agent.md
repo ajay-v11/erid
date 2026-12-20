@@ -1,6 +1,6 @@
 # 06 · Agent engine
 
-**Status:** building · **Build step:** 5 (stage 2 done) · **Package:** `server/agent` · **Depends on:** models (and core for migrations)
+**Status:** building · **Build step:** 5 (stage 3 done) · **Package:** `server/agent` · **Depends on:** models (and core for migrations)
 
 ## Purpose
 The chat engine both Rockys run on. Adapted from the owner's `tin` CLI (`/Volumes/tests/gandu/prompt-studio`, Go).
@@ -10,7 +10,8 @@ Step 5 plan, approved by the owner 2026-12-19 with all defaults. This module's s
 - **0.** Live check of Sarvam tool calls: done, all pass (results in [05 · AI models](05-models.md)).
 - **1B.** The engine with a fake model: done. No HTTP, OpenAPI or Rocky prompts yet.
 - **2.** Main Rocky now uses the engine for streaming chat, replay and stop. HTTP lives in `server/rocky`.
-- **3–4.** Tool packs, proposals and receipts, auto-compaction with the summaries model, trash purge on a timer, attachments in backups.
+- **3.** Tool packs, proposals and receipts: done (main Rocky's tools live in `server/plans/planstools` and `server/journal/journaltools`).
+- **4.** Auto-compaction with the summaries model, trash purge on a timer, attachments in backups.
 
 ## Features
 **v1**
@@ -47,13 +48,21 @@ Step 5 plan, approved by the owner 2026-12-19 with all defaults. This module's s
 - **One SQLite connection:** every save is its own short transaction; nothing is held across a model call or a tool (tested).
 - **Debug:** `LastRequest(chat)` gives the last request sent, images shortened.
 
+**Built (stage 3, 2026-12-20)**
+- **Brief:** `TurnConfig.Brief` is fresh context for one turn (the time, today's plan). It is appended to the newest owner message in the request only and never saved, so the system prompt and the history before it stay identical from call to call and can be cached.
+- **Feedback:** applying, dismissing or undoing a card, and an apply that went stale or failed, flags the proposal. The next message starts with one short note the model sees (`[Since your last reply the owner applied "…" (#12); undid "…"]`); the transcript shows only what the owner typed. Each action is told once.
+- **Recheck:** a stale, failed, undone or dismissed proposal can be previewed again with its ops and becomes pending ("Check again", "Try again", "Apply again").
+- **Tweak preview:** `PreviewOps` dry-runs edited ops without saving; `Apply` with edited ops still previews them again first.
+- **Refusals:** modules return `RefusedError` for ops they refuse (bad input, unknown ID, a locked month). Its message is safe to show; any other apply error is recorded as "couldn't apply; nothing changed" and logged.
+- **Undo gone stale:** when the items changed since the apply, Undo returns `ErrStale`, turns `CanUndo` off and records why; nothing changes.
+
 **Carried over from tin:** `llm` (now `models/llm`), `chat`, `attach`. **Left behind:** `server` (llama-server management), the terminal UI, clipboard and Finder path handling, `sips`.
 
 ## Data
 - `agent_chats`: profile, title, mode, per-chat model and temperature, `trashed_at`.
 - `agent_messages`: one row per message, ordered by `seq`: text, shown, hidden, partial, error, tool calls and call ID, native blocks, receipts, model, fallback, context, tokens, ms, cost and currency, compaction summary.
 - `agent_attachments`: `chat_id`, `message_id` (NULL until sent), kind, mime, name, size, sha256; bytes in `<data>/agent/attachments/<id>` (wired in stage 2).
-- `agent_proposals`: tool kind (log or propose), module, kind (the tool), title, ops, preview, fingerprint, undo, can-undo, status, error.
+- `agent_proposals`: tool kind (log or propose), module, kind (the tool), title, ops, preview, fingerprint, undo, can-undo, status, error, and `notify` (the owner acted and the model hasn't been told yet).
 - Private chats will live in the private store behind the same `Store` interface, encrypted.
 
 ## Interfaces
@@ -62,10 +71,10 @@ Step 5 plan, approved by the owner 2026-12-19 with all defaults. This module's s
 - `LLM` interface (`Stream`, `Model`); `*models.Client` satisfies it.
 - Chats: `NewChat`, `Trash`, `Restore`, `Delete`, `PurgeTrash`, `CleanAttachments`; settings through `Store().UpdateChat`.
 - Attachments: `Attach(chat, name, bytes)`, `ReadAttachment(chat, id)`; `Sniff`, `DataURI`.
-- Turns: `Start(ctx, chat, Input{Text, Shown, Attachments}, TurnConfig{LLM, System, Tools, Call, Temperature, MaxTokens, Extra, Summarize})`, `Stop`, `Running`, `Wait`, `Subscribe(chat, afterSeq)`, `Shutdown`, `LastRequest`.
+- Turns: `Start(ctx, chat, Input{Text, Shown, Attachments}, TurnConfig{LLM, System, Tools, Call, Temperature, MaxTokens, Extra, Summarize, Brief})`, `Stop`, `Running`, `Wait`, `Subscribe(chat, afterSeq)`, `Shutdown`, `LastRequest`.
 - Compaction: `Compact(chat, Summarizer)`, `Summary`, `UndoCompact`, `LLMSummarizer(llm, call)`.
-- Tools: `NewRegistry`, `Register(Tool)`, `SetApplier(module, Applier)`, `Defs(names)`. `Applier{Preview(ops) → Preview{Summary, Detail, Fingerprint, CanUndo}; Apply(ops, fingerprint) → Applied{Undo, CanUndo} or ErrStale; Undo(undo)}`.
-- Proposals: `Proposals(chat)`, `Apply(id, editedOps)`, `Dismiss(id)`, `Undo(id)` (logs too).
+- Tools: `NewRegistry`, `Register(Tool)`, `SetApplier(module, Applier)`, `Defs(names)`, `Names()`, `Refused(format, …)`. `Applier{Preview(ops) → Preview{Summary, Detail, Fingerprint, CanUndo}; Apply(ops, fingerprint) → Applied{Undo, CanUndo} or ErrStale; Undo(undo)}`.
+- Proposals: `Proposals(chat)`, `Proposal(id)`, `PreviewOps(id, ops)`, `Apply(id, editedOps)`, `Recheck(id)`, `Dismiss(id)`, `Undo(id)` (logs too). `Store.TakeFeedback(chat)` reads and clears the owner-action flags.
 - Request building: `BuildRequest`, `Budget`, `HistoryTokens`, `ContextUsed`, `CheckExchanges`, `DebugJSON`.
 
 ## Open questions
@@ -76,3 +85,4 @@ Step 5 plan, approved by the owner 2026-12-19 with all defaults. This module's s
 - 2026-12-19 · Building. Stage 0: live Sarvam and xAI tool-call check passed; fallback is per round. Stage 1B: `server/agent` engine ported from tin (`chat`, `attach`, turn logic) plus store, tool registry with module appliers, proposals and logs with undo, resumable event log, auto-compaction, trash and attachment cleanup. Tests with a fake model. Adds `golang.org/x/image` (image scaling, WebP).
 - 2026-12-19 · Connected detached turns and replay to main Rocky's authenticated streaming API.
 - 2026-12-20 · Review fixes: tests that a reader too slow for the 256-event buffer is cut (not silently skipped) and resumes from its last seq out of the kept turn log, and that a reply that can't be saved still ends with a done event carrying the error.
+- 2026-12-20 · Stage 3: a per-turn brief sent with the newest message only (never saved), a feedback note on the next message after the owner applies, dismisses or undoes a card, recheck for stale, failed, undone and dismissed proposals, a tweak preview that saves nothing, `RefusedError` for safe module messages, and Undo that turns itself off when the items changed. Migration `0002_feedback` adds `notify`.
