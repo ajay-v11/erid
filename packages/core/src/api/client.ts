@@ -81,6 +81,10 @@ export function createApi(opts: ApiOptions = {}) {
           params: { path: { id }, query: epoch ? { after, epoch } : { after } }, signal, parseAs: 'stream',
         }))),
     },
+    models: {
+      /** This month's spend and the budget. 404 when the models module is off. */
+      usage: () => unwrap(c.GET('/api/models/usage')),
+    },
     getDevice: () => unwrap(c.GET('/api/auth/device')),
     createDevice: () => unwrap(c.POST('/api/auth/device', { body: empty })),
 
