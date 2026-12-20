@@ -18,6 +18,7 @@ import { CheckGlyph } from './icons';
 import { GoalGlyph } from '../plans/parts';
 import { TaskSheet } from './TaskSheet';
 import { QuickAddSheet } from './QuickAdd';
+import { RockyPanel, useRockyOn } from '../rocky/RockyPanel';
 import './home.css';
 
 type Vars = CSSProperties & Record<`--${string}`, string>;
@@ -48,6 +49,7 @@ export function Home() {
   const wide = useWide();
   const [frame, width] = useWidth<HTMLDivElement>(wide ? 1368 : 390);
   const { flights, launch } = useFlights();
+  const rockyOn = useRockyOn();
   const setDone = useSetPlansTaskDone();
   const [later, setLater] = useState(() => localStorage.getItem(LATER_KEY) ?? '');
   const adding = params.has('add');
@@ -148,9 +150,12 @@ export function Home() {
             {list}
             {addAfterEvening}
             {page}
+            {/* With Rocky on, the panel takes the right column and the week pace moves here. */}
+            {rockyOn && data && view && view.state !== 'first-run' && <div className="h-week-below"><WeekPanel data={data} /></div>}
           </div>
           <aside className="h-desk-right">
-            {data && view && view.state !== 'first-run' && <WeekPanel data={data} />}
+            {rockyOn ? <RockyPanel timezone={data?.timezone} />
+              : data && view && view.state !== 'first-run' && <WeekPanel data={data} />}
           </aside>
         </div>
         {sheets}

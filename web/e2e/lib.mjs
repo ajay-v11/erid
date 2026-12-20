@@ -21,10 +21,18 @@ export function buildBinary() {
   return out;
 }
 
-export async function startServer(bin, port) {
+/**
+ * A throwaway server. With { models: true } it also gets a master key, so
+ * the AI models module is on (`srv.models(...)` runs `erid models`).
+ */
+export async function startServer(bin, port, opts = {}) {
   const dataDir = mkdtempSync(join(tmpdir(), 'erid-e2e-'));
   const origin = `http://localhost:${port}`;
   const env = { ...process.env, ERID_ADDR: `127.0.0.1:${port}`, ERID_ORIGIN: origin, ERID_DATA_DIR: dataDir };
+  if (opts.models) {
+    env.ERID_MASTER_KEY_FILE = join(dataDir, 'master.key');
+    execFileSync(bin, ['master-key', 'init'], { env, stdio: 'ignore' });
+  }
   const proc = spawn(bin, ['serve'], { env, stdio: ['ignore', 'ignore', 'pipe'] });
   let log = '';
   proc.stderr.on('data', (b) => (log += b));
@@ -41,6 +49,11 @@ export async function startServer(bin, port) {
     cli(args, input = '') {
       const r = spawnSync(bin, ['auth', ...args], { env, input, encoding: 'utf8' });
       if (r.status !== 0) throw new Error(`erid auth ${args.join(' ')} failed: ${r.stderr}${r.stdout}`);
+      return r.stdout;
+    },
+    models(args, input = '') {
+      const r = spawnSync(bin, ['models', ...args], { env, input, encoding: 'utf8' });
+      if (r.status !== 0) throw new Error(`erid models ${args.join(' ')} failed: ${r.stderr}${r.stdout}`);
       return r.stdout;
     },
     stop() {
