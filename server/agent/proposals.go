@@ -14,6 +14,7 @@ import (
 //	   │          └──▶ stale (the data changed) / failed
 //	   ├─ Dismiss ─▶ dismissed
 //	   └─ a newer one of the same kind in the chat ─▶ superseded
+//	stale, failed ─ Dismiss ─▶ dismissed
 //	stale, failed, undone, dismissed ─ Recheck ─▶ pending (a fresh preview)
 //
 // Logs are saved already applied, with their undo. Applying and undoing
@@ -80,6 +81,7 @@ func (e *Engine) Apply(ctx context.Context, id int64, edited json.RawMessage) (P
 		if err != nil {
 			return p, err
 		}
+		pv.Edited = true
 		p.Ops, p.Preview, p.CanUndo = edited, pv, pv.CanUndo
 	}
 	applied, err := a.Apply(ctx, p.Ops, p.Preview.Fingerprint)
@@ -125,12 +127,13 @@ func (e *Engine) Recheck(ctx context.Context, id int64) (Proposal, error) {
 	if err != nil {
 		return p, err
 	}
+	pv.Edited = p.Preview.Edited
 	from := p.Status
 	p.Preview, p.CanUndo, p.Status, p.Error, p.Undo = pv, pv.CanUndo, StatusPending, "", nil
 	return e.store.UpdateProposal(context.WithoutCancel(ctx), p, from)
 }
 
-// Dismiss sets a pending proposal aside.
+// Dismiss sets a pending, stale or failed proposal aside.
 func (e *Engine) Dismiss(ctx context.Context, id int64) (Proposal, error) {
 	e.applyMu.Lock()
 	defer e.applyMu.Unlock()
@@ -138,11 +141,14 @@ func (e *Engine) Dismiss(ctx context.Context, id int64) (Proposal, error) {
 	if err != nil {
 		return Proposal{}, err
 	}
-	if p.Status != StatusPending {
+	switch p.Status {
+	case StatusPending, StatusStale, StatusFailed:
+	default:
 		return p, ErrState
 	}
-	p.Status, p.Notify = StatusDismissed, true
-	return e.store.UpdateProposal(ctx, p, StatusPending)
+	from := p.Status
+	p.Status, p.Error, p.Notify = StatusDismissed, "", true
+	return e.store.UpdateProposal(ctx, p, from)
 }
 
 // Undo reverses an applied proposal or log. When the data changed since
@@ -204,6 +210,10 @@ func feedbackNote(ps []Proposal) string {
 				continue // Rocky applied it; nothing new
 			}
 			did = "applied"
+			if p.Preview.Edited {
+				parts = append(parts, fmt.Sprintf("changed and applied %q (#%d), now %q", title, p.ID, p.Preview.Summary))
+				continue
+			}
 		case StatusDismissed:
 			did = "dismissed"
 		case StatusUndone:

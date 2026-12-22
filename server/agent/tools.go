@@ -71,6 +71,7 @@ type Preview struct {
 	Detail      json.RawMessage `json:"detail,omitempty"` // module-specific, for the card
 	Fingerprint string          `json:"fingerprint"`      // the state the preview read
 	CanUndo     bool            `json:"can_undo"`
+	Edited      bool            `json:"edited,omitempty"` // the owner tweaked the ops, so the title may be out of date
 }
 
 // Applied is the result of an Apply.

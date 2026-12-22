@@ -136,6 +136,16 @@ func (a applier) card(ctx context.Context, ops []plans.Op, pv plans.Preview) (ap
 		}
 		return fmt.Sprintf("task %d", id)
 	}
+	// The task's goal, so the card can show its colour.
+	goalOf := func(id int64) *int64 {
+		if t := after[id]; t != nil {
+			return t.GoalId
+		}
+		if t := before[id]; t != nil {
+			return t.GoalId
+		}
+		return nil
+	}
 	ref := func(r plans.Ref) int64 {
 		if r.Name != "" {
 			return pv.Refs[r.Name]
@@ -188,14 +198,14 @@ func (a applier) card(ctx context.Context, ops []plans.Op, pv plans.Preview) (ap
 			add(l)
 		case op.TaskUpdate != nil:
 			id := ref(op.TaskUpdate.Task)
-			l := api.RockyCardLine{Title: title(id), Change: ptr("changed"), TaskId: &id}
+			l := api.RockyCardLine{Title: title(id), Change: ptr("changed"), TaskId: &id, GoalId: goalOf(id)}
 			if t := after[id]; t != nil {
 				l.Day, l.Time = ptr(t.Day), t.Time
 			}
 			add(l)
 		case op.TaskMove != nil:
 			id := ref(op.TaskMove.Task)
-			l := api.RockyCardLine{Title: title(id), TaskId: &id, Day: ptr(op.TaskMove.Day)}
+			l := api.RockyCardLine{Title: title(id), TaskId: &id, GoalId: goalOf(id), Day: ptr(op.TaskMove.Day)}
 			if b := before[id]; b != nil {
 				l.From = ptr(b.Day)
 				l.Change = ptr(shortDay(b.Day) + " → " + shortDay(op.TaskMove.Day))
@@ -209,14 +219,14 @@ func (a applier) card(ctx context.Context, ops []plans.Op, pv plans.Preview) (ap
 			if op.TaskDone.Done != nil && !*op.TaskDone.Done {
 				ch = "not done"
 			}
-			add(api.RockyCardLine{Title: title(id), Change: &ch, TaskId: &id, Meta: taskMeta(after[id], g)})
+			add(api.RockyCardLine{Title: title(id), Change: &ch, TaskId: &id, GoalId: goalOf(id), Meta: taskMeta(after[id], g)})
 		case op.TaskSkip != nil:
 			id := ref(op.TaskSkip.Task)
 			ch := "skipped"
 			if op.TaskSkip.Skipped != nil && !*op.TaskSkip.Skipped {
 				ch = "not skipped"
 			}
-			add(api.RockyCardLine{Title: title(id), Change: &ch, TaskId: &id, Meta: taskMeta(after[id], g)})
+			add(api.RockyCardLine{Title: title(id), Change: &ch, TaskId: &id, GoalId: goalOf(id), Meta: taskMeta(after[id], g)})
 		case op.DayReorder != nil:
 			var names []string
 			for _, r := range op.DayReorder.Tasks {

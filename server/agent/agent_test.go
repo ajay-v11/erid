@@ -617,6 +617,17 @@ func TestApplyEditedOpsIsPreviewedAgain(t *testing.T) {
 	if err != nil || p.Status != StatusFailed || p.Error != "the module refused" {
 		t.Fatalf("failed %+v %v", p, err)
 	}
+	// Not now, on the failed card.
+	if p, err = h.eng.Dismiss(ctx, p.ID); err != nil || p.Status != StatusDismissed || p.Error != "" {
+		t.Fatalf("dismiss failed %+v %v", p, err)
+	}
+	if _, err = h.eng.Dismiss(ctx, props[0].ID); !errors.Is(err, ErrState) {
+		t.Fatalf("an applied card can't be dismissed: %v", err)
+	}
+	// The next message says what a tweak changed.
+	if note := feedbackNote([]Proposal{{ID: 1, Title: "gym", Status: StatusApplied, Preview: Preview{Summary: "swim", Edited: true}}}); !strings.Contains(note, `changed and applied "gym" (#1), now "swim"`) {
+		t.Fatal(note)
+	}
 	// Dismiss.
 	h.fake.script(reply{calls: []llm.ToolCall{call("3", "propose_kv", `{"key":"day","to":"rest"}`)}}, reply{text: "ok"})
 	h.send(c.ID, "once more", h.cfg())

@@ -2,6 +2,7 @@ package rocky
 
 import (
 	"bufio"
+	"cmp"
 	"context"
 	"encoding/json"
 	"fmt"
@@ -9,6 +10,7 @@ import (
 	"net"
 	"net/http"
 	"net/http/httptest"
+	"slices"
 	"strings"
 	"testing"
 	"time"
@@ -303,6 +305,8 @@ func TestRenameTrashRestoreDelete(t *testing.T) {
 	}
 	var list []api.RockyChat
 	_ = json.Unmarshal([]byte(call(t, s, "GET", "/chats", "", 200)), &list)
+	// Newest first by the millisecond, so the order of these two can vary.
+	slices.SortFunc(list, func(a, b api.RockyChat) int { return cmp.Compare(b.Id, a.Id) })
 	if len(list) != 2 || list[1].Id != 1 || list[1].Messages == nil || *list[1].Messages != 2 || list[0].Messages != nil {
 		t.Fatalf("list %+v", list)
 	}
