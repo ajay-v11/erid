@@ -52,6 +52,8 @@ Step 5 plan, approved by the owner 2026-12-19 with all defaults. This module's s
 - **Brief:** `TurnConfig.Brief` is fresh context for one turn (the time, today's plan). It is appended to the newest owner message in the request only and never saved, so the system prompt and the history before it stay identical from call to call and can be cached.
 - **Feedback:** applying, dismissing or undoing a card, and an apply that went stale or failed, flags the proposal. The next message starts with one short note the model sees (`[Since your last reply the owner applied "…" (#12); undid "…"]`); the transcript shows only what the owner typed. Each action is told once.
 - **Recheck:** a stale, failed, undone or dismissed proposal can be previewed again with its ops and becomes pending ("Check again", "Try again", "Apply again").
+- **Dismiss:** a pending, stale or failed proposal can be set aside ("Leave it", "Not now").
+- **Tweak feedback:** when the owner changed a card before applying it, the note to the model gives the new summary, not only the old title.
 - **Tweak preview:** `PreviewOps` dry-runs edited ops without saving; `Apply` with edited ops still previews them again first.
 - **Refusals:** modules return `RefusedError` for ops they refuse (bad input, unknown ID, a locked month). Its message is safe to show; any other apply error is recorded as "couldn't apply; nothing changed" and logged.
 - **Undo gone stale:** when the items changed since the apply, Undo returns `ErrStale`, turns `CanUndo` off and records why; nothing changes.
@@ -86,3 +88,4 @@ Step 5 plan, approved by the owner 2026-12-19 with all defaults. This module's s
 - 2026-12-19 · Connected detached turns and replay to main Rocky's authenticated streaming API.
 - 2026-12-20 · Review fixes: tests that a reader too slow for the 256-event buffer is cut (not silently skipped) and resumes from its last seq out of the kept turn log, and that a reply that can't be saved still ends with a done event carrying the error.
 - 2026-12-20 · Stage 3: a per-turn brief sent with the newest message only (never saved), a feedback note on the next message after the owner applies, dismisses or undoes a card, recheck for stale, failed, undone and dismissed proposals, a tweak preview that saves nothing, `RefusedError` for safe module messages, and Undo that turns itself off when the items changed. Migration `0002_feedback` adds `notify`.
+- 2026-12-22 · Chats can be renamed, trashed, restored and deleted over main Rocky's API. Dismiss works on stale and failed proposals, and the feedback note says what a tweak changed.
