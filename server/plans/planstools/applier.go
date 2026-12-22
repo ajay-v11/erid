@@ -180,6 +180,11 @@ func (a applier) card(ctx context.Context, ops []plans.Op, pv plans.Preview) (ap
 			if m := goalName(o.GoalID); m != "" {
 				l.Meta = &m
 			}
+			if o.GoalID != nil {
+				if id := ref(*o.GoalID); id != 0 {
+					l.GoalId = &id
+				}
+			}
 			add(l)
 		case op.TaskUpdate != nil:
 			id := ref(op.TaskUpdate.Task)
@@ -277,6 +282,20 @@ func (a applier) card(ctx context.Context, ops []plans.Op, pv plans.Preview) (ap
 				l.GoalId = &goal.Id
 			}
 			add(l)
+		}
+	}
+	// Task lines carry their goal, so the card can show its colour.
+	for i, l := range card.Lines {
+		if l.TaskId == nil || l.GoalId != nil {
+			continue
+		}
+		t := after[*l.TaskId]
+		if t == nil {
+			t = before[*l.TaskId]
+		}
+		if t != nil && t.GoalId != nil {
+			id := *t.GoalId
+			card.Lines[i].GoalId = &id
 		}
 	}
 	for _, p := range pv.Periods {

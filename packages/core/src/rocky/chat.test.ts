@@ -3,6 +3,7 @@ import type { Schemas } from '../api/client';
 import {
   applyRockyEvent, budgetBar, chatItems, chatListLine, chatSubtitle, costLabel, groupChats, newestChat,
   placeholderFor, quickReplies, replyMeta, rupees, startTurn,
+  chatMeta, contextUse, offersGoals, trashItems,
 } from './chat';
 import type { RockyEvent } from './stream';
 
@@ -126,5 +127,51 @@ describe('the conversation', () => {
     expect(done.at(-1)).toMatchObject({ kind: 'rocky', text: 'Hello' });
     // A first message in an empty chat gets a day label too.
     expect(chatItems([], startTurn([], 'hi'), opts).map((i) => i.kind)).toEqual(['day', 'user', 'thinking']);
+  });
+});
+
+describe('cards, trash, context and modes', () => {
+  it('puts a reply\'s cards after it, and live cards before the reply is saved', () => {
+    const at = '2026-12-08T20:00:00+05:30';
+    const messages = [
+      msg(1, 'user', 'did push day', at),
+      msg(2, 'assistant', '', at, { receipts: [{ tool: 'plans_log_done', type: 'log', proposal_id: 9 }, { tool: 'plans_today', type: 'read' }] }),
+    ];
+    const items = chatItems(messages, null, { now, timezone: tz, marks: [{ after: 2, text: 'Now in Goals · 8:10 pm' }] });
+    expect(items.map((i) => i.kind)).toEqual(['day', 'user', 'card', 'mark']);
+    let turn = startTurn(messages, 'move gym');
+    turn = applyRockyEvent(turn, ev({ type: 'receipt', proposal: { id: 10 } as Schemas['RockyProposal'] }));
+    turn = applyRockyEvent(turn, ev({ type: 'receipt', proposal: { id: 10 } as Schemas['RockyProposal'] }));
+    turn = applyRockyEvent(turn, ev({ type: 'delta', text: 'Here is an idea' }));
+    expect(turn.proposals).toEqual([10]);
+    const live = chatItems(messages, turn, { now, timezone: tz });
+    expect(live.slice(-2)).toEqual([{ kind: 'live', key: 'live', text: 'Here is an idea' }, { kind: 'card', key: 'p10', proposalId: 10 }]);
+  });
+
+  it('counts messages, days left in the trash and context', () => {
+    expect(chatMeta({ mode: 'goals', messages: 14 })).toBe('Goals · 14 messages');
+    expect(chatMeta({ mode: 'general', messages: 1 })).toBe('General · 1 message');
+    expect(chatMeta({ mode: 'general' })).toBe('General');
+    const trash = trashItems([
+      chat(1, '2026-11-01T10:00:00Z', { mode: 'general', title: 'Gym split ideas', trashed_at: '2026-11-24T10:00:00+05:30' }),
+      chat(2, '2026-11-01T10:00:00Z', { trashed_at: '2026-11-08T21:00:00+05:30' }),
+    ], now, tz);
+    expect(trash).toEqual([
+      { id: 1, title: 'Gym split ideas', meta: 'General · deleted 24 Nov', left: '16 days left' },
+      { id: 2, title: 'Chat 2', meta: 'Goals · deleted 8 Nov', left: 'goes today' },
+    ]);
+    const at = '2026-12-08T20:00:00+05:30';
+    expect(contextUse([msg(1, 'assistant', 'x', at, { context: 7400 }), msg(2, 'user', 'y', at)], 8000))
+      .toEqual({ used: '7.4k', of: '8k', percent: 93, mark: 80 });
+    expect(contextUse([msg(1, 'assistant', 'x', at, { context: 7400 })], undefined)).toBeUndefined();
+  });
+
+  it('offers Goals only under General\'s newest reply that mentions it', () => {
+    const at = '2026-12-08T20:00:00+05:30';
+    const said = [msg(1, 'user', 'move gym', at), msg(2, 'assistant', 'That needs Goals mode. Switch?', at)];
+    expect(offersGoals('general', said, false)).toBe(true);
+    expect(offersGoals('general', said, true)).toBe(false);
+    expect(offersGoals('goals', said, false)).toBe(false);
+    expect(offersGoals('general', [msg(1, 'assistant', 'Kafka keeps a log.', at)], false)).toBe(false);
   });
 });

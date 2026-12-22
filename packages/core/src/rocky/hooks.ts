@@ -1,9 +1,14 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { isApiError, type Schemas } from '../api/client';
 import { useCore } from '../context';
 import { cacheRockyEvent, refreshModules, rockyKeys, upsertProposal, type RockyProposal } from './proposals';
 import { followRocky, IncompleteStream } from './stream';
+import { usePlansGoals } from '../plans/hooks';
+import {
+  pickDay, proposalCardView, receiptCardView, tweakable, tweakedOps,
+  type CardOptions, type CardUi, type ProposalActions, type ProposalCardView, type ReceiptActions, type ReceiptCardView,
+} from './cards';
 import { applyRockyEvent, budgetBar, budgetDismissKey, startTurn, type LiveTurn } from './chat';
 
 const chats = rockyKeys.chats;
@@ -249,4 +254,114 @@ export function useRockyConversation(id: number | undefined, opts: { onCreated?:
     send,
     stop,
   };
+}
+
+/** Rename and trash a chat; the list and the transcript follow. */
+export function useRockyChatActions() {
+  const { api: { rocky } } = useCore();
+  const qc = useQueryClient();
+  const refresh = () => Promise.all([
+    qc.invalidateQueries({ queryKey: rockyKeys.chats, exact: true }),
+    qc.invalidateQueries({ queryKey: rockyKeys.trash }),
+  ]);
+  const rename = useMutation({
+    mutationFn: ({ id, title }: { id: number; title: string }) => rocky.rename(id, title),
+    onSuccess: (chat) => {
+      qc.setQueryData<Schemas['RockyTranscript']>(rockyKeys.chat(chat.id), (t) => t && { ...t, chat });
+      void refresh();
+    },
+  });
+  const trash = useMutation({
+    mutationFn: (id: number) => rocky.trash(id),
+    onSuccess: (_, id) => {
+      qc.setQueryData<Schemas['RockyChat'][]>(rockyKeys.chats, (l) => l?.filter((c) => c.id !== id));
+      void refresh();
+    },
+  });
+  return { rename, trash };
+}
+
+/** The trash: restore, delete one for good, or empty it. */
+export function useRockyTrash(enabled = true) {
+  const { api: { rocky } } = useCore();
+  const qc = useQueryClient();
+  const list = useQuery({ queryKey: rockyKeys.trash, queryFn: rocky.trashed, enabled });
+  const drop = (id?: number) => qc.setQueryData<Schemas['RockyChat'][]>(rockyKeys.trash, (l) => (id === undefined ? [] : l?.filter((c) => c.id !== id)));
+  const restore = useMutation({
+    mutationFn: (id: number) => rocky.restore(id),
+    onSuccess: (_, id) => {
+      drop(id);
+      void qc.invalidateQueries({ queryKey: rockyKeys.chats, exact: true });
+    },
+  });
+  const remove = useMutation({ mutationFn: (id: number) => rocky.deleteForever(id), onSuccess: (_, id) => drop(id) });
+  const empty = useMutation({ mutationFn: () => rocky.emptyTrash(), onSuccess: () => drop() });
+  return { list, restore, remove, empty };
+}
+
+export type RockyCardItem =
+  | { kind: 'proposal'; view: ProposalCardView; actions: ProposalActions }
+  | { kind: 'receipt'; view: ReceiptCardView; actions: ReceiptActions };
+
+/**
+ * A chat's cards ready to render: the view for each proposal id and its
+ * actions. Tweak previews the edited ops, then applies them; Check again,
+ * Try again, Apply again and Show recheck (Try and Apply again then apply).
+ * TODO(owner): closing a card when the owner says no in chat is undecided.
+ */
+export function useRockyCards(chatId: number | undefined, opts: Omit<CardOptions, 'goalColour'>) {
+  const { list, apply, undo, recheck, dismiss, preview } = useRockyProposals(chatId);
+  const goals = usePlansGoals();
+  const [ui, setUi] = useState<Record<number, CardUi>>({});
+  const set = useCallback((id: number, next: CardUi | undefined) => setUi((u) => {
+    const out = { ...u };
+    if (next) out[id] = next; else delete out[id];
+    return out;
+  }), []);
+  const colours = useMemo(() => new Map((goals.data ?? []).map((g) => [g.id, g.colour])), [goals.data]);
+  const options: CardOptions = { ...opts, goalColour: (id) => colours.get(id) };
+  const byId = useMemo(() => new Map((list.data ?? []).map((p) => [p.id, p])), [list.data]);
+
+  const ignore = () => {};
+  const doApply = (id: number, ops?: RockyProposal['ops']) => {
+    set(id, { mode: 'applying' });
+    apply.mutateAsync({ id, ops }).catch(ignore).finally(() => set(id, undefined));
+  };
+  const again = (id: number, thenApply: boolean) => {
+    recheck.mutateAsync(id).then((p) => { if (thenApply && p.status === 'pending') doApply(id); }).catch(ignore);
+  };
+
+  const card = (id: number): RockyCardItem | undefined => {
+    const p = byId.get(id);
+    if (!p) return undefined;
+    if (p.type === 'log') {
+      return { kind: 'receipt', view: receiptCardView(p, options), actions: { onUndo: () => void undo.mutateAsync(id).catch(ignore) } };
+    }
+    const u = ui[id] ?? {};
+    const canTweak = tweakable(p).length > 0;
+    const actions: ProposalActions = {
+      onApply: p.status === 'undone' ? () => again(id, true) : () => doApply(id),
+      onTweak: canTweak ? () => set(id, { mode: 'tweaking', picks: {} }) : undefined,
+      onPick: (row, label) => {
+        const day = pickDay(p, row, label, opts.today);
+        if (day) set(id, { ...u, mode: 'tweaking', picks: { ...u.picks, [row]: day }, refused: undefined });
+      },
+      onCancelTweak: () => set(id, undefined),
+      onApplyTweak: () => {
+        const ops = tweakedOps(p, u.picks ?? {});
+        set(id, { ...u, mode: 'checking' });
+        preview.mutateAsync({ id, ops }).then((pv) => {
+          if (!pv.ok) return set(id, { ...u, mode: 'tweaking', refused: pv.error ?? 'That does not fit' });
+          doApply(id, ops);
+        }).catch(() => set(id, { ...u, mode: 'tweaking' }));
+      },
+      onUndo: () => void undo.mutateAsync(id).catch(ignore),
+      onRecheck: () => again(id, false),
+      onRetry: () => again(id, true),
+      onDismiss: () => void dismiss.mutateAsync(id).catch(ignore),
+      onShow: () => again(id, false),
+    };
+    return { kind: 'proposal', view: proposalCardView(p, options, u), actions };
+  };
+  return { list, card };
 }

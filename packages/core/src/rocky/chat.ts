@@ -12,16 +12,14 @@ type Budget = Schemas['ModelBudget'];
 
 /**
  * What the current API can do. The screens hide the controls that are false
- * and the dev fixtures route shows them, so they are ready when the server
- * grows the endpoints.
- * TODO(step 5 API): rename, trash/restore/delete forever, set a chat's mode,
- * the model's context window and the compaction summary have no endpoints yet.
+ * and the dev fixtures route shows them.
+ * TODO(stage 4): the compaction summary has no endpoint yet.
  */
 export const rockyCaps = {
-  rename: false,
-  trash: false,
-  setMode: false,
-  contextWindow: false,
+  rename: true,
+  trash: true,
+  setMode: true,
+  contextWindow: true,
   summary: false,
 } as const;
 export type RockyCaps = { [K in keyof typeof rockyCaps]: boolean };
@@ -66,6 +64,13 @@ export function chatSubtitle(chat: Pick<Chat, 'mode'> | undefined, model?: { nam
 // ---- the chat list ----
 
 export type ChatRow = { id: number; title: string; mode: RockyMode; meta: string; when: string };
+
+/** 'Goals · 14 messages', or just the mode before the first message. */
+export function chatMeta(chat: Pick<Chat, 'mode' | 'messages'>): string {
+  const mode = modeName(modeOf(chat));
+  const n = chat.messages ?? 0;
+  return n ? `${mode} · ${n} ${n === 1 ? 'message' : 'messages'}` : mode;
+}
 export type ChatGroup = { label: 'Today' | 'This week' | 'Earlier'; rows: ChatRow[] };
 
 const localDate = (iso: string, timezone: string) => localClock(new Date(iso), timezone);
@@ -89,7 +94,7 @@ export function groupChats(list: Chat[], now: Date, timezone: string): ChatGroup
   for (const chat of sorted) {
     const ago = daysBetween(localDate(chat.updated_at, timezone).date, today);
     const mode = modeOf(chat);
-    const row = { id: chat.id, title: chat.title || 'New chat', mode, meta: modeName(mode), when: chatWhen(chat.updated_at, today, timezone) };
+    const row = { id: chat.id, title: chat.title || 'New chat', mode, meta: chatMeta(chat), when: chatWhen(chat.updated_at, today, timezone) };
     groups[ago <= 0 ? 0 : ago < 7 ? 1 : 2]!.rows.push(row);
   }
   return groups.filter((g) => g.rows.length > 0);
@@ -108,6 +113,57 @@ export function chatListLine(n: number): string {
 export function newestChat(list: Chat[] | undefined): Chat | undefined {
   if (!list || list.length === 0) return undefined;
   return list.reduce((a, b) => (Date.parse(b.updated_at) > Date.parse(a.updated_at) ? b : a));
+}
+
+// ---- the trash ----
+
+export const trashDays = 30;
+export type TrashItem = { id: number; title: string; meta: string; left: string };
+
+/** 'General · deleted 3 Dec' and '14 days left' (chats go for good after 30 days). */
+export function trashItems(list: Chat[], now: Date, timezone: string): TrashItem[] {
+  const today = localClock(now, timezone).date;
+  return list.filter((c) => c.trashed_at).map((c) => {
+    const day = localDate(c.trashed_at!, timezone).date;
+    const left = Math.max(0, trashDays - daysBetween(day, today));
+    return {
+      id: c.id, title: c.title || 'New chat',
+      meta: `${modeName(modeOf(c))} · deleted ${formatDayMonth(day)}`,
+      left: left === 0 ? 'goes today' : left === 1 ? '1 day left' : `${left} days left`,
+    };
+  });
+}
+
+export const trashCount = (n: number) => (n === 1 ? '1 chat' : `${n} chats`);
+
+// ---- context ----
+
+export type ContextUse = { used: string; of: string; percent: number; mark: number };
+
+const kTokens = (n: number) => (n >= 1000 ? `${(n / 1000).toFixed(1).replace(/\.0$/, '')}k` : String(n));
+
+/**
+ * How full the last call was against the limit a call aims for: the
+ * header's hairline and ChatOptions' "7.4k of 8k". Gold past 80%.
+ */
+export function contextUse(messages: Message[], limit: number | undefined): ContextUse | undefined {
+  if (!limit) return undefined;
+  const last = [...messages].reverse().find((m) => m.role === 'assistant' && (m.context ?? 0) > 0);
+  if (!last) return undefined;
+  const n = last.context!;
+  return { used: kTokens(n), of: kTokens(limit), percent: Math.min(100, Math.round((n / limit) * 100)), mark: 80 };
+}
+
+// ---- modes ----
+
+/**
+ * General can't change plans; asked to, Rocky says it needs Goals and the
+ * newest reply gets a "Switch to Goals" button.
+ */
+export function offersGoals(mode: RockyMode, messages: Message[], busy: boolean): boolean {
+  if (mode !== 'general' || busy) return false;
+  const last = messages[messages.length - 1];
+  return last?.role === 'assistant' && /\bGoals\b/.test(last.text);
 }
 
 // ---- money ----
@@ -208,6 +264,8 @@ export type LiveTurn = {
   model?: string;
   fallback?: boolean;
   phase: 'waiting' | 'streaming' | 'done';
+  /** Cards and receipts this turn made, as their receipt events came. */
+  proposals?: number[];
   stopped?: boolean;
   error?: string;
 };
@@ -228,6 +286,9 @@ export function applyRockyEvent(turn: LiveTurn, e: RockyEvent): LiveTurn {
     case 'message':
       // The saved assistant message has the final text.
       return e.message?.role === 'assistant' ? { ...turn, text: e.message.text, phase: 'streaming' } : turn;
+    case 'receipt':
+      return e.proposal && !turn.proposals?.includes(e.proposal.id)
+        ? { ...turn, proposals: [...(turn.proposals ?? []), e.proposal.id] } : turn;
     case 'done':
       return { ...turn, phase: 'done', stopped: e.stopped ?? false, error: e.error };
     default:
@@ -240,7 +301,11 @@ export type ChatItem =
   | { kind: 'user'; key: string; text: string; pending?: boolean }
   | { kind: 'rocky'; key: string; text: string; meta?: ReplyMeta }
   | { kind: 'thinking'; key: string }
-  | { kind: 'live'; key: string; text: string };
+  | { kind: 'live'; key: string; text: string }
+  /** A proposal card or Logged receipt, by proposal id. */
+  | { kind: 'card'; key: string; proposalId: number }
+  /** A quiet divider: "Now in Goals · 1:42 pm". */
+  | { kind: 'mark'; key: string; text: string };
 
 /**
  * The conversation as rows: a day label whenever the day changes or an hour
@@ -249,6 +314,8 @@ export type ChatItem =
  */
 export function chatItems(messages: Message[], live: LiveTurn | null, opts: {
   now: Date; timezone: string; usdInr?: number; provider?: string;
+  /** Dividers to show after a message id (a mode switch). */
+  marks?: { after: number; text: string }[];
 }): ChatItem[] {
   const out: ChatItem[] = [];
   let last = 0;
@@ -262,7 +329,14 @@ export function chatItems(messages: Message[], live: LiveTurn | null, opts: {
     last = at;
     lastDay = day;
     if (m.role === 'user') out.push({ kind: 'user', key: `m${m.id}`, text: m.text });
-    else out.push({ kind: 'rocky', key: `m${m.id}`, text: m.text, meta: replyMeta(m, opts) });
+    else {
+      const meta = replyMeta(m, opts);
+      if (m.text || meta) out.push({ kind: 'rocky', key: `m${m.id}`, text: m.text, meta });
+      for (const r of m.receipts ?? []) {
+        if (r.proposal_id) out.push({ kind: 'card', key: `p${r.proposal_id}`, proposalId: r.proposal_id });
+      }
+    }
+    for (const mk of opts.marks ?? []) if (mk.after === m.id) out.push({ kind: 'mark', key: `mk${mk.after}`, text: mk.text });
   }
   if (live) {
     const newer = (role: string) => messages.some((m) => m.id > live.after && m.role === role);
@@ -272,7 +346,9 @@ export function chatItems(messages: Message[], live: LiveTurn | null, opts: {
     }
     if (!newer('assistant')) {
       if (live.text) out.push({ kind: 'live', key: 'live', text: live.text });
-      else if (live.phase !== 'done') out.push({ kind: 'thinking', key: 'thinking' });
+      const shown = new Set(out.flatMap((i) => (i.kind === 'card' ? [i.proposalId] : [])));
+      for (const id of live.proposals ?? []) if (!shown.has(id)) out.push({ kind: 'card', key: `p${id}`, proposalId: id });
+      if (!live.text && live.phase !== 'done') out.push({ kind: 'thinking', key: 'thinking' });
     }
   }
   return out;

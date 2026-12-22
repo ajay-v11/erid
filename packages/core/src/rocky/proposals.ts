@@ -5,6 +5,7 @@ import type { RockyEvent } from './stream';
 export type RockyProposal = Schemas['RockyProposal'];
 export type RockyCard = Schemas['RockyCard'];
 export type RockyReceipt = Schemas['RockyReceipt'];
+export type RockyCardLine = Schemas['RockyCardLine'];
 export type RockyProposalAction = 'apply' | 'tweak' | 'dismiss' | 'undo' | 'recheck';
 
 export const rockyKeys = {
