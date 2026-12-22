@@ -26,7 +26,10 @@ describe('proposal cards', () => {
     expect(proposalActions(proposal({}))).toEqual(['apply', 'tweak', 'dismiss']);
     expect(proposalActions(proposal({ status: 'applied' }))).toEqual(['undo']);
     expect(proposalActions(proposal({ status: 'applied', can_undo: false }))).toEqual([]);
-    for (const status of ['stale', 'failed', 'undone', 'dismissed'] as const) {
+    for (const status of ['stale', 'failed'] as const) {
+      expect(proposalActions(proposal({ status }))).toEqual(['recheck', 'dismiss']);
+    }
+    for (const status of ['undone', 'dismissed'] as const) {
       expect(proposalActions(proposal({ status }))).toEqual(['recheck']);
     }
     expect(proposalActions(proposal({ status: 'superseded' }))).toEqual([]);

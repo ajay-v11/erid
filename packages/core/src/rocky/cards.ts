@@ -147,9 +147,11 @@ export type CardOptions = {
 
 /** What the screen is doing with a card right now (not saved anywhere). */
 export type CardUi = {
-  mode?: 'tweaking' | 'checking' | 'applying';
+  mode?: 'tweaking' | 'checking' | 'applying' | 'failed';
   /** Tweak picks: card line index → the day picked. */
   picks?: Record<number, CivilDate>;
+  /** Why Apply never reached the server ('failed' only). */
+  problem?: string;
   /** Why a tweak was refused, shown in place of Rocky's tweak line. */
   refused?: string;
 };
@@ -168,6 +170,7 @@ const toolTitles: Record<string, string> = {
 const paceNames = { week: 'This week', month: 'This month', phase: 'This phase' } as const;
 const words = (s: string) => s.trim().split(/\s+/).filter(Boolean).length;
 const sentence = (s: string) => s.trim().replace(/[.\s]+$/, '');
+const capital = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 const isMove = (l: RockyCardLine) => l.task_id !== undefined && !!l.day && !!l.from;
 
 /** The days a move can go to: the rest of its week from today, at least four. */
@@ -183,6 +186,13 @@ export function tweakDays(line: RockyCardLine, today: CivilDate): CivilDate[] {
 }
 
 const dayLabel = (d: CivilDate) => weekdayShortNames[weekdayIndex(d)]!;
+
+/** 'Wed → Thu' inside one week, as the boards write it; the server's dated text across weeks. */
+function moveLabel(l: RockyCardLine, status: RockyProposal['status']): string {
+  if (status === 'undone') return `back on ${dayLabel(l.from!)}`;
+  const text = daysBetween(weekStart(l.from!), weekStart(l.day!)) === 0 ? `${dayLabel(l.from!)} → ${dayLabel(l.day!)}` : l.change!;
+  return status === 'applied' ? `${text} done` : text;
+}
 
 /** Lines a tweak can move (task moves), by card line index. */
 export const tweakable = (p: RockyProposal) => p.card.lines.map((l, i) => (isMove(l) ? i : -1)).filter((i) => i >= 0);
@@ -237,7 +247,7 @@ function blocksFor(p: RockyProposal, o: CardOptions, ui: CardUi): ProposalBlock[
         const row: ProposalRow = { title: l.title };
         const c = colour(l.goal_id);
         if (c) row.colour = c;
-        if (l.change) row.value = l.change;
+        if (l.change) row.value = isMove(l) ? moveLabel(l, p.status) : l.change;
         if (picking && isMove(l)) {
           row.options = tweakDays(l, o.today).map(dayLabel);
           row.picked = dayLabel(ui.picks?.[i] ?? l.day!);
@@ -268,9 +278,11 @@ export function proposalCardView(p: RockyProposal, o: CardOptions, ui: CardUi = 
   const others = card.checks.filter((c) => !/replaces|undo/i.test(c));
 
   let note: ProposalCardView['note'];
-  if (journal) note = { text: replaces ? 'Replaces what is on the page.' : 'Goes at the end of the page. What you wrote stays as it is.' };
+  // Undo was tried after the items changed: the row says why it is gone.
+  if (p.status === 'applied' && p.error) note = { text: `${capital(sentence(p.error))}.` };
+  else if (journal) note = { text: replaces ? 'Replaces what is on the page.' : 'Goes at the end of the page. What you wrote stays as it is.' };
   else if (lockStart && daysBetween(o.today, lockStart) > 0) note = { text: `You can change it until ${formatDayMonth(lockStart)}. From its first day it is fixed.`, lock: true };
-  else if (others.length) note = { text: others.map((c) => `${sentence(c.charAt(0).toUpperCase() + c.slice(1))}.`).join(' ') };
+  else if (others.length) note = { text: others.map((c) => `${capital(sentence(c))}.`).join(' ') };
 
   const one = moves.length === 1 ? moves[0]! : undefined;
   let applied = 'Applied. It is in Plans now.';
@@ -293,10 +305,12 @@ export function proposalCardView(p: RockyProposal, o: CardOptions, ui: CardUi = 
   }
   if (ui.mode === 'applying' && p.status !== 'pending') state = 'applying';
 
+  const why = p.error || ui.problem;
   const view: ProposalCardView = {
     id: String(p.id),
     title: toolTitles[p.tool] ?? 'an idea',
-    text: p.title,
+    // One move is named from its line: a tweak changes the day, not the saved title.
+    text: one && card.lines.length === 1 && p.tool === 'plans_propose_reschedule' ? `${one.title} to ${formatDayShort(one.day!)}` : p.title,
     blocks: blocksFor(p, o, ui),
     applyLabel: journal ? 'Add to page'
       : month && !p.can_undo ? 'Set and lock'
@@ -308,7 +322,7 @@ export function proposalCardView(p: RockyProposal, o: CardOptions, ui: CardUi = 
     appliedText: applied,
     undoneText: one ? `Undone. ${one.title} is back on ${weekdayNames[weekdayIndex(one.from!)]}.` : 'Undone. Back as it was.',
     staleText: 'Things changed since. Check again and I redo it with what is there now.',
-    failedText: `Couldn't apply.${p.error ? ` ${sentence(p.error)}.` : ''} Nothing changed.`,
+    failedText: `Couldn't apply.${why ? ` ${sentence(why)}.` : ''} Nothing changed.`,
     dismissedText: `${sentence(p.title)}: left as it was.`,
     checkingText: 'Checking…',
     tweakText: ui.refused ? `${sentence(ui.refused)}. Pick another day.` : moves.length > 1 ? 'Pick a day for each. I check again before anything moves.' : 'Pick a day. I check again before anything moves.',
@@ -348,7 +362,7 @@ export function receiptCardView(p: RockyProposal, o: CardOptions): ReceiptCardVi
     undoable: p.status === 'applied' && p.can_undo,
   };
   if (p.status === 'applied') {
-    if (!p.can_undo && p.error) view.foot = `${sentence(p.error)}.`;
+    if (!p.can_undo && p.error) view.foot = `${capital(sentence(p.error))}.`;
     else view.foot = card.mood ? 'Shows on today’s page and in your year.' : p.module === 'journal' ? 'On the page now.' : 'In Plans now.';
   }
   return view;

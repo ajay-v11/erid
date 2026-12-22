@@ -119,7 +119,7 @@ function Buttons({ primary, secondary, onPrimary, onSecondary, busy }: {
   return (
     <div className="rc-buttons">
       <button type="button" className="rc-btn primary press" aria-disabled={busy || undefined} onClick={busy ? undefined : onPrimary}>{primary}</button>
-      <button type="button" className="rc-btn press" onClick={onSecondary}>{secondary}</button>
+      {onSecondary && <button type="button" className="rc-btn press" onClick={onSecondary}>{secondary}</button>}
     </div>
   );
 }
@@ -176,7 +176,7 @@ export function ProposalCard({ card, actions = {} }: { card: ProposalCardView; a
         <Buttons primary={card.applyLabel} secondary="Tweak" onPrimary={actions.onApply} onSecondary={actions.onTweak} busy={state === 'applying'} />
       )}
       {picking && (
-        <Buttons primary="Apply changes" secondary="Cancel" onPrimary={actions.onApplyTweak} onSecondary={actions.onCancelTweak} />
+        <Buttons primary="Apply changes" secondary="Cancel" onPrimary={actions.onApplyTweak} onSecondary={actions.onCancelTweak} busy={state === 'checking'} />
       )}
       {state === 'stale' && <Buttons primary="Check again" secondary="Leave it" onPrimary={actions.onRecheck} onSecondary={actions.onDismiss} />}
       {state === 'failed' && <Buttons primary="Try again" secondary="Not now" onPrimary={actions.onRetry} onSecondary={actions.onDismiss} />}

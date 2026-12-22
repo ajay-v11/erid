@@ -3,12 +3,18 @@
 // plain HTTP for loopback providers only, so no server change is needed.
 // The reply depends on the last user message:
 //   contains "slow"  → a long reply, one word every 150 ms (for Stop)
-//   otherwise        → "Logged it. <echo>" in a few quick chunks
+//   otherwise        → "Logged it. <echo>" in a few quick chunks (without
+//                      the server's bracketed note about card taps)
+// A test can queue tool calls in `script`: the next user message gets
+// { tool, args } as a tool call, and the call after the tool result gets
+// `reply` as text.
 
 import { createServer } from 'node:http';
 
 export async function startFakeModel(port) {
   const requests = [];
+  const script = [];
+  let after = null;
   const server = createServer(async (req, res) => {
     let body = '';
     for await (const chunk of req) body += chunk;
@@ -31,10 +37,33 @@ export async function startFakeModel(port) {
       res.end(JSON.stringify({ choices: [{ message: { role: 'assistant', content: 'OK' } }], usage: { prompt_tokens: 10, completion_tokens: 1, total_tokens: 11 } }));
       return;
     }
+    const lastRole = input.messages?.at(-1)?.role;
+    const send = (chunks) => {
+      res.writeHead(200, { 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-store' });
+      for (const c of chunks) res.write(`data: ${JSON.stringify(c)}\n\n`);
+      res.write(`data: ${JSON.stringify({ choices: [], usage: { prompt_tokens: 2400, completion_tokens: 40, total_tokens: 2440 } })}\n\n`);
+      res.write('data: [DONE]\n\n');
+      res.end();
+    };
+    if (lastRole === 'user' && script.length) {
+      const next = script.shift();
+      after = next.reply ?? 'Done.';
+      send([
+        { choices: [{ delta: { role: 'assistant', tool_calls: [{ index: 0, id: `call_${requests.length}`, type: 'function', function: { name: next.tool, arguments: JSON.stringify(next.args) } }] } }] },
+        { choices: [{ delta: {}, finish_reason: 'tool_calls' }] },
+      ]);
+      return;
+    }
+    if (lastRole === 'tool' && after !== null) {
+      const text = after;
+      after = null;
+      send([{ choices: [{ delta: { content: text } }] }, { choices: [{ delta: {}, finish_reason: 'stop' }] }]);
+      return;
+    }
     const slow = /slow/i.test(said);
     const words = slow
       ? Array.from({ length: 80 }, (_, i) => `word${i + 1} `)
-      : ['Logged ', 'it. ', 'You said: ', said.slice(0, 80)];
+      : ['Logged ', 'it. ', 'You said: ', said.replace(/^\[[^\n]*\]\s*/, '').slice(0, 80)];
     res.writeHead(200, { 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-store' });
     let closed = false;
     req.on('close', () => { closed = true; });
@@ -52,6 +81,7 @@ export async function startFakeModel(port) {
   return {
     url: `http://127.0.0.1:${port}/v1`,
     requests,
+    script,
     stop: () => new Promise((r) => { server.closeAllConnections?.(); server.close(r); }),
   };
 }

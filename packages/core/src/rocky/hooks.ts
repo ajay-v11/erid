@@ -123,7 +123,7 @@ export type ConversationProblem = 'send' | 'lost' | 'stop' | undefined;
  * picking up a reply still running when the screen opens. A cut stream
  * resumes by sequence; a busy chat (409) is followed instead of re-sent.
  */
-export function useRockyConversation(id: number | undefined, opts: { onCreated?: (id: number) => void } = {}) {
+export function useRockyConversation(id: number | undefined, opts: { onCreated?: (id: number) => void; /** The mode a new chat starts in. */ mode?: Schemas['RockyMode'] } = {}) {
   const { api: { rocky } } = useCore();
   const qc = useQueryClient();
   const [chatId, setChatId] = useState(id);
@@ -217,7 +217,7 @@ export function useRockyConversation(id: number | undefined, opts: { onCreated?:
     let messages = transcript.data?.messages ?? [];
     if (cid === undefined) {
       try {
-        const chat = await rocky.create();
+        const chat = await rocky.create(opts.mode);
         cid = chat.id;
         messages = [];
         qc.setQueryData(rockyKeys.chat(cid), { chat, messages, running: false });
@@ -231,7 +231,7 @@ export function useRockyConversation(id: number | undefined, opts: { onCreated?:
       }
     }
     return follow(cid, { text: clean }, startTurn(messages, clean));
-  }, [chatId, follow, offCheck, qc, rocky, transcript.data]);
+  }, [chatId, follow, offCheck, opts.mode, qc, rocky, transcript.data]);
 
   const stop = useCallback(async () => {
     if (chatId === undefined) return;
@@ -303,6 +303,9 @@ export type RockyCardItem =
   | { kind: 'proposal'; view: ProposalCardView; actions: ProposalActions }
   | { kind: 'receipt'; view: ReceiptCardView; actions: ReceiptActions };
 
+/** The ops a failed Apply sent, so Try again sends the same tweak. */
+type CardState = CardUi & { ops?: RockyProposal['ops'] };
+
 /**
  * A chat's cards ready to render: the view for each proposal id and its
  * actions. Tweak previews the edited ops, then applies them; Check again,
@@ -312,8 +315,8 @@ export type RockyCardItem =
 export function useRockyCards(chatId: number | undefined, opts: Omit<CardOptions, 'goalColour'>) {
   const { list, apply, undo, recheck, dismiss, preview } = useRockyProposals(chatId);
   const goals = usePlansGoals();
-  const [ui, setUi] = useState<Record<number, CardUi>>({});
-  const set = useCallback((id: number, next: CardUi | undefined) => setUi((u) => {
+  const [ui, setUi] = useState<Record<number, CardState>>({});
+  const set = useCallback((id: number, next: CardState | undefined) => setUi((u) => {
     const out = { ...u };
     if (next) out[id] = next; else delete out[id];
     return out;
@@ -325,7 +328,12 @@ export function useRockyCards(chatId: number | undefined, opts: Omit<CardOptions
   const ignore = () => {};
   const doApply = (id: number, ops?: RockyProposal['ops']) => {
     set(id, { mode: 'applying' });
-    apply.mutateAsync({ id, ops }).catch(ignore).finally(() => set(id, undefined));
+    apply.mutateAsync({ id, ops }).then(() => set(id, undefined), (err: unknown) => {
+      if (isApiError(err, 'stale')) return set(id, undefined);
+      // The answer may be all that was lost: read the card again before offering Try again.
+      void list.refetch();
+      set(id, { mode: 'failed', problem: isApiError(err) ? err.message : "The server didn't answer", ops });
+    });
   };
   const again = (id: number, thenApply: boolean) => {
     recheck.mutateAsync(id).then((p) => { if (thenApply && p.status === 'pending') doApply(id); }).catch(ignore);
@@ -357,8 +365,9 @@ export function useRockyCards(chatId: number | undefined, opts: Omit<CardOptions
       },
       onUndo: () => void undo.mutateAsync(id).catch(ignore),
       onRecheck: () => again(id, false),
-      onRetry: () => again(id, true),
-      onDismiss: () => void dismiss.mutateAsync(id).catch(ignore),
+      // Still pending on the server when Apply never got through.
+      onRetry: p.status === 'pending' ? () => doApply(id, u.ops) : () => again(id, true),
+      onDismiss: p.status === 'pending' ? () => set(id, undefined) : () => void dismiss.mutateAsync(id).catch(ignore),
       onShow: () => again(id, false),
     };
     return { kind: 'proposal', view: proposalCardView(p, options, u), actions };

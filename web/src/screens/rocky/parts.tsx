@@ -62,8 +62,15 @@ export function BudgetBanner({ bar, onOk }: { bar: BudgetBar; onOk: () => void }
   );
 }
 
-/** The conversation rows. Cards (proposals, receipts) slot in by key later. */
-export function ChatLog({ items, bubbles = false }: { items: ChatItem[]; bubbles?: boolean }) {
+/**
+ * The conversation rows. Cards (proposals, receipts) come from renderCard by
+ * proposal id; under lets a reply carry a button (keyed by item key).
+ */
+export function ChatLog({ items, bubbles = false, renderCard, under }: {
+  items: ChatItem[]; bubbles?: boolean;
+  renderCard?: (proposalId: number) => ReactNode;
+  under?: Record<string, ReactNode>;
+}) {
   return (
     <>
       {items.map((item) => {
@@ -83,8 +90,15 @@ export function ChatLog({ items, bubbles = false }: { items: ChatItem[]; bubbles
                     {item.meta.note && <span className="r-meta-note">{item.meta.cost || item.meta.model ? ' · ' : ''}{item.meta.note}</span>}
                   </div>
                 )}
+                {under?.[item.key]}
               </div>
             );
+          case 'card': {
+            const card = renderCard?.(item.proposalId);
+            return card ? <div key={item.key} className="r-card-slot">{card}</div> : null;
+          }
+          case 'mark':
+            return <ModeDivider key={item.key} text={item.text} />;
           case 'live':
             return (
               <div key={item.key} className="r-rocky" aria-busy="true">

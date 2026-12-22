@@ -2,7 +2,7 @@
 // (rename and trash), plus the Trash list. They render props and report taps.
 
 import { useState, type FormEvent, type ReactNode } from 'react';
-import { modeLines, type RockyMode } from '@erid/core';
+import { modeLines, type RockyMode, type TrashItem } from '@erid/core';
 import { Lines, NewChat, Pencil, Trash } from './icons';
 import { Sheet } from './parts';
 
@@ -99,12 +99,14 @@ export function ChatActionsSheet({ name, onSave, onTrash, onClose }: {
   );
 }
 
-export type TrashItem = { id: number; title: string; meta: string; left: string };
+export type { TrashItem };
 
 export function TrashList({ items, confirming, onRestore, onDelete, onConfirm, onKeep, onEmpty }: {
   items: TrashItem[]; confirming?: number;
   onRestore: (id: number) => void; onDelete: (id: number) => void; onConfirm: (id: number) => void; onKeep: () => void; onEmpty: () => void;
 }) {
+  // Emptying deletes for good too, so it asks once like Delete forever.
+  const [emptying, setEmptying] = useState(false);
   return (
     <>
       <div className="label r-trash-count">{items.length === 1 ? '1 chat' : `${items.length} chats`}</div>
@@ -130,7 +132,15 @@ export function TrashList({ items, confirming, onRestore, onDelete, onConfirm, o
           </li>
         ))}
       </ul>
-      {items.length > 0 && <button type="button" className="r-empty-trash press" onClick={onEmpty}>Empty trash</button>}
+      {items.length > 0 && (emptying ? (
+        <div className="r-empty-confirm">
+          <p className="r-trash-confirm">Delete everything here for good? This can't be undone.</p>
+          <div className="r-trash-buttons">
+            <button type="button" className="rc-btn primary press" onClick={() => { setEmptying(false); onEmpty(); }}>Yes, delete all</button>
+            <button type="button" className="rc-btn press" onClick={() => setEmptying(false)}>Keep them</button>
+          </div>
+        </div>
+      ) : <button type="button" className="r-empty-trash press" onClick={() => setEmptying(true)}>Empty trash</button>)}
     </>
   );
 }

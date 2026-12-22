@@ -35,7 +35,8 @@ export function proposalActions(p: RockyProposal): RockyProposalAction[] {
   switch (p.status) {
     case 'pending': return p.type === 'propose' ? ['apply', 'tweak', 'dismiss'] : ['apply'];
     case 'applied': return p.can_undo ? ['undo'] : [];
-    case 'stale': case 'failed': case 'undone': case 'dismissed': return ['recheck'];
+    case 'stale': case 'failed': return ['recheck', 'dismiss'];
+    case 'undone': case 'dismissed': return ['recheck'];
     default: return [];
   }
 }

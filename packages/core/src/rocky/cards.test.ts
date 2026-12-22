@@ -17,10 +17,14 @@ describe('proposal cards', () => {
   it('maps a move with its colour, label and texts', () => {
     const v = proposalCardView(proposal({}), o);
     expect(v).toMatchObject({
-      id: '4', title: 'a small idea', text: 'Pull day to Thursday', applyLabel: 'Apply', state: 'pending', undoable: true,
+      id: '4', title: 'a small idea', text: 'Pull day to Thu 17 Dec', applyLabel: 'Apply', state: 'pending', undoable: true,
       appliedText: 'Applied. Pull day is on Thursday.', undoneText: 'Undone. Pull day is back on Wednesday.',
     });
-    expect(v.blocks).toEqual([{ type: 'rows', rows: [{ title: 'Pull day', colour: 'fit', value: 'Wed 16 Dec → Thu 17 Dec' }] }]);
+    expect(v.blocks).toEqual([{ type: 'rows', rows: [{ title: 'Pull day', colour: 'fit', value: 'Wed → Thu' }] }]);
+    expect(proposalCardView(proposal({ status: 'applied' }), o).blocks[0]).toMatchObject({ rows: [{ value: 'Wed → Thu done' }] });
+    // Across weeks a weekday alone is unclear: keep the dates.
+    const far = proposal({ card: card({ lines: [{ title: 'Pull day', change: 'Wed 16 Dec → Tue 22 Dec', from: '2026-12-16', day: '2026-12-22', task_id: 3 }] }) });
+    expect(proposalCardView(far, o).blocks[0]).toMatchObject({ rows: [{ value: 'Wed 16 Dec → Tue 22 Dec' }] });
   });
 
   it('follows the status, and the screen state while pending', () => {
@@ -30,6 +34,9 @@ describe('proposal cards', () => {
     expect(proposalCardView(proposal({}), o, { mode: 'applying' }).state).toBe('applying');
     expect(proposalCardView(proposal({ status: 'failed', error: 'Server did not answer.' }), o).failedText)
       .toBe("Couldn't apply. Server did not answer. Nothing changed.");
+    // Apply never got through: still pending on the server, failed on screen.
+    expect(proposalCardView(proposal({}), o, { mode: 'failed', problem: "The server didn't answer" }))
+      .toMatchObject({ state: 'failed', failedText: "Couldn't apply. The server didn't answer. Nothing changed." });
   });
 
   it('tweaks a move to another day of its week and sends the edited ops', () => {

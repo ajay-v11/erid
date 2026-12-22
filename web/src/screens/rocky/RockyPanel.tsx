@@ -4,13 +4,14 @@
 import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router';
 import {
-  bengaluru, chatItems, modeOf, newestChat, placeholderFor, quickReplies, useHomeClock, useRockyBudget, useRockyChats,
+  bengaluru, chatItems, localClock, modeOf, newestChat, placeholderFor, quickReplies, useHomeClock, useRockyBudget, useRockyChats,
   useRockyConversation, useRockyStatus, type QuickReply,
 } from '@erid/core';
 import { Alert } from '../../ui/parts';
 import { chatCost, rupees } from '@erid/core';
 import { Expand, More } from './icons';
 import { ChatOptionsSheet } from './sheets';
+import { useChatCards } from './cards/ChatCards';
 import { BudgetBanner, ChatLog, Composer, QuickReplies, RockyFigure } from './parts';
 
 export function useRockyOn() {
@@ -34,6 +35,7 @@ export function RockyPanel({ timezone = bengaluru.timezone }: { timezone?: strin
   const items = useMemo(() => chatItems(convo.messages, convo.live, { now, timezone, usdInr, provider }),
     [convo.messages, convo.live, now, timezone, usdInr, provider]);
   const mode = modeOf(convo.chat);
+  const renderCard = useChatCards(convo.chatId, { timezone, today: localClock(now, timezone).date });
   const pick = (r: QuickReply) => (r.send ? void convo.send(r.text) : setFill({ text: r.text, n: Date.now() }));
   const full = () => navigate(convo.chatId ? `/rocky/${convo.chatId}` : '/rocky/new');
   return (
@@ -47,7 +49,7 @@ export function RockyPanel({ timezone = bengaluru.timezone }: { timezone?: strin
       <div className="r-panel-log" role="log" aria-live="polite" aria-label="Conversation">
         <div className="r-panel-inner">
           <RockyFigure width={190} />
-          <div className="r-bubbles"><ChatLog items={items.filter((i) => i.kind !== 'day')} bubbles /></div>
+          <div className="r-bubbles"><ChatLog items={items.filter((i) => i.kind !== 'day')} bubbles renderCard={renderCard} /></div>
           {convo.problem && <Alert>{convo.problem === 'lost' ? 'Lost the connection. Rocky may still be replying.' : "Couldn't send that. Try again."}</Alert>}
         </div>
       </div>
