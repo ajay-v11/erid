@@ -223,7 +223,7 @@ func (s *Service) handle(w http.ResponseWriter, r *http.Request, route string) (
 			return nil, err
 		}
 		out := api.RockyTranscript{Chat: publicChat(c), Running: running, Messages: []api.RockyMessage{}}
-		for _, m := range rows {
+		for _, m := range withTurnCosts(rows) {
 			if !m.Hidden {
 				out.Messages = append(out.Messages, publicMessage(m))
 			}

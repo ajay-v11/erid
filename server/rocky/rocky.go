@@ -11,6 +11,7 @@ import (
 	"io/fs"
 	"log/slog"
 	"path/filepath"
+	"slices"
 	"sync"
 	"time"
 
@@ -140,6 +141,35 @@ func publicChat(c agent.Chat) api.RockyChat {
 	out := api.RockyChat{Id: c.ID, Title: c.Title, Mode: chatMode(c), CreatedAt: c.CreatedAt, UpdatedAt: c.UpdatedAt, TrashedAt: c.TrashedAt}
 	if c.Messages > 0 {
 		out.Messages = &c.Messages
+	}
+	return out
+}
+
+// withTurnCosts adds the cost of a turn's hidden tool rounds to its visible
+// reply, so the reply shows what the whole turn cost. A round billed in
+// another currency (a fallback mid-turn) is left out; usage still has it.
+func withTurnCosts(rows []agent.Message) []agent.Message {
+	out := slices.Clone(rows)
+	hidden := map[string]float64{}
+	for i := range out {
+		m := &out[i]
+		switch {
+		case m.Role == "user":
+			clear(hidden)
+		case m.Role != "assistant":
+		case m.Hidden:
+			if m.Cost > 0 {
+				hidden[m.Currency] += m.Cost
+			}
+		default:
+			if m.Currency == "" && len(hidden) == 1 { // a note without a model call
+				for c := range hidden {
+					m.Currency = c
+				}
+			}
+			m.Cost += hidden[m.Currency]
+			clear(hidden)
+		}
 	}
 	return out
 }
