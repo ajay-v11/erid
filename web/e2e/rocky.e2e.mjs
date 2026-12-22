@@ -204,6 +204,18 @@ try {
   await idea.getByRole('button', { name: 'Apply', exact: true }).waitFor();
   step('Tweak, and dismissing a card');
 
+  // Saying no in chat: Rocky closes the card, and nothing moves.
+  const before = await dayOf();
+  fake.script.push({ tool: 'close_proposal', args: {}, reply: 'Closed that one.' });
+  await box.fill('no, leave it as it is');
+  await box.press('Enter');
+  await page.getByText('Closed that one.').waitFor();
+  await page.getByRole('region', { name: 'Dismissed idea' }).last().waitFor();
+  assert.equal(await dayOf(), before, 'closing a card changes no plans');
+  await page.getByRole('region', { name: 'Dismissed idea' }).last().getByRole('button', { name: 'Show' }).click();
+  await idea.getByRole('button', { name: 'Apply', exact: true }).waitFor();
+  step('saying no in chat closes the card, and Show reopens it');
+
   // Mode: the settings sheet switches to General; Switch to Goals comes back.
   await page.getByRole('button', { name: 'Mode and model' }).click();
   await page.getByRole('dialog', { name: 'Mode and model' }).getByRole('button', { name: 'General' }).click();

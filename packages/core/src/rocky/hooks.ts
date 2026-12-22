@@ -310,7 +310,8 @@ type CardState = CardUi & { ops?: RockyProposal['ops'] };
  * A chat's cards ready to render: the view for each proposal id and its
  * actions. Tweak previews the edited ops, then applies them; Check again,
  * Try again, Apply again and Show recheck (Try and Apply again then apply).
- * TODO(owner): closing a card when the owner says no in chat is undecided.
+ * When the owner says no in chat, Rocky closes the card (close_proposal) and
+ * the list refetches after the turn.
  */
 export function useRockyCards(chatId: number | undefined, opts: Omit<CardOptions, 'goalColour'>) {
   const { list, apply, undo, recheck, dismiss, preview } = useRockyProposals(chatId);

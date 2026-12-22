@@ -14,7 +14,8 @@ import (
 type Kind string
 
 const (
-	// KindRead only reads; its result goes back to the model.
+	// KindRead changes none of the owner's data; its result goes back to
+	// the model.
 	KindRead Kind = "read"
 	// KindLog changes something small at once (a task done, a mood) and
 	// leaves a receipt with Undo.

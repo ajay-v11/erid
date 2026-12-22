@@ -133,22 +133,36 @@ func (e *Engine) Recheck(ctx context.Context, id int64) (Proposal, error) {
 	return e.store.UpdateProposal(context.WithoutCancel(ctx), p, from)
 }
 
-// Dismiss sets a pending, stale or failed proposal aside.
+// Dismiss sets a pending, stale or failed proposal aside. The model hears
+// of it with the next message.
 func (e *Engine) Dismiss(ctx context.Context, id int64) (Proposal, error) {
+	return e.dismiss(ctx, id, true)
+}
+
+// Withdraw is Dismiss from inside a turn, when the owner said no in chat:
+// the model made the call, so it needs no note about it.
+func (e *Engine) Withdraw(ctx context.Context, id int64) (Proposal, error) {
+	return e.dismiss(context.WithoutCancel(ctx), id, false)
+}
+
+func (e *Engine) dismiss(ctx context.Context, id int64, notify bool) (Proposal, error) {
 	e.applyMu.Lock()
 	defer e.applyMu.Unlock()
 	p, err := e.store.Proposal(ctx, id)
 	if err != nil {
 		return Proposal{}, err
 	}
-	switch p.Status {
-	case StatusPending, StatusStale, StatusFailed:
-	default:
+	if !p.Open() {
 		return p, ErrState
 	}
 	from := p.Status
-	p.Status, p.Error, p.Notify = StatusDismissed, "", true
+	p.Status, p.Error, p.Notify = StatusDismissed, "", notify
 	return e.store.UpdateProposal(ctx, p, from)
+}
+
+// Open reports whether a proposal still waits for the owner.
+func (p Proposal) Open() bool {
+	return p.ToolKind == KindPropose && (p.Status == StatusPending || p.Status == StatusStale || p.Status == StatusFailed)
 }
 
 // Undo reverses an applied proposal or log. When the data changed since

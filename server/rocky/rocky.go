@@ -99,6 +99,9 @@ func New(db *sql.DB, dir string, zone *time.Location, m *models.Service, log *sl
 	if err != nil {
 		return nil, err
 	}
+	if err := reg.Register(closeTool(engine)); err != nil {
+		return nil, err
+	}
 	b := make([]byte, 8)
 	_, _ = rand.Read(b)
 	return &Service{db: db, engine: engine, zone: zone, catalogue: m.Models, log: log,

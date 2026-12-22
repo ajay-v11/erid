@@ -477,7 +477,7 @@ func TestGeneralModeHasNoChanges(t *testing.T) {
 	w.call("PATCH", "/chats/1", `{"mode":"goals"}`, 200)
 	w.say("and now?")
 	names := toolNames(w.f.last())
-	if len(names) != 26 {
+	if len(names) != 27 {
 		t.Fatalf("goals mode offers every tool, got %d: %v", len(names), names)
 	}
 }

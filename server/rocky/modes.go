@@ -23,6 +23,7 @@ const goalsBlock = `Mode: Goals. You can read and change the owner's plans and j
 - Logs (plans_log_done, plans_log_skip, plans_tick_roadmap, journal_log_mood) apply at once with Undo. Use them only for what the owner says happened.
 - Everything else is a proposal: the owner sees a card and decides. Nothing changes until they apply it. Say what you propose in a line or two; the card shows the details.
 - A new proposal of the same kind replaces the pending one.
+- When the owner says no to a pending card, call close_proposal; only then say it's closed.
 - Month targets lock and can't be undone. A phase can't be undone once it starts. Say so when you propose them.
 - If a tool returns an error, fix the call or ask one question.`
 
